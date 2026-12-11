@@ -1,0 +1,647 @@
+@charset "UTF-8";
+/* ═══════════════════════════════════════════════════════════════════════
+   FIT ADMIN · DADA HABER PANEL DİLİ — `kanon/admin.css`'ten SONRA yüklenir
+   ───────────────────────────────────────────────────────────────────────
+   Kanon belgesi: ~/Desktop/dadahaber-panel-kanon.md (2026-12-11)
+   Esas kaynak : dadahaber.com/varliklar/panel/cekirdek/css/{kabuk,bilesen}.css
+                 (= prototip gaviaworks-dev/dadahaber-panel-prototip)
+
+   Kural: yerleşim ve bileşen dili Dada Haber panelinden; RENK ve LOGO
+   Fit'in (`kanon/markalar/fit.css` → --marka, --aksan-koyu …). Bu dosyada
+   sabit renk yazılmaz; yalnız kanon token'ı okunur.
+
+   `kanon/` ailenin ortak kanonu olduğu için DEĞİŞTİRİLMEDİ; her kural bu
+   dosyada `body.yetkili` önekiyle yazılır (özgüllük kanonun `.yetkili .x`
+   kuralının bir adım üstünde, `!important` yok).
+
+   Geri almak: sayfalardaki tek `<link … panel-haber.css>` satırını ve
+   `panel-haber.js` satırını kaldırmak yeterli.
+   ═══════════════════════════════════════════════════════════════════════ */
+
+/* ── 0 · YAZI TİPİ — Dada Haber / Dada Gastro paneliyle aynı dosyalar ──
+   Kanon `--yazi-yuzu:"Gilroy"` diyor ama @font-face bildirmiyordu (tüketiciye
+   bırakılmış); admin sistem yazısıyla çiziliyordu. Dosyalar DH ile sha1 eşit. */
+@font-face{font-family:"Gilroy";src:url("font/Gilroy-Medium.ttf") format("truetype");font-weight:500;font-style:normal;font-display:swap}
+@font-face{font-family:"GilroyBd";src:url("font/Gilroy-Medium.ttf") format("truetype");font-weight:100 500;font-style:normal;font-display:swap}
+@font-face{font-family:"GilroyBd";src:url("font/Gilroy-ExtraBold.otf") format("opentype");font-weight:600 900;font-style:normal;font-display:swap}
+
+body.yetkili{
+  /* DH kabuk ölçüleri (kabuk.css:14-27) */
+  --dh-menu-w:264px;
+  --dh-ikon-w:76px;
+  --dh-menu-cur:var(--dh-menu-w);
+  --dh-ust-h:64px;
+  --dh-nefes:28px;
+  --dh-kart-x:22px;
+  --dh-yumusama:cubic-bezier(.22,.61,.36,1);
+  /* kanonun kabuk değişkenleri de aynı ölçüye çekilir (admin-kit.js okur) */
+  --kit-ray-w:0px;
+  --kit-menu-w:264px;
+  --kit-menu-dar-w:76px;
+  font-family:var(--yazi-yuzu);
+}
+body.yetkili.panel-katli{ --dh-menu-cur:var(--dh-ikon-w); }
+body.yetkili :is(h1,h2,h3,h4,p){ margin-top:0; }
+body.yetkili :is(strong,b){ font-family:var(--yazi-yuzu-baslik); }
+
+/* ═══════════════════════════════════════════════════════════════════════
+   1 · KABUK — ray yok, tek koyu menü (DH kabuk.css:75-194)
+   ═══════════════════════════════════════════════════════════════════════ */
+body.yetkili .panel-ray{ display:none; }
+
+body.yetkili .panel-menu{
+  inset:0 auto 0 0; left:0; width:var(--dh-menu-cur);
+  background-color:var(--koyu-zemin);
+  background-image:radial-gradient(360px 260px at -10% -6%, color-mix(in srgb, var(--marka) 12%, transparent), transparent 60%);
+  border-right:1px solid color-mix(in srgb, #fff 9%, transparent);
+  transition:width .26s var(--dh-yumusama);
+}
+body.yetkili .panel-menu-bas{
+  height:var(--dh-ust-h); padding:0 20px;
+  background:transparent; background-image:none;
+  border-bottom:1px solid color-mix(in srgb, #fff 9%, transparent);
+  justify-content:flex-start;
+}
+/* Logo marka renginde, koyu zeminde (DH: sarı logo, koyu menü) */
+body.yetkili .panel-marka{ color:var(--marka); --marka-kelime-h:26px; }
+body.yetkili .panel-menu-govde{
+  padding:14px 14px 18px;
+  display:flex; flex-direction:column; gap:3px;
+}
+body.yetkili .panel-menu-bolum{
+  padding:16px 12px 7px;
+  font-size:10.5px; font-weight:var(--agirlik-kalin);
+  letter-spacing:.16em; text-transform:uppercase;
+  color:color-mix(in srgb, #fff 40%, transparent);
+  white-space:nowrap;
+}
+body.yetkili .panel-menu-link{
+  position:relative;
+  min-height:44px; padding:11px 12px; gap:12px;
+ white-space:nowrap;
+  font-size:14px; font-weight:var(--agirlik-govde);
+  color:color-mix(in srgb, #fff 80%, transparent);
+  transition:.18s var(--dh-yumusama);
+}
+body.yetkili .panel-menu-link > i{
+  width:20px; flex:none; text-align:center; font-size:15px;
+  color:color-mix(in srgb, #fff 52%, transparent);
+  transition:.18s var(--dh-yumusama);
+}
+body.yetkili .panel-menu-link:hover{ background:color-mix(in srgb, #fff 6%, transparent); color:#fff; }
+body.yetkili .panel-menu-link:hover > i{ color:var(--marka); }
+/* Etkin kalem: marka zemini + menü kenarında 3px marka çubuğu (DH K:119-125).
+   Fit mavisi beyaz metinle 3.45:1 → zemin AA koyu adım (--aksan-koyu, 5.44:1). */
+body.yetkili .panel-menu-link.aktif,
+body.yetkili .panel-menu-link[aria-current="page"]{
+  background:var(--aksan-koyu); color:var(--kagit); font-weight:var(--agirlik-govde);
+}
+body.yetkili .panel-menu-link.aktif > i,
+body.yetkili .panel-menu-link[aria-current="page"] > i{ color:var(--kagit); }
+body.yetkili .panel-menu-link.aktif::before,
+body.yetkili .panel-menu-link[aria-current="page"]::before{
+  content:""; position:absolute; left:-14px; top:9px; bottom:9px; width:3px;
+  background:var(--marka); border-radius:0 8px 8px 0;
+}
+body.yetkili .panel-menu-link[data-grup-bas]{ margin-top:0; }
+body.yetkili .panel-menu-link .sayac{
+  min-width:20px; height:20px; line-height:20px; padding:0 6px;
+ font-size:11px; font-weight:var(--agirlik-kalin);
+  font-variant-numeric:tabular-nums;
+}
+body.yetkili .panel-menu-alt{
+  flex-direction:row; align-items:center; gap:6px;
+  padding:12px 14px;
+  border-top:1px solid color-mix(in srgb, #fff 9%, transparent);
+}
+body.yetkili .panel-menu-alt > .panel-menu-link{ flex:1; font-size:13px; min-width:0; }
+/* Gaviaworks imzası menü altına taşınır (panel-haber.js) — DH .sa-sig */
+body.yetkili .panel-menu-alt .panel-ray-imza{
+  width:34px; height:34px; flex:none;
+  display:grid; place-items:center; opacity:.5;
+  color:var(--kagit); transition:.2s var(--dh-yumusama);
+}
+body.yetkili .panel-menu-alt .panel-ray-imza:hover{ opacity:1; background:color-mix(in srgb, #fff 6%, transparent); }
+
+/* Daraltma tutamağı — DH .sa-grip: menü kenarında her zaman görünen sekme */
+body.yetkili .panel-katla{
+  right:-22px; width:22px; height:54px;
+  border:1px solid color-mix(in srgb, #fff 9%, transparent); border-left:0;
+  background:var(--koyu-zemin);
+  color:color-mix(in srgb, #fff 80%, transparent);
+  box-shadow:6px 0 16px color-mix(in srgb, var(--murekkep) 22%, transparent);
+}
+body.yetkili .panel-katla:hover,
+body.yetkili .panel-katla:focus-visible{ color:var(--marka); border-color:var(--marka); background:var(--koyu-zemin); }
+
+/* Daraltılmış (ikon) kip — 76px */
+body.yetkili.panel-katli .panel-menu{ width:var(--dh-ikon-w); }
+body.yetkili.panel-katli .panel-menu-govde{ padding:12px 12px 16px; scrollbar-width:none; }
+body.yetkili.panel-katli .panel-menu-link{ justify-content:center; padding:12px 0; }
+body.yetkili.panel-katli .panel-menu-link.aktif::before,
+body.yetkili.panel-katli .panel-menu-link[aria-current="page"]::before{ left:-12px; }
+body.yetkili.panel-katli .panel-menu-bolum{ font-size:0; padding:10px 0; }
+body.yetkili.panel-katli .panel-menu-alt{ flex-direction:column; padding:10px 12px; }
+body.yetkili.panel-katli .panel-menu-alt > .panel-menu-link{ width:100%; font-size:0; justify-content:center; padding:12px 0; }
+/* Daraltılmışta kelime markası yerine marka işareti (DH .kb-logo-isaret) */
+body.yetkili.panel-katli .panel-menu-bas{ padding:0; justify-content:center; }
+body.yetkili.panel-katli .panel-marka{ display:none; }
+body.yetkili.panel-katli .panel-menu-bas::before{
+  content:""; width:32px; height:32px;
+  background:url("../../../kanon/varlik/dadafit-isaret.svg") center / contain no-repeat;
+}
+
+/* Üst bar (DH .pnl-top) */
+body.yetkili .panel-ust{
+  left:var(--dh-menu-cur); height:var(--dh-ust-h);
+  padding:0 var(--dh-nefes); gap:16px;
+  transition:left .26s var(--dh-yumusama);
+}
+body.yetkili.panel-katli .panel-ust{ left:var(--dh-menu-cur); }
+body.yetkili .panel-ust .panel-arama{ max-width:420px; flex:1; }
+body.yetkili .panel-ust .panel-arama-girdi{ height:40px; }
+body.yetkili .panel-arama-girdi:focus{
+  outline:0; border-color:var(--marka); background:var(--kagit);
+  box-shadow:0 0 0 3px color-mix(in srgb, var(--marka) 18%, transparent);
+}
+body.yetkili .panel-ust-sag{ gap:10px; }
+body.yetkili .panel-ust-dugme{ width:40px; height:40px; font-size:15px; }
+body.yetkili .panel-ust-dugme .benek{ top:9px; right:10px; background:var(--tehlike); box-shadow:0 0 0 2px var(--kagit); }
+body.yetkili .panel-ust-ben{ gap:11px; min-height:48px; padding:6px 8px 6px 6px; text-align:left; }
+body.yetkili .panel-ust-ben .kisi-avatar{
+  width:36px; height:36px; font-size:13px;
+  background:var(--aksan-yikama); color:var(--aksan-koyu);
+  box-shadow:0 0 0 2px var(--kagit), 0 0 0 4px var(--marka);
+}
+body.yetkili .panel-ust-ben .ad{ display:block; font-size:13.5px; font-weight:var(--agirlik-kalin); line-height:1.25; white-space:nowrap; }
+body.yetkili .panel-ust-ben .rol{ font-size:11.5px; line-height:1.25; white-space:nowrap; }
+body.yetkili .panel-ust-ben > i{ font-size:11px; color:var(--metin-ikincil); }
+
+/* İçerik alanı (DH .pnl-main: 92 / 28 / 48) */
+body.yetkili .panel-govde{ margin-left:var(--dh-menu-cur); transition:margin-left .26s var(--dh-yumusama); }
+body.yetkili.panel-katli .panel-govde{ margin-left:var(--dh-menu-cur); }
+body.yetkili .panel-sayfa{
+  padding:calc(var(--dh-ust-h) + var(--dh-nefes)) var(--dh-nefes) 48px;
+}
+
+/* ═══════════════════════════════════════════════════════════════════════
+   2 · SAYFA BAŞI — h1 + tek satır özet, eylemler sağda alt hizada
+       (DH kabuk.css:330-335). Breadcrumb yok; geri dönüş eylem satırının
+       ilk çerçeveli düğmesi (`.geri-bag` oraya taşındı).
+   ═══════════════════════════════════════════════════════════════════════ */
+body.yetkili .panel-bas{
+  display:flex; flex-wrap:nowrap; align-items:flex-end; justify-content:space-between;
+  gap:18px; margin:0 0 24px;
+}
+body.yetkili .panel-bas > :first-child{ flex:1 1 0; min-width:0; max-width:none; }
+body.yetkili .panel-bas h1{
+  margin:0; font-size:24px; font-weight:var(--agirlik-kalin);
+  line-height:1.12; letter-spacing:-.02em; color:var(--murekkep);
+}
+body.yetkili .panel-bas h1 + p,
+body.yetkili .panel-bas p{
+  margin:5px 0 0; max-width:72ch;
+  font-size:13.5px; line-height:1.55; color:var(--metin-ikincil);
+}
+body.yetkili .panel-bas > .eylem-satiri{ gap:10px; flex:none; margin-left:auto; align-items:center; }
+/* Sayfa başı düğmeleri = DH .btn-sm (42px · 13px/700 · köşe 8) */
+body.yetkili .panel-bas .dugme{
+  min-height:42px; padding:0 16px; gap:10px;
+  font-size:13px;
+}
+body.yetkili .panel-bas .eylem-tasma > .ikon-dugme{ min-width:42px; min-height:42px; width:42px; height:42px; border:1px solid var(--cizgi); }
+/* Kaynak markup'ta sayfa başının dışında kalan geri bağlantısı (yedek) */
+body.yetkili .panel-sayfa > .geri-bag{ display:inline-flex; margin:0 0 12px; font-size:13px; }
+
+/* ═══════════════════════════════════════════════════════════════════════
+   3 · DÜĞMELER (DH kabuk.css:48-71)
+   ═══════════════════════════════════════════════════════════════════════ */
+body.yetkili .dugme{
+  min-height:42px; padding:0 16px; gap:10px;
+  font-size:13px; font-weight:var(--agirlik-kalin);
+ white-space:nowrap;
+  transition:.25s var(--dh-yumusama);
+}
+body.yetkili .dugme.kucuk{ min-height:36px; padding:0 12px; font-size:12.5px; gap:8px; }
+body.yetkili .dugme:hover{ transform:none; }
+body.yetkili .dugme.birincil:hover{ transform:none; }
+/* İkincil: beyaz, gri çerçeve; üstüne gelince YALNIZ çerçeve ve yazı marka (DH kural) */
+body.yetkili .dugme.hayalet{
+  background:var(--kagit); color:var(--murekkep);
+  border:1px solid var(--cizgi);
+}
+body.yetkili .dugme.hayalet > i{ color:var(--metin-ikincil); transition:inherit; }
+body.yetkili .dugme.hayalet:hover,
+body.yetkili .dugme.hayalet:focus-visible{
+  background:var(--kagit); border-color:var(--marka); color:var(--aksan-koyu); transform:none;
+}
+body.yetkili .dugme.hayalet:hover > i{ color:var(--aksan-koyu); }
+/* Yıkıcı ikincil: üstüne gelince kırmızı (DH kural) */
+body.yetkili .dugme.hayalet:is(.tehlike,.yikici){ color:var(--tehlike); border-color:var(--cizgi); }
+body.yetkili .dugme.hayalet:is(.tehlike,.yikici) > i{ color:var(--tehlike); }
+body.yetkili .dugme.hayalet:is(.tehlike,.yikici):hover{ background:var(--tehlike-yikama); border-color:var(--tehlike); color:var(--tehlike); }
+body.yetkili .dugme.geri-bag{ font-weight:var(--agirlik-kalin); text-decoration:none; }
+@media (max-width:640px){
+  body.yetkili .dugme,
+  body.yetkili .panel-bas .dugme{ min-height:44px; }
+}
+
+/* ═══════════════════════════════════════════════════════════════════════
+   4 · SEKMELER (DH .sa-form-tabs · bilesen.css:340-363)
+   ═══════════════════════════════════════════════════════════════════════ */
+body.yetkili .sekmeler{
+  gap:4px; border-bottom:1px solid var(--cizgi);
+  flex-wrap:nowrap; overflow-x:auto; scrollbar-width:none;
+}
+body.yetkili .sekmeler::-webkit-scrollbar{ display:none; }
+body.yetkili .sekmeler .sekme{
+  flex:none; min-height:0; padding:14px 14px 12px; gap:8px;
+  font-size:13.5px; font-weight:var(--agirlik-kalin); letter-spacing:0;
+  color:var(--metin-ikincil); white-space:nowrap;
+}
+body.yetkili .sekmeler .sekme > i{ font-size:13px; }
+body.yetkili .sekmeler .sekme:hover{ color:var(--murekkep); }
+body.yetkili .sekmeler .sekme:not(.aktif):hover::after{ height:2px; inset:auto 0 -1px 0; }
+body.yetkili .sekmeler .sekme.aktif,
+body.yetkili .sekmeler .sekme[aria-selected="true"]{ color:var(--murekkep); font-weight:var(--agirlik-kalin); }
+body.yetkili .sekmeler .sekme.aktif::after{ height:2px; inset:auto 0 -1px 0; background:var(--marka); border-radius:0; }
+body.yetkili .sekmeler .sekme.aktif > i,
+body.yetkili .sekmeler .sekme[aria-selected="true"] > i{ color:var(--aksan-koyu); }
+/* Kart içindeki sekme şeridi kartın üst satırıdır (DH: .sa-form-tabs, dolgu 0 22) */
+body.yetkili .kart-bas:has(> .sekmeler:only-child){ padding:0 var(--dh-kart-x); }
+body.yetkili .kart-bas > .sekmeler:only-child{ margin:0; border-bottom:0; flex:1 1 auto; min-width:0; }
+body.yetkili .kart > .sekmeler{ margin:0; padding:0 var(--dh-kart-x); }
+body.yetkili .sekme-sayi{
+  display:inline-flex; align-items:center; justify-content:center;
+  min-width:18px; height:18px; padding:0 6px;
+  background:var(--zemin-2); color:var(--metin-ikincil);
+  font-size:10.5px; font-weight:var(--agirlik-kalin); font-variant-numeric:tabular-nums;
+}
+body.yetkili .sekme.aktif .sekme-sayi,
+body.yetkili .sekme[aria-selected="true"] .sekme-sayi{ background:var(--aksan-yikama); color:var(--aksan-koyu); }
+
+/* ═══════════════════════════════════════════════════════════════════════
+   5 · KART · KPI (DH kabuk.css:340-369)
+   ═══════════════════════════════════════════════════════════════════════ */
+body.yetkili .kart{
+  border:1px solid var(--cizgi); box-shadow:var(--golge-sm);
+}
+body.yetkili .kart-bas{ padding:18px var(--dh-kart-x); gap:14px; border-bottom:1px solid var(--cizgi); }
+body.yetkili .kart-baslik{ font-size:16px; font-weight:var(--agirlik-kalin); letter-spacing:-.01em; }
+body.yetkili .kart-baslik > i{ color:var(--marka); font-size:15px; }
+body.yetkili .kart-govde,
+body.yetkili .kart.panel > .kart-govde:not(.bosluksuz){ padding:var(--dh-kart-x); }
+/* Tablo kart kenarından kenarına (DH: liste kartında tablo gömülü, ilk/son hücre 22).
+   Kanonda `.kart-govde.bosluksuz` admin.css:1710'un 24px dolgusuna yeniliyordu. */
+body.yetkili .kart-govde.bosluksuz:has(> .tablo-kap),
+body.yetkili .kart-govde:has(> .tablo-kap:only-child){ padding:0; }
+body.yetkili .kart-izgara{ gap:16px; }
+/* KPI: ikon solda, değer + etiket + değişim sağda (DH .kpi-card). Kutu kendi
+   genişliğini ölçer; 195px altına inince metin ikonun altına iner. */
+body.yetkili .kart.kpi,
+body.yetkili .kart-izgara > .kart.kpi{
+  flex-direction:row; flex-wrap:wrap; align-items:flex-start; align-content:flex-start;
+  padding:20px; gap:14px; min-height:0; container-type:inline-size;
+}
+body.yetkili .kart.kpi > .govde{ flex:1 1 0; min-width:0; display:flex; flex-direction:column; }
+body.yetkili .kart.kpi > .govde > .sayi{ order:-1; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+body.yetkili .kart.kpi > .govde > .etiket{ margin-top:4px; }
+body.yetkili .kart.kpi > .govde > .kpi-degisim{ margin-top:6px; }
+@container (max-width:195px){ body.yetkili .kart.kpi > .govde{ flex-basis:100%; } }
+body.yetkili .kart.kpi > .ikon{
+  width:44px; height:44px;
+  background:var(--aksan-yikama); color:var(--aksan-koyu); font-size:17px;
+}
+body.yetkili .kart.kpi .etiket{ font-size:12.5px; color:var(--metin-ikincil); text-transform:none; letter-spacing:0; font-weight:var(--agirlik-govde); }
+body.yetkili .kart.kpi .sayi{ font-size:26px; font-weight:var(--agirlik-kalin); letter-spacing:-.02em; line-height:1.05; font-variant-numeric:tabular-nums; }
+body.yetkili .kpi-degisim{ font-size:11.5px; font-weight:var(--agirlik-kalin); }
+
+/* ═══════════════════════════════════════════════════════════════════════
+   6 · LİSTE KARTI — süzgeç çubuğu, toplu işlem, tablo, sayfalama
+       (DH bilesen.css:9-150, 1638-1690)
+   ═══════════════════════════════════════════════════════════════════════ */
+body.yetkili .suzgec-cubuk{
+  min-height:64px; padding:12px var(--dh-kart-x); gap:10px;
+  border-bottom:1px solid var(--cizgi);
+}
+body.yetkili .suzgec-cubuk .panel-arama{ max-width:300px; flex:1 1 220px; }
+body.yetkili .suzgec-cubuk .panel-arama > i{ left:12px; font-size:13px; }
+body.yetkili .suzgec-cubuk .panel-arama-girdi{
+  height:38px; padding:0 12px 0 34px; font-size:13px;
+}
+body.yetkili .suzgec-cubuk .sag{ gap:8px; }
+body.yetkili .suzgec-dugme{
+  height:38px; min-height:38px; padding:0 12px; gap:8px;
+ font-size:13px; font-weight:600; color:var(--murekkep-yumusak);
+  white-space:nowrap;
+}
+body.yetkili .suzgec-dugme > i{ font-size:10px; color:var(--metin-ikincil); }
+body.yetkili .suzgec-dugme:hover,
+body.yetkili .suzgec-dugme[aria-expanded="true"]{ border-color:var(--marka); color:var(--aksan-koyu); }
+/* Bazı ekranlarda kap da `.kolon-secim` adını taşıyor; açılırın 220px alt sınırı düğmeyi şişiriyordu */
+body.yetkili .coklu-secim.kolon-secim{ display:block; min-width:0; }
+body.yetkili .suzgec-sayac{ font-size:12.5px; color:var(--metin-ikincil); white-space:nowrap; }
+body.yetkili .suzgec-temizle{ font-size:12.5px; font-weight:var(--agirlik-kalin); color:var(--tehlike); }
+
+/* Toplu işlem: kart içinde tam genişlik şerit (DH .kb-toplu) */
+body.yetkili .toplu-islem,
+body.yetkili .suzgec-cubuk + .toplu-islem{
+  margin:0; border-radius:0; padding:10px var(--dh-kart-x); gap:10px;
+  background:var(--aksan-yikama); border-bottom:1px solid var(--cizgi);
+}
+body.yetkili .toplu-islem > b{ font-size:13px; white-space:nowrap; }
+body.yetkili .toplu-islem .eylem-satiri{ gap:8px; flex-wrap:nowrap; overflow-x:auto; scrollbar-width:none; }
+body.yetkili .toplu-islem .dugme{ min-height:36px; padding:0 12px; font-size:12.5px; }
+
+/* Tablo (DH .ptable) */
+body.yetkili .kart > .tablo-kap,
+body.yetkili .kart .tablo-kap.gomulu{ border-radius:0; }
+body.yetkili .tablo thead th{
+  font-size:11px; font-weight:var(--agirlik-kalin);
+  letter-spacing:.07em; text-transform:uppercase;
+  color:var(--metin-ikincil); background:var(--zemin);
+  padding:11px 16px; border-bottom:1px solid var(--cizgi);
+  white-space:nowrap;
+}
+body.yetkili .tablo thead th.sirali{ padding:0; }
+body.yetkili .tablo thead th.sirali > button{
+  padding:11px 16px; font-size:inherit; font-weight:inherit;
+  letter-spacing:inherit; text-transform:inherit; color:inherit;
+}
+body.yetkili .tablo tbody td{
+  padding:12px 16px; font-size:13.5px; color:var(--murekkep-yumusak);
+  border-bottom:1px solid var(--cizgi); vertical-align:middle;
+}
+body.yetkili .tablo tbody tr{ background:transparent; transition:background .12s; }
+body.yetkili .tablo tbody tr:nth-child(even){ background:transparent; }
+body.yetkili .tablo tbody tr:hover{ background:color-mix(in srgb, var(--marka) 5%, transparent); }
+body.yetkili .tablo tbody tr:is(.secili,[aria-selected="true"]){ background:color-mix(in srgb, var(--marka) 10%, transparent); }
+body.yetkili .tablo tbody tr:last-child td{ border-bottom:0; }
+/* Kart içinde ilk ve son hücre kart kenarıyla hizalı (22) */
+body.yetkili .kart .tablo :is(th,td):first-child{ padding-left:var(--dh-kart-x); }
+body.yetkili .kart .tablo :is(th,td):last-child{ padding-right:var(--dh-kart-x); }
+body.yetkili .kart .tablo thead th.sirali:first-child{ padding-left:0; }
+body.yetkili .kart .tablo thead th.sirali:first-child > button{ padding-left:var(--dh-kart-x); }
+body.yetkili .tablo :is(th,td).sec{ width:1%; padding-right:0; }
+/* Seçim kutusu 18px görünür; 44px dokunma alanı ::after ile (satır yüksekliğini şişirmez) */
+body.yetkili .tablo :is(th,td).sec > label{ position:relative; display:inline-grid; place-items:center; width:20px; height:20px; min-width:0; min-height:0; vertical-align:middle; }
+body.yetkili .tablo :is(th,td).sec > label::after{ content:""; position:absolute; inset:-12px; }
+body.yetkili .tablo :is(th,td).sec input[type="checkbox"]{ width:18px; height:18px; accent-color:var(--aksan-koyu); vertical-align:middle; }
+body.yetkili .tablo td small{ font-size:12px; color:var(--metin-ikincil); }
+
+/* Satır eylemleri: 32px çerçeveli ikon düğmeleri (DH .row-acts / .ia-btn) */
+body.yetkili .satir-eylem{ gap:6px; justify-content:flex-end; }
+body.yetkili :is(.satir-eylem, td.eylem) .ikon-dugme{
+  width:32px; height:32px; min-width:32px; min-height:32px;
+  border:1px solid var(--cizgi);
+  background:var(--kagit); color:var(--metin-ikincil); font-size:13px;
+  transition:.16s var(--dh-yumusama);
+}
+body.yetkili :is(.satir-eylem, td.eylem) .ikon-dugme:hover,
+body.yetkili :is(.satir-eylem, td.eylem) .ikon-dugme:focus-visible,
+body.yetkili :is(.satir-eylem, td.eylem) .ikon-dugme[aria-expanded="true"]{
+  border-color:var(--marka); color:var(--aksan-koyu); background:var(--kagit);
+}
+body.yetkili :is(.satir-eylem, td.eylem) .ikon-dugme:is(.yikici,.tehlike):hover{
+  border-color:var(--tehlike); color:var(--tehlike); background:var(--tehlike-yikama);
+}
+@media (max-width:640px){
+  body.yetkili :is(.satir-eylem, td.eylem) .ikon-dugme{ position:relative; }
+  body.yetkili :is(.satir-eylem, td.eylem) .ikon-dugme::after{ content:""; position:absolute; inset:-6px; }
+}
+
+/* Sayfalama (DH .pager.kb-sayfala) */
+body.yetkili .sayfalama{
+  min-height:62px; padding:14px var(--dh-kart-x); gap:12px;
+  border-top:1px solid var(--cizgi);
+}
+body.yetkili .sayfalama-bilgi{ font-size:12.5px; color:var(--metin-ikincil); font-variant-numeric:tabular-nums; white-space:nowrap; }
+body.yetkili .sayfa-dugme{
+  min-width:32px; height:32px; min-height:32px; padding:0 8px; gap:4px;
+  border:1px solid var(--cizgi); background:var(--kagit);
+  font-size:12.5px; font-weight:var(--agirlik-kalin); color:var(--murekkep-yumusak);
+  font-variant-numeric:tabular-nums;
+}
+body.yetkili .sayfa-dugme:hover:not(:disabled){ border-color:var(--marka); color:var(--aksan-koyu); }
+body.yetkili .sayfa-dugme:is(.aktif,[aria-current]){ background:var(--aksan-koyu); border-color:var(--aksan-koyu); color:var(--kagit); }
+body.yetkili .sayfa-dugme:disabled{ opacity:.38; }
+@media (max-width:640px){
+  body.yetkili .sayfa-dugme{ position:relative; }
+  body.yetkili .sayfa-dugme::after{ content:""; position:absolute; inset:-6px; }
+}
+
+/* ═══════════════════════════════════════════════════════════════════════
+   7 · ROZET · DURUM · ÇİP — tek satır, asla iki satıra inmez
+       (DH .pstat / .etk / .chip · kabuk.css:371-383, bilesen.css:13-19)
+   ═══════════════════════════════════════════════════════════════════════ */
+body.yetkili :is(.rozet, .durum-hapi, .tur-rozeti, .hap, .etiket-hap){
+  white-space:nowrap; flex:none;
+  font-size:11.5px; font-weight:var(--agirlik-kalin); letter-spacing:0;
+  padding:4px 10px; line-height:1.55;
+}
+body.yetkili :is(.rozet, .durum-hapi, .tur-rozeti) > i{ font-size:10.5px; }
+body.yetkili .cip{ white-space:nowrap; flex:none; }
+/* Yan yana rozet/çip grupları: tek satır, sığmazsa yatay kaydırma */
+body.yetkili :is(.cipler, .rozetler, .etiketler, .coklu-cip){
+  flex-wrap:nowrap; overflow-x:auto; overflow-y:hidden;
+  scrollbar-width:none; overscroll-behavior-x:contain;
+}
+body.yetkili :is(.cipler, .rozetler, .etiketler, .coklu-cip)::-webkit-scrollbar{ display:none; }
+/* Metin + rozet karışık satırlar (sayfa başı alt satırı, liste satırı künyesi): dar ekranda
+   rozetler alt satıra düşmez; satır tek satır kalır ve yatay kayar. */
+body.yetkili :is(p, small):has(> :is(.rozet,.durum-hapi,.tur-rozeti,.cip,.hap) ~ :is(.rozet,.durum-hapi,.tur-rozeti,.cip,.hap)){
+  display:block; white-space:nowrap; overflow-x:auto; overflow-y:hidden;
+  scrollbar-width:none; overscroll-behavior-x:contain;
+}
+body.yetkili :is(p, small):has(> :is(.rozet,.durum-hapi,.tur-rozeti,.cip,.hap) ~ :is(.rozet,.durum-hapi,.tur-rozeti,.cip,.hap))::-webkit-scrollbar{ display:none; }
+body.yetkili :is(p, small) > :is(.rozet,.durum-hapi,.tur-rozeti,.cip,.hap){ display:inline-flex; vertical-align:middle; }
+
+/* Tablo hücresinde birden çok rozet/çip: aynı satırda kalır, hücre sarmaz */
+body.yetkili .tablo td:has(> :is(.rozet,.durum-hapi,.tur-rozeti,.cip,.hap) ~ :is(.rozet,.durum-hapi,.tur-rozeti,.cip,.hap)){ white-space:nowrap; }
+body.yetkili .tablo td > :is(.rozet,.durum-hapi,.tur-rozeti,.cip,.hap){ display:inline-flex; vertical-align:middle; }
+body.yetkili .tablo td > :is(.rozet,.durum-hapi,.tur-rozeti,.cip,.hap) ~ :is(.rozet,.durum-hapi,.tur-rozeti,.cip,.hap){ margin-left:4px; }
+
+/* ═══════════════════════════════════════════════════════════════════════
+   8 · FORM (DH bilesen.css:300-420)
+   ═══════════════════════════════════════════════════════════════════════ */
+body.yetkili .form-duzen{ gap:24px; }
+body.yetkili .form-bolum{ padding:20px var(--dh-kart-x); }
+body.yetkili .form-bolum-bas{
+  font-size:13px; font-weight:var(--agirlik-kalin); color:var(--murekkep);
+  margin-bottom:14px; gap:8px;
+}
+body.yetkili .form-bolum-bas > i{ color:var(--marka); }
+body.yetkili .alan{ gap:8px; }
+body.yetkili .alan-etiket{ font-size:12.5px; font-weight:var(--agirlik-kalin); color:var(--murekkep-yumusak); }
+body.yetkili .alan-etiket .zorunlu{ color:var(--tehlike); }
+body.yetkili :is(.alan-girdi, .alan-secim){
+  min-height:44px; font-size:13.5px; border-color:var(--cizgi);
+}
+body.yetkili .alan-metin{ font-size:13.5px; line-height:1.55; border-color:var(--cizgi); }
+body.yetkili :is(.alan-girdi, .alan-secim, .alan-metin):focus{
+  outline:0; border-color:var(--marka);
+  box-shadow:0 0 0 3px color-mix(in srgb, var(--marka) 16%, transparent);
+}
+body.yetkili .alan-yardim{ font-size:11.5px; color:var(--metin-ikincil); }
+body.yetkili .alan-hata{ font-size:11.5px; font-weight:var(--agirlik-kalin); }
+body.yetkili .slug-alani{ }
+body.yetkili .slug-onek{ font-size:13px; }
+
+/* Yapışkan kaydet çubuğu (DH .kb-kaydet). Sol kenar menünün o anki genişliği:
+   kanonda `.form-eylem.cubuk-sabit{left: ray + menü}` (0,3,0) dar ekran kuralını
+   (0,2,0) eziyordu → 390'da çubuk 50px'lik sütuna sıkışıyordu. */
+body.yetkili .form-eylem.cubuk-sabit,
+body.yetkili.panel-katli .form-eylem.cubuk-sabit{
+  left:calc(var(--dh-menu-cur) + var(--dh-nefes)); right:var(--dh-nefes);
+  padding:12px 16px; gap:12px;
+  border:1px solid var(--cizgi); border-bottom:0;
+  box-shadow:0 -8px 24px color-mix(in srgb, var(--murekkep) 8%, transparent);
+}
+body.yetkili .form-eylem .dugme{ min-height:42px; }
+
+/* Künye (tanım listesi) — DH .kb-ozet-dl dili: etiket 11px büyük harf, değer kalın.
+   `.kunye.belge` (0,2,0) kanonun dar ekran kuralını (0,1,0) eziyordu: 390'da 3 sütun. */
+body.yetkili .kunye.belge > div{ padding:12px 16px; }
+body.yetkili .kunye.belge :is(dt,dd){ padding:0; }
+body.yetkili .kunye.belge dd{ margin-top:4px; font-size:13.5px; }
+@media (max-width:1024px){ body.yetkili .kunye.belge{ grid-template-columns:repeat(2,minmax(0,1fr)); } }
+@media (max-width:640px){  body.yetkili .kunye.belge{ grid-template-columns:minmax(0,1fr); } }
+/* Sarmalayıcısız künye (dt/dd doğrudan dl içinde): etiket | değer çiftleri, iki çift yan yana */
+body.yetkili .kunye:not(:has(> div)){
+  grid-template-columns:minmax(120px,180px) minmax(0,1fr) minmax(120px,180px) minmax(0,1fr);
+  gap:0; background:var(--kagit);
+}
+body.yetkili .kunye:not(:has(> div)) > :is(dt,dd){
+  margin:0; padding:12px 16px; border-bottom:1px solid var(--cizgi); min-width:0;
+}
+body.yetkili .kunye:not(:has(> div)) > dt{ background:var(--zemin); align-self:stretch; display:flex; align-items:center; }
+body.yetkili .kunye:not(:has(> div)) > dd{ font-size:13.5px; overflow-wrap:anywhere; }
+@media (max-width:900px){
+  body.yetkili .kunye:not(:has(> div)){ grid-template-columns:minmax(110px,40%) minmax(0,1fr); }
+}
+
+/* ═══════════════════════════════════════════════════════════════════════
+   9 · AÇILIR · ONAY PENCERESİ · TOAST · BOŞ DURUM
+   ═══════════════════════════════════════════════════════════════════════ */
+body.yetkili .acilir-yuzey{ padding:7px; box-shadow:var(--golge-lg); }
+body.yetkili .acilir-yuzey.suzgec{ padding:8px; }
+body.yetkili .acilir-kalem{ min-height:38px; padding:9px 12px; font-size:13.5px; font-weight:600; }
+body.yetkili .acilir-kalem > i{ width:16px; text-align:center; color:var(--metin-ikincil); }
+body.yetkili .acilir-kalem:hover > i{ color:var(--aksan-koyu); }
+body.yetkili .acilir-bas{ font-size:10.5px; letter-spacing:.12em; }
+
+/* Onay penceresi (DH .sa-modal: 420px · 26/26/22 · başlık 18) */
+body.yetkili .onay-kapi{
+  width:min(420px, calc(100vw - 32px)); padding:26px 26px 22px;
+  border:1px solid var(--cizgi); box-shadow:var(--golge-lg);
+}
+body.yetkili .onay-kapi h2{ font-size:18px; margin-bottom:7px; letter-spacing:-.01em; }
+body.yetkili .onay-kapi p{ font-size:13.5px; color:var(--metin-ikincil); line-height:1.55; }
+body.yetkili .onay-kapi .eylem-satiri{ gap:10px; justify-content:flex-end; }
+
+/* Toast (DH .sa-toast: koyu, sağ alt, köşe 12) */
+body.yetkili .toast-kap{ right:24px; bottom:24px; gap:10px; }
+body.yetkili .toast{
+  background:var(--murekkep); color:var(--kagit);
+  border:0; border-left:0; box-shadow:var(--golge-lg);
+  padding:13px 16px; gap:11px; min-width:220px; max-width:380px;
+  font-size:13.5px; font-weight:600;
+}
+body.yetkili .toast > i,
+body.yetkili .toast.basarili > i{ color:var(--marka); }
+body.yetkili .toast.hata > i{ color:color-mix(in srgb, var(--tehlike) 55%, #fff); }
+body.yetkili .toast a,
+body.yetkili .toast .toast-geri{ color:var(--marka); font-weight:var(--agirlik-kalin); background:none; border:0; }
+body.yetkili .toast .toast-kapat{ color:color-mix(in srgb, #fff 70%, transparent); background:none; }
+body.yetkili .toast-kere{ color:color-mix(in srgb, #fff 70%, transparent); }
+@media (max-width:640px){
+  body.yetkili .toast-kap{ left:16px; right:16px; }
+  body.yetkili .toast{ max-width:none; }
+}
+
+/* Boş durum (DH .pnl-empty) */
+body.yetkili .bos-durum{ padding:54px 24px; text-align:center; }
+body.yetkili .bos-ikon{
+  width:60px; height:60px;
+  background:var(--aksan-yikama); color:var(--aksan-koyu); font-size:23px;
+}
+
+/* ═══════════════════════════════════════════════════════════════════════
+   10 · DAR EKRAN — Fit kırılımları korunur (1100 çekmece · 640 telefon)
+   ═══════════════════════════════════════════════════════════════════════ */
+@media (max-width:1100px){
+  body.yetkili{ --dh-menu-cur:0px; --dh-nefes:20px; }
+  body.yetkili .panel-menu,
+  body.yetkili.panel-katli .panel-menu{
+    width:var(--dh-menu-w); left:0;
+    transform:translateX(-100%); transition:transform .28s var(--dh-yumusama);
+  }
+  body.yetkili.panel-acik .panel-menu{ transform:none; }
+  body.yetkili .panel-govde,
+  body.yetkili.panel-katli .panel-govde{ margin-left:0; }
+  body.yetkili .panel-ust,
+  body.yetkili.panel-katli .panel-ust{ left:0; }
+  body.yetkili .panel-ust-dugme.panel-ac{ display:inline-flex; }
+}
+@media (max-width:640px){
+  body.yetkili{ --dh-nefes:16px; --dh-kart-x:16px; }
+  body.yetkili .panel-ust{ gap:8px; padding:0 12px; }
+  body.yetkili .panel-ust-dugme{ width:44px; height:44px; }
+  body.yetkili .panel-sayfa{ padding:calc(var(--dh-ust-h) + 16px) 16px 32px; }
+  body.yetkili .panel-bas{ flex-direction:column; align-items:stretch; gap:12px; }
+  body.yetkili .panel-bas h1{ font-size:20px; }
+  body.yetkili .panel-bas > .eylem-satiri{ margin-left:0; } /* sarmaz: sığmayan ikincil ••• menüsüne (admin-kit 1b) */
+  body.yetkili .suzgec-cubuk{ padding:10px 12px; }
+  body.yetkili .kart.kpi{ padding:16px; gap:10px; }
+  body.yetkili .kart.kpi .sayi{ font-size:21px; }
+}
+/* ═══════════════════════════════════════════════════════════════════════
+   11 · YARIÇAP — tek değer: 16px (--yuvarlak-lg), beyaz panellerle aynı
+   Kullanıcı kararı (2026-12-11): Fit admin paneli antrenör paneli gibi her
+   yerde 16px köşe. ⚠ KANONDAN SAPMA: Dada Haber kanonu sayfalama / satır
+   eylemi / düğme / rozet için 8px, girdi / çip / menü kalemi için 12px
+   diyor (dadahaber-panel-kanon.md §5). Bu dosyanın başka hiçbir yerinde
+   border-radius yazılmaz; geri almak için bu bloğu silmek yeterli.
+   Yöntem: kanonun yarıçap token'ları panelde 16'ya eşitlenir (kanon
+   dosyalarına dokunulmaz) + token kullanmayan kurallar aşağıda tek tek.
+   İstisnalar (bilinçli): avatar / anahtar / nokta (daire, %50 / 999px);
+   kart içinde kenardan kenara bantlar (tablo, toplu işlem şeridi, kart
+   başı) — kart kendisi 16 ve taşmayı kırpar; 3px etkin-kalem çubuğu ve
+   2px sekme alt çizgisi.
+   Antrenör paneli bu dosyayı bağlar; kendi `_ortak/panel.css` YARIÇAP
+   bloğu `body.yetkili.ap` (daha özgül) ile aynı değeri verir — çakışmaz.
+   ═══════════════════════════════════════════════════════════════════════ */
+body.yetkili{
+  --dh-r:var(--yuvarlak-lg, 16px);
+  --yuvarlak-sm:var(--dh-r); --yuvarlak-md:var(--dh-r);
+  --yuvarlak-rozet:var(--dh-r); --yuvarlak-cip:var(--dh-r);
+}
+/* kabuk */
+body.yetkili :is(.panel-menu-link, .panel-menu-link .sayac, .panel-ray-imza,
+  .panel-arama-girdi, .panel-ust-dugme){ border-radius:var(--dh-r); }
+body.yetkili .panel-katla{ border-radius:0 var(--dh-r) var(--dh-r) 0; }  /* menü kenarına yapışık tutamak */
+/* düğmeler · satır eylemleri · sayfalama */
+body.yetkili :is(.dugme, .ikon-dugme, .suzgec-dugme, .sayfa-dugme, .geri-bag,
+  .panel-bas .eylem-tasma > .ikon-dugme, :is(.satir-eylem, td.eylem) .ikon-dugme){ border-radius:var(--dh-r); }
+/* rozet · çip · sayaç */
+body.yetkili :is(.rozet, .durum-hapi, .tur-rozeti, .hap, .etiket-hap, .cip, .sekme-sayi,
+  .suzgec-sayac, code, kbd){ border-radius:var(--dh-r); }
+/* girdiler · seçim · arama */
+body.yetkili :is(.alan-girdi, .alan-secim, .alan-metin, .slug-alani, .panel-arama input,
+  .suzgec-cubuk .panel-arama-girdi, input[type=text], input[type=search], input[type=email],
+  input[type=number], input[type=tel], input[type=url], input[type=date], input[type=time],
+  input[type=datetime-local], input[type=password], select, textarea){ border-radius:var(--dh-r); }
+/* yüzeyler: kart, KPI ikonu, açılır menü, pencere, çekmece, toast, kutular */
+body.yetkili :is(.kart, .kart.kpi .ikon, .acilir-yuzey, .acilir-kalem, .onay-kapi,
+  .toast, .bos-ikon, .bilgi-notu, .uyari-kutu, .kit-kapi-kutu, .kunye){ border-radius:var(--dh-r); }
+/* yapışkan kaydet çubuğu: kenara yapışmaz, alttan 12px yüzer, dört köşe yuvarlak */
+body.yetkili .form-eylem.cubuk-sabit,
+body.yetkili.panel-katli .form-eylem.cubuk-sabit{
+  border-radius:var(--dh-r); border-bottom:1px solid var(--cizgi); bottom:12px;
+}
+/* bilinçli 0: kart içinde kenardan kenara bantlar (kart 16 ve kırpar) */
+body.yetkili .kart :is(.tablo-kap.gomulu, .toplu-islem){ border-radius:0; }
+
+@media (prefers-reduced-motion:reduce){
+  body.yetkili *{ transition:none !important; }
+}

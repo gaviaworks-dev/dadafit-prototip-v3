@@ -1,0 +1,416 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8" />
+  <meta name="robots" content="noindex, nofollow" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Örnek Spor Merkezi — Salonlar — DadaFit</title>
+<link rel="icon" type="image/svg+xml" href="../kanon/varlik/dadafit-isaret.svg" />
+<link rel="icon" type="image/png" sizes="32x32" href="../kanon/varlik/dadafit-isaret-32.png" />
+<link rel="apple-touch-icon" sizes="180x180" href="../kanon/varlik/dadafit-isaret-180.png" />
+<!-- FontAwesome 6.5.2 (kilitli ikon seti) -->
+<link rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"
+      integrity="sha512-SnH5WK+bZxgPHs44uWIX+LLJAJ9/2PkPKZ5QiAj6Ta86w+fsb2TkcmfRyVX3pBnMFcV7oQPJkl9QevSCWr3W6A=="
+      crossorigin="anonymous" referrerpolicy="no-referrer" />
+<!-- DadaFit ortak kabuk (tek kaynak) -->
+<!-- KANON · yukleme sirasi: tokenlar -> markalar/fit (bilesenler YUKLENMEZ) -->
+<link rel="stylesheet" href="../kanon/tokenlar.css" />
+<link rel="stylesheet" href="../kanon/markalar/fit.css" />
+<link rel="stylesheet" href="assets/css/fit-shell.css" />
+<link rel="stylesheet" href="assets/css/fit-mesaj.css" />
+
+
+<!-- Metin yaslama katmani (tek kaynak) — sayfa stillerinden SONRA yuklenir,
+     boylece sayfa ici text-align kurallari yaslamayi geri alamaz -->
+<link rel="stylesheet" href="assets/css/fit-type.css" />
+<!-- Ortak bileşenler + şablon ekleri (brif · Tur 1) -->
+<link rel="stylesheet" href="assets/css/fit-ortak.css" />
+<!-- 🔴 ALT ÇUBUK BİLEŞENİ — EN SON YÜKLENİR. `:where()` kapsamı özgüllüğü
+     kabuğunkiyle eşitler; eşitlikte sonra yüklenen kazanır, o yüzden bu
+     satır kabuk CSS'inden SONRA gelmek zorunda. Tek kaynak:
+     kanon/alt-cubuk.css + kanon/alt-cubuk.html -->
+<link rel="stylesheet" href="../kanon/alt-cubuk.css">
+<link rel="stylesheet" href="../kanon/hero.css">
+<link rel="stylesheet" href="assets/vendor/leaflet/leaflet.css" />
+<link rel="stylesheet" href="assets/css/fit-salon-liste.css" />
+<style>
+/* SALON DETAYI — Dada Gurme mekân detayının düzeni (ekran görüntülerinden): kapak + bilgi kartı,
+   ortalanmış hap sekmeler, solda içerik / sağda harita-adres kartı, yüzen eylem çubuğu,
+   renkli bant, benzer kartlar. Renkler Fit; içerik salona göre. */
+.sl-bg{display:grid;place-items:center;color:var(--metin-ikincil);background-color:var(--zemin-2);background-size:cover;background-position:center}.sl-bg[style]>i{display:none}
+.sd-crumb-bar{margin-top:112px;border-bottom:1px solid var(--line);background:var(--paper)}
+.sd-crumb{display:flex;align-items:center;gap:12px;min-height:44px;font-size:14px;color:var(--muted)}
+.sd-crumb a{color:var(--muted);text-decoration:none;display:inline-flex;align-items:center;min-height:44px;min-width:24px}.sd-crumb a:hover{color:var(--tomato)}
+.sd-crumb>i{font-size:10px;opacity:.6}.sd-crumb b{color:var(--slate);font-weight:700}
+.sd-ust-bolum{padding:26px 0 0;background:var(--paper)}
+.sd-ust-izgara{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:18px;align-items:start}
+.sd-kapak{position:relative;border-radius:28px;overflow:hidden;aspect-ratio:16/8.6;box-shadow:var(--sh-md)}
+.sd-kapak-gorsel{position:absolute;inset:0;background:#1b1913 center/cover no-repeat}
+.sd-kapak::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(24,22,16,.12) 0%,rgba(24,22,16,.2) 40%,rgba(24,22,16,.82) 100%);pointer-events:none}
+.sd-kapak-eylem{position:absolute;top:18px;right:18px;z-index:2;display:flex;gap:10px}
+.sd-kapak-eylem button{width:48px;height:48px;border-radius:50%;border:0;background:#fff;color:var(--slate);font-size:17px;display:grid;place-items:center;cursor:pointer;box-shadow:var(--sh-sm)}
+.sd-kapak-eylem button[aria-pressed="true"]{background:var(--tomato);color:#fff}
+.sd-kapak-alt{position:absolute;left:32px;right:140px;bottom:26px;z-index:2;color:#fff}
+.sd-etiket{display:inline-flex;align-items:center;gap:8px;padding:8px 14px;border-radius:10px;background:#fff;color:var(--slate);font-size:13.5px;font-weight:700}
+.sd-kapak-alt h1{margin:14px 0 10px;font-size:40px;letter-spacing:-.03em;line-height:1.1;color:#fff}
+.sd-meta{display:flex;gap:22px;flex-wrap:wrap;font-size:14.5px;color:#d4ebf5}.sd-meta .sd-acik{color:#fff;font-weight:700}.sd-meta .sd-acik i{color:var(--c-mint)}
+.sd-foto{position:absolute;right:18px;bottom:18px;z-index:2;display:inline-flex;align-items:center;gap:8px;padding:9px 13px;border-radius:10px;background:rgba(20,20,20,.72);color:#fff;font-size:13px;font-weight:700}
+.sd-kucukler{display:flex;gap:14px;margin-top:16px}
+.sd-kucukler button{width:25%;max-width:250px;aspect-ratio:16/6.4;border-radius:14px;border:2px solid transparent;font-size:24px;cursor:pointer;padding:0}
+.sd-kucukler button.secili{border-color:var(--tomato);box-shadow:0 0 0 2px var(--tomato-tint)}
+.sd-ozet{margin:20px 0 0;font-size:16px;line-height:1.6;color:var(--slate-2)}
+.sd-bilgi{border:1px solid var(--line);border-radius:22px;background:var(--paper);box-shadow:var(--sh-sm);padding:0 18px 18px}
+.sd-bilgi-satir{display:flex;align-items:center;gap:14px;padding:16px 0;border-bottom:1px solid var(--line)}
+.sd-bilgi>.sd-bilgi-satir{margin:0 -18px;padding:16px 18px}
+.sd-ik{flex:none;display:grid;place-items:center;width:44px;height:44px;border-radius:12px;background:var(--tomato-tint);color:var(--tomato);font-size:16px}
+.sd-bilgi-satir>div>span{display:block;font-size:13px;color:var(--muted)}.sd-bilgi-satir b{display:block;font-size:16.5px;color:var(--slate);line-height:1.3}.sd-bilgi-satir small{display:block;font-size:13px;color:var(--slate-2)}
+.sd-ara{display:flex !important;justify-content:center;width:100%;min-height:56px;margin-top:20px;border-radius:14px;font-size:16px}
+.sd-dogru{margin-top:18px;padding:16px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.sd-dogru b{display:flex;align-items:center;gap:8px;font-size:13.5px;color:var(--c-green)}.sd-dogru span{display:block;margin-top:6px;font-size:13px;color:var(--muted)}
+.sd-sahip{display:flex;align-items:center;gap:12px;padding-top:18px;text-decoration:none;color:inherit}
+.sd-sahip b{display:block;font-size:15.5px;color:var(--slate)}.sd-sahip div span{display:block;font-size:13px;line-height:1.4;color:var(--slate-2)}
+.sd-ok{flex:none;margin-left:auto;display:grid;place-items:center;width:32px;height:32px;border-radius:50%;background:var(--tomato-tint);color:var(--tomato);font-size:12px}
+.sd-sahip:hover .sd-ok{background:var(--tomato);color:#fff}
+.sd-govde{padding:34px 0 120px;background:var(--bg)}
+.sd-sekme{display:flex;gap:4px;width:max-content;max-width:100%;margin:0 auto 34px;padding:5px;border:1px solid var(--line);border-radius:16px;background:var(--paper);overflow-x:auto;scrollbar-width:none}
+.sd-sekme::-webkit-scrollbar{display:none}
+.sd-sekme button{flex:none;display:inline-flex;align-items:center;gap:9px;min-height:46px;padding:0 18px;border:0;border-radius:12px;background:none;font:inherit;font-size:15px;font-weight:600;color:var(--slate-2);cursor:pointer;white-space:nowrap}
+.sd-sekme button em{font-style:normal;font-size:13px;opacity:.6}
+.sd-sekme button[aria-selected="true"]{background:var(--tomato);color:#fff;box-shadow:var(--sh-sm)}
+.sd-ikikolon{display:grid;grid-template-columns:minmax(0,1fr) 390px;gap:48px;align-items:start}
+.sd-bas{display:flex;align-items:flex-start;justify-content:space-between;gap:14px;margin-bottom:18px}
+.sd-ust{display:inline-flex;align-items:center;gap:10px;font-size:12.5px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--tomato)}
+.sd-bas h2,.sd-benzer-bas h2{margin:8px 0 0;font-size:30px;letter-spacing:-.03em}
+.sd-metin{font-size:16.5px;line-height:1.75;color:var(--slate-2);margin:0}.sd-metin.kucuk{font-size:14.5px;margin-top:12px}
+.sd-altbas{display:flex;align-items:baseline;gap:10px;margin:34px 0 16px;padding-bottom:14px;border-bottom:1px solid var(--line)}
+.sd-altbas i{color:var(--tomato);font-size:15px}.sd-altbas h3{margin:0;font-size:19px;letter-spacing:-.02em}.sd-altbas span{font-size:13.5px;color:var(--muted)}
+.sd-cipler{display:flex;gap:10px;flex-wrap:wrap}.sd-cipler span{display:inline-flex;align-items:center;gap:9px;padding:10px 14px;border-radius:10px;background:var(--paper);border:1px solid var(--line);font-size:14px;color:var(--slate-2)}.sd-cipler i{color:var(--tomato)}
+.sd-yan{position:sticky;top:96px;border:1px solid var(--line);border-radius:22px;background:var(--paper);box-shadow:var(--sh-sm);overflow:hidden}
+.sd-harita{height:230px;background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);background-size:38px 38px;display:grid;place-items:center;align-content:center;gap:6px;background:var(--cream-2);color:var(--muted);font-size:26px}.sd-harita span{font-size:12.5px}
+.sd-yan-ic{padding:6px 24px 24px}
+.sd-yan .sd-bilgi-satir>div>span{font-size:11.5px;font-weight:700;letter-spacing:.12em}.sd-yan .sd-bilgi-satir.ince b{font-weight:500;font-size:15px}.sd-yan .sd-bilgi-satir:last-of-type{border-bottom:0}
+.sd-ikili{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:8px}.sd-ikili .btn{justify-content:center;min-height:50px;border-radius:12px}
+.sd-durum-hap{display:inline-flex;align-items:center;gap:8px;padding:8px 14px;border-radius:10px;font-size:14px;font-weight:700;background:var(--tomato-tint);color:var(--tomato)}
+.sd-saat{list-style:none;margin:0;padding:0}.sd-saat li{display:flex;justify-content:space-between;gap:16px;padding:15px 0;border-bottom:1px solid var(--line);font-size:15.5px}.sd-saat li span{color:var(--slate-2)}.sd-saat li b{font-weight:600}
+.sd-saat li.bugun span{color:var(--slate);font-weight:700}.sd-saat em{font-style:normal;margin-left:8px;padding:3px 8px;border-radius:999px;background:var(--tomato-tint);color:var(--tomato);font-size:10.5px;font-weight:700;letter-spacing:.08em}
+.sd-hata{display:inline-flex;align-items:center;min-height:44px;margin-top:8px;font-size:14px;color:var(--slate-2);text-decoration:underline;text-underline-offset:3px}
+.sd-kart{padding:20px;border-radius:var(--radius-lg);background:var(--paper);border:1px solid var(--line);box-shadow:var(--sh-sm);margin-top:14px}
+.sd-kart h3{margin:10px 0 6px;font-size:18px}.sd-kart h4{font-size:13px;margin:16px 0 8px}.sd-kart p{font-size:14.5px;line-height:1.6;color:var(--slate-2);margin:0}.sd-kart .btn{margin-top:14px}
+.sd-kart-bas{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}.sd-kart-bas h3{margin:0}.sd-kart .disc-badge{position:static}
+.sd-sira{display:flex;gap:10px;flex-wrap:wrap;align-items:center}.sd-not{margin-top:10px !important;font-size:12.5px !important;color:var(--muted) !important}
+.sd-adim{list-style:none;margin:14px 0 0;padding:0;counter-reset:a}.sd-adim li{counter-increment:a;display:grid;grid-template-columns:32px 1fr;column-gap:12px;padding:10px 0;border-top:1px solid var(--line)}
+.sd-adim li::before{content:counter(a);grid-row:span 2;display:grid;place-items:center;width:32px;height:32px;border-radius:50%;background:var(--bg-cream);border:1px solid var(--line);font-weight:700;font-size:13px}.sd-adim li.tamam::before{background:var(--tomato);border-color:var(--tomato);color:#fff}
+.sd-adim b{font-size:14px}.sd-adim span{font-size:12.5px;color:var(--muted)}
+.sd-tablo-kap{overflow-x:auto;border:1px solid var(--line);border-radius:var(--radius-md);background:var(--paper)}
+.sd-tablo{width:100%;border-collapse:collapse;font-size:14.5px;min-width:460px}.sd-tablo th,.sd-tablo td{padding:13px 16px;text-align:left;border-bottom:1px solid var(--line)}.sd-tablo th{font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);background:var(--bg-cream)}.sd-tablo tr:last-child td{border-bottom:0}
+.sd-ant{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+.sd-bant{display:flex;align-items:center;gap:20px;margin-top:56px;padding:22px 26px;border-radius:18px;background:var(--tomato-tint);border:1px solid var(--aksan-cizgi);border-left:4px solid var(--tomato)}
+.sd-bant-ik{flex:none;display:grid;place-items:center;width:52px;height:52px;border-radius:50%;background:#fff;color:var(--tomato);font-size:19px}
+.sd-bant div{flex:1;min-width:0}.sd-bant b{display:block;font-size:17px;color:var(--slate)}.sd-bant div span{display:block;margin-top:4px;font-size:14.5px;color:var(--slate-2)}
+.sd-bant .btn{flex:none;min-height:54px;padding:0 24px;border-radius:12px}
+.sd-benzer-bas{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;margin:64px 0 28px}.sd-benzer-bas h2{font-size:36px}.sd-benzer-bas p{margin:12px 0 0;font-size:16px;color:var(--slate-2)}
+.sd-cubuk{position:fixed;left:50%;bottom:22px;z-index:74;transform:translateX(-50%);display:flex;align-items:center;gap:4px;max-width:calc(100vw - 400px);padding:8px 10px;border-radius:18px;background:var(--paper);box-shadow:var(--sh-lg);border:1px solid var(--line);overflow-x:auto;scrollbar-width:none;translate:0 calc(-1 * var(--imza-kalk,0px))}
+.sd-cubuk::-webkit-scrollbar{display:none}
+@media (min-width:1025px){.sd-cubuk{opacity:0;visibility:hidden;transform:translateX(-50%) translateY(16px);transition:opacity .2s ease,transform .2s ease,visibility .2s}.sd-cubuk.gorunur{opacity:1;visibility:visible;transform:translateX(-50%)}}
+.sd-cubuk-ad{flex:none;display:inline-flex;align-items:center;gap:10px;padding-right:14px;margin-right:6px;border-right:1px solid var(--line)}
+.sd-cubuk-ad>i{display:grid;place-items:center;width:38px;height:38px;border-radius:10px;font-size:14px;font-style:normal}.sd-cubuk-ad b{font-size:14px;white-space:nowrap}
+.sd-cubuk button{flex:none;display:inline-flex;align-items:center;gap:7px;min-height:44px;padding:0 9px;border:0;border-radius:10px;background:none;font:inherit;font-size:13.5px;font-weight:700;color:var(--slate);cursor:pointer;white-space:nowrap}
+.sd-cubuk button:hover{background:var(--bg-cream)}.sd-cubuk button[aria-pressed="true"]{color:var(--tomato);background:var(--tomato-tint)}
+.sd-deneme .karolar{margin-bottom:4px}.sd-deneme .qr{margin-top:12px}
+[data-sekme][hidden]{display:none !important}
+/* ÖLÇÜ AYARI — Gurme mekân detayının 1440 px ekran görüntülerinden ölçülen yazı boyutu, yükseklik ve aralıklar */
+.sd-crumb-bar{border-bottom:0}.sd-crumb{font-size:13px;min-height:36px;gap:10px}
+.sd-ust-bolum{padding-top:6px}.sd-ust-izgara{grid-template-columns:minmax(0,1fr) 260px;gap:14px}
+.sd-kapak{aspect-ratio:902/480;border-radius:22px}
+.sd-kapak-eylem{top:14px;right:14px;gap:8px}.sd-kapak-eylem button{width:42px;height:42px;font-size:15px}
+.sd-kapak-alt{left:28px;bottom:26px}.sd-etiket{padding:7px 12px;border-radius:8px;font-size:12.5px;gap:7px}
+.sd-kapak-alt h1{margin:12px 0 12px;font-size:38px}.sd-meta{font-size:13.5px;gap:20px}.sd-meta span{display:inline-flex;align-items:center;gap:7px}
+.sd-foto{right:16px;bottom:16px;padding:7px 10px;border-radius:8px;font-size:11.5px}
+.sd-kucukler{gap:13px;margin-top:14px}.sd-kucukler button{width:24%;max-width:216px;aspect-ratio:216/88;border-radius:12px}
+.sd-ozet{font-size:15px;margin-top:18px}
+.sd-bilgi{border-radius:18px;padding:0 16px 16px}.sd-bilgi>.sd-bilgi-satir{margin:0 -16px;padding:13px 16px}.sd-bilgi-satir{gap:13px;padding:13px 0}
+.sd-ik{width:38px;height:38px;border-radius:10px;font-size:14px}
+.sd-bilgi-satir>div>span{font-size:11.5px}.sd-bilgi-satir b{font-size:14.5px;font-weight:700}.sd-bilgi-satir small{font-size:11.5px}
+.sd-ara{min-height:50px;border-radius:10px;font-size:14.5px;margin-top:16px}
+.sd-dogru{margin-top:16px;padding:14px 0}.sd-dogru b{font-size:11.5px}.sd-dogru span{font-size:11.5px}
+.sd-sahip{padding-top:16px;gap:11px}.sd-sahip b{font-size:14px}.sd-sahip div span{font-size:12px}.sd-ok{width:26px;height:26px;font-size:10.5px}
+.sd-govde{padding-top:26px}
+.sd-sekme{padding:5px;border-radius:12px;margin-bottom:36px;gap:2px}
+.sd-sekme button{min-height:37px;padding:0 15px;border-radius:8px;font-size:13.5px;gap:8px}.sd-sekme button em{font-size:11.5px}
+.sd-ikikolon{grid-template-columns:minmax(0,1fr) 358px;gap:45px}
+.sd-ust{font-size:12px;letter-spacing:.14em;gap:9px}.sd-bas{margin-bottom:14px}.sd-bas h2{font-size:26px;margin-top:8px}
+.sd-metin{font-size:15px;line-height:1.7}.sd-metin.kucuk{font-size:13.5px}
+.sd-altbas{margin:26px 0 8px;padding-bottom:22px;align-items:center}.sd-altbas i{font-size:15px}.sd-altbas h3{font-size:17px}.sd-altbas span{font-size:12.5px}
+.sd-cipler span{font-size:13px;padding:9px 13px;border-radius:9px}
+.sd-saat li{padding:10px 0;font-size:14px}.sd-saat li b{font-size:14px;font-weight:700}.sd-saat li b.kapali{color:#a8391c}
+.sd-saat em{font-size:9.5px;padding:3px 7px}
+.sd-hata{font-size:13px}
+.sd-durum-hap{height:30px;padding:0 11px;border-radius:8px;font-size:12.5px;gap:7px}
+.sd-durum-hap.acik{background:rgba(0,157,79,.1);color:#0a7a43}.sd-durum-hap.kapali{background:#fff2ee;color:#a8391c}
+.sd-yan{border-radius:18px;top:104px}.sd-harita{height:220px;position:relative;z-index:0}.sd-harita .leaflet-control-attribution{font-size:10px}
+.sd-yan-ic{padding:10px 22px 22px}.sd-yan .sd-ik{width:34px;height:34px;border-radius:9px;font-size:13px}
+.sd-yan .sd-bilgi-satir>div>span{font-size:10.5px}.sd-yan .sd-bilgi-satir.ince b{font-size:14px}.sd-yan .sd-bilgi-satir.kalin b{font-size:14.5px}
+.sd-ikili{margin-top:14px}.sd-ikili .btn{min-height:45px;border-radius:10px;font-size:14px}
+.sd-bant{margin-top:48px;padding:18px 22px;border-radius:14px}.sd-bant-ik{width:44px;height:44px;font-size:16px}.sd-bant b{font-size:15.5px}.sd-bant div span{font-size:13.5px}.sd-bant .btn{min-height:46px;border-radius:10px;font-size:14px}
+.sd-benzer-bas{margin:56px 0 24px}.sd-benzer-bas h2{font-size:30px}.sd-benzer-bas p{font-size:15px;margin-top:10px}
+.sd-cubuk{padding:8px 14px;border-radius:14px;gap:6px;bottom:20px}.sd-cubuk-ad b{font-size:13.5px}.sd-cubuk button{font-size:13.5px;padding:0 11px}
+.sd-tablo{font-size:13.5px}.sd-kart p{font-size:14px}.sd-kart h3{font-size:16.5px}
+@media (max-width:1180px){ .sd-ikikolon{grid-template-columns:minmax(0,1fr) 340px;gap:32px} }
+@media (max-width:1024px){
+  .sd-crumb-bar{margin-top:62px} .sd-ust-izgara,.sd-ikikolon{grid-template-columns:1fr} .sd-yan{position:static}
+  .sd-kapak{aspect-ratio:16/10;border-radius:20px} .sd-kapak-alt{left:20px;right:20px;bottom:56px} .sd-kapak-alt h1{font-size:30px}
+  .sd-sekme{width:auto;margin-left:0;margin-right:0} .sd-sekme button{min-height:44px} .sd-kapak-eylem button{width:44px;height:44px} .sd-ok{width:32px;height:32px} .sd-kucukler button{max-width:none} .sd-cubuk{position:static;transform:none;translate:none;max-width:none;margin:0 16px 18px;box-shadow:var(--sh-sm)} .sd-govde{padding-bottom:64px}
+  .sd-cubuk-ad b{display:none}.sd-cubuk-ad{padding-right:8px}
+}
+@media (max-width:640px){
+  .sd-kapak{aspect-ratio:1/1} .sd-kapak-alt{left:18px;right:18px;bottom:52px;pointer-events:none} .sd-kapak-eylem{z-index:3} .sd-meta{gap:6px 14px;font-size:13px} .sd-kapak-alt h1{font-size:25px} .sd-kucukler button{width:33.33%} .sd-bas h2{font-size:25px} .sd-benzer-bas h2{font-size:27px}
+  .sd-ant{grid-template-columns:1fr} .sd-bant{flex-wrap:wrap} .sd-bant .btn{width:100%;justify-content:center} .sd-saat li{font-size:14.5px}
+}
+</style>
+</head>
+<body data-brand="fit" data-fit-page="salon-detay-v1" data-salon="detay" class="has-dark-hero">
+
+<!-- KABUK: ust katman (topbar+header+drawer+alt bar+gorus+cerez) — ortak kabuk JS basar -->
+<div id="fitShellTop"></div>
+
+<main class="page-main" id="pageMain">
+<div class="sd-crumb-bar"><div class="wrap"><nav class="sd-crumb" aria-label="Sayfa yolu"><a href="dadafit-hub-v1.html" aria-label="Dada Fit ana sayfa"><i class="fa-solid fa-house" aria-hidden="true"></i></a><i class="fa-solid fa-chevron-right" aria-hidden="true"></i><a href="salonlar-v1.html">Salonlar</a><i class="fa-solid fa-chevron-right" aria-hidden="true"></i><b aria-current="page">Örnek Spor Merkezi</b></nav></div></div>
+<section class="sd-ust-bolum"><div class="wrap sd-ust-izgara">
+ <div class="sd-sol">
+  <div class="sd-kapak"><div class="sd-kapak-gorsel" id="sdKapak" style="background-image:url(&quot;https://images.unsplash.com/photo-1534438327276-14e5300c3a48?w=1400&q=80&auto=format&fit=crop&quot;)"></div>
+   <div class="sd-kapak-eylem"><button type="button" aria-label="Kaydet" aria-pressed="false" data-ac-kapa><i class="fa-regular fa-bookmark" aria-hidden="true"></i></button><button type="button" aria-label="Paylaş"><i class="fa-solid fa-arrow-up-from-bracket" aria-hidden="true"></i></button></div>
+   <div class="sd-kapak-alt"><span class="sd-etiket"><i class="fa-solid fa-dumbbell" aria-hidden="true"></i> Fitness</span><h1>Örnek Spor Merkezi</h1><div class="sd-meta"><span title="Örnek veri"><i class="fa-regular fa-eye" aria-hidden="true"></i> 98 görüntülenme</span><span class="sd-acik"><i class="fa-solid fa-circle-check" aria-hidden="true"></i> Açık</span><span><i class="fa-solid fa-handshake" aria-hidden="true"></i> Partner salon</span></div></div>
+   <span class="sd-foto"><i class="fa-solid fa-images" aria-hidden="true"></i> 3 demo fotoğraf</span></div>
+  <div class="sd-kucukler" role="group" aria-label="Fotoğraflar"><button type="button" class="sl-bg secili" data-foto="https://images.unsplash.com/photo-1534438327276-14e5300c3a48?w=1400&q=80&auto=format&fit=crop" style="background-image:url(&quot;https://images.unsplash.com/photo-1534438327276-14e5300c3a48?w=400&q=80&auto=format&fit=crop&quot;)" aria-label="Fotoğraf 1" aria-pressed="true"></button><button type="button" class="sl-bg" data-foto="https://images.unsplash.com/photo-1518611012118-696072aa579a?w=1400&q=80&auto=format&fit=crop" style="background-image:url(&quot;https://images.unsplash.com/photo-1518611012118-696072aa579a?w=400&q=80&auto=format&fit=crop&quot;)" aria-label="Fotoğraf 2" aria-pressed="false"></button><button type="button" class="sl-bg" data-foto="https://images.unsplash.com/photo-1544367567-0f2fcb009e0b?w=1400&q=80&auto=format&fit=crop" style="background-image:url(&quot;https://images.unsplash.com/photo-1544367567-0f2fcb009e0b?w=400&q=80&auto=format&fit=crop&quot;)" aria-label="Fotoğraf 3" aria-pressed="false"></button></div>
+  <p class="sd-ozet">Örnek Spor Merkezi, Kadıköy merkezde serbest ağırlık, kardiyo ve grup dersi sunan bir spor merkezi.</p>
+ </div>
+ <aside class="sd-bilgi"><div class="sd-bilgi-satir "><span class="sd-ik"><i class="fa-solid fa-dumbbell" aria-hidden="true"></i></span><div><span>Branş</span><b>Fitness · Pilates · Yoga</b></div></div><div class="sd-bilgi-satir "><span class="sd-ik"><i class="fa-solid fa-turkish-lira-sign" aria-hidden="true"></i></span><div><span>Fiyat Aralığı</span><b>Orta</b></div></div><div class="sd-bilgi-satir "><span class="sd-ik"><i class="fa-solid fa-location-dot" aria-hidden="true"></i></span><div><span>Semt</span><b>Kadıköy</b><small>İstanbul</small></div></div><div class="sd-bilgi-satir "><span class="sd-ik"><i class="fa-solid fa-calendar-plus" aria-hidden="true"></i></span><div><span>Deneme Dersi</span><b>Var · ilk ders ücretsiz</b></div></div><div class="sd-bilgi-satir "><span class="sd-ik"><i class="fa-solid fa-clock" aria-hidden="true"></i></span><div><span>Şu An</span><b>Açık</b></div></div>
+  <a class="btn btn-primary sd-ara" href="tel:+900000000000"><i class="fa-solid fa-phone" aria-hidden="true"></i> Salonu Ara</a>
+  <div class="sd-dogru"><b><i class="fa-solid fa-circle-check" aria-hidden="true"></i> Bilgiler yakın zamanda doğrulandı</b><span>Son güncelleme: 28 Kas 2026</span></div>
+  <a class="sd-sahip" href="isletme-ekle-v1.html?durum=sahiplen"><span class="sd-ik"><i class="fa-solid fa-store" aria-hidden="true"></i></span><div><b>Bu işletme senin mi?</b><span>Sahiplenme talebi gönder, salonu panelinden yönet</span></div><span class="sd-ok"><i class="fa-solid fa-arrow-right" aria-hidden="true"></i></span></a>
+ </aside>
+</div></section>
+<div class="sd-cubuk yuzen-cubuk" role="group" aria-label="Salon eylemleri"><span class="sd-cubuk-ad"><i class="sl-bg" style="background-image:url(&quot;https://images.unsplash.com/photo-1534438327276-14e5300c3a48?w=120&q=80&auto=format&fit=crop&quot;)"></i><b>Örnek Spor Merkezi</b></span>
+ <button type="button" aria-pressed="false" data-ac-kapa><i class="fa-solid fa-flag" aria-hidden="true"></i> Buraya Başladım</button><button type="button" aria-pressed="false" data-ac-kapa><i class="fa-solid fa-list-ul" aria-hidden="true"></i> Listeye Ekle</button><button type="button" data-sekme-git="yorumlar"><i class="fa-solid fa-star" aria-hidden="true"></i> Değerlendir</button><button type="button"><i class="fa-solid fa-camera" aria-hidden="true"></i> Fotoğraf Ekle</button><button type="button"><i class="fa-solid fa-share-nodes" aria-hidden="true"></i> Arkadaşımla Paylaş</button></div>
+<section class="sd-govde"><div class="wrap">
+ <div class="sd-sekme" role="tablist" aria-label="Salon bölümleri" id="sdSekme"><button type="button" role="tab" data-sek="genel" aria-selected="true"><i class="fa-solid fa-circle-info" aria-hidden="true"></i> Genel Bakış</button><button type="button" role="tab" data-sek="dersler" aria-selected="false"><i class="fa-solid fa-calendar-days" aria-hidden="true"></i> Dersler</button><button type="button" role="tab" data-sek="yorumlar" aria-selected="false"><i class="fa-solid fa-comments" aria-hidden="true"></i> Yorumlar <em>0</em></button><button type="button" role="tab" data-sek="adres" aria-selected="false"><i class="fa-solid fa-map-location-dot" aria-hidden="true"></i> Adres &amp; Saatler</button><button type="button" role="tab" data-sek="antrenorler" aria-selected="false"><i class="fa-solid fa-user-group" aria-hidden="true"></i> Antrenörler</button></div>
+ <div class="sd-ikikolon"><div class="sd-ana">
+  <div data-sekme="genel"><div class="sd-bas"><div><span class="sd-ust"><i class="fa-solid fa-store" aria-hidden="true"></i> SALON HAKKINDA</span><h2>Genel Bakış</h2></div></div><p class="sd-metin">Kadıköy merkezde, serbest ağırlık ve kardiyo alanı olan, grup dersleri veren bir spor merkezi. Yeni başlayanlar için tanışma seansı yapılır.</p>
+   <div class="sd-altbas"><i class="fa-solid fa-calendar-check" aria-hidden="true"></i><h3>Salon Ne İçin Uygun</h3><span>Bu salon kime yakışır</span></div><div class="sd-cipler"><span><i class="fa-solid fa-seedling" aria-hidden="true"></i> Yeni Başlayanlar</span><span><i class="fa-solid fa-people-group" aria-hidden="true"></i> Grup Dersi</span><span><i class="fa-solid fa-venus" aria-hidden="true"></i> Kadınlara Özel Saat</span></div>
+   <div class="sd-altbas"><i class="fa-solid fa-dumbbell" aria-hidden="true"></i><h3>Ekipman ve Olanaklar</h3></div><div class="sd-cipler"><span>Serbest ağırlık</span><span>Kardiyo alanı</span><span>Duş ve soyunma</span><span>Otopark</span></div></div>
+  <div data-sekme="dersler" hidden><div class="sd-bas"><div><span class="sd-ust"><i class="fa-solid fa-calendar-days" aria-hidden="true"></i> DERS PROGRAMI</span><h2>Dersler</h2></div></div>
+   <div class="sd-tablo-kap"><table class="sd-tablo"><thead><tr><th>Ders</th><th>Gün</th><th>Saat</th><th>Seviye</th></tr></thead><tbody><tr><td>Pilates Mat</td><td>Pzt · Çar · Cum</td><td>10:00</td><td>Başlangıç</td></tr><tr><td>Fonksiyonel Antrenman</td><td>Sal · Per</td><td>19:00</td><td>Orta</td></tr><tr><td>Yoga Akış</td><td>Cumartesi</td><td>11:00</td><td>Her seviye</td></tr></tbody></table></div>
+   <div class="sd-altbas"><i class="fa-solid fa-turkish-lira-sign" aria-hidden="true"></i><h3>Üyelik ve Fiyat</h3></div><p class="sd-metin kucuk">Fiyat aralığı: <b>Orta</b>. Güncel üyelik fiyatı için salonu arayabilirsin; salon fiyat tablosunu kendi panelinden girer.</p>
+   <div class="sd-altbas"><i class="fa-solid fa-calendar-plus" aria-hidden="true"></i><h3>Deneme Dersi</h3></div><div class="sd-kart sd-deneme" id="deneme" data-durum-kap>
+ <div class="durum-serit" hidden><div class="fit-tabs"><button class="fit-tab" data-durum="partner" aria-selected="true"></button><button class="fit-tab" data-durum="talep" aria-selected="false"></button><button class="fit-tab" data-durum="bekliyor" aria-selected="false"></button><button class="fit-tab" data-durum="onay" aria-selected="false"></button><button class="fit-tab" data-durum="red" aria-selected="false"></button><button class="fit-tab" data-durum="degil" aria-selected="false"></button></div></div>
+ <div data-d="partner"><div class="sd-kart-bas"><h3>Deneme dersi</h3><span class="disc-badge soft"><i class="fa-solid fa-handshake" aria-hidden="true"></i> Partner salon</span></div><p>Partner salonda ilk dersini ücretsiz dene. Talebin salona gider; salon onaylayınca kesinleşir.</p><button class="btn btn-primary" type="button" data-durum-git="talep"><i class="fa-solid fa-calendar-plus" aria-hidden="true"></i> Deneme Dersi İste</button></div>
+ <div data-d="talep"><div class="sd-kart-bas"><h3>Deneme dersi talebi</h3></div>
+  <h4>Tarih</h4><div class="karolar uc" data-secim="tek" role="group" aria-label="Tarih"><button class="karo" type="button" aria-pressed="false"><i class="fa-solid fa-calendar" aria-hidden="true"></i>Pzt 8 Ara</button><button class="karo" type="button" aria-pressed="false"><i class="fa-solid fa-calendar" aria-hidden="true"></i>Sal 9 Ara</button><button class="karo" type="button" aria-pressed="true"><i class="fa-solid fa-calendar" aria-hidden="true"></i>Çar 10 Ara</button></div>
+  <h4>Saat</h4><div class="karolar iki" data-secim="tek" role="group" aria-label="Saat"><button class="karo" type="button" aria-pressed="false"><i class="fa-solid fa-clock" aria-hidden="true"></i>09:00</button><button class="karo" type="button" aria-pressed="false"><i class="fa-solid fa-clock" aria-hidden="true"></i>12:30</button><button class="karo" type="button" aria-pressed="true"><i class="fa-solid fa-clock" aria-hidden="true"></i>18:00</button><button class="karo" type="button" aria-pressed="false"><i class="fa-solid fa-clock" aria-hidden="true"></i>19:30</button></div>
+  <div class="fk-field"><label class="fk-label" for="sdDers">Ders</label><select class="fk-select" id="sdDers"><option>Tanışma seansı</option><option>Pilates Mat</option><option>Fonksiyonel Antrenman</option></select></div>
+  <div class="sd-sira"><button class="btn btn-primary" type="button" data-durum-git="bekliyor"><i class="fa-solid fa-paper-plane" aria-hidden="true"></i> Talebi Gönder</button><button class="btn btn-ghost" type="button" data-durum-git="partner">Vazgeç</button></div><p class="sd-not">Deneme dersi için giriş gerekir; ücret alınmaz.</p></div>
+ <div data-d="bekliyor"><span class="disc-badge soft"><i class="fa-solid fa-hourglass-half" aria-hidden="true"></i> Onay bekleniyor</span><h3>Çar 10 Aralık · 18:00</h3><p>Talebin salona iletildi. Salon onaylayınca bildirim alırsın.</p>
+  <ol class="sd-adim"><li class="tamam"><b>Talep gönderildi</b><span>Bugün 14:20</span></li><li><b>Salon onayı</b><span>Bekleniyor</span></li><li><b>Giriş kodu</b><span>Onaydan sonra oluşur</span></li></ol>
+  <div class="sd-sira"><button class="btn btn-ghost yalniz-inceleme" type="button" data-durum-git="onay">Örnek: salon onayladı</button><button class="btn btn-ghost yalniz-inceleme" type="button" data-durum-git="red">Örnek: salon onaylayamadı</button><button class="btn btn-ghost" type="button" data-durum-git="partner"><i class="fa-solid fa-xmark" aria-hidden="true"></i> Talebi İptal Et</button></div></div>
+ <div data-d="onay"><span class="disc-badge soft"><i class="fa-solid fa-check" aria-hidden="true"></i> Salon onayladı</span><h3>Çar 10 Aralık · 18:00</h3><p>Girişte bu kodu okut.</p><div class="qr" role="img" aria-label="Giriş QR kodu (örnek)"></div><div class="sd-sira"><button class="btn btn-ghost" type="button"><i class="fa-solid fa-calendar-plus" aria-hidden="true"></i> Takvime Ekle</button><button class="btn btn-ghost" type="button" data-durum-git="partner"><i class="fa-solid fa-xmark" aria-hidden="true"></i> İptal Et</button></div></div>
+ <div data-d="red"><span class="disc-badge soft"><i class="fa-solid fa-circle-info" aria-hidden="true"></i> Bu saat onaylanamadı</span><h3>Çar 10 Aralık · 18:00</h3><p>Salon bu saatte yer olmadığını bildirdi. Başka bir saat seçebilirsin.</p><button class="btn btn-primary" type="button" data-durum-git="talep"><i class="fa-solid fa-calendar" aria-hidden="true"></i> Başka Saat Seç</button></div>
+ <div data-d="degil"><div class="sd-kart-bas"><h3>Deneme dersi</h3></div><p>Bu salon partner değil; deneme dersi ve kayıt salonun kendisinden yapılır.</p><a class="btn btn-primary" href="tel:+900000000000"><i class="fa-solid fa-phone" aria-hidden="true"></i> Salonu Ara</a></div>
+</div></div>
+  <div data-sekme="yorumlar" hidden><div class="sd-bas"><div><span class="sd-ust"><i class="fa-solid fa-comments" aria-hidden="true"></i> ÜYE DEĞERLENDİRMELERİ</span><h2>Yorumlar (0)</h2></div></div><div class="sd-kart"><p>Değerlendirme yazmak için giriş yap.</p><div class="sd-sira"><a class="btn btn-primary" href="fit-giris.html?return=salon-detay-v1.html">Giriş Yap</a><a class="btn btn-ghost" href="fit-giris.html?tab=kayit&return=salon-detay-v1.html">Üye Ol</a></div></div><div class="lst-empty show" role="status"><span class="le-ico"><i class="fa-regular fa-star" aria-hidden="true"></i></span><h3>Henüz onaylı değerlendirme yok</h3><p>Bu salona giden üyeler değerlendirme yazabilir; yorumlar onaydan sonra yayınlanır.</p></div></div>
+  <div data-sekme="adres" hidden><div class="sd-bas"><div><span class="sd-ust"><i class="fa-solid fa-map-location-dot" aria-hidden="true"></i> ADRES &amp; ÇALIŞMA DÜZENİ</span><h2>Adres &amp; Saatler</h2></div><span class="sd-durum-hap acik"><i class="fa-solid fa-circle-check" aria-hidden="true"></i> Açık</span></div>
+   <div class="sd-altbas"><i class="fa-solid fa-clock" aria-hidden="true"></i><h3>Çalışma Saatleri</h3></div><ul class="sd-saat"><li class=""><span>Pazartesi</span><b>07:00 – 23:00</b></li><li class=""><span>Salı</span><b>07:00 – 23:00</b></li><li class=""><span>Çarşamba</span><b>07:00 – 23:00</b></li><li class=""><span>Perşembe</span><b>07:00 – 23:00</b></li><li class=""><span>Cuma</span><b>07:00 – 23:00</b></li><li class=""><span>Cumartesi</span><b>09:00 – 21:00</b></li><li class="bugun"><span>Pazar <em>BUGÜN</em></span><b>09:00 – 18:00</b></li></ul><p class="sd-metin kucuk">Kadınlara özel saat: hafta içi 10:00 – 12:00</p><a class="sd-hata" href="iletisim-v1.html">Bilgi Hatası Bildir</a></div>
+  <div data-sekme="antrenorler" hidden><div class="sd-bas"><div><span class="sd-ust"><i class="fa-solid fa-user-group" aria-hidden="true"></i> BU SALONDAN</span><h2>Antrenörler</h2></div><a class="btn btn-ghost" href="antrenorler-v1.html">Tamamını Gör <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a></div><div class="sd-ant"><a class="coach-card" href="antrenor-detay-v1.html"><div class="coach-media notr"><i class="fa-solid fa-user" aria-hidden="true"></i><div class="coach-badges"><span class="coach-verify"><i class="fa-solid fa-shield-halved" aria-hidden="true"></i> DadaFit Onaylı</span><span class="coach-status"><span class="dot"></span> Danışan alıyor</span></div><div class="coach-id"><b>Örnek Antrenör</b><span>Güç &amp; Kondisyon</span></div></div><div class="coach-body"><div class="coach-tags"><span>Yüz yüze</span></div><div class="coach-meta"><span class="m"><i class="fa-solid fa-video" aria-hidden="true"></i> Yüz yüze</span></div><div class="coach-fiyat"><span>Başlangıç</span><b>₺— / ay</b></div></div></a><a class="coach-card" href="antrenor-detay-v1.html"><div class="coach-media notr"><i class="fa-solid fa-user" aria-hidden="true"></i><div class="coach-badges"><span class="coach-verify"><i class="fa-solid fa-shield-halved" aria-hidden="true"></i> DadaFit Onaylı</span><span class="coach-status"><span class="dot"></span> Danışan alıyor</span></div><div class="coach-id"><b>Örnek Antrenör</b><span>Mobilite &amp; Pilates</span></div></div><div class="coach-body"><div class="coach-tags"><span>Hibrit</span></div><div class="coach-meta"><span class="m"><i class="fa-solid fa-video" aria-hidden="true"></i> Hibrit</span></div><div class="coach-fiyat"><span>Başlangıç</span><b>₺— / ay</b></div></div></a></div></div>
+ </div><aside class="sd-yan"><div class="sd-harita yer" id="sdMap" data-lat="40.990" data-lng="29.027" role="img" aria-label="Salonun haritadaki yeri"><i class="fa-solid fa-map-location-dot" aria-hidden="true"></i><span>Harita</span></div>
+ <div class="sd-yan-ic"><div class="sd-bilgi-satir ince"><span class="sd-ik"><i class="fa-solid fa-location-dot" aria-hidden="true"></i></span><div><span>ADRES</span><b>Örnek Mah. Örnek Cad. No:1, Kadıköy / İstanbul</b></div></div><div class="sd-bilgi-satir kalin"><span class="sd-ik"><i class="fa-solid fa-phone" aria-hidden="true"></i></span><div><span>TELEFON</span><b>+90 000 000 00 00</b></div></div>
+ <div class="sd-ikili"><a class="btn btn-primary" href="?tab=adres"><i class="fa-solid fa-diamond-turn-right" aria-hidden="true"></i> Yol Tarifi</a><a class="btn btn-ghost" href="tel:+900000000000"><i class="fa-solid fa-phone" aria-hidden="true"></i> Ara</a></div></div></aside></div>
+ <div class="sd-bant"><span class="sd-bant-ik"><i class="fa-solid fa-calendar-plus" aria-hidden="true"></i></span><div><b>Bu salonda bir deneme dersi al</b><span>Tarih ve saat seç, talebin salona gitsin; salon onaylayınca kesinleşir.</span></div><button class="btn btn-primary" type="button" data-sekme-git="dersler" data-kaydir="#deneme">Deneme Dersi İste <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></button></div>
+ <div class="sd-benzer-bas"><div><span class="sd-ust"><i class="fa-solid fa-compass" aria-hidden="true"></i> KEŞFE DEVAM</span><h2>Benzer salonlar</h2><p>Bu branşı seviyorsan bu adresler de defterine girsin.</p></div><a class="btn btn-ghost" href="salonlar-v1.html">Tüm Salonlar <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a></div>
+ <div class="mkl-grid sd-benzer"><article class="disc-card mkl-card sk" data-ad="Örnek Pilates Stüdyosu" data-brans="pilates" data-bransad="Pilates" data-yer="Moda, İstanbul" data-km="1.8" data-fiyat="3" data-ozellik="deneme acik" data-pop="90" data-yeni="6" data-lat="40.981" data-lng="29.026">
+ <a class="disc-card-link mkl-card-link" href="salon-detay-v1.html?durum=degil"><div class="disc-fig"><div class="bg sl-bg" style="background-image:url(&quot;https://images.unsplash.com/photo-1518611012118-696072aa579a?w=700&q=80&auto=format&fit=crop&quot;)"><i class="fa-solid fa-spa" aria-hidden="true"></i></div><div class="disc-status"><span class="sk-hap st-open"><i class="fa-solid fa-circle-check" aria-hidden="true"></i> Açık</span></div><span class="sk-hap sk-fiyat" role="img" aria-label="Fiyat aralığı: Üst"><i class="fa-solid fa-turkish-lira-sign" aria-hidden="true"></i><i class="fa-solid fa-turkish-lira-sign" aria-hidden="true"></i><i class="fa-solid fa-turkish-lira-sign" aria-hidden="true"></i></span><span class="sk-hap sk-foto" aria-label="3 demo fotoğraf"><i class="fa-solid fa-images" aria-hidden="true"></i> 3</span></div>
+ <span class="disc-cat">Pilates</span><h3>Örnek Pilates Stüdyosu</h3>
+ <p class="sk-ack">Moda’da küçük gruplarla mat ve aletli pilates dersleri veren butik bir stüdyo.</p>
+ <span class="sk-meta"><span class="sk-yer"><i class="fa-solid fa-location-dot" aria-hidden="true"></i> <span>Moda / İstanbul</span><span class="mkl-dist"> · 1,8 km</span></span><span class="sk-say"><span title="Henüz değerlendirme yok"><i class="fa-solid fa-star" aria-hidden="true"></i> –</span><span title="Görüntülenme (örnek veri)"><i class="fa-solid fa-eye" aria-hidden="true"></i> 90</span></span></span></a>
+ <div class="mkl-actions"><a class="btn btn-primary mkl-act-detay" href="salon-detay-v1.html?durum=degil"><span class="mkl-act-txt">Detayları Gör</span></a><a class="btn btn-ghost mkl-act-ico" href="salon-detay-v1.html?durum=degil&tab=adres" data-harita title="Haritada gör" aria-label="Örnek Pilates Stüdyosu: haritada gör"><i class="fa-solid fa-map-location-dot" aria-hidden="true"></i></a><a class="btn btn-ghost mkl-act-ico" href="https://www.google.com/maps/dir/?api=1&amp;destination=40.981,29.026" target="_blank" rel="noopener" title="Yol tarifi al" aria-label="Örnek Pilates Stüdyosu: yol tarifi al"><i class="fa-solid fa-route" aria-hidden="true"></i></a><button class="btn btn-ghost mkl-act-ico mkl-save" type="button" aria-pressed="false" title="Kaydet" aria-label="Örnek Pilates Stüdyosu: kaydet"><i class="fa-regular fa-bookmark" aria-hidden="true"></i></button></div></article><article class="disc-card mkl-card sk is-closed" data-ad="Örnek Yüzme Havuzu" data-brans="yuzme" data-bransad="Yüzme" data-yer="Fikirtepe, İstanbul" data-km="2.4" data-fiyat="2" data-ozellik="kadin" data-pop="80" data-yeni="2" data-lat="40.996" data-lng="29.049">
+ <a class="disc-card-link mkl-card-link" href="salon-detay-v1.html?durum=degil"><div class="disc-fig"><div class="bg sl-bg" style="background-image:url(&quot;https://images.unsplash.com/photo-1530549387789-4c1017266635?w=700&q=80&auto=format&fit=crop&quot;)"><i class="fa-solid fa-person-swimming" aria-hidden="true"></i></div><div class="disc-status"><span class="sk-hap st-closed"><i class="fa-solid fa-circle-minus" aria-hidden="true"></i> Kapandı</span></div><span class="sk-hap sk-fiyat" role="img" aria-label="Fiyat aralığı: Orta"><i class="fa-solid fa-turkish-lira-sign" aria-hidden="true"></i><i class="fa-solid fa-turkish-lira-sign" aria-hidden="true"></i><i class="fa-solid fa-turkish-lira-sign soluk" aria-hidden="true"></i></span><span class="sk-hap sk-foto" aria-label="3 demo fotoğraf"><i class="fa-solid fa-images" aria-hidden="true"></i> 3</span></div>
+ <span class="disc-cat">Yüzme</span><h3>Örnek Yüzme Havuzu</h3>
+ <p class="sk-ack">Fikirtepe’de yarı olimpik kapalı havuz; yetişkin kursları ve serbest kulvar saatleri.</p>
+ <span class="sk-meta"><span class="sk-yer"><i class="fa-solid fa-location-dot" aria-hidden="true"></i> <span>Fikirtepe / İstanbul</span><span class="mkl-dist"> · 2,4 km</span></span><span class="sk-say"><span title="Henüz değerlendirme yok"><i class="fa-solid fa-star" aria-hidden="true"></i> –</span><span title="Görüntülenme (örnek veri)"><i class="fa-solid fa-eye" aria-hidden="true"></i> 80</span></span></span></a>
+ <div class="mkl-actions"><a class="btn btn-primary mkl-act-detay" href="salon-detay-v1.html?durum=degil"><span class="mkl-act-txt">Detayları Gör</span></a><a class="btn btn-ghost mkl-act-ico" href="salon-detay-v1.html?durum=degil&tab=adres" data-harita title="Haritada gör" aria-label="Örnek Yüzme Havuzu: haritada gör"><i class="fa-solid fa-map-location-dot" aria-hidden="true"></i></a><a class="btn btn-ghost mkl-act-ico" href="https://www.google.com/maps/dir/?api=1&amp;destination=40.996,29.049" target="_blank" rel="noopener" title="Yol tarifi al" aria-label="Örnek Yüzme Havuzu: yol tarifi al"><i class="fa-solid fa-route" aria-hidden="true"></i></a><button class="btn btn-ghost mkl-act-ico mkl-save" type="button" aria-pressed="false" title="Kaydet" aria-label="Örnek Yüzme Havuzu: kaydet"><i class="fa-regular fa-bookmark" aria-hidden="true"></i></button></div></article><article class="disc-card mkl-card sk is-closed" data-ad="Örnek Dövüş Sporları Salonu" data-brans="dovus crossfit" data-bransad="Dövüş Sporları · Crossfit" data-yer="Hasanpaşa, İstanbul" data-km="3.1" data-fiyat="2" data-ozellik="deneme partner" data-pop="85" data-yeni="5" data-lat="41.0" data-lng="29.04">
+ <a class="disc-card-link mkl-card-link" href="salon-detay-v1.html"><div class="disc-fig"><div class="bg sl-bg" style="background-image:url(&quot;https://images.unsplash.com/photo-1549719386-74dfcbf7dbed?w=700&q=80&auto=format&fit=crop&quot;)"><i class="fa-solid fa-hand-fist" aria-hidden="true"></i></div><div class="disc-status"><span class="sk-hap st-closed"><i class="fa-solid fa-circle-minus" aria-hidden="true"></i> Kapandı</span></div><span class="sk-hap sk-fiyat" role="img" aria-label="Fiyat aralığı: Orta"><i class="fa-solid fa-turkish-lira-sign" aria-hidden="true"></i><i class="fa-solid fa-turkish-lira-sign" aria-hidden="true"></i><i class="fa-solid fa-turkish-lira-sign soluk" aria-hidden="true"></i></span><span class="sk-hap sk-foto" aria-label="3 demo fotoğraf"><i class="fa-solid fa-images" aria-hidden="true"></i> 3</span></div>
+ <span class="disc-cat">Dövüş Sporları · Crossfit</span><h3>Örnek Dövüş Sporları Salonu</h3>
+ <p class="sk-ack">Hasanpaşa’da boks, kick boks ve kondisyon derslerini aynı çatı altında toplar.</p>
+ <span class="sk-meta"><span class="sk-yer"><i class="fa-solid fa-location-dot" aria-hidden="true"></i> <span>Hasanpaşa / İstanbul</span><span class="mkl-dist"> · 3,1 km</span></span><span class="sk-say"><span title="Henüz değerlendirme yok"><i class="fa-solid fa-star" aria-hidden="true"></i> –</span><span title="Görüntülenme (örnek veri)"><i class="fa-solid fa-eye" aria-hidden="true"></i> 85</span></span></span></a>
+ <div class="mkl-actions"><a class="btn btn-primary mkl-act-detay" href="salon-detay-v1.html"><span class="mkl-act-txt">Detayları Gör</span></a><a class="btn btn-ghost mkl-act-ico" href="salon-detay-v1.html?tab=adres" data-harita title="Haritada gör" aria-label="Örnek Dövüş Sporları Salonu: haritada gör"><i class="fa-solid fa-map-location-dot" aria-hidden="true"></i></a><a class="btn btn-ghost mkl-act-ico" href="https://www.google.com/maps/dir/?api=1&amp;destination=41.0,29.04" target="_blank" rel="noopener" title="Yol tarifi al" aria-label="Örnek Dövüş Sporları Salonu: yol tarifi al"><i class="fa-solid fa-route" aria-hidden="true"></i></a><button class="btn btn-ghost mkl-act-ico mkl-save" type="button" aria-pressed="false" title="Kaydet" aria-label="Örnek Dövüş Sporları Salonu: kaydet"><i class="fa-regular fa-bookmark" aria-hidden="true"></i></button></div></article></div><p class="pagi-note" style="margin-top:18px"><span class="ornek-veri"><i class="fa-solid fa-flask" aria-hidden="true"></i> Örnek veri · demo görseller</span></p>
+</div></section>
+</main><!-- /.page-main -->
+
+<!-- KABUK: alt katman (giris kapisi + footer + basa don) -->
+<div id="fitShellBottom"></div>
+
+<!-- DadaFit ortak kabuk JS (tek kaynak): markup + davranis -->
+<script src="assets/js/fit-shell.js"></script>
+<script src="assets/js/fit-ortak.js"></script>
+<script src="assets/js/fit-mesaj.js"></script>
+<script>
+/* ===== FİLTRE PANELİ DAVRANIŞI (A4) =====
+ Sol kolonun kendi işleri — filtreleme MOTORU değil (o aşağıdaki blokta).
+ Buradaki her şey sunum katmanı:
+ · .fct akordeonlarının açılıp kapanması
+ · her facet'teki aktif seçim sayacı (.fct-dot) ve .has-active durumu
+ · çiplerde aria-pressed (belge §20: filtrelerde aria-pressed kullanılmalı)
+ · ≤1024px'te panelin alttan çekmece olarak açılması/kapanması
+ Motorun state'ini OKUR, yazmaz: çip tıklanınca motor kendi işini bitirsin
+ diye durum setTimeout(...,0) ile sonradan senkronlanır (aynı desen .ff
+ bileşeninde de kullanılıyor — bkz. HANDOFF §3). */
+(function(){
+  var side=document.getElementById('libFilters');
+  if(!side)return;
+  var facets=Array.prototype.slice.call(side.querySelectorAll('.fct'));
+  var trigger=document.getElementById('filTrigger');
+  var overlay=document.getElementById('sheetOverlay');
+
+  /* ---- akordeon ---- */
+  facets.forEach(function(fct){
+    var head=fct.querySelector('.fct-head');
+    if(!head)return;
+    head.addEventListener('click',function(){
+      var open=fct.classList.toggle('open');
+      head.setAttribute('aria-expanded',open?'true':'false');
+    });
+  });
+
+  /* ---- aktif seçim sayaçları + aria-pressed ---- */
+  function sync(){
+    var totalActive=0;
+    facets.forEach(function(fct){
+      var g=fct.querySelector('.fgroup');
+      if(!g)return;
+      var chips=Array.prototype.slice.call(g.querySelectorAll('.df-fchip'));
+      /* "Tümü" bir seçim değil, seçimin YOKLUĞU — sayaca girmez */
+      var n=chips.filter(function(c){
+        return c.classList.contains('on') && c.getAttribute('data-val')!=='all';
+      }).length;
+      totalActive+=n;
+      fct.classList.toggle('has-active',n>0);
+      var dot=fct.querySelector('.fct-dot');
+      if(dot)dot.textContent=n;
+      chips.forEach(function(c){ c.setAttribute('aria-pressed',c.classList.contains('on')?'true':'false'); });
+    });
+    if(trigger){
+      trigger.classList.toggle('has-active',totalActive>0);
+      var td=trigger.querySelector('.fct-dot');
+      if(td)td.textContent=totalActive;
+    }
+  }
+  side.addEventListener('click',function(e){
+    if(e.target.closest('.df-fchip')) setTimeout(sync,0);   // motor bitsin, sonra oku
+  });
+  var fClear=document.getElementById('fClear');
+  if(fClear)fClear.addEventListener('click',function(){ setTimeout(sync,0); });
+  var emptyReset=document.getElementById('emptyReset');
+  if(emptyReset)emptyReset.addEventListener('click',function(){ setTimeout(sync,0); });
+  sync();
+
+  /* ---- ≤1024px: alttan çekmece ---- */
+  var LOCK=window.FIT_SHELL||{};
+  function openSheet(){
+    if(side.classList.contains('open'))return;              // durum korumalı (HANDOFF §4)
+    side.classList.add('open');
+    if(overlay)overlay.classList.add('open');
+    if(trigger)trigger.setAttribute('aria-expanded','true');
+    if(LOCK.lockScroll)LOCK.lockScroll();
+  }
+  function closeSheet(){
+    if(!side.classList.contains('open'))return;
+    side.classList.remove('open');
+    if(overlay)overlay.classList.remove('open');
+    if(trigger){trigger.setAttribute('aria-expanded','false');trigger.focus();}
+    if(LOCK.unlockScroll)LOCK.unlockScroll();
+  }
+  if(trigger)trigger.addEventListener('click',openSheet);
+  if(overlay)overlay.addEventListener('click',closeSheet);
+  var sClose=document.getElementById('sheetClose');
+  if(sClose)sClose.addEventListener('click',closeSheet);
+  var sApply=document.getElementById('sheetApply');
+  if(sApply)sApply.addEventListener('click',closeSheet);
+  /* çekmece başlığındaki "Sıfırla" masaüstü düğmesini vekil olarak çalıştırır */
+  side.querySelectorAll('[data-fil-clear]').forEach(function(b){
+    b.addEventListener('click',function(){ if(fClear)fClear.click(); });
+  });
+  document.addEventListener('keydown',function(e){ if(e.key==='Escape')closeSheet(); });
+  /* geniş ekrana dönülürse çekmece durumu takılı kalmasın */
+  window.matchMedia('(min-width:1025px)').addEventListener('change',function(m){ if(m.matches)closeSheet(); });
+
+  /* ---- BANNER EŞLEŞTİRME KAPISI (8. oturum) ------------------------------
+   Banner'daki birincil CTA kullanıcıyı bu panele getirir. Bilinçli olarak
+   BU IIFE'nin içinde: panelin sahibi burası, `side` / `trigger` / openSheet()
+   zaten burada tanımlı. Böylece ikinci bir motor kurulmuyor — CTA hiçbir
+   .coach-card'a, hiçbir style.display'e dokunmuyor (A4 çakışmasının kökü
+   tam olarak buydu). Yaptığı üç şey var: kaydır · dar ekranda çekmeceyi
+   MEVCUT openSheet() ile aç · ilk facet başlığına odaklan. */
+  var esleCta=document.getElementById('dzEsleCta');
+  if(esleCta){
+    esleCta.addEventListener('click',function(e){
+      e.preventDefault();
+      var dar=window.matchMedia('(max-width:1024px)').matches;
+      if(dar){
+        openSheet();                                  // çekmece kipi: panel ekranda zaten
+      }else{
+        /* sabit header'ın altına düşmesin diye ofsetli kaydırma */
+        var head=document.querySelector('.header');
+        var ofs=(head?head.getBoundingClientRect().height:0)+16;
+        var y=side.getBoundingClientRect().top+window.pageYOffset-ofs;
+        window.scrollTo({top:y<0?0:y,behavior:'smooth'});
+      }
+      /* açık olmayan ilk facet'i aç ve odağı oraya taşı — kullanıcı
+         "eşleştirme" düğmesine bastığında seçebileceği bir şey görsün */
+      var ilk=side.querySelector('.fct');
+      if(ilk){
+        var h=ilk.querySelector('.fct-head');
+        if(h){
+          if(!ilk.classList.contains('open')){
+            ilk.classList.add('open');
+            h.setAttribute('aria-expanded','true');
+          }
+          try{ h.focus({preventScroll:true}); }catch(err){ h.focus(); }
+        }
+      }
+    });
+  }
+})();
+</script>
+
+
+
+<!-- DADAFIT-ACTIVE-NAV — aktif nav item boş-tık feedback'i (aria-current + self smooth-scroll) -->
+
+
+
+
+
+<script src="assets/vendor/leaflet/leaflet.js"></script>
+<script>
+/* Sekmeler (?tab=…), eylem düğmeleri, kapak küçük resimleri. */
+(function(){var d=document,s=d.getElementById('sdSekme');if(!s)return;
+ function ac(ad){var var_=false;s.querySelectorAll('[data-sek]').forEach(function(x){var on=x.getAttribute('data-sek')===ad;x.setAttribute('aria-selected',on?'true':'false');if(on){var_=true;x.scrollIntoView({block:'nearest',inline:'center'});}});
+  if(!var_)return;d.querySelectorAll('[data-sekme]').forEach(function(p){p.hidden=p.getAttribute('data-sekme')!==ad;});}
+ s.addEventListener('click',function(e){var b=e.target.closest('[data-sek]');if(b)ac(b.getAttribute('data-sek'));});
+ d.addEventListener('click',function(e){
+  var g=e.target.closest('[data-sekme-git]');if(g){ac(g.getAttribute('data-sekme-git'));var h=g.getAttribute('data-kaydir');var el=h?d.querySelector(h):s;if(el)setTimeout(function(){el.scrollIntoView({behavior:'smooth',block:'center'});},30);}
+  var b=e.target.closest('[data-ac-kapa]');if(b)b.setAttribute('aria-pressed',b.getAttribute('aria-pressed')==='true'?'false':'true');
+  var f=e.target.closest('.sd-kucukler button');if(f){d.querySelectorAll('.sd-kucukler button').forEach(function(x){var on=x===f;x.classList.toggle('secili',on);x.setAttribute('aria-pressed',on?'true':'false');});d.getElementById('sdKapak').style.backgroundImage='url("'+f.getAttribute('data-foto')+'")';}
+ });
+ var m=/[?&]tab=([a-z]+)/.exec(location.search);if(m)ac(m[1]);
+ var mk=d.getElementById('sdMap');
+ if(mk&&window.L){try{var ll=[+mk.getAttribute('data-lat'),+mk.getAttribute('data-lng')];mk.innerHTML='';var hr=L.map(mk,{scrollWheelZoom:false,attributionControl:true}).setView(ll,15);
+  L.tileLayer('https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png',{maxZoom:19,subdomains:'abcd',attribution:'&copy; OpenStreetMap katkıcıları &copy; CARTO'}).addTo(hr);
+  L.circleMarker(ll,{radius:7,color:'#fff',weight:2,fillColor:getComputedStyle(d.body).getPropertyValue('--marka').trim()||'#0093D0',fillOpacity:1}).addTo(hr);
+  hr.zoomControl.setPosition('topright');setTimeout(function(){hr.invalidateSize();},300);}catch(e){}}
+ var cb=d.querySelector('.sd-cubuk'),kp=d.querySelector('.sd-ust-bolum'),ft=d.querySelector('footer');
+ function cubuk(){if(!cb||!kp)return;var H=window.innerHeight,gec=kp.getBoundingClientRect().bottom<H*0.45,mn=d.getElementById('pageMain'),alt=mn&&mn.getBoundingClientRect().bottom<H-20;cb.classList.toggle('gorunur',gec&&!alt);}
+ window.addEventListener('scroll',cubuk,{passive:true});window.addEventListener('resize',cubuk);cubuk();
+})();
+</script>
+</body>
+</html>

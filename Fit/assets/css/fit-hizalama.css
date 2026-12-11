@@ -1,0 +1,167 @@
+/* =====================================================================
+   DADAFIT — HİZALAMA REVİZELERİ                          (2026-12-11)
+   ---------------------------------------------------------------------
+   fit-ortak.css'in başından @import ile gelir → her iki aileye ulaşır
+   (v1 sayfaları + gömülü kabuklu fit-*.html). Sayfaya özgü kurallar
+   `[data-fit-page]` ya da profil başlığı (`.kimlik-bant`) ile kapsanır.
+   Tüm değerler Playwright + getBoundingClientRect ile ölçülerek seçildi.
+   ===================================================================== */
+
+
+/* ---------------------------------------------------------------------
+   1 · HUB · "Günlük ihtiyacın" (Enerji Köprüsü, .df-tdee)
+   Önce: sağ sütun dikeyde ortalıydı; kartlar 73.3/71.3/71.3 px, aralık
+   12 px; sol sütunun görünür üstü (eyebrow) ile sağın ilk kartı 6.7 px,
+   altlar 12.4 px kaymıştı.
+   Sonra: sağ sütun sol sütunun tam yüksekliğini alır, üç kart eşit
+   yükseklikte (1fr) ve aralık kcal bantlarıyla aynı 10 px.
+   --------------------------------------------------------------------- */
+/* eyebrow inline-flex olduğu için satır kutusunun "strut"u üstte 5.7 px
+   boşluk bırakıyordu; blok akışa alınınca sol sütunun görünür üstü kolon
+   üstüyle çakışır. */
+[data-fit-page="dadafit-hub-v1"] .df-tdee-l>.eyebrow{display:flex;width:fit-content}
+[data-fit-page="dadafit-hub-v1"] .df-tdee-r{
+  display:grid;grid-auto-rows:1fr;gap:10px;align-content:stretch;justify-content:normal}
+[data-fit-page="dadafit-hub-v1"] .df-tdee-r>*{min-height:0}
+/* Kart içi metin kenarı: burnadd gap 13 / köprü gap 14 → metinler 1 px
+   kayıktı; üç kartın ikon ve metin kolonları aynı x'te başlar. */
+[data-fit-page="dadafit-hub-v1"] .df-tdee .df-burnadd{gap:14px}
+/* Tek sütun (≤1024): kartlar zaten aynı genişlikte; kcal bantları ile
+   ilk sağ kart arasındaki aralık da 10 px olur → tüm kart dizisi tek ritim. */
+@media (max-width:1024px){
+  [data-fit-page="dadafit-hub-v1"] .df-tdee{row-gap:10px}
+}
+/* ≤640: köprü kartları metni sardığı için doğal yükseklikleri farklı
+   (73 / 112 px); eşit satır burada boş kart üretir → içerik yüksekliği. */
+@media (max-width:640px){
+  [data-fit-page="dadafit-hub-v1"] .df-tdee-r{grid-auto-rows:auto}
+}
+
+
+/* ---------------------------------------------------------------------
+   2 · KULLANICI MENÜSÜ · kimlik satırı ("Örnek Kullanıcı / Hesabım · özet")
+   Kök neden: kabuğun `.acct-menu>a span{display:block}` (0,1,2) kuralı,
+   fit-ortak'taki `.ava-notr{display:grid;place-items:center}` (0,1,0)
+   kuralını eziyordu; ikon 42 px kutunun sol üstünde kalıyordu
+   (merkez farkı yatay 13.6 px, dikey 10.5 px). Her iki aile aynı.
+   --------------------------------------------------------------------- */
+.acct-menu>a.acct-id-link>.acct-ava.ava-notr{display:grid;place-items:center}
+.acct-menu>a.acct-id-link>.acct-ava.ava-notr>i{display:block;width:auto;margin:0;line-height:1}
+
+
+/* ---------------------------------------------------------------------
+   3 · PROFİL BAŞLIĞI (.kimlik-bant) · fit-ilerlemem, fit-rozetlerim ve
+   aynı başlığı taşıyan diğer fit-*.html sayfaları
+   --------------------------------------------------------------------- */
+/* 3a · GASTRO ŞEF DÜZENİ (dadagastro.com/sefler/…, ölçüldü 2026-12-11):
+   kapak geniş; beyaz kimlik kartı kapağın İÇİNDE, iki yandan
+   28 px (≤1024: 16 px, ≤640: 4 px) içeride; kart kapağa 78/70/52 px biner.
+   Fit'in `.kimlik` değerleri bunlarla zaten aynı → kart olduğu gibi kalır.
+   Fark sayaç şeridindeydi: kapak genişliğindeydi, karttan iki yana
+   taşıyordu. Şerit kartla BİREBİR aynı kenarlara çekilir (Gastro 390'da
+   şeridi kapak genişliğinde bırakıyor; burada kural "kartla aynı" → 4 px). */
+.kimlik-bant .sayac-serit{margin-left:var(--bosluk-28);margin-right:var(--bosluk-28)}
+@media (max-width:1024px){
+  .kimlik-bant .sayac-serit{margin-left:var(--bosluk-16);margin-right:var(--bosluk-16)}
+}
+@media (max-width:640px){
+  .kimlik-bant .sayac-serit{margin-left:var(--bosluk-4);margin-right:var(--bosluk-4)}
+}
+
+/* 3b · Kimlik kartının dikey ekseni (masaüstü/tablet, yatay kart).
+   Önce: avatar `margin-top:-70px` ile karttan yukarı taşıyordu; avatar
+   merkezi metin bloğu merkezinden 68.7 px yukarıdaydı (programlarim 1440).
+   Sonra: avatar kartın içinde, avatar · metin bloğu · (varsa) eylem grubu
+   aynı dikey merkezde. ≤640'ta kart tek sütun ve ortalı; orada avatarın
+   kapağa binmesi korunur, yatay merkezler zaten eşit (195.0). */
+@media (min-width:641px){
+  .kimlik-bant .kimlik{align-items:center}
+  .kimlik-bant .kimlik>.kimlik-avatar{margin-top:0}
+}
+
+/* 3c · Form kartı çift dolgu. `.kart.form` kendi 26 px dolgusunu taşıyor,
+   içindeki `.kart-bas/.kart-govde/.kart-alt` şeritleri de kendi dolgusunu
+   taşıyor → içerik ve ayraç çizgisi diğer kartlardan 26 px içerideydi. */
+.kart.form:has(>.kart-bas,>.kart-govde,>.kart-alt){padding:0}
+
+/* 3d · Gövde içindeki tarih satırı (`.kart-govde>.kart-sayac`) kart ayağı
+   sayacının yan dolgusunu alıyordu → başlık ve nottan 22 px içeride. */
+.kart-govde>.kart-sayac{padding-left:0;padding-right:0}
+
+/* 3e · İki kolonlu blok (.iki-kolon): yan yana iki sütunun alt kenarı
+   eşit — kısa sütunun son kartı uzar. Yalnız profil başlıklı sayfalar. */
+main:has(.kimlik-bant .kimlik) .iki-kolon{align-items:stretch}
+main:has(.kimlik-bant .kimlik) .iki-kolon>.yigin{display:flex;flex-direction:column}
+main:has(.kimlik-bant .kimlik) .iki-kolon>.yigin>:last-child{flex:1 1 auto}
+/* Uzayan kartın içeriği üstte kalır (seri sayacı tek satır flex; dikey
+   ortalanınca kartın ortasında yüzüyordu). */
+main:has(.kimlik-bant .kimlik) .iki-kolon>.yigin>.seri-sayac:last-child{flex-wrap:wrap;align-content:flex-start}
+
+
+/* ---------------------------------------------------------------------
+   4 · ORTAK · not satırı
+   `.not-satir>span{flex:1}` "Örnek veri" rozetini de satırın yarısına
+   geriyordu (ilerlemem 1440: 569 px genişlikte kesikli çerçeve).
+   --------------------------------------------------------------------- */
+.not-satir>.ornek-veri{flex:none}
+
+
+/* ---------------------------------------------------------------------
+   5 · fit-hesabim · bölüm panelleri (`.hs-sec` > 860 px kart)
+   `.hs-sec` kap'sız tam genişlik bir bölüm; 860 px'lik panel ≤924 px'te
+   kenar boşluğunu kaybediyor ve ekran kenarına yapışıyordu (390: panel
+   0–390, kapak 16–374). Bölüme kap'ın yan boşluğu + kimlik kartının
+   iç payı (28/16/4) verilir → panel dar ekranda kimlik kartıyla aynı kenarda.
+   --------------------------------------------------------------------- */
+[data-fit-page="hesabim"] .fit-pane>.hs-sec{padding-inline:calc(var(--kap-yan) + var(--bosluk-28))}
+@media (max-width:1024px){
+  [data-fit-page="hesabim"] .fit-pane>.hs-sec{padding-inline:calc(var(--kap-yan) + var(--bosluk-16))}
+}
+@media (max-width:640px){
+  [data-fit-page="hesabim"] .fit-pane>.hs-sec{padding-inline:calc(var(--kap-yan) + var(--bosluk-4))}
+}
+
+
+/* ---------------------------------------------------------------------
+   6 · SALONLAR (salonlar-v1) · salon kartı dikey ritmi
+   Önce (her genişlikte aynı): görsel→etiket 22 · etiket→başlık 12 ·
+   başlık→açıklama 8 · açıklama→çizgi 14 · çizgi→meta 14 · meta→eylem 14.
+   Sonra: 14 · 4 · 6 · 12 · 12 · 12. Satırda kart yükseklikleri eşit
+   kalır; içerik farkı olursa boşluk eylem satırının ÜSTÜNE gider.
+   Etiket satırı (`.disc-cat.etiket-serit`, salonlar-v1.html'de sınıf
+   eklendi) kırılmaz, taşarsa yatay kayar (ortak §7 · fit-ortak.js).
+   --------------------------------------------------------------------- */
+[data-fit-page="salonlar-v1"] .mkl-card>.mkl-card-link{flex:0 0 auto}
+[data-fit-page="salonlar-v1"] .mkl-card>.mkl-actions{margin-top:auto;padding-top:12px}
+[data-fit-page="salonlar-v1"] .mkl-card .disc-cat{margin-top:14px;white-space:nowrap;gap:0}
+[data-fit-page="salonlar-v1"] .mkl-card .disc-cat+h3{margin-top:4px;margin-bottom:6px}
+[data-fit-page="salonlar-v1"] .mkl-card .sk-ack{margin-bottom:12px}
+[data-fit-page="salonlar-v1"] .mkl-card .sk-meta{padding-top:12px}
+
+
+/* ---------------------------------------------------------------------
+   7 · HUB HERO · sol metin bloğu ↔ sağ "Bugün" paneli (oturum açık)
+   Önce (1440): sol blok görünür üst (eyebrow) 387.1 · alt (güven satırı)
+   740.5; Bugün paneli 113.0 – 1012.5 (H899.5) → üstte 274, altta 272 px
+   taşıyordu. Panel içi kart aralıkları 28 / 14 / 34 / 14 / 14.
+   Sonra: iki blok aynı üst ve alt çizgide (fark 0); panel sol bloğun
+   yüksekliğini alır, içeriği panelin İÇİNDE kayar (contain:size → satır
+   yüksekliğini sol blok belirler). Kart aralıkları hepsi 14.
+   Yerleşim solda kalır; hero dolgusu değişmedi.
+   --------------------------------------------------------------------- */
+/* eyebrow inline-flex; satır kutusunun strut'ı onu 2.2 px (390: 3.4 px)
+   aşağı itiyordu. Satır yüksekliği aynı kalır, h1'in yeri değişmez. */
+[data-fit-page="dadafit-hub-v1"] .df-hmain>.eyebrow{vertical-align:top}
+@media (min-width:1025px){
+  [data-fit-page="dadafit-hub-v1"] .df-hero:has(>.hb-bugun){align-content:center}
+  [data-fit-page="dadafit-hub-v1"] .df-hero>.hb-bugun{
+    contain:size;align-self:stretch;overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin}
+}
+/* Panel içi eşit aralık: tek kaynak flex `gap` (14 px). */
+[data-fit-page="dadafit-hub-v1"] .hb-bugun>.r2{margin-top:0}
+[data-fit-page="dadafit-hub-v1"] .df-hero .hb-bugun>.dl-head{margin-bottom:0 !important}
+[data-fit-page="dadafit-hub-v1"] .hb-bugun .hazir-serit:last-child{margin-bottom:0}
+/* Dar ekran (tek sütun): bloklar arası = panel içi kart aralığı (14). */
+@media (max-width:1024px){
+  body[data-fit-hero="1"][data-fit-page="dadafit-hub-v1"] .df-top .df-hero:has(>.hb-bugun){row-gap:14px !important}
+}

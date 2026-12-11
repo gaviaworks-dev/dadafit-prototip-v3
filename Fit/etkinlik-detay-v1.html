@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8" />
+  <meta name="robots" content="noindex, nofollow" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Etkinlik — DadaFit</title>
+<link rel="icon" type="image/svg+xml" href="../kanon/varlik/dadafit-isaret.svg" />
+<link rel="icon" type="image/png" sizes="32x32" href="../kanon/varlik/dadafit-isaret-32.png" />
+<link rel="apple-touch-icon" sizes="180x180" href="../kanon/varlik/dadafit-isaret-180.png" />
+<!-- FontAwesome 6.5.2 (kilitli ikon seti) -->
+<link rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"
+      integrity="sha512-SnH5WK+bZxgPHs44uWIX+LLJAJ9/2PkPKZ5QiAj6Ta86w+fsb2TkcmfRyVX3pBnMFcV7oQPJkl9QevSCWr3W6A=="
+      crossorigin="anonymous" referrerpolicy="no-referrer" />
+<!-- DadaFit ortak kabuk (tek kaynak) -->
+<!-- KANON · yukleme sirasi: tokenlar -> markalar/fit (bilesenler YUKLENMEZ) -->
+<link rel="stylesheet" href="../kanon/tokenlar.css" />
+<link rel="stylesheet" href="../kanon/markalar/fit.css" />
+<link rel="stylesheet" href="assets/css/fit-shell.css" />
+<link rel="stylesheet" href="assets/css/fit-mesaj.css" />
+
+
+<!-- Metin yaslama katmani (tek kaynak) — sayfa stillerinden SONRA yuklenir,
+     boylece sayfa ici text-align kurallari yaslamayi geri alamaz -->
+<link rel="stylesheet" href="assets/css/fit-type.css" />
+<!-- Ortak bileşenler + şablon ekleri (brif · Tur 1) -->
+<link rel="stylesheet" href="assets/css/fit-ortak.css" />
+<!-- 🔴 ALT ÇUBUK BİLEŞENİ — EN SON YÜKLENİR. `:where()` kapsamı özgüllüğü
+     kabuğunkiyle eşitler; eşitlikte sonra yüklenen kazanır, o yüzden bu
+     satır kabuk CSS'inden SONRA gelmek zorunda. Tek kaynak:
+     kanon/alt-cubuk.css + kanon/alt-cubuk.html -->
+<link rel="stylesheet" href="../kanon/alt-cubuk.css">
+<link rel="stylesheet" href="../kanon/hero.css">
+<link rel="stylesheet" href="assets/vendor/leaflet/leaflet.css" />
+<link rel="stylesheet" href="assets/css/fit-kesif.css" />
+<link rel="stylesheet" href="assets/css/fit-salon-liste.css" />
+<link rel="stylesheet" href="assets/css/fit-kesif-ek.css" />
+<!-- Sayfaya özel: Dada Gourmet etkinlik detayı ölçüleri (2026-12-11) -->
+<link rel="stylesheet" href="assets/css/fit-sayfa-etkinlikler.css" />
+</head>
+<body data-brand="fit" data-fit-page="etkinlik-detay-v1" data-salon="kesif" data-kesif="etkinlik-detay">
+
+<div id="fitShellTop"></div>
+
+<main class="page-main" id="pageMain">
+<!-- 2026-12-11 · Gourmet etkinlik detayı düzeni: açık zemin + kırıntı +
+     yuvarlatılmış görsel sahne; rozet/başlık/tarih-konum çipleri sahnenin
+     sol altında. `ke-top` (koyu banner ailesi) kaldırıldı; görsel
+     fit-kesif.js'in `.ks-detay-top`a yazdığı `--ks-gorsel`den gelir. -->
+<section class="ks-detay-top"><div class="wrap">
+<nav class="rd-crumb pf-crumb" aria-label="Sayfa yolu"><a href="dadafit-hub-v1.html" aria-label="DadaFit ana sayfa"><i class="fa-solid fa-house" aria-hidden="true"></i></a><i class="fa-solid fa-chevron-right" aria-hidden="true"></i><a href="etkinlikler-v1.html">Etkinlikler</a><i class="fa-solid fa-chevron-right" aria-hidden="true"></i><span class="cur" aria-current="page" id="ksKirinti"></span></nav>
+<div class="ks-evd-stage"><div class="ks-detay-bas"><div class="disc-badges etiket-serit" id="ksRozet"></div><h1 id="ksBaslik">Etkinlikler</h1><div class="evd-meta etiket-serit" id="ksMeta"></div></div></div>
+</div></section>
+<div id="ksDetay"></div>
+</main><!-- /.page-main -->
+
+
+<div id="fitShellBottom"></div>
+
+<script src="assets/js/fit-shell.js"></script>
+<script src="assets/js/fit-ortak.js"></script>
+<script src="assets/js/fit-mesaj.js"></script>
+<script src="assets/vendor/leaflet/leaflet.js"></script>
+<script src="assets/js/fit-etkinlik-veri.js"></script>
+<script src="assets/js/fit-rota-veri.js"></script>
+<script>window.KESIF={tip:"etkinlik",sayfa:"detay"};</script>
+<script src="assets/js/fit-kesif.js"></script>
+</body>
+</html>

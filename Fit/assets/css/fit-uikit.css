@@ -1,0 +1,79 @@
+/* =====================================================================
+   DADA UI KIT — Fit uygulaması                       (uikit agent · 2026-12-11)
+   ---------------------------------------------------------------------
+   Ölçü kaynağı: ~/Desktop/dada-ui-kit.md (dadagastro.com esas,
+   dadagourmet.com ikincil; headless, salt okunur, 1440 ve 390).
+   Bu dosya fit-ortak.css'in başından @import ile yüklenir; @import edilen
+   kurallar fit-ortak.css'in kendi kurallarından ÖNCE sayıldığı için
+   seçiciler bilerek bir kademe güçlü yazıldı (ID ya da `html body`).
+   Kapsam: (1) hero "Keşfet" kaydırma işareti, (2) Mentor yüzen düğmesi
+   (kapalı hâl). Açık Mentor kartı (.dm-kart) bu dosyada YOK.
+   ===================================================================== */
+
+/* ---------------------------------------------------------------------
+   1 · HERO "KEŞFET" İŞARETİ — Gastro `section.hero-v .hero-scroll`
+   Gastro (≥641): bottom 46px (hero kutusunun altından) = 24px görünen
+   boşluk + 22px gövde panelinin bindirmesi · 11.5px / 500 · harf aralığı
+   .14em · BÜYÜK HARF · rgba(255,255,255,.7) · yazı–ok arası 8px ·
+   ok fa-chevron-down 11.5px · 1.8s yukarı-aşağı 6px · ortada (merkez 720).
+   ≤640 gizli. Fit'te bindirme `--hero-bindirme` (fit-stil-uyum.css);
+   değişirse görünen 24px korunur.
+   Renk/hover Fit'in (fit-shell.css: hover --fit-bright) — dokunulmadı.
+   --------------------------------------------------------------------- */
+html body .hero-scroll{
+  bottom:calc(24px + var(--hero-bindirme, var(--seam-r, 22px)));
+  gap:8px;
+  font-size:11.5px;
+  font-weight:500;
+  letter-spacing:.14em;
+  line-height:1.55;
+  color:rgba(255,255,255,.7);
+  justify-content:flex-end;          /* ≤1024'teki 44px vuruş alanı yukarı büyüsün, yazı yerinde kalsın */
+  text-decoration:none;
+}
+html body .hero-scroll i{font-size:11.5px;line-height:1}
+
+/* ---------------------------------------------------------------------
+   2 · MENTOR YÜZEN DÜĞMESİ (kapalı) — Gastro `#dadaMentor.mini`
+   ≥641: 148×56 · sol 16 · alt 24 · köşe 16 · çizgi 1px rgba(255,255,255,.09)
+   zemin #211E16 · gölge 0 14px 38px rgba(16,14,9,.46) · iç dolgu 0 22 0 8
+   · ikon dairesi 40 (marka, 3px %26 halka) · ikon 17 · yazı 14.5/800,
+   harf aralığı -.01em · ikon–yazı 11.
+   ≤640: 56×56 kare, ikon üstte yazı altta · alt 90 (+safe-area) · daire 30
+   · ikon 14 · yazı 10/800, satır 1 · aralık 3.
+   641–1024: Fit'in mevcut alt payı (85px) korunur — bkz. ui-kit "Açık".
+   --------------------------------------------------------------------- */
+#mentorFab.mentor-fab{
+  box-sizing:border-box;
+  left:16px;bottom:24px;
+  width:148px;height:56px;
+  padding:0 22px 0 8px;gap:11px;justify-content:flex-start;
+  border-radius:16px;
+  border:1px solid rgba(255,255,255,.09);
+  background:#211E16;
+  box-shadow:0 14px 38px rgba(16,14,9,.46);
+  font-size:14.5px;font-weight:800;letter-spacing:-.01em;line-height:1.55;
+}
+#mentorFab.mentor-fab>i{
+  width:40px;height:40px;font-size:17px;
+  box-shadow:0 0 0 3px color-mix(in srgb, var(--marka) 26%, transparent);
+}
+#mentorFab.mentor-fab>span{white-space:nowrap}
+
+@media (max-width:1024px){
+  #mentorFab.mentor-fab{bottom:calc(85px + env(safe-area-inset-bottom,0px))}
+}
+@media (max-width:640px){
+  #mentorFab.mentor-fab{
+    bottom:calc(90px + env(safe-area-inset-bottom,0px));
+    width:56px;height:56px;padding:0;gap:3px;
+    flex-direction:column;justify-content:center;
+  }
+  #mentorFab.mentor-fab>i{width:30px;height:30px;font-size:14px}
+  #mentorFab.mentor-fab>span{display:block;max-width:50px;overflow:hidden;text-overflow:ellipsis;
+    font-size:10px;line-height:1;letter-spacing:0}
+  /* Sağ sütun Mentör ile aynı alt çizgide kalsın (Gastro'da sağdaki düğme de alt 90).
+     Aralık (12px) ve boyutlar değişmedi; yalnız taban 85 → 90. */
+  html body .msj-fab,html body .msj-fab.is-bos{bottom:calc(90px + env(safe-area-inset-bottom,0px))}
+  html body .to-top{bottom:calc(154px + env(safe-area-inset-bottom,0px) + var(--bc-lift,0px))}
+}

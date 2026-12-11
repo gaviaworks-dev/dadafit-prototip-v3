@@ -1,0 +1,182 @@
+/* =====================================================================
+   DADAFIT — HERO İÇ DÜZENİ · ÜST ETİKET · GÖRÜŞ BİLDİR      (2026-12-11)
+   ---------------------------------------------------------------------
+   fit-ortak.css'in başındaki @import ile yüklenir → iki aileye de
+   (*-v1.html ve fit-*.html) ulaşır. Sayfa içi <style>'lar ve sayfa CSS'leri
+   sonra yüklendiği için kurallar `html body` önekli (fit-stil-uyum.css ile
+   aynı yöntem).
+
+   DEĞER UYDURULMADI — kaynak: dadagourmet.com/etkinlikler (+ /mekanlar),
+   Görüş Bildir için dadagourmet · dadagastro · dadadiet; headless
+   Playwright, getBoundingClientRect/getComputedStyle, 1440 ve 390.
+
+   Alan sınırı: hero'nun ALT dolgusu / toplam yüksekliği ve gövde
+   panelinin bindirmesi fit-stil-uyum.css'te (stil); kırıntı (breadcrumb)
+   ve altındaki 20px fit-ortak.css §6'da (duzen). Burada yalnız hero'nun
+   İÇ öğeleri: üst etiket → başlık → açıklama → arama → CTA → not → sayaç.
+   ===================================================================== */
+
+:root{
+  /* Gourmet /etkinlikler @1440 — dikey ritim (öğenin üstündeki boşluk) */
+  --hero-ust-baslik:13px;      /* üst etiket → h1            (.eyebrow mb 13)   */
+  --hero-baslik-giris:10px;    /* h1 → açıklama              (.lead mt 10)      */
+  --hero-giris-arama:26px;     /* açıklama → arama kutusu    (.searchcard mt 26) */
+  --hero-arama-cta:20px;       /* arama kutusu → CTA          (.ke-cta mt 20)    */
+  --hero-cta-not:14px;         /* CTA → alt not               (.ke-cta-split mt 14) */
+  /* genişlikler */
+  --hero-giris-w:600px;        /* .lead max-width 600                         */
+  --hero-arama-w:640px;        /* tek alanlı arama (.ke-hero-search) 640       */
+  --hero-arama-w-cok:800px;    /* çok alanlı arama (/mekanlar .mkl-hero-search) 800 */
+  --hero-cta-w:620px;          /* .ke-cta / .ke-cta-split max-width 620 (2 × 295 + 30) */
+}
+
+/* =====================================================================
+   1 · ÜST ETİKET (eyebrow) — soldaki çizgi kalkar
+   ---------------------------------------------------------------------
+   Gourmet: `.eyebrow::before{content:none}` → ikon + metin, aralık 8px.
+   Fit'te çizgi üç adla geliyordu (tarama: 86 sayfa, @1440):
+     .eyebrow::before     69 sayfa (fit-shell.css + sayfa <style>'ları)
+     .ust-etiket::before  22 sayfa (fit-* ailesi, kanon bileşeni)
+     .fpx-kicker::before   1 sayfa (fit-programlarim)
+   Kanon dosyasına dokunulmadı; burada eziliyor. Üçünün de ::before'u
+   yalnız çizgi (içerik ""), ikon değil — ikon ayrı <i>. */
+html body :is(.eyebrow, .ust-etiket, .fpx-kicker)::before{content:none !important;display:none !important}
+html body :is(.eyebrow, .ust-etiket, .fpx-kicker){column-gap:8px}
+
+/* =====================================================================
+   2 · KEŞİF HERO'SU (.ke-top > .ke-hero) — etkinlikler · salonlar ·
+       rotalar · antrenor-bul · salon-bul
+   ---------------------------------------------------------------------
+   Gourmet /etkinlikler @1440 ölçü tablosu (öğe · genişlik × yükseklik ·
+   üstündeki boşluk):
+     üst etiket   içerik × 19 · —        (12/700 · .16em · ikon 13 · aralık 8)
+     h1           999 × 49   · 13        (44/700 · satır 1.12)
+     açıklama     600 × 48   · 10        (15.5/500 · satır 1.55)
+     arama kutusu 640 × 69   · 26        (dolgu 6 · satır 4/6 · girdi 47 · "Ara" 67×47, ikonsuz)
+     Etkinlik Öner 142 × 50  · 20        (14/700 · 13/20 · r12)
+     alt not      295 × 37   · 14        (12/500 · satır 18 · 2 sütunlu ızgaranın 1. sütunu)
+     sayaçlar     133 × 202  · alta hizalı, sağda; sol çizgi + 38 dolgu, aralık 16
+   Çok alanlı arama (/mekanlar: iki girdi + Ara + Yakınımdakiler):
+     800 × 64 · üstü 22 · girdi 42 · "Ara" ikonlu 91 · CTA üstü 24.
+   ===================================================================== */
+html body .ke-hero .ke-head .eyebrow{margin-bottom:var(--hero-ust-baslik)}
+html body .ke-hero .ke-head h1{margin-top:0;margin-bottom:0}
+html body .ke-hero .ke-head .lead{margin-top:var(--hero-baslik-giris);max-width:var(--hero-giris-w)}
+
+/* 2a · Arama kutusu — tek alanlı (etkinlikler) = Gourmet /etkinlikler */
+html body .ke-hero .searchcard.mkl-hero-search{
+  margin-top:var(--hero-giris-arama);max-width:var(--hero-arama-w);
+  border-color:rgba(255,255,255,.5)}
+html body .ke-hero .searchcard.mkl-hero-search .search-input input{line-height:1.55}   /* 45 + kenar = 47 */
+html body .ke-hero .searchcard.mkl-hero-search .search-row > .btn{padding:0 22px;min-height:0}
+html body .ke-hero .searchcard.mkl-hero-search .search-row > .btn-primary > i{display:none}
+/* 2b · Çok alanlı (salonlar, rotalar) = Gourmet /mekanlar */
+html body .ke-hero .searchcard.mkl-hero-search:has(.search-input ~ .search-input){
+  margin-top:22px;max-width:var(--hero-arama-w-cok)}
+html body .ke-hero .searchcard.mkl-hero-search:has(.search-input ~ .search-input) .search-input input{line-height:normal;min-height:0}  /* 40 + kenar = 42 */
+html body .ke-hero .searchcard.mkl-hero-search:has(.search-input ~ .search-input) .search-row > .btn-primary > i{display:inline-block}
+html body .ke-hero .searchcard.mkl-hero-search:has(.search-input ~ .search-input) .mkl-hero-near{min-height:42px}   /* salonlar ile aynı satır: 42 */
+
+/* 2c · CTA + alt not — Gourmet: 2 sütunlu ızgara (295 · 30 · 295), not 12/18 */
+html body .ke-hero .ke-cta-ikili{
+  max-width:var(--hero-cta-w);margin-top:var(--hero-arama-cta);
+  grid-template-columns:repeat(2,minmax(0,1fr));column-gap:30px}
+html body .ke-hero .searchcard:has(.search-input ~ .search-input) ~ .ke-cta-ikili{margin-top:24px}
+html body .ke-hero .ke-cta-kol{gap:var(--hero-cta-not)}
+html body .ke-hero .ke-cta-kol p{font-size:12px;line-height:18px}
+
+/* 2d · Sayaçlar — Gourmet'te sağ dolgu yok; sağ kenar içerik kenarına oturur */
+html body .ke-hero .ke-stats{padding-right:0}
+
+@media (max-width:640px){
+  /* Gourmet @390: h1 29/1.12 · arama tek satır (girdi + 67 px "Ara") ·
+     CTA ızgarası 2 × 172 (aralık 14) · düğme dolgusu 13/14 ·
+     sayaçlar üç eşit sütun (aralık 10, üst çizgi + 18 dolgu) */
+  html body .ke-hero .ke-head h1{font-size:29px;line-height:1.12}
+  html body .ke-hero .searchcard.mkl-hero-search:not(:has(.search-input ~ .search-input)) .search-row{flex-direction:row;flex-wrap:nowrap}
+  html body .ke-hero .searchcard.mkl-hero-search:not(:has(.search-input ~ .search-input)) .search-input{flex:1 1 auto;width:auto;min-width:0}
+  html body .ke-hero .searchcard.mkl-hero-search:not(:has(.search-input ~ .search-input)) .search-row > .btn{flex:none;width:auto;padding:0 22px;min-height:0}
+  html body .ke-hero .ke-cta-ikili{grid-template-columns:repeat(2,minmax(0,1fr));column-gap:14px}
+  html body .ke-hero .ke-cta-kol .btn{padding:13px 14px}
+  html body .ke-hero .ke-stats{gap:10px}
+  html body .ke-hero .ke-stats .st{flex:1 1 0;min-width:0}
+}
+
+/* =====================================================================
+   3 · LİSTE / KURUMSAL HERO'SU (.lib-top) — antrenorler · program-liste ·
+       hareket-* · sozluk · egzersiz-kutuphane · fit-testleri …
+   ---------------------------------------------------------------------
+   Kap esnek sütun, `row-gap:var(--banner-gap)` (fit-shell.css; 20 · ≤1024
+   18 · ≤640 9) ve çocukların margin'i 0'a çekili — üst etiket → h1 →
+   açıklama → CTA arası 20 / 20 / 20 idi. Gourmet ritmi 13 / 10 / 26
+   (1440 ve 390'da aynı). Kabın aralığı başka çocukları da (kırıntı, kaydet
+   düğmesi, otomatik üst boşluk) taşıdığı için değiştirilmedi; yalnız bu
+   üç komşu çifte fark kadar üst boşluk verilir. Özgüllük shell'in
+   `body[data-fit-hero-kind] .lib-row > .lib-main > *` kuralını geçmek
+   için `:not(#_h)` ile yükseltildi. Sayaç bloğu (.lib-stats) Gourmet'le
+   zaten aynı: sol çizgi + 38 dolgu · aralık 16 · rakam 29/1.1 · etiket 12.5. */
+html body .lib-top :is(.eyebrow, .pay-eyebrow, .pro-eyebrow) + h1:not(#_h){margin-top:calc(var(--hero-ust-baslik) - var(--banner-gap,20px))}
+html body .lib-top h1 + .lib-sub:not(#_h){margin-top:calc(var(--hero-baslik-giris) - var(--banner-gap,20px));max-width:var(--hero-giris-w)}
+/* program-liste'de şeridin kendi satır içi `margin-top:20px`i var → !important */
+html body .lib-top .lib-sub + :is(.chips, .lib-cta):not(#_h){margin-top:calc(var(--hero-giris-arama) - var(--banner-gap,20px)) !important}
+
+/* =====================================================================
+   4 · GÖRÜŞ BİLDİR — üç markanın ortak paneli
+   ---------------------------------------------------------------------
+   Gourmet · Gastro · Diet AYNI yapı: ortada modal (520 geniş, r16,
+   dolgu 32/26/26, karartma rgba(20,18,12,.5)); başlık ORTALI: 62 px
+   yuvarlak ikon (marka tonu zemin) → "Görüş Bildir" 19/700 → açıklama
+   13.5/1.55, en çok 300 geniş, altı 22; kapatma 36×36 sağ üstte (13/13),
+   başlık altında çizgi YOK; konu 2 sütun (Puan ver tam satır), çip şeridi,
+   metin alanı 108, e-posta 44, KVKK onayı, tam genişlik "Gönder".
+   Denetim satır yüksekliği 1.55 (Gourmet + Diet: konu 47 · çip 38 ·
+   Gönder 50; Gastro'da 44/35/45 — çoğunluk alındı).
+   390'da üçü de alttan açılan sayfa: tam genişlik, en çok 82vh, üst
+   köşeler 24. Kenar sekmesi ≤640'ta gizli (üçünde de; Fit'te zaten öyle).
+   Fit'te kalan bilinçli farklar: "maket" şeridi (.hr-note) ve başarı
+   metni — prototip dürüstlüğü kararı, korunuyor; renkler Fit.
+   Başlık ikonu işaretleme yerine ::before ile verildi: fit-* ailesinin
+   25 sayfası modali kendi HTML'inde taşıyor; tek kaynaktan iki aileye
+   aynı sonuç. */
+html body #fbModal .fb-panel{
+  position:relative;display:flex;flex-direction:column;overflow:hidden;
+  box-sizing:border-box;padding:32px 26px 26px}
+html body #fbModal .fb-panel .fb-head{
+  position:static;flex:0 0 auto;display:block;padding:0;border-bottom:0;
+  background:none;text-align:center}
+html body #fbModal .fb-head::before{
+  content:"\f4ad";font-family:"Font Awesome 6 Free";font-weight:900;font-style:normal;
+  -webkit-font-smoothing:antialiased;
+  display:grid;place-items:center;width:62px;height:62px;margin:0 auto 16px;
+  border-radius:var(--radius-circle,50%);background:var(--fit-wash);color:var(--fit);
+  font-size:25px;line-height:1}
+html body #fbModal .fb-head h3{font-size:19px;margin:0 0 8px}
+html body #fbModal .fb-head p{
+  max-width:300px;margin:0 auto 22px;font-size:13.5px;font-weight:500;
+  line-height:1.55;color:var(--muted)}
+html body #fbModal .fb-close{
+  position:absolute;top:13px;right:13px;z-index:1;width:36px;height:36px;
+  border-radius:var(--radius-md);font-size:15px}
+/* görünür 36, dokunma alanı 44 (Fit'in çip/kırıntı yöntemi) */
+html body #fbModal .fb-close::after{content:"";position:absolute;inset:-4px}
+html body #fbModal .fb-body{flex:1 1 auto;min-height:0;overflow-y:auto;padding:2px;margin:-2px}
+html body #fbModal :is(.fb-topic, .fb-chiprow .chip, .fb-send, .fb-field textarea, .fb-select, .fb-shot){line-height:1.55}
+html body #fbModal .fb-topic{min-height:0}
+/* başarı ekranı: başlık metni ve ikon gizlenir, kapatma kalır */
+html body #fbModal .fb-panel:has(#fbSuccess:not([hidden])) .fb-head > :not(.fb-close),
+html body #fbModal .fb-panel:has(#fbSuccess:not([hidden])) .fb-head::before{display:none}
+html body #fbModal .fb-success{padding:0}
+html body #fbModal .fb-success .ok{
+  width:56px;height:56px;border-radius:50%;background:var(--fit-wash);color:var(--fit-deep,var(--fit));
+  display:grid;place-items:center;font-size:22px;margin:0 auto 16px}
+html body #fbModal .fb-success h4{font-size:19px;margin-bottom:8px}
+html body #fbModal .fb-success p{max-width:300px;margin:0 auto 22px;font-size:13.5px;line-height:1.55}
+
+@media (max-width:640px){
+  html body #fbModal{place-items:end stretch;padding:0}
+  html body #fbModal .fb-panel{
+    width:100%;max-height:82vh;border-radius:24px 24px 0 0;
+    box-shadow:0 -18px 50px rgba(33,30,22,.2);
+    transform:translateY(105%);transition:transform .34s cubic-bezier(.22,.61,.36,1)}
+  html body #fbModal.show .fb-panel{transform:translateY(0)}
+}

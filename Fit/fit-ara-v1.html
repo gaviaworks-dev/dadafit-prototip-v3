@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8" />
+<meta name="robots" content="noindex, nofollow" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>DadaFit — Arama</title>
+<meta name="description" content="Egzersiz, program, challenge, antrenör, salon, etkinlik, rota ve sözlük — tek kutudan tüm DadaFit içeriğinde ara." />
+<link rel="icon" type="image/svg+xml" href="../kanon/varlik/dadafit-isaret.svg" />
+<link rel="icon" type="image/png" sizes="32x32" href="../kanon/varlik/dadafit-isaret-32.png" />
+<link rel="apple-touch-icon" sizes="180x180" href="../kanon/varlik/dadafit-isaret-180.png" />
+<!-- FontAwesome 6.5.2 (kilitli ikon seti) -->
+<link rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"
+      integrity="sha512-SnH5WK+bZxgPHs44uWIX+LLJAJ9/2PkPKZ5QiAj6Ta86w+fsb2TkcmfRyVX3pBnMFcV7oQPJkl9QevSCWr3W6A=="
+      crossorigin="anonymous" referrerpolicy="no-referrer" />
+<!-- KANON · yukleme sirasi: tokenlar -> markalar/fit (bilesenler YUKLENMEZ) -->
+<link rel="stylesheet" href="../kanon/tokenlar.css" />
+<link rel="stylesheet" href="../kanon/markalar/fit.css" />
+<link rel="stylesheet" href="assets/css/fit-shell.css" />
+<link rel="stylesheet" href="assets/css/fit-mesaj.css" />
+<link rel="stylesheet" href="assets/css/fit-type.css" />
+<link rel="stylesheet" href="assets/css/fit-ortak.css" />
+<link rel="stylesheet" href="../kanon/alt-cubuk.css">
+<link rel="stylesheet" href="../kanon/hero.css">
+<link rel="stylesheet" href="assets/css/fit-sayfa-arama.css" />
+</head>
+<body data-brand="fit" data-fit-page="fit-ara-v1">
+
+<!-- KABUK: ust katman (topbar+header+drawer+alt bar+gorus+cerez) — ortak kabuk JS basar -->
+<div id="fitShellTop"></div>
+
+<main class="page-main" id="pageMain">
+
+<!-- =====================================================================
+     SİTE İÇİ ARAMA — referans dadagastro.com/ara (esas) +
+     dadagourmet.com/gourmet-ara ("Son aramaların" kolonu).
+     Üç durum, hepsi aynı sayfada ve URL'den okunur:
+       · ?q= yok      → hero + öneriler + son aramalar (panel hero'ya biner)
+       · ?q= sonuçlu  → hero başlığı sorguya döner + yapışkan sekme rayı +
+                         türe göre gruplu sonuçlar (grup başına 8 kart,
+                         "Tamamını Gör" → &tab=tür)
+       · ?q= sonuçsuz → boş durum kutusu + öneriler
+     Arama her seferinde GET ile yapılır (form action) → geri tuşu çalışır.
+     Veri: assets/js/fit-arama-dizin.js (üretilmiş) + sozluk-veri.js +
+     fit-etkinlik-veri.js + fit-rota-veri.js. Uydurma kayıt yok.
+     ===================================================================== -->
+
+<!-- ===== 1 · HERO + KIRINTI ===== -->
+<section class="lib-top arm-top">
+  <div class="wrap">
+    <nav class="lib-crumb" aria-label="Sayfa yolu">
+      <a href="dadafit-hub-v1.html" class="crumb-home"><i class="fa-solid fa-house" aria-hidden="true"></i><span class="sr-only">DadaFit ana sayfa</span></a>
+      <i class="fa-solid fa-chevron-right" aria-hidden="true"></i>
+      <span class="cur" aria-current="page">Arama</span>
+    </nav>
+    <span class="eyebrow"><i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i> DadaFit · Arama</span>
+    <h1 id="armBaslik">DadaFit'te <span class="vurgu">ara</span></h1>
+    <p class="lib-sub" id="armGiris">Egzersiz, program, challenge, antrenör ya da salon — tek kutudan tüm <b>DadaFit</b> içeriğinde ara.</p>
+    <form class="arm-kutu" id="armForm" action="fit-ara-v1.html" method="get" role="search" autocomplete="off">
+      <div class="arm-satir">
+        <div class="arm-girdi">
+          <i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i>
+          <label class="sr-only" for="armGirdi">DadaFit içeriğinde ara</label>
+          <input type="search" name="q" id="armGirdi" maxlength="80" enterkeyhint="search" placeholder="Egzersiz, program, antrenör ya da salon ara…" />
+          <button type="button" class="arm-temizle" id="armTemizle" aria-label="Arama kutusunu temizle" hidden><i class="fa-solid fa-xmark" aria-hidden="true"></i></button>
+        </div>
+        <button class="arm-dugme" type="submit"><i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i> Ara</button>
+      </div>
+    </form>
+    <p class="arm-ozet" id="armOzet" role="status">Egzersiz, program, rehber, etkinlik ya da antrenör — aramak için yukarıya yaz.</p>
+  </div>
+</section>
+
+<!-- ===== 2 · SEKME RAYI (yalnız sonuç varken) ===== -->
+<div class="arm-ray" id="armRay" hidden>
+  <div class="wrap">
+    <div class="arm-sekmeler" id="armSekmeler" role="tablist" aria-label="İçerik türü"></div>
+  </div>
+</div>
+
+<!-- ===== 3 · SONUÇLAR / BOŞ DURUM ===== -->
+<section class="arm-sonuc" id="armSonuc" hidden>
+  <div class="wrap">
+    <div class="arm-not" id="armNot" hidden></div>
+    <div class="arm-pano" id="armPano" role="tabpanel" aria-labelledby="armSekmeTumu"></div>
+    <div class="arm-bos" id="armBos" hidden>
+      <div class="arm-bos-ikon"><i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i></div>
+      <h2>“<span id="armBosQ"></span>” için sonuç yok</h2>
+      <p>Farklı bir kelime dene — egzersiz adı, kas grubu, program, antrenör, şehir ya da bir spor terimi.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ===== 4 · ARAMA ÖNERİLERİ + SON ARAMALARIN ===== -->
+<section class="arm-pop" id="armPop">
+  <div class="wrap">
+    <div class="arm-pop-izgara">
+      <div>
+        <h2><i class="fa-solid fa-fire" aria-hidden="true"></i> Arama önerileri</h2>
+        <div class="arm-cipler" id="armCipler"><!-- JS basar: yalnız sonuç veren öneriler --></div>
+      </div>
+      <div>
+        <div class="arm-pop-bas">
+          <h2><i class="fa-solid fa-clock-rotate-left" aria-hidden="true"></i> Son aramaların</h2>
+          <button type="button" class="arm-son-temizle" id="armSonTemizle" hidden>Tümünü temizle</button>
+        </div>
+        <ul class="arm-son" id="armSon" hidden></ul>
+        <p class="arm-son-bos" id="armSonBos">Arama geçmişin bu cihazda birikir; buradan tek tıkla yeniden arayabilir ya da silebilirsin.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<!-- KABUK: alt katman (giris kapisi + footer + basa don) -->
+<div id="fitShellBottom"></div>
+
+<!-- Arama verisi. Sayfa betiği KABUKTAN ÖNCE çalışır: hangi bölümün
+     görüneceği kabuk "hero → panel dikişini" ölçmeden belli olmalı. -->
+<script src="assets/js/fit-arama-dizin.js"></script>
+<script src="assets/js/sozluk-veri.js"></script>
+<script src="assets/js/fit-etkinlik-veri.js"></script>
+<script src="assets/js/fit-rota-veri.js"></script>
+<script src="assets/js/fit-sayfa-arama.js"></script>
+<!-- DadaFit ortak kabuk JS (tek kaynak): markup + davranis -->
+<script src="assets/js/fit-shell.js"></script>
+<script src="assets/js/fit-ortak.js"></script>
+<script src="assets/js/fit-mesaj.js"></script>
+</body>
+</html>

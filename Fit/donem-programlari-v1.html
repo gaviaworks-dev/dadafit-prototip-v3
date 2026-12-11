@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8" />
+  <meta name="robots" content="noindex, nofollow" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Dönem Programları — DadaFit</title>
+<link rel="icon" type="image/svg+xml" href="../kanon/varlik/dadafit-isaret.svg" />
+<link rel="icon" type="image/png" sizes="32x32" href="../kanon/varlik/dadafit-isaret-32.png" />
+<link rel="apple-touch-icon" sizes="180x180" href="../kanon/varlik/dadafit-isaret-180.png" />
+
+<link rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"
+      integrity="sha512-SnH5WK+bZxgPHs44uWIX+LLJAJ9/2PkPKZ5QiAj6Ta86w+fsb2TkcmfRyVX3pBnMFcV7oQPJkl9QevSCWr3W6A=="
+      crossorigin="anonymous" referrerpolicy="no-referrer" />
+
+<link rel="stylesheet" href="../kanon/tokenlar.css" />
+<link rel="stylesheet" href="../kanon/markalar/fit.css" />
+<link rel="stylesheet" href="assets/css/fit-shell.css" />
+<link rel="stylesheet" href="assets/css/fit-mesaj.css" />
+<style>
+/* SAYFA CSS — Dönem Programları (Arayüz Tasarım Brifi). Yalnız sayfa yerleşimi;
+   bileşenler assets/css/fit-ortak.css + fit-shell.css'te. */
+.lib-top{--lib-img:url('https://images.unsplash.com/photo-1534438327276-14e5300c3a48?w=1680&q=80&auto=format&fit=crop&exp=7&gam=6&sat=-16');--lib-pos:center 40%}
+@media (max-width:1024px){ .sec{padding:var(--sec-pad) 0} }
+/* DÖNEM PROGRAMLARI — konsept düzen: öne çıkan dönem, dört afiş, yıl şeridi, dört adım. Renk ve ölçüler kanon tokenlarından. */
+.dn-sahne{padding:38px 0 var(--sec-pad,74px);background:var(--kagit)}.dn-sahne.dn-krem{padding-top:var(--sec-pad,74px);background:var(--zemin)}.dn-bas.ilk{margin-top:0}.dn-krem .dn-yil{margin-top:0}
+.dn-one{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);border-radius:var(--yuvarlak-xl,24px);overflow:hidden;background:var(--koyu-zemin,var(--murekkep));color:#fff;box-shadow:var(--golge-md)}
+.dn-one-gorsel{position:relative;min-height:380px;background:var(--koyu-zemin,var(--murekkep)) center/cover no-repeat}
+.dn-one-gorsel::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(0,0,0,0) 55%,var(--koyu-zemin,var(--murekkep)) 100%)}
+.dn-one-rozet{position:absolute;left:20px;top:20px;z-index:1;display:inline-flex;align-items:center;gap:8px;padding:9px 14px;border-radius:var(--yuvarlak-md,12px);background:var(--kagit);color:var(--murekkep);font-size:var(--yazi-14);font-weight:700}
+.dn-one-rozet i{color:var(--marka)}
+.dn-one-ic{padding:40px 40px 36px;display:flex;flex-direction:column;justify-content:center;min-width:0}
+.dn-ust{display:inline-flex;align-items:center;gap:9px;font-size:var(--yazi-12);font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--marka)}
+.dn-one .dn-ust{color:#7fcdee}.dn-one .dn-ust i{font-size:8px;color:#6cca98}
+.dn-one h2{margin:12px 0 10px;font-size:var(--yazi-30);letter-spacing:-.03em;line-height:1.15;color:#fff}
+.dn-one p{margin:0;font-size:15.5px;line-height:1.6;color:rgba(255,255,255,.78)}
+.dn-uclu{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:24px}
+.dn-uclu a{display:block;padding:14px;border-radius:var(--yuvarlak-lg,16px);background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.14);color:#fff;text-decoration:none;min-width:0}
+.dn-uclu a:hover{background:rgba(255,255,255,.13)}
+.dn-ik{display:grid;place-items:center;width:38px;height:38px;border-radius:var(--yuvarlak-md,12px);background:var(--marka);color:#fff;font-size:var(--yazi-14)}
+.dn-uclu b{display:block;margin-top:10px;font-size:var(--yazi-14)}.dn-uclu small{display:block;font-size:var(--yazi-12);color:rgba(255,255,255,.66)}
+.dn-one .btn-ghost{background:transparent;color:#fff;border-color:rgba(255,255,255,.32)}
+.dn-bas{margin:56px 0 22px}.dn-bas h2{margin:8px 0 6px;font-size:var(--yazi-34);letter-spacing:-.02em;line-height:1.12}.dn-bas p{margin:0;color:var(--metin-ikincil);font-size:15.5px}
+.dn-afisler{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+.dn-afis{position:relative;display:flex;align-items:flex-end;min-height:400px;border-radius:var(--yuvarlak-xl,24px);overflow:hidden;background:var(--koyu-zemin,var(--murekkep)) center/cover no-repeat;color:#fff;text-decoration:none;box-shadow:var(--golge-sm);transition:transform .2s ease,box-shadow .2s ease}
+.dn-afis::before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(8,30,43,.15) 0%,rgba(8,30,43,.35) 40%,rgba(8,30,43,.92) 100%)}
+.dn-afis:hover{transform:translateY(-4px);box-shadow:var(--golge-md)}
+.dn-afis>.fp-badge{position:absolute;top:16px;right:16px;z-index:1}
+.dn-afis-alt{position:relative;z-index:1;display:block;padding:20px;width:100%}
+.dn-afis-alt b{display:block;margin-top:12px;font-size:var(--yazi-24);letter-spacing:-.02em}
+.dn-afis-alt small{display:block;margin-top:2px;font-size:var(--yazi-12);font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#bfe6f6}
+.dn-afis-ack{display:block;margin-top:10px;font-size:var(--yazi-14);line-height:1.5;color:rgba(255,255,255,.82)}
+.dn-git{display:inline-flex;align-items:center;gap:8px;margin-top:14px;min-height:28px;font-size:var(--yazi-14);font-weight:700}
+.dn-yil{margin-top:28px;padding:22px 24px;border-radius:var(--yuvarlak-xl,24px);background:var(--kagit);border:1px solid var(--cizgi)}
+.dn-yil-bas{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font-size:var(--yazi-14);color:var(--metin-ikincil)}.dn-yil-bas b{color:var(--murekkep)}.dn-yil-bas b i{color:var(--marka);margin-right:6px}
+.dn-nokta{display:inline-block;width:10px;height:10px;border-radius:50%;margin:0 4px 0 10px;background:var(--cizgi)}.dn-nokta.kis{background:var(--marka)}.dn-nokta.yaz{background:var(--murekkep)}.dn-nokta.gezer{background:transparent;border:2px dashed var(--marka)}
+.dn-aylar{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:6px;margin-top:16px}
+.dn-ay{position:relative;display:grid;place-items:center;height:52px;border-radius:var(--yuvarlak-md,12px);background:var(--zemin-2);font-size:var(--yazi-12);font-weight:700;color:var(--metin-ikincil)}
+.dn-ay.kis{background:var(--marka);color:#fff}.dn-ay.yaz{background:var(--murekkep);color:#fff}
+.dn-ay.bugun{box-shadow:0 0 0 3px var(--kagit),0 0 0 5px var(--marka)}.dn-ay em{position:absolute;top:-22px;left:50%;transform:translateX(-50%);font-style:normal;font-size:10.5px;letter-spacing:.06em;text-transform:uppercase;color:var(--marka);white-space:nowrap}
+.dn-adimlar{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;counter-reset:dn}
+.dn-adimlar li{counter-increment:dn;padding:22px;border-radius:var(--yuvarlak-xl,24px);background:var(--kagit);border:1px solid var(--cizgi)}
+.dn-adimlar li::before{content:"0" counter(dn);display:block;font-size:var(--yazi-30);font-weight:700;letter-spacing:-.03em;color:var(--marka);line-height:1}
+.dn-adimlar b{display:block;margin:14px 0 6px;font-size:var(--yazi-16)}.dn-adimlar span{font-size:var(--yazi-14);line-height:1.55;color:var(--metin-ikincil)}
+.dn-not{margin:28px 0 0;font-size:var(--yazi-14);color:var(--metin-ikincil);line-height:1.6}.dn-not>i{color:var(--marka);margin-right:6px}.dn-not a{color:var(--marka);font-weight:700}
+@media (max-width:1024px){.dn-one{grid-template-columns:1fr}.dn-one-gorsel{min-height:240px}.dn-one-gorsel::after{background:linear-gradient(180deg,rgba(0,0,0,0) 55%,var(--koyu-zemin,var(--murekkep)) 100%)}.dn-one-ic{padding:26px 22px}.dn-afisler,.dn-adimlar{grid-template-columns:repeat(2,minmax(0,1fr))}.dn-afis{min-height:320px}}
+@media (max-width:640px){.dn-one h2{font-size:var(--yazi-24)}.dn-uclu{grid-template-columns:1fr}.dn-uclu a{display:grid;grid-template-columns:38px 1fr;column-gap:12px;align-items:center}.dn-uclu b{margin-top:0}.dn-uclu small{grid-column:2}.dn-afisler,.dn-adimlar{grid-template-columns:1fr}.dn-afis{min-height:260px}.dn-aylar{grid-template-columns:repeat(6,minmax(0,1fr));row-gap:28px}.dn-yil{padding:18px 16px}.dn-bas{margin-top:40px}.dn-bas h2{font-size:var(--yazi-24)}.dn-sahne{padding:44px 0}}
+
+</style>
+
+<link rel="stylesheet" href="assets/css/fit-type.css" />
+<!-- Ortak bileşenler + şablon ekleri (brif) -->
+<link rel="stylesheet" href="assets/css/fit-ortak.css" />
+
+<link rel="stylesheet" href="../kanon/alt-cubuk.css">
+<link rel="stylesheet" href="../kanon/hero.css">
+</head>
+<body data-brand="fit" data-fit-page="donem-programlari-v1">
+
+<div id="fitShellTop"></div>
+
+<main class="page-main" id="pageMain">
+
+<section class="lib-top">
+  <div class="wrap">
+    <nav class="lib-crumb" aria-label="Sayfa yolu">
+      <a href="dadafit-hub-v1.html" class="crumb-home"><i class="fa-solid fa-house" aria-hidden="true"></i><span class="sr-only">DadaFit ana sayfa</span></a>
+      <i class="fa-solid fa-chevron-right"></i>
+      <a href="programlar-merkezi-v1.html">Programlar</a>
+      <i class="fa-solid fa-chevron-right"></i>
+      <span class="cur">Dönem Programları</span>
+    </nav>
+    <span class="eyebrow"><i class="fa-solid fa-calendar-days" aria-hidden="true"></i> Programlar</span>
+    <h1>Takvime göre hareket</h1>
+    <p class="lib-sub">Ramazan, bayram sonrası, yaz ve kış: her dönemin programı, challenge'ı ve Gastro menüsü bir arada.</p>
+    <div class="lib-stats"><div class="lib-stat"><b>4</b><span>dönem</span></div></div>
+  </div>
+</section>
+
+<section class="dn-sahne"><div class="wrap">
+ <div class="dn-one"><div class="dn-one-gorsel" style="background-image:url(&quot;https://images.unsplash.com/photo-1518611012118-696072aa579a?w=1200&q=80&auto=format&fit=crop&quot;)"><span class="dn-one-rozet"><i class="fa-solid fa-snowflake" aria-hidden="true"></i> Kış Dönemi</span></div>
+  <div class="dn-one-ic"><span class="dn-ust"><i class="fa-solid fa-circle" aria-hidden="true"></i> Şimdi açık · 1 Aralık – 28 Şubat</span><h2>Kış: evde, sıcak, sürdürülebilir</h2><p>Soğuk günlerde dışarı çıkmadan yapılabilen haftalık program, herkese açık kış challenge'ı ve Gastro kış menüsü aynı anda açık.</p>
+   <div class="dn-uclu"><a href="donem-detay-v1.html?durum=kis"><span class="dn-ik"><i class="fa-solid fa-person-running" aria-hidden="true"></i></span><b>Kış Programı</b><small>Haftalık plan</small></a><a href="donem-detay-v1.html?durum=kis"><span class="dn-ik"><i class="fa-solid fa-trophy" aria-hidden="true"></i></span><b>Kış Challenge'ı</b><small>Herkese açık</small></a><a href="donem-detay-v1.html?durum=kis"><span class="dn-ik"><i class="fa-solid fa-utensils" aria-hidden="true"></i></span><b>Kış Menüsü</b><small>Dada Gastro</small></a></div>
+   <div class="sira ust"><a class="btn btn-fit" href="donem-detay-v1.html?durum=kis" ><i class="fa-solid fa-arrow-right" aria-hidden="true"></i> Kış Dönemini Aç</a><a class="btn btn-ghost" href="programini-bul-v1.html" ><i class="fa-solid fa-wand-magic-sparkles" aria-hidden="true"></i> Programını Bul</a></div></div></div>
+ <div class="dn-bas"><span class="dn-ust"><i class="fa-solid fa-calendar-days" aria-hidden="true"></i> Dört dönem</span><h2>Yılın ritmine göre hareket</h2><p>Her dönemin kendi programı, challenge'ı ve menüsü var. Kapanan dönem arşivde kalır.</p></div>
+ <div class="dn-afisler"><a class="dn-afis" href="donem-detay-v1.html?durum=kis" style="background-image:url(&quot;https://images.unsplash.com/photo-1518611012118-696072aa579a?w=700&q=80&auto=format&fit=crop&quot;)"><span class="fp-badge ok">Aktif</span><span class="dn-afis-alt"><span class="dn-ik"><i class="fa-solid fa-snowflake" aria-hidden="true"></i></span><b>Kış</b><small>1 Aralık – 28 Şubat</small><span class="dn-afis-ack">Soğuk günlerde evde sürdürülebilir düzen.</span><span class="dn-git">Dönemi Gör <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></span></span></a><a class="dn-afis" href="donem-detay-v1.html?durum=ramazan" style="background-image:url(&quot;https://images.unsplash.com/photo-1506126613408-eca07ce68773?w=700&q=80&auto=format&fit=crop&quot;)"><span class="fp-badge wait">Yaklaşıyor</span><span class="dn-afis-alt"><span class="dn-ik"><i class="fa-solid fa-moon" aria-hidden="true"></i></span><b>Ramazan</b><small>Tarih her yıl değişir</small><span class="dn-afis-ack">Antrenman iftar sonrasına, menü sahura göre.</span><span class="dn-git">Dönemi Gör <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></span></span></a><a class="dn-afis" href="donem-detay-v1.html?durum=bayram" style="background-image:url(&quot;https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?w=700&q=80&auto=format&fit=crop&quot;)"><span class="fp-badge off">Arşiv</span><span class="dn-afis-alt"><span class="dn-ik"><i class="fa-solid fa-mug-hot" aria-hidden="true"></i></span><b>Bayram Sonrası</b><small>Bayramı izleyen üç hafta</small><span class="dn-afis-ack">Tatlı günlerin ardından nazik bir dönüş.</span><span class="dn-git">Dönemi Gör <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></span></span></a><a class="dn-afis" href="donem-detay-v1.html?durum=yaz" style="background-image:url(&quot;https://images.unsplash.com/photo-1476480862126-209bfaa8edc8?w=700&q=80&auto=format&fit=crop&quot;)"><span class="fp-badge off">Arşiv</span><span class="dn-afis-alt"><span class="dn-ik"><i class="fa-solid fa-sun" aria-hidden="true"></i></span><b>Yaz</b><small>1 Haziran – 31 Ağustos</small><span class="dn-afis-ack">Kısa, açık havada yapılabilir seanslar.</span><span class="dn-git">Dönemi Gör <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></span></span></a></div>
+</div></section>
+<section class="dn-sahne dn-krem"><div class="wrap">
+ <div class="dn-bas ilk"><span class="dn-ust"><i class="fa-solid fa-calendar" aria-hidden="true"></i> Takvim</span><h2>Yıl içinde dönemler</h2><p>Tarihler yönetim panelinden güncellenir.</p></div>
+ <div class="dn-yil"><div class="dn-yil-bas"><b><i class="fa-solid fa-calendar" aria-hidden="true"></i> Yıl şeridi</b><span><i class="dn-nokta kis"></i> Kış <i class="dn-nokta yaz"></i> Yaz <i class="dn-nokta gezer"></i> Ramazan ve Bayram Sonrası: tarihi her yıl değişir</span></div><div class="dn-aylar"><span class="dn-ay kis">Oca</span><span class="dn-ay kis">Şub</span><span class="dn-ay">Mar</span><span class="dn-ay">Nis</span><span class="dn-ay">May</span><span class="dn-ay yaz">Haz</span><span class="dn-ay yaz">Tem</span><span class="dn-ay yaz">Ağu</span><span class="dn-ay">Eyl</span><span class="dn-ay">Eki</span><span class="dn-ay">Kas</span><span class="dn-ay kis bugun">Ara<em>Bugün</em></span></div></div>
+ <div class="dn-bas"><span class="dn-ust"><i class="fa-solid fa-list-ol" aria-hidden="true"></i> İşleyiş</span><h2>Bir dönem dört adımda</h2></div>
+ <ol class="dn-adimlar"><li><b>Dönem açılır</b><span>Program, challenge ve Gastro menüsü aynı gün yayına girer; ana sayfada bant görünür.</span></li><li><b>Programı izlersin</b><span>Haftalık plandır; kendi seviyene göre kolay ya da zor sürümü seçersin.</span></li><li><b>Challenge'a katılırsın</b><span>Her gün küçük bir hareket görevi; puan ve rozet kazandırır.</span></li><li><b>Dönem kapanır</b><span>Program arşive geçer; challenge gelecek yıl aynı dönemde döner.</span></li></ol>
+ <p class="dn-not"><i class="fa-solid fa-shield-heart" aria-hidden="true"></i> Ağrı, baş dönmesi ya da nefes darlığı hissedersen dur. Oruçluyken ya da sıcak havada antrenman için <a href="saglik-bilgilendirme-v1.html">Sağlık Bilgilendirme</a> sayfasına bak. <span class="ornek-veri"><i class="fa-solid fa-flask" aria-hidden="true"></i> Demo görseller</span></p>
+</div></section>
+
+</main>
+
+<div id="fitShellBottom"></div>
+
+<script src="assets/js/fit-shell.js"></script>
+<script src="assets/js/fit-ortak.js"></script>
+<script src="assets/js/fit-mesaj.js"></script>
+
+</body>
+</html>

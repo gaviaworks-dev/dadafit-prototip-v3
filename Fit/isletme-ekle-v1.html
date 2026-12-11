@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8" />
+  <meta name="robots" content="noindex, nofollow" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>İşletmeni Ekle — DadaFit</title>
+<link rel="icon" type="image/svg+xml" href="../kanon/varlik/dadafit-isaret.svg" />
+<link rel="icon" type="image/png" sizes="32x32" href="../kanon/varlik/dadafit-isaret-32.png" />
+<link rel="apple-touch-icon" sizes="180x180" href="../kanon/varlik/dadafit-isaret-180.png" />
+
+<link rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"
+      integrity="sha512-SnH5WK+bZxgPHs44uWIX+LLJAJ9/2PkPKZ5QiAj6Ta86w+fsb2TkcmfRyVX3pBnMFcV7oQPJkl9QevSCWr3W6A=="
+      crossorigin="anonymous" referrerpolicy="no-referrer" />
+
+<link rel="stylesheet" href="../kanon/tokenlar.css" />
+<link rel="stylesheet" href="../kanon/markalar/fit.css" />
+<link rel="stylesheet" href="assets/css/fit-shell.css" />
+<link rel="stylesheet" href="assets/css/fit-mesaj.css" />
+<style>
+/* SAYFA CSS — İşletmeni Ekle (Arayüz Tasarım Brifi). Yalnız sayfa yerleşimi;
+   bileşenler assets/css/fit-ortak.css + fit-shell.css'te. */
+.lib-top{--lib-img:url('https://images.unsplash.com/photo-1534438327276-14e5300c3a48?w=1680&q=80&auto=format&fit=crop&exp=7&gam=6&sat=-16');--lib-pos:center 40%}
+@media (max-width:1024px){ .sec{padding:var(--sec-pad) 0} }
+@media (min-width:1025px){.ie-yan{position:sticky;top:96px;align-self:start}}.kutu-bas h3 i{color:var(--aksan-koyu);margin-right:var(--bosluk-8)}
+</style>
+
+<link rel="stylesheet" href="assets/css/fit-type.css" />
+<!-- Ortak bileşenler + şablon ekleri (brif) -->
+<link rel="stylesheet" href="assets/css/fit-ortak.css" />
+
+<link rel="stylesheet" href="../kanon/alt-cubuk.css">
+<link rel="stylesheet" href="../kanon/hero.css">
+</head>
+<body data-brand="fit" data-fit-page="isletme-ekle-v1">
+
+<div id="fitShellTop"></div>
+
+<main class="page-main" id="pageMain">
+
+<section class="lib-top">
+  <div class="wrap">
+    <nav class="lib-crumb" aria-label="Sayfa yolu">
+      <a href="dadafit-hub-v1.html" class="crumb-home"><i class="fa-solid fa-house" aria-hidden="true"></i><span class="sr-only">DadaFit ana sayfa</span></a>
+      <i class="fa-solid fa-chevron-right"></i>
+      <a href="salonlar-v1.html">Salonlar</a>
+      <i class="fa-solid fa-chevron-right"></i>
+      <span class="cur">İşletmeni Ekle</span>
+    </nav>
+    <span class="eyebrow"><i class="fa-solid fa-store" aria-hidden="true"></i> Salon başvurusu</span>
+    <h1>İşletmeni Dada Fit Salonlar'a ekle</h1>
+    <p class="lib-sub">Salonunu rehberde yayınla, deneme dersi taleplerini panelinden yönet. Başvurun ekibimizce incelenir.</p>
+    
+  </div>
+</section>
+
+<section class="sec sec-fit " style="background:var(--bg-white)" data-durum-kap>
+  <div class="wrap">
+    
+    <div class="durum-serit" role="group" aria-label="Tasarım durumu"><span><i class="fa-solid fa-layer-group" aria-hidden="true"></i> Durum</span><div class="fit-tabs" role="tablist"><button class="fit-tab" type="button" role="tab" data-durum="yeni" aria-selected="true">Salon ekle</button><button class="fit-tab" type="button" role="tab" data-durum="sahiplen" aria-selected="false">İşletme hesabı bende (sahiplen)</button><button class="fit-tab" type="button" role="tab" data-durum="gonderildi" aria-selected="false">Gönderildi</button></div></div>
+<div data-d="yeni" class="iki-kolon"><div class="yigin"><div class="kutu" id="ieB1"><div class="kutu-bas"><h3><i class="fa-solid fa-store" aria-hidden="true"></i> İşletme bilgileri</h3><span class="fp-badge off">1 / 4</span></div><div class="fk-field"><label class="fk-label" for="ieAd">Salon adı <span class="req">*</span></label><input class="fk-input" id="ieAd" type="text" placeholder="İşletme adı" value="" required /></div><label class="fk-label">Branş <span class="req">*</span></label><div class="karolar uc" data-secim="cok" role="group" aria-label="Branş"><button class="karo" type="button" aria-pressed="true"><i class="fa-solid fa-dumbbell" aria-hidden="true"></i>Fitness</button><button class="karo" type="button" aria-pressed="false"><i class="fa-solid fa-spa" aria-hidden="true"></i>Pilates</button><button class="karo" type="button" aria-pressed="false"><i class="fa-solid fa-person-praying" aria-hidden="true"></i>Yoga</button><button class="karo" type="button" aria-pressed="false"><i class="fa-solid fa-person-swimming" aria-hidden="true"></i>Yüzme</button><button class="karo" type="button" aria-pressed="false"><i class="fa-solid fa-hand-fist" aria-hidden="true"></i>Dövüş sporları</button><button class="karo" type="button" aria-pressed="false"><i class="fa-solid fa-fire" aria-hidden="true"></i>Crossfit</button></div><div style="height:var(--bosluk-16)"></div><div class="giris-sira"><div class="fk-field"><label class="fk-label" for="ieIl">İl <span class="req">*</span></label><select class="fk-select" id="ieIl" required><option selected disabled value="">İl seç</option><option>İstanbul</option><option>Ankara</option><option>İzmir</option></select></div><div class="fk-field"><label class="fk-label" for="ieIlce">İlçe <span class="req">*</span></label><input class="fk-input" id="ieIlce" type="text" placeholder="İlçe" value="" required /></div></div><div class="fk-field"><label class="fk-label" for="ieKonum">Açık adres <span class="req">*</span></label><input class="fk-input" id="ieKonum" type="text" placeholder="Mahalle, cadde, no" value="" required /></div></div><div class="kutu" id="ieB2"><div class="kutu-bas"><h3><i class="fa-solid fa-address-card" aria-hidden="true"></i> İletişim ve yetkili</h3><span class="fp-badge off">2 / 4</span></div><div class="giris-sira"><div class="fk-field"><label class="fk-label" for="ieYet">Yetkili ad soyad <span class="req">*</span></label><input class="fk-input" id="ieYet" type="text" placeholder="İşletme yetkilisi" value="" required /></div><div class="fk-field"><label class="fk-label" for="ieTel">Yetkili telefon <span class="req">*</span></label><input class="fk-input" id="ieTel" type="tel" placeholder="0(5__) ___ __ __" value="" required /></div><div class="fk-field"><label class="fk-label" for="ieEp">E-posta <span class="req">*</span></label><input class="fk-input" id="ieEp" type="email" placeholder="ornek@isletme.com" value="" required /></div><div class="fk-field"><label class="fk-label" for="ieWeb">Web sitesi <span class="opt">isteğe bağlı</span></label><input class="fk-input" id="ieWeb" type="text" placeholder="ornek.com" value="" /></div></div></div><div class="kutu" id="ieB3"><div class="kutu-bas"><h3><i class="fa-solid fa-clock" aria-hidden="true"></i> Hizmetler ve saatler</h3><span class="fp-badge off">3 / 4</span></div><div class="fk-field"><label class="fk-label" for="ieSaat">Çalışma saatleri <span class="opt">isteğe bağlı</span></label><input class="fk-input" id="ieSaat" type="text" placeholder="Örn. Hafta içi 07:00–23:00" value="" /></div><div class="fk-field"><label class="fk-label" for="ieFiyat">Fiyat aralığı <span class="opt">isteğe bağlı</span></label><select class="fk-select" id="ieFiyat"><option selected disabled value="">Seç</option><option>Uygun</option><option>Orta</option><option>Üst</option></select></div><label class="anahtar"><input type="checkbox"> Kadınlara özel salon ya da saat var</label><br><label class="anahtar"><input type="checkbox"> Deneme dersi veriyoruz</label></div><div class="kutu" id="ieB4"><div class="kutu-bas"><h3><i class="fa-solid fa-images" aria-hidden="true"></i> Görseller ve onay</h3><span class="fp-badge off">4 / 4</span></div><div class="fk-field"><label class="fk-label">Fotoğraflar <span class="opt">isteğe bağlı</span></label><button class="btn btn-ghost" type="button" ><i class="fa-solid fa-upload" aria-hidden="true"></i> Fotoğraf Yükle</button></div><label class="onay-satir" for="ieOnay"><input type="checkbox" id="ieOnay"> <span>Bu işletmenin sahibi ya da yetkilisiyim; verdiğim bilgiler doğru.</span></label><div class="sira ust"><button class="btn btn-fit" type="button" data-onay-kosul="#ieOnay" data-durum-git="gonderildi"><i class="fa-solid fa-paper-plane" aria-hidden="true"></i> Başvuruyu Gönder</button></div></div></div><div class="yigin ie-yan"><div class="kutu " ><div class="kutu-bas"><h3>Başvuru bölümleri</h3></div><ul class="satirlar"><li class="satir "><span class="no">1</span><div><b>İşletme bilgileri</b><span>Ad, branş, konum</span></div></li><li class="satir "><span class="no">2</span><div><b>İletişim ve yetkili</b><span>Yetkili kişi</span></div></li><li class="satir "><span class="no">3</span><div><b>Hizmetler ve saatler</b><span>İsteğe bağlı</span></div></li><li class="satir "><span class="no">4</span><div><b>Görseller ve onay</b><span>Gönder</span></div></li></ul></div>
+  <div class="kutu " ><div class="kutu-bas"><h3>Başvuru süreci</h3></div><ul class="satirlar"><li class="satir "><span class="no">1</span><div><b>Formu doldur</b><span>Zorunlu alan: ad, branş, konum, yetkili</span></div></li><li class="satir "><span class="no">2</span><div><b>İşletme doğrulama</b><span>Ekibimiz bilgileri kontrol eder</span></div></li><li class="satir "><span class="no">3</span><div><b>Salonun yayında</b><span>Onaydan sonra Salonlar rehberinde görünür</span></div></li></ul></div>
+  <div class="kutu koyu"><h3>Neden Dada Fit?</h3><ul class="satirlar"><li class="satir "><i class="fa-solid fa-check" aria-hidden="true"></i><div><b>Kendi panelinden bilgilerini güncelle</b><span></span></div></li><li class="satir "><i class="fa-solid fa-check" aria-hidden="true"></i><div><b>Deneme dersi taleplerini onayla ya da başka saat öner</b><span></span></div></li><li class="satir "><i class="fa-solid fa-check" aria-hidden="true"></i><div><b>Salonlar rehberinde görünürlük</b><span></span></div></li></ul></div></div></div>
+<div data-d="sahiplen" class="iki-kolon"><div class="kutu"><div class="kutu-bas"><h3>Bu işletme senin mi?</h3></div><p>Listede olan salonu seç ve yetkili olduğunu belgeyle göster.</p><div style="height:var(--bosluk-12)"></div><div class="fk-field"><label class="fk-label" for="isSalon">Salon <span class="req">*</span></label><select class="fk-select" id="isSalon" required><option selected disabled value="">Salon seç</option><option>Örnek Spor Merkezi · Kadıköy, İstanbul</option><option>Örnek Pilates Stüdyosu · Moda, İstanbul</option><option>Örnek Yüzme Havuzu · Fikirtepe, İstanbul</option><option>Örnek Dövüş Sporları Salonu · Hasanpaşa, İstanbul</option><option>Örnek Yoga Evi · Çankaya, Ankara</option><option>Örnek Crossfit Kutusu · Bornova, İzmir</option></select></div><div class="giris-sira"><div class="fk-field"><label class="fk-label" for="isAd">Ad soyad <span class="req">*</span></label><input class="fk-input" id="isAd" type="text" placeholder="Yetkili kişi" value="" required /></div><div class="fk-field"><label class="fk-label" for="isEp">E-posta <span class="req">*</span></label><input class="fk-input" id="isEp" type="email" placeholder="ornek@isletme.com" value="" required /></div></div><div class="fk-field"><label class="fk-label">Yetki belgesi <span class="req">*</span></label><button class="btn btn-ghost" type="button" ><i class="fa-solid fa-upload" aria-hidden="true"></i> Belge Yükle</button><p class="fk-help"><i class="fa-solid fa-circle-info" aria-hidden="true"></i> Vergi levhası ya da imza sirküleri.</p></div><label class="onay-satir" for="isOnay"><input type="checkbox" id="isOnay"> <span>Bu işletmenin sahibi ya da yetkilisiyim.</span></label><div class="sira ust"><button class="btn btn-fit" type="button" data-onay-kosul="#isOnay" data-durum-git="gonderildi"><i class="fa-solid fa-paper-plane" aria-hidden="true"></i> Sahiplenme Talebi Gönder</button></div></div>
+  <div class="yigin"><div class="kutu " ><div class="kutu-bas"><h3>Sahiplenince ne olur?</h3></div><ul class="satirlar"><li class="satir "><i class="fa-solid fa-pen" aria-hidden="true"></i><div><b>Bilgileri güncelle</b><span>Saatler, fotoğraflar, fiyat aralığı</span></div></li><li class="satir "><i class="fa-solid fa-calendar-check" aria-hidden="true"></i><div><b>Deneme dersi taleplerini yönet</b><span>Onayla, başka saat öner ya da reddet</span></div></li><li class="satir "><i class="fa-solid fa-handshake" aria-hidden="true"></i><div><b>Partner başvurusu yap</b><span>QR giriş ve indirim alanı</span></div></li></ul></div><div class="kutu " ><div class="kutu-bas"><h3>Süreç</h3></div><ul class="satirlar"><li class="satir "><span class="no">1</span><div><b>Talebi gönder</b><span>Salonu seç, belgeni yükle</span></div></li><li class="satir "><span class="no">2</span><div><b>Doğrulama</b><span>Ekibimiz belgeni inceler</span></div></li><li class="satir "><span class="no">3</span><div><b>Panel erişimi</b><span>Onaydan sonra işletme hesabın açılır</span></div></li></ul></div></div></div>
+<div data-d="gonderildi"><div class="kutu " ><div class="lib-empty show"><div class="ico"><i class="fa-solid fa-hourglass-half" aria-hidden="true"></i></div><h3>Başvurun inceleniyor</h3><p>Dada ekibi başvurunu inceliyor. Sonuç e-postayla bildirilir; o zamana kadar durum “inceleniyor” görünür.</p><a class="btn btn-ghost" href="salonlar-v1.html" ><i class="fa-solid fa-arrow-left" aria-hidden="true"></i> Salonlara Dön</a></div><div class="hr-note"><i class="fa-solid fa-flask" aria-hidden="true"></i><p><b>Bu ekran maket:</b> başvuru bir arka uca gönderilmez.</p></div></div></div>
+  </div>
+</section>
+
+</main>
+
+<div id="fitShellBottom"></div>
+
+<script src="assets/js/fit-shell.js"></script>
+<script src="assets/js/fit-ortak.js"></script>
+<script src="assets/js/fit-mesaj.js"></script>
+
+</body>
+</html>

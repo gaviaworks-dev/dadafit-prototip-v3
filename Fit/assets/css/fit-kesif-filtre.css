@@ -1,0 +1,48 @@
+/* =====================================================================
+   KEŞİF LİSTE SEKME + FİLTRE ŞERİDİ — ORTAK (etkinlikler + rotalar)
+   2026-12-11 · fit-sayfa-etkinlikler.css'teki bölge sekmesi (.ks-bolge) ve
+   kategori/branş şeridi (.ks-haplar > .ks-hap) kuralları buraya taşındı;
+   ölçüler DEĞİŞMEDİ (referans dadagourmet.com/etkinlikler @1440/@390).
+   Kullanan sayfalar: etkinlikler-v1.html (#ksSerit [data-kat]),
+                      rotalar-v1.html     (#ksAktivite [data-brans]).
+   Taban görünüm fit-kesif-ek.css'te; işlev fit-kesif.js'te (değişmedi).
+   Şerit .etiket-serit (fit-ortak.css §7) ile tek satır kalır, sığmazsa
+   yatay kayar; uç silinmesini fit-ortak.js etiketSeritKur() verir.
+
+   Ölçüler (@1440):
+   .ks-bolge   h54 · pad 4 · r12 · sekme h44 · pad 10/18 · 13.5/700 · r8
+               etkin: --fit-deep zemin + beyaz; ikon 12.5 · sayı 11 (.75)
+   .ks-haplar  h51 · pad 4 · r12 · zemin #f9f9f9 · max-content, yatay kayar
+               çip h41 · pad 10/18 · 13.5/700 · r8 · pasif --muted
+               etkin: --fit-deep zemin + beyaz · alt boşluk 26
+   @390        sekme 12.5 · pad 9/13 · şerit tam genişlik · çip pad 10/16
+   ===================================================================== */
+body:is([data-kesif="etkinlik-liste"],[data-kesif="rota-liste"]) .ks-bolge{padding:4px;border-radius:var(--radius-md);margin-bottom:22px}
+body:is([data-kesif="etkinlik-liste"],[data-kesif="rota-liste"]) .ks-bolge button{min-height:44px;padding:10px 18px;border-radius:var(--radius-sm);font-size:13.5px;gap:8px}
+body:is([data-kesif="etkinlik-liste"],[data-kesif="rota-liste"]) .ks-bolge button i{font-size:12.5px}
+body:is([data-kesif="etkinlik-liste"],[data-kesif="rota-liste"]) .ks-bolge button [data-n]{font-size:11px;opacity:.75}
+body:is([data-kesif="etkinlik-liste"],[data-kesif="rota-liste"]) .ks-bolge button.on{background:var(--fit-deep,var(--tomato-deep,var(--tomato)))}
+
+body:is([data-kesif="etkinlik-liste"],[data-kesif="rota-liste"]) .ks-haplar{display:flex;flex-wrap:nowrap;width:max-content;max-width:100%;overflow-x:auto;padding:4px;border-radius:var(--radius-md);background:var(--bg,#f9f9f9);margin-bottom:26px;scroll-snap-type:x proximity}
+body:is([data-kesif="etkinlik-liste"],[data-kesif="rota-liste"]) .ks-hap{min-height:0;padding:10px 18px;border-radius:var(--radius-sm);font-size:13.5px;line-height:1.55;gap:8px;color:var(--muted);scroll-snap-align:start}
+body:is([data-kesif="etkinlik-liste"],[data-kesif="rota-liste"]) .ks-hap i{font-size:12.5px}
+body:is([data-kesif="etkinlik-liste"],[data-kesif="rota-liste"]) .ks-hap [data-n]{font-size:11px;opacity:.75}
+body:is([data-kesif="etkinlik-liste"],[data-kesif="rota-liste"]) .ks-hap.active{background:var(--fit-deep,var(--tomato-deep,var(--tomato)));color:#fff}
+
+/* araç çubuğu: görünüm anahtarı · sıralama · filtre düğmesi
+   .vw-seg  zemin #f2f2f2 · pad 3 · r12 · .vs-btn 13/700 pad 9/14 r8 (h38),
+            etkin: beyaz zemin + --fit-deep yazı + sh-sm · @390 44×44
+   .sort-btn / .btn-filter  h44 · pad 11/16 · 13.5 */
+body:is([data-kesif="etkinlik-liste"],[data-kesif="rota-liste"]) .vw-seg{background:#f2f2f2;padding:3px;border-radius:var(--radius-md);gap:3px}
+body:is([data-kesif="etkinlik-liste"],[data-kesif="rota-liste"]) .vw-seg .vs-btn{min-height:38px;padding:9px 14px;font-size:13px;border-radius:var(--radius-sm);background:transparent;color:var(--muted);box-shadow:none}
+body:is([data-kesif="etkinlik-liste"],[data-kesif="rota-liste"]) .vw-seg .vs-btn .vs-ad{font-size:13px}
+body:is([data-kesif="etkinlik-liste"],[data-kesif="rota-liste"]) .vw-seg .vs-btn.is-on{background:#fff;color:var(--fit-deep,var(--tomato));box-shadow:var(--sh-sm)}
+body:is([data-kesif="etkinlik-liste"],[data-kesif="rota-liste"]) .sort-btn,
+body:is([data-kesif="etkinlik-liste"],[data-kesif="rota-liste"]) .btn-filter{min-height:44px;padding:11px 16px;font-size:13.5px;line-height:1.2}
+
+@media (max-width:640px){
+  body:is([data-kesif="etkinlik-liste"],[data-kesif="rota-liste"]) .ks-bolge button{font-size:12.5px;padding:9px 13px;gap:7px}
+  body:is([data-kesif="etkinlik-liste"],[data-kesif="rota-liste"]) .ks-haplar{width:100%}
+  body:is([data-kesif="etkinlik-liste"],[data-kesif="rota-liste"]) .ks-hap{padding:10px 16px;font-size:13.5px}
+  body:is([data-kesif="etkinlik-liste"],[data-kesif="rota-liste"]) .vw-seg .vs-btn{min-width:44px;min-height:44px;padding:0 12px}
+}

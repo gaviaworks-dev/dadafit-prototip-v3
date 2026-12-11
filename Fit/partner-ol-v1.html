@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8" />
+  <meta name="robots" content="noindex, nofollow" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Partner Ol — DadaFit</title>
+<link rel="icon" type="image/svg+xml" href="../kanon/varlik/dadafit-isaret.svg" />
+<link rel="icon" type="image/png" sizes="32x32" href="../kanon/varlik/dadafit-isaret-32.png" />
+<link rel="apple-touch-icon" sizes="180x180" href="../kanon/varlik/dadafit-isaret-180.png" />
+
+<link rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"
+      integrity="sha512-SnH5WK+bZxgPHs44uWIX+LLJAJ9/2PkPKZ5QiAj6Ta86w+fsb2TkcmfRyVX3pBnMFcV7oQPJkl9QevSCWr3W6A=="
+      crossorigin="anonymous" referrerpolicy="no-referrer" />
+
+<link rel="stylesheet" href="../kanon/tokenlar.css" />
+<link rel="stylesheet" href="../kanon/markalar/fit.css" />
+<link rel="stylesheet" href="assets/css/fit-shell.css" />
+<link rel="stylesheet" href="assets/css/fit-mesaj.css" />
+<style>
+/* SAYFA CSS — Partner Ol (Arayüz Tasarım Brifi). Yalnız sayfa yerleşimi;
+   bileşenler assets/css/fit-ortak.css + fit-shell.css'te. */
+.lib-top{--lib-img:url('https://images.unsplash.com/photo-1534438327276-14e5300c3a48?w=1680&q=80&auto=format&fit=crop&exp=7&gam=6&sat=-16');--lib-pos:center 40%}
+@media (max-width:1024px){ .sec{padding:var(--sec-pad) 0} }
+
+</style>
+
+<link rel="stylesheet" href="assets/css/fit-type.css" />
+<!-- Ortak bileşenler + şablon ekleri (brif) -->
+<link rel="stylesheet" href="assets/css/fit-ortak.css" />
+
+<link rel="stylesheet" href="../kanon/alt-cubuk.css">
+<link rel="stylesheet" href="../kanon/hero.css">
+</head>
+<body data-brand="fit" data-fit-page="partner-ol-v1">
+
+<div id="fitShellTop"></div>
+
+<main class="page-main" id="pageMain">
+
+<section class="lib-top">
+  <div class="wrap">
+    <nav class="lib-crumb" aria-label="Sayfa yolu">
+      <a href="dadafit-hub-v1.html" class="crumb-home"><i class="fa-solid fa-house" aria-hidden="true"></i><span class="sr-only">DadaFit ana sayfa</span></a>
+      <i class="fa-solid fa-chevron-right"></i>
+      <span class="cur">Partner Ol</span>
+    </nav>
+    <span class="eyebrow"><i class="fa-solid fa-handshake" aria-hidden="true"></i> Katıl</span>
+    <h1>Dada Fit partneri ol</h1>
+    <p class="lib-sub">Salon, restoran ya da marka olarak hareket eden bir topluluğa katıl.</p>
+    
+  </div>
+</section>
+
+<section class="sec sec-fit " style="background:var(--bg-white)" data-durum-kap>
+  <div class="wrap">
+    
+    <div class="durum-serit" role="group" aria-label="Tasarım durumu"><span><i class="fa-solid fa-layer-group" aria-hidden="true"></i> Durum</span><div class="fit-tabs" role="tablist"><button class="fit-tab" type="button" role="tab" data-durum="form" aria-selected="true">Form</button><button class="fit-tab" type="button" role="tab" data-durum="gonderildi" aria-selected="false">Gönderildi</button></div></div>
+<div data-d="form"><div class="ortak-izgara uc"><div class="kutu " ><div class="lib-empty show"><div class="ico"><i class="fa-solid fa-building" aria-hidden="true"></i></div><h3>Salon</h3><p>Rehberde partner rozeti, deneme dersi rezervasyonu ve QR ile giriş.</p></div></div><div class="kutu " ><div class="lib-empty show"><div class="ico"><i class="fa-solid fa-utensils" aria-hidden="true"></i></div><h3>Restoran</h3><p>Antrenman sonrası tarif bloğunun altında indirim alanı.</p></div></div><div class="kutu " ><div class="lib-empty show"><div class="ico"><i class="fa-solid fa-bullhorn" aria-hidden="true"></i></div><h3>Marka</h3><p>Dönem programları ve challenge'larda iş birliği.</p></div></div></div>
+<div class="iki-kolon" style="margin-top:var(--bosluk-24)"><div class="kutu"><div class="kutu-bas"><h3>Partner başvurusu</h3></div><label class="fk-label">Partner türü <span class="req">*</span></label><div class="karolar uc" data-secim="tek" role="group" aria-label="Partner türü"><button class="karo" type="button" aria-pressed="true"><i class="fa-solid fa-building" aria-hidden="true"></i>Salon</button><button class="karo" type="button" aria-pressed="false"><i class="fa-solid fa-utensils" aria-hidden="true"></i>Restoran</button><button class="karo" type="button" aria-pressed="false"><i class="fa-solid fa-bullhorn" aria-hidden="true"></i>Marka</button></div><div style="height:var(--bosluk-16)"></div><div class="fk-field"><label class="fk-label" for="poAd">İşletme / marka adı <span class="req">*</span></label><input class="fk-input" id="poAd" type="text" placeholder="Ad" value="" required /></div><div class="fk-field"><label class="fk-label" for="poKisi">Yetkili kişi <span class="req">*</span></label><input class="fk-input" id="poKisi" type="text" placeholder="Ad soyad" value="" required /></div><div class="fk-field"><label class="fk-label" for="poEp">E-posta <span class="req">*</span></label><input class="fk-input" id="poEp" type="email" placeholder="ornek@isletme.com" value="" required /></div><div class="fk-field"><label class="fk-label" for="poSehir">Şehir</label><select class="fk-select" id="poSehir"><option selected disabled value="">Şehir seç</option><option>İstanbul</option><option>Ankara</option><option>İzmir</option></select></div><div class="fk-field"><label class="fk-label" for="poNot">Kısaca anlat</label><textarea class="fk-textarea" id="poNot" placeholder="Nasıl bir iş birliği düşünüyorsun?"></textarea></div><label class="anahtar"><input type="checkbox"> Aydınlatma Metni'ni okudum, onaylıyorum</label><div class="sira ust"><a class="btn btn-fit" href="partner-ol-v1.html?durum=gonderildi" ><i class="fa-solid fa-paper-plane" aria-hidden="true"></i> Başvuruyu Gönder</a></div></div>
+<div class="yigin"><div class="kutu " ><div class="kutu-bas"><h3>Partner olmanın faydaları</h3></div><ul class="satirlar"><li class="satir "><i class="fa-solid fa-location-dot" aria-hidden="true"></i><div><b>Görünürlük</b><span>Salonlar rehberinde ve şehir liginde öne çıkma</span></div></li><li class="satir "><i class="fa-solid fa-qrcode" aria-hidden="true"></i><div><b>Ölçülebilir giriş</b><span>QR ile giriş ve deneme dersi sayıları</span></div></li><li class="satir "><i class="fa-solid fa-users" aria-hidden="true"></i><div><b>Topluluk</b><span>Şehir buluşmalarını sen de açabilirsin</span></div></li></ul></div></div></div></div>
+<div data-d="gonderildi"><div class="kutu " ><div class="lib-empty show"><div class="ico"><i class="fa-solid fa-circle-check" aria-hidden="true"></i></div><h3>Başvurun alındı</h3><p>Ekibimiz inceleyip e-postayla dönecek.</p><a class="btn btn-ghost" href="dadafit-hub-v1.html" ><i class="fa-solid fa-arrow-left" aria-hidden="true"></i> Ana Sayfaya Dön</a></div><div class="hr-note"><i class="fa-solid fa-flask" aria-hidden="true"></i><p><b>Bu ekran maket:</b> başvuru bir arka uca gönderilmez.</p></div></div></div>
+  </div>
+</section>
+
+</main>
+
+<div id="fitShellBottom"></div>
+
+<script src="assets/js/fit-shell.js"></script>
+<script src="assets/js/fit-ortak.js"></script>
+<script src="assets/js/fit-mesaj.js"></script>
+
+</body>
+</html>

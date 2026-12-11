@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8" />
+  <meta name="robots" content="noindex, nofollow" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Salonlar — DadaFit</title>
+<link rel="icon" type="image/svg+xml" href="../kanon/varlik/dadafit-isaret.svg" />
+<link rel="icon" type="image/png" sizes="32x32" href="../kanon/varlik/dadafit-isaret-32.png" />
+<link rel="apple-touch-icon" sizes="180x180" href="../kanon/varlik/dadafit-isaret-180.png" />
+<!-- FontAwesome 6.5.2 (kilitli ikon seti) -->
+<link rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"
+      integrity="sha512-SnH5WK+bZxgPHs44uWIX+LLJAJ9/2PkPKZ5QiAj6Ta86w+fsb2TkcmfRyVX3pBnMFcV7oQPJkl9QevSCWr3W6A=="
+      crossorigin="anonymous" referrerpolicy="no-referrer" />
+<!-- DadaFit ortak kabuk (tek kaynak) -->
+<!-- KANON · yukleme sirasi: tokenlar -> markalar/fit (bilesenler YUKLENMEZ) -->
+<link rel="stylesheet" href="../kanon/tokenlar.css" />
+<link rel="stylesheet" href="../kanon/markalar/fit.css" />
+<link rel="stylesheet" href="assets/css/fit-shell.css" />
+<link rel="stylesheet" href="assets/css/fit-mesaj.css" />
+
+
+<!-- Metin yaslama katmani (tek kaynak) — sayfa stillerinden SONRA yuklenir,
+     boylece sayfa ici text-align kurallari yaslamayi geri alamaz -->
+<link rel="stylesheet" href="assets/css/fit-type.css" />
+<!-- Ortak bileşenler + şablon ekleri (brif · Tur 1) -->
+<link rel="stylesheet" href="assets/css/fit-ortak.css" />
+<!-- 🔴 ALT ÇUBUK BİLEŞENİ — EN SON YÜKLENİR. `:where()` kapsamı özgüllüğü
+     kabuğunkiyle eşitler; eşitlikte sonra yüklenen kazanır, o yüzden bu
+     satır kabuk CSS'inden SONRA gelmek zorunda. Tek kaynak:
+     kanon/alt-cubuk.css + kanon/alt-cubuk.html -->
+<link rel="stylesheet" href="../kanon/alt-cubuk.css">
+<link rel="stylesheet" href="../kanon/hero.css">
+<link rel="stylesheet" href="assets/vendor/leaflet/leaflet.css" />
+<link rel="stylesheet" href="assets/css/fit-salon-liste.css" />
+<style>
+/* Salon kartı görseli: fotoğraf yokken nötr zemin + branş simgesi (uydurma fotoğraf kullanılmaz). */
+.sl-bg{display:grid;place-items:center;color:var(--metin-ikincil);font-size:34px;background-color:var(--zemin-2);background-size:cover;background-position:center}.sl-bg[style]>i{display:none}
+.mkl-grid[hidden],.mkl-map-wrap[hidden],.dist-bar[hidden],.mkl-card[hidden]{display:none !important}
+</style>
+</head>
+<body data-brand="fit" data-fit-page="salonlar-v1" data-salon="liste" class="has-dark-hero">
+
+<!-- KABUK: ust katman (topbar+header+drawer+alt bar+gorus+cerez) — ortak kabuk JS basar -->
+<div id="fitShellTop"></div>
+
+<main class="page-main" id="pageMain">
+<section class="ke-top below-header"><div class="ke-hero-media" aria-hidden="true" style="--sl-hero:url(&quot;https://images.unsplash.com/photo-1534438327276-14e5300c3a48?w=1680&q=80&auto=format&fit=crop&quot;)"></div><div class="wrap">
+<nav class="rd-crumb" aria-label="Sayfa yolu"><a href="dadafit-hub-v1.html" aria-label="DadaFit ana sayfa"><i class="fa-solid fa-house" aria-hidden="true"></i></a><i class="fa-solid fa-chevron-right" aria-hidden="true"></i><span class="cur" aria-current="page">Salonlar</span></nav>
+<div class="ke-hero"><div class="ke-head">
+ <span class="eyebrow"><i class="fa-solid fa-location-dot" aria-hidden="true"></i> DadaFit · Salonlar</span>
+ <h1><span class="accent">Salonları</span> Keşfet</h1>
+ <p class="lead">Fitness, pilates, yoga, yüzme, dövüş sporları ve crossfit salonlarını konumuna ve tercihlerine göre incele.</p>
+ <form class="searchcard mkl-hero-search" id="mklHeroSearch" role="search"><div class="search-row">
+  <label class="search-input"><span class="sr-only">Salon veya branş ara</span><i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i><input type="text" name="q" id="mklHeroQ" placeholder="Salon veya branş ara" autocomplete="off"></label>
+  <label class="search-input"><span class="sr-only">Şehir, ilçe veya semt seç</span><i class="fa-solid fa-map-location-dot" aria-hidden="true"></i><input type="text" name="konum" id="mklHeroKonum" placeholder="Şehir, ilçe veya semt seç" autocomplete="off"></label>
+  <button class="btn btn-primary" type="submit"><i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i> Ara</button>
+  <label class="mkl-hero-near"><input type="checkbox" id="mklNearMe"><span class="mkl-near-ico"><i class="fa-solid fa-location-crosshairs" aria-hidden="true"></i></span><span>Yakınımdakileri göster</span></label>
+ </div></form>
+ <div class="ke-cta-ikili"><div class="ke-cta-kol"><button class="btn btn-suggest" type="button" id="salonOnerBtn" aria-haspopup="dialog" aria-controls="soModal"><i class="fa-solid fa-location-dot" aria-hidden="true"></i> Salon Öner</button><p><b>Salon Öner</b> — bildiğin bir salonu rehbere öner; editör onayıyla yayınlanır.</p></div><div class="ke-cta-kol"><a class="btn btn-biz" href="isletme-ekle-v1.html"><i class="fa-solid fa-store" aria-hidden="true"></i> İşletme Ekle</a><p><b>İşletme Ekle</b> — kendi salonunun sahibi misin? Sayfanı sen oluştur.</p></div></div>
+</div>
+<div class="ke-stats"><div class="st"><b>6</b><span>örnek salon</span></div><div class="st"><b>3</b><span>şehir</span></div><div class="st"><b>6</b><span>branş</span></div></div>
+</div></div></section>
+<div id="paneSalon"><section class="lst-sec"><div class="wrap">
+ <div class="subcat-strip mkl-type-strip" aria-label="Salon branşları"><div class="subcat-head"><h2>Branşa göre keşfet</h2><span class="sc-note">Seçim soldaki filtrelerle birlikte çalışır</span></div>
+  <div class="subcat-wrap" id="typeStripWrap"><div class="subcat-track" id="typeStripTrack" role="group" aria-label="Branş rayı"><a class="subcat active" href="#" data-brans="all" role="button" aria-pressed="true"><span class="sc-ico mkl-type-ico"><i class="fa-solid fa-border-all" aria-hidden="true"></i></span><span><b>Tümü</b><span>6 salon</span></span></a><a class="subcat" href="#" data-brans="fitness" role="button" aria-pressed="false"><span class="sc-ico mkl-type-ico"><i class="fa-solid fa-dumbbell" aria-hidden="true"></i></span><span><b>Fitness</b><span>2 salon</span></span></a><a class="subcat" href="#" data-brans="pilates" role="button" aria-pressed="false"><span class="sc-ico mkl-type-ico"><i class="fa-solid fa-spa" aria-hidden="true"></i></span><span><b>Pilates</b><span>3 salon</span></span></a><a class="subcat" href="#" data-brans="yoga" role="button" aria-pressed="false"><span class="sc-ico mkl-type-ico"><i class="fa-solid fa-person-praying" aria-hidden="true"></i></span><span><b>Yoga</b><span>2 salon</span></span></a><a class="subcat" href="#" data-brans="yuzme" role="button" aria-pressed="false"><span class="sc-ico mkl-type-ico"><i class="fa-solid fa-person-swimming" aria-hidden="true"></i></span><span><b>Yüzme</b><span>1 salon</span></span></a><a class="subcat" href="#" data-brans="dovus" role="button" aria-pressed="false"><span class="sc-ico mkl-type-ico"><i class="fa-solid fa-hand-fist" aria-hidden="true"></i></span><span><b>Dövüş Sporları</b><span>1 salon</span></span></a><a class="subcat" href="#" data-brans="crossfit" role="button" aria-pressed="false"><span class="sc-ico mkl-type-ico"><i class="fa-solid fa-fire" aria-hidden="true"></i></span><span><b>Crossfit</b><span>2 salon</span></span></a></div></div></div>
+ <div class="dist-bar" id="mklDistBar"><span class="db-lbl"><i class="fa-solid fa-location-crosshairs" aria-hidden="true"></i> Yakınımdaki salonlar · <b id="mklDistVal">25 km</b></span><div class="dist-wrap"><div class="dist-track"><div class="dist-fill" id="mklDistFill" style="width:48.98%"></div></div><input type="range" min="1" max="50" value="25" step="1" id="mklDist" aria-label="Mesafe (km)"></div><span class="dist-ends">en fazla 50 km</span><span class="dist-hint muted" id="slKonumNot">Konumun yalnızca bu süzme için kullanılır, kaydedilmez</span></div>
+ <div class="sl-bant"><span class="sl-bant-ik"><i class="fa-solid fa-wand-magic-sparkles" aria-hidden="true"></i></span><div><b>Hangi salon sana uygun?</b><span>Dört kısa soru: nerede, ne yapmak istiyorsun, bütçen ve tercihlerin. Uyan salonları sıralayalım.</span></div><a class="btn btn-primary" href="salon-bul-v1.html">Salon Bul <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a></div>
+ <div class="lst-layout">
+  <form id="filterForm"><aside class="lst-side" id="lstSide" aria-label="Filtreler">
+   <div class="sheet-head"><h3><i class="fa-solid fa-sliders" aria-hidden="true"></i> Filtrele</h3><div class="sh-right"><a class="fil-clear" href="#" data-temizle>Temizle</a><button class="sheet-close" id="sheetClose" type="button" aria-label="Filtre panelini kapat"><i class="fa-solid fa-xmark" aria-hidden="true"></i></button></div></div>
+   <div class="sheet-body"><div class="fil-top"><h3><i class="fa-solid fa-sliders" aria-hidden="true"></i> Filtreler</h3><a class="fil-clear" href="#" data-temizle>Tümünü Temizle</a></div>
+    <div class="fct mkl-fct-location open" data-group="Konum"><button class="fct-head" type="button" aria-expanded="true"><i class="fa-solid fa-location-dot fct-ik" aria-hidden="true"></i>Konum <span class="fct-dot">0</span><i class="fa-solid fa-chevron-down fct-car" aria-hidden="true"></i></button><div class="fct-body"><label class="fct-row"><input type="checkbox" id="mklNearMeFct"><span class="cbx"></span><span class="ft">Yakınımdakileri göster</span></label></div></div>
+    <div class="fct open" data-group="Şimdi Açık / Deneme Dersi"><button class="fct-head" type="button" aria-expanded="true"><i class="fa-solid fa-clock fct-ik" aria-hidden="true"></i>Şimdi Açık / Deneme Dersi <span class="fct-dot">0</span><i class="fa-solid fa-chevron-down fct-car" aria-hidden="true"></i></button><div class="fct-body"><label class="fct-row"><input type="checkbox" name="ozellik" value="acik"><span class="cbx"></span><span class="ft">Şimdi açık</span></label><label class="fct-row"><input type="checkbox" name="ozellik" value="deneme"><span class="cbx"></span><span class="ft">Deneme dersi var</span></label><label class="fct-row"><input type="checkbox" name="ozellik" value="kadin"><span class="cbx"></span><span class="ft">Kadınlara özel salon ya da saat</span></label><label class="fct-row"><input type="checkbox" name="ozellik" value="partner"><span class="cbx"></span><span class="ft">Partner salon</span></label></div></div>
+    <div class="fct open" data-group="Branş"><button class="fct-head" type="button" aria-expanded="true"><i class="fa-solid fa-dumbbell fct-ik" aria-hidden="true"></i>Branş <span class="fct-dot">0</span><i class="fa-solid fa-chevron-down fct-car" aria-hidden="true"></i></button><div class="fct-body"><label class="fct-row"><input type="checkbox" name="brans" value="fitness"><span class="cbx"></span><span class="ft">Fitness</span></label><label class="fct-row"><input type="checkbox" name="brans" value="pilates"><span class="cbx"></span><span class="ft">Pilates</span></label><label class="fct-row"><input type="checkbox" name="brans" value="yoga"><span class="cbx"></span><span class="ft">Yoga</span></label><label class="fct-row"><input type="checkbox" name="brans" value="yuzme"><span class="cbx"></span><span class="ft">Yüzme</span></label><label class="fct-row"><input type="checkbox" name="brans" value="dovus"><span class="cbx"></span><span class="ft">Dövüş Sporları</span></label><label class="fct-row"><input type="checkbox" name="brans" value="crossfit"><span class="cbx"></span><span class="ft">Crossfit</span></label></div></div>
+    <div class="fct " data-group="Fiyat Aralığı"><button class="fct-head" type="button" aria-expanded="false"><i class="fa-solid fa-turkish-lira-sign fct-ik" aria-hidden="true"></i>Fiyat Aralığı <span class="fct-dot">0</span><i class="fa-solid fa-chevron-down fct-car" aria-hidden="true"></i></button><div class="fct-body"><label class="fct-row"><input type="checkbox" name="fiyat" value="1"><span class="cbx"></span><span class="ft">Uygun</span></label><label class="fct-row"><input type="checkbox" name="fiyat" value="2"><span class="cbx"></span><span class="ft">Orta</span></label><label class="fct-row"><input type="checkbox" name="fiyat" value="3"><span class="cbx"></span><span class="ft">Üst</span></label></div></div>
+   </div>
+   <div class="sheet-foot"><button class="btn btn-primary" id="sheetApply" type="submit">6 Salonu Göster</button></div>
+  </aside><div class="sheet-overlay" id="sheetOverlay"></div></form>
+  <div class="lst-main">
+   <div class="lst-bar"><p class="lst-sum" id="lstSum"><b>6 salon</b> listeleniyor</p>
+    <div class="lst-tools"><button class="btn-filter" id="btnFilter" type="button"><i class="fa-solid fa-sliders" aria-hidden="true"></i> Filtrele <span class="fb-count" id="filCount" hidden>0</span></button>
+     <div class="vw-seg" id="mklViewSeg" role="group" aria-label="Görünüm"><button type="button" class="vs-btn is-on" data-view="liste" aria-label="Liste görünümü" aria-pressed="true"><i class="fa-solid fa-table-cells-large" aria-hidden="true"></i></button><button type="button" class="vs-btn" data-view="harita" aria-label="Harita görünümü" aria-pressed="false"><i class="fa-solid fa-map" aria-hidden="true"></i></button></div>
+     <div class="sort-dd" id="sortDd"><button class="sort-btn" id="sortBtn" type="button" aria-haspopup="true" aria-expanded="false"><i class="fa-solid fa-arrow-down-wide-short" aria-hidden="true"></i><span class="sb-lbl">Sıralama:</span><span id="sortCur">Önerilen</span><i class="fa-solid fa-chevron-down sb-car" aria-hidden="true"></i></button>
+      <div class="sort-menu" role="menu"><a href="#" class="active" role="menuitem" data-sira="pop"><i class="fa-solid fa-wand-magic-sparkles" aria-hidden="true"></i> Önerilen</a><a href="#" role="menuitem" data-sira="yakin"><i class="fa-solid fa-location-crosshairs" aria-hidden="true"></i> En Yakın</a><a href="#" role="menuitem" data-sira="yeni"><i class="fa-solid fa-calendar-plus" aria-hidden="true"></i> En Yeni</a><a href="#" role="menuitem" data-sira="fiyat"><i class="fa-solid fa-arrow-up-short-wide" aria-hidden="true"></i> Fiyat: Düşükten Yükseğe</a><a href="#" role="menuitem" data-sira="acik"><i class="fa-solid fa-clock" aria-hidden="true"></i> Şimdi Açık</a></div></div>
+    </div></div>
+   <div class="mkl-grid" id="slGrid"><article class="disc-card mkl-card sk" data-ad="Örnek Spor Merkezi" data-brans="fitness pilates yoga" data-bransad="Fitness · Pilates · Yoga" data-yer="Kadıköy, İstanbul" data-km="1.2" data-fiyat="2" data-ozellik="kadin deneme acik partner" data-pop="98" data-yeni="3" data-lat="40.99" data-lng="29.027">
+ <a class="disc-card-link mkl-card-link" href="salon-detay-v1.html"><div class="disc-fig"><div class="bg sl-bg" style="background-image:url(&quot;https://images.unsplash.com/photo-1534438327276-14e5300c3a48?w=700&q=80&auto=format&fit=crop&quot;)"><i class="fa-solid fa-dumbbell" aria-hidden="true"></i></div><div class="disc-status"><span class="sk-hap st-open"><i class="fa-solid fa-circle-check" aria-hidden="true"></i> Açık</span></div><span class="sk-hap sk-fiyat" role="img" aria-label="Fiyat aralığı: Orta"><i class="fa-solid fa-turkish-lira-sign" aria-hidden="true"></i><i class="fa-solid fa-turkish-lira-sign" aria-hidden="true"></i><i class="fa-solid fa-turkish-lira-sign soluk" aria-hidden="true"></i></span><span class="sk-hap sk-foto" aria-label="3 demo fotoğraf"><i class="fa-solid fa-images" aria-hidden="true"></i> 3</span></div>
+ <span class="disc-cat etiket-serit">Fitness · Pilates · Yoga</span><h3>Örnek Spor Merkezi</h3>
+ <p class="sk-ack">Kadıköy merkezde serbest ağırlık, kardiyo ve grup dersi sunan geniş bir spor merkezi.</p>
+ <span class="sk-meta"><span class="sk-yer"><i class="fa-solid fa-location-dot" aria-hidden="true"></i> <span>Kadıköy / İstanbul</span><span class="mkl-dist"> · 1,2 km</span></span><span class="sk-say"><span title="Henüz değerlendirme yok"><i class="fa-solid fa-star" aria-hidden="true"></i> –</span><span title="Görüntülenme (örnek veri)"><i class="fa-solid fa-eye" aria-hidden="true"></i> 98</span></span></span></a>
+ <div class="mkl-actions"><a class="btn btn-primary mkl-act-detay" href="salon-detay-v1.html"><span class="mkl-act-txt">Detayları Gör</span></a><a class="btn btn-ghost mkl-act-ico" href="salon-detay-v1.html?tab=adres" data-harita title="Haritada gör" aria-label="Örnek Spor Merkezi: haritada gör"><i class="fa-solid fa-map-location-dot" aria-hidden="true"></i></a><a class="btn btn-ghost mkl-act-ico" href="https://www.google.com/maps/dir/?api=1&amp;destination=40.99,29.027" target="_blank" rel="noopener" title="Yol tarifi al" aria-label="Örnek Spor Merkezi: yol tarifi al"><i class="fa-solid fa-route" aria-hidden="true"></i></a><button class="btn btn-ghost mkl-act-ico mkl-save" type="button" aria-pressed="false" title="Kaydet" aria-label="Örnek Spor Merkezi: kaydet"><i class="fa-regular fa-bookmark" aria-hidden="true"></i></button></div></article><article class="disc-card mkl-card sk" data-ad="Örnek Pilates Stüdyosu" data-brans="pilates" data-bransad="Pilates" data-yer="Moda, İstanbul" data-km="1.8" data-fiyat="3" data-ozellik="deneme acik" data-pop="90" data-yeni="6" data-lat="40.981" data-lng="29.026">
+ <a class="disc-card-link mkl-card-link" href="salon-detay-v1.html?durum=degil"><div class="disc-fig"><div class="bg sl-bg" style="background-image:url(&quot;https://images.unsplash.com/photo-1518611012118-696072aa579a?w=700&q=80&auto=format&fit=crop&quot;)"><i class="fa-solid fa-spa" aria-hidden="true"></i></div><div class="disc-status"><span class="sk-hap st-open"><i class="fa-solid fa-circle-check" aria-hidden="true"></i> Açık</span></div><span class="sk-hap sk-fiyat" role="img" aria-label="Fiyat aralığı: Üst"><i class="fa-solid fa-turkish-lira-sign" aria-hidden="true"></i><i class="fa-solid fa-turkish-lira-sign" aria-hidden="true"></i><i class="fa-solid fa-turkish-lira-sign" aria-hidden="true"></i></span><span class="sk-hap sk-foto" aria-label="3 demo fotoğraf"><i class="fa-solid fa-images" aria-hidden="true"></i> 3</span></div>
+ <span class="disc-cat etiket-serit">Pilates</span><h3>Örnek Pilates Stüdyosu</h3>
+ <p class="sk-ack">Moda’da küçük gruplarla mat ve aletli pilates dersleri veren butik bir stüdyo.</p>
+ <span class="sk-meta"><span class="sk-yer"><i class="fa-solid fa-location-dot" aria-hidden="true"></i> <span>Moda / İstanbul</span><span class="mkl-dist"> · 1,8 km</span></span><span class="sk-say"><span title="Henüz değerlendirme yok"><i class="fa-solid fa-star" aria-hidden="true"></i> –</span><span title="Görüntülenme (örnek veri)"><i class="fa-solid fa-eye" aria-hidden="true"></i> 90</span></span></span></a>
+ <div class="mkl-actions"><a class="btn btn-primary mkl-act-detay" href="salon-detay-v1.html?durum=degil"><span class="mkl-act-txt">Detayları Gör</span></a><a class="btn btn-ghost mkl-act-ico" href="salon-detay-v1.html?durum=degil&tab=adres" data-harita title="Haritada gör" aria-label="Örnek Pilates Stüdyosu: haritada gör"><i class="fa-solid fa-map-location-dot" aria-hidden="true"></i></a><a class="btn btn-ghost mkl-act-ico" href="https://www.google.com/maps/dir/?api=1&amp;destination=40.981,29.026" target="_blank" rel="noopener" title="Yol tarifi al" aria-label="Örnek Pilates Stüdyosu: yol tarifi al"><i class="fa-solid fa-route" aria-hidden="true"></i></a><button class="btn btn-ghost mkl-act-ico mkl-save" type="button" aria-pressed="false" title="Kaydet" aria-label="Örnek Pilates Stüdyosu: kaydet"><i class="fa-regular fa-bookmark" aria-hidden="true"></i></button></div></article><article class="disc-card mkl-card sk is-closed" data-ad="Örnek Yüzme Havuzu" data-brans="yuzme" data-bransad="Yüzme" data-yer="Fikirtepe, İstanbul" data-km="2.4" data-fiyat="2" data-ozellik="kadin" data-pop="80" data-yeni="2" data-lat="40.996" data-lng="29.049">
+ <a class="disc-card-link mkl-card-link" href="salon-detay-v1.html?durum=degil"><div class="disc-fig"><div class="bg sl-bg" style="background-image:url(&quot;https://images.unsplash.com/photo-1530549387789-4c1017266635?w=700&q=80&auto=format&fit=crop&quot;)"><i class="fa-solid fa-person-swimming" aria-hidden="true"></i></div><div class="disc-status"><span class="sk-hap st-closed"><i class="fa-solid fa-circle-minus" aria-hidden="true"></i> Kapandı</span></div><span class="sk-hap sk-fiyat" role="img" aria-label="Fiyat aralığı: Orta"><i class="fa-solid fa-turkish-lira-sign" aria-hidden="true"></i><i class="fa-solid fa-turkish-lira-sign" aria-hidden="true"></i><i class="fa-solid fa-turkish-lira-sign soluk" aria-hidden="true"></i></span><span class="sk-hap sk-foto" aria-label="3 demo fotoğraf"><i class="fa-solid fa-images" aria-hidden="true"></i> 3</span></div>
+ <span class="disc-cat etiket-serit">Yüzme</span><h3>Örnek Yüzme Havuzu</h3>
+ <p class="sk-ack">Fikirtepe’de yarı olimpik kapalı havuz; yetişkin kursları ve serbest kulvar saatleri.</p>
+ <span class="sk-meta"><span class="sk-yer"><i class="fa-solid fa-location-dot" aria-hidden="true"></i> <span>Fikirtepe / İstanbul</span><span class="mkl-dist"> · 2,4 km</span></span><span class="sk-say"><span title="Henüz değerlendirme yok"><i class="fa-solid fa-star" aria-hidden="true"></i> –</span><span title="Görüntülenme (örnek veri)"><i class="fa-solid fa-eye" aria-hidden="true"></i> 80</span></span></span></a>
+ <div class="mkl-actions"><a class="btn btn-primary mkl-act-detay" href="salon-detay-v1.html?durum=degil"><span class="mkl-act-txt">Detayları Gör</span></a><a class="btn btn-ghost mkl-act-ico" href="salon-detay-v1.html?durum=degil&tab=adres" data-harita title="Haritada gör" aria-label="Örnek Yüzme Havuzu: haritada gör"><i class="fa-solid fa-map-location-dot" aria-hidden="true"></i></a><a class="btn btn-ghost mkl-act-ico" href="https://www.google.com/maps/dir/?api=1&amp;destination=40.996,29.049" target="_blank" rel="noopener" title="Yol tarifi al" aria-label="Örnek Yüzme Havuzu: yol tarifi al"><i class="fa-solid fa-route" aria-hidden="true"></i></a><button class="btn btn-ghost mkl-act-ico mkl-save" type="button" aria-pressed="false" title="Kaydet" aria-label="Örnek Yüzme Havuzu: kaydet"><i class="fa-regular fa-bookmark" aria-hidden="true"></i></button></div></article><article class="disc-card mkl-card sk is-closed" data-ad="Örnek Dövüş Sporları Salonu" data-brans="dovus crossfit" data-bransad="Dövüş Sporları · Crossfit" data-yer="Hasanpaşa, İstanbul" data-km="3.1" data-fiyat="2" data-ozellik="deneme partner" data-pop="85" data-yeni="5" data-lat="41.0" data-lng="29.04">
+ <a class="disc-card-link mkl-card-link" href="salon-detay-v1.html"><div class="disc-fig"><div class="bg sl-bg" style="background-image:url(&quot;https://images.unsplash.com/photo-1549719386-74dfcbf7dbed?w=700&q=80&auto=format&fit=crop&quot;)"><i class="fa-solid fa-hand-fist" aria-hidden="true"></i></div><div class="disc-status"><span class="sk-hap st-closed"><i class="fa-solid fa-circle-minus" aria-hidden="true"></i> Kapandı</span></div><span class="sk-hap sk-fiyat" role="img" aria-label="Fiyat aralığı: Orta"><i class="fa-solid fa-turkish-lira-sign" aria-hidden="true"></i><i class="fa-solid fa-turkish-lira-sign" aria-hidden="true"></i><i class="fa-solid fa-turkish-lira-sign soluk" aria-hidden="true"></i></span><span class="sk-hap sk-foto" aria-label="3 demo fotoğraf"><i class="fa-solid fa-images" aria-hidden="true"></i> 3</span></div>
+ <span class="disc-cat etiket-serit">Dövüş Sporları · Crossfit</span><h3>Örnek Dövüş Sporları Salonu</h3>
+ <p class="sk-ack">Hasanpaşa’da boks, kick boks ve kondisyon derslerini aynı çatı altında toplar.</p>
+ <span class="sk-meta"><span class="sk-yer"><i class="fa-solid fa-location-dot" aria-hidden="true"></i> <span>Hasanpaşa / İstanbul</span><span class="mkl-dist"> · 3,1 km</span></span><span class="sk-say"><span title="Henüz değerlendirme yok"><i class="fa-solid fa-star" aria-hidden="true"></i> –</span><span title="Görüntülenme (örnek veri)"><i class="fa-solid fa-eye" aria-hidden="true"></i> 85</span></span></span></a>
+ <div class="mkl-actions"><a class="btn btn-primary mkl-act-detay" href="salon-detay-v1.html"><span class="mkl-act-txt">Detayları Gör</span></a><a class="btn btn-ghost mkl-act-ico" href="salon-detay-v1.html?tab=adres" data-harita title="Haritada gör" aria-label="Örnek Dövüş Sporları Salonu: haritada gör"><i class="fa-solid fa-map-location-dot" aria-hidden="true"></i></a><a class="btn btn-ghost mkl-act-ico" href="https://www.google.com/maps/dir/?api=1&amp;destination=41.0,29.04" target="_blank" rel="noopener" title="Yol tarifi al" aria-label="Örnek Dövüş Sporları Salonu: yol tarifi al"><i class="fa-solid fa-route" aria-hidden="true"></i></a><button class="btn btn-ghost mkl-act-ico mkl-save" type="button" aria-pressed="false" title="Kaydet" aria-label="Örnek Dövüş Sporları Salonu: kaydet"><i class="fa-regular fa-bookmark" aria-hidden="true"></i></button></div></article><article class="disc-card mkl-card sk" data-ad="Örnek Yoga Evi" data-brans="yoga pilates" data-bransad="Yoga · Pilates" data-yer="Çankaya, Ankara" data-km="" data-fiyat="1" data-ozellik="kadin deneme acik" data-pop="70" data-yeni="4" data-lat="39.917" data-lng="32.862">
+ <a class="disc-card-link mkl-card-link" href="salon-detay-v1.html?durum=degil"><div class="disc-fig"><div class="bg sl-bg" style="background-image:url(&quot;https://images.unsplash.com/photo-1506126613408-eca07ce68773?w=700&q=80&auto=format&fit=crop&quot;)"><i class="fa-solid fa-person-praying" aria-hidden="true"></i></div><div class="disc-status"><span class="sk-hap st-open"><i class="fa-solid fa-circle-check" aria-hidden="true"></i> Açık</span></div><span class="sk-hap sk-fiyat" role="img" aria-label="Fiyat aralığı: Uygun"><i class="fa-solid fa-turkish-lira-sign" aria-hidden="true"></i><i class="fa-solid fa-turkish-lira-sign soluk" aria-hidden="true"></i><i class="fa-solid fa-turkish-lira-sign soluk" aria-hidden="true"></i></span><span class="sk-hap sk-foto" aria-label="3 demo fotoğraf"><i class="fa-solid fa-images" aria-hidden="true"></i> 3</span></div>
+ <span class="disc-cat etiket-serit">Yoga · Pilates</span><h3>Örnek Yoga Evi</h3>
+ <p class="sk-ack">Çankaya’da her seviyeye açık yoga akışları ve nefes çalışmaları sunan sakin bir stüdyo.</p>
+ <span class="sk-meta"><span class="sk-yer"><i class="fa-solid fa-location-dot" aria-hidden="true"></i> <span>Çankaya / Ankara</span></span><span class="sk-say"><span title="Henüz değerlendirme yok"><i class="fa-solid fa-star" aria-hidden="true"></i> –</span><span title="Görüntülenme (örnek veri)"><i class="fa-solid fa-eye" aria-hidden="true"></i> 70</span></span></span></a>
+ <div class="mkl-actions"><a class="btn btn-primary mkl-act-detay" href="salon-detay-v1.html?durum=degil"><span class="mkl-act-txt">Detayları Gör</span></a><a class="btn btn-ghost mkl-act-ico" href="salon-detay-v1.html?durum=degil&tab=adres" data-harita title="Haritada gör" aria-label="Örnek Yoga Evi: haritada gör"><i class="fa-solid fa-map-location-dot" aria-hidden="true"></i></a><a class="btn btn-ghost mkl-act-ico" href="https://www.google.com/maps/dir/?api=1&amp;destination=39.917,32.862" target="_blank" rel="noopener" title="Yol tarifi al" aria-label="Örnek Yoga Evi: yol tarifi al"><i class="fa-solid fa-route" aria-hidden="true"></i></a><button class="btn btn-ghost mkl-act-ico mkl-save" type="button" aria-pressed="false" title="Kaydet" aria-label="Örnek Yoga Evi: kaydet"><i class="fa-regular fa-bookmark" aria-hidden="true"></i></button></div></article><article class="disc-card mkl-card sk" data-ad="Örnek Crossfit Kutusu" data-brans="crossfit fitness" data-bransad="Crossfit · Fitness" data-yer="Bornova, İzmir" data-km="" data-fiyat="3" data-ozellik="acik" data-pop="60" data-yeni="1" data-lat="38.462" data-lng="27.22">
+ <a class="disc-card-link mkl-card-link" href="salon-detay-v1.html?durum=degil"><div class="disc-fig"><div class="bg sl-bg" style="background-image:url(&quot;https://images.unsplash.com/photo-1517836357463-d25dfeac3438?w=700&q=80&auto=format&fit=crop&quot;)"><i class="fa-solid fa-fire" aria-hidden="true"></i></div><div class="disc-status"><span class="sk-hap st-open"><i class="fa-solid fa-circle-check" aria-hidden="true"></i> Açık</span></div><span class="sk-hap sk-fiyat" role="img" aria-label="Fiyat aralığı: Üst"><i class="fa-solid fa-turkish-lira-sign" aria-hidden="true"></i><i class="fa-solid fa-turkish-lira-sign" aria-hidden="true"></i><i class="fa-solid fa-turkish-lira-sign" aria-hidden="true"></i></span><span class="sk-hap sk-foto" aria-label="3 demo fotoğraf"><i class="fa-solid fa-images" aria-hidden="true"></i> 3</span></div>
+ <span class="disc-cat etiket-serit">Crossfit · Fitness</span><h3>Örnek Crossfit Kutusu</h3>
+ <p class="sk-ack">Bornova’da antrenör eşliğinde grup antrenmanları yapılan fonksiyonel antrenman alanı.</p>
+ <span class="sk-meta"><span class="sk-yer"><i class="fa-solid fa-location-dot" aria-hidden="true"></i> <span>Bornova / İzmir</span></span><span class="sk-say"><span title="Henüz değerlendirme yok"><i class="fa-solid fa-star" aria-hidden="true"></i> –</span><span title="Görüntülenme (örnek veri)"><i class="fa-solid fa-eye" aria-hidden="true"></i> 60</span></span></span></a>
+ <div class="mkl-actions"><a class="btn btn-primary mkl-act-detay" href="salon-detay-v1.html?durum=degil"><span class="mkl-act-txt">Detayları Gör</span></a><a class="btn btn-ghost mkl-act-ico" href="salon-detay-v1.html?durum=degil&tab=adres" data-harita title="Haritada gör" aria-label="Örnek Crossfit Kutusu: haritada gör"><i class="fa-solid fa-map-location-dot" aria-hidden="true"></i></a><a class="btn btn-ghost mkl-act-ico" href="https://www.google.com/maps/dir/?api=1&amp;destination=38.462,27.22" target="_blank" rel="noopener" title="Yol tarifi al" aria-label="Örnek Crossfit Kutusu: yol tarifi al"><i class="fa-solid fa-route" aria-hidden="true"></i></a><button class="btn btn-ghost mkl-act-ico mkl-save" type="button" aria-pressed="false" title="Kaydet" aria-label="Örnek Crossfit Kutusu: kaydet"><i class="fa-regular fa-bookmark" aria-hidden="true"></i></button></div></article></div>
+   <div class="mkl-map-wrap" id="slHarita" hidden><div class="mkl-map" id="slMap"></div></div>
+   <div class="lst-empty" id="lstEmpty" role="status"><span class="le-ico"><i class="fa-solid fa-store-slash" aria-hidden="true"></i></span><h3>Bu kapsamda salon bulamadık</h3><p>Filtreleri gevşetmeyi dene ya da bildiğin bir salonu öner.</p><a class="btn btn-primary" href="#" data-temizle><i class="fa-solid fa-rotate-left" aria-hidden="true"></i> Filtreleri Temizle</a></div>
+   <p class="pagi-note" style="margin-top:18px"><span class="ornek-veri"><i class="fa-solid fa-flask" aria-hidden="true"></i> Örnek veri · demo görseller</span></p>
+  </div>
+ </div>
+</div></section></div>
+<div class="fb-overlay" id="soOverlay"></div>
+<div class="fb-modal so-modal" id="soModal" role="dialog" aria-modal="true" aria-labelledby="soBaslik" aria-describedby="soAlt" data-ilce='{"İstanbul": ["Kadıköy", "Beşiktaş", "Şişli", "Üsküdar", "Ataşehir", "Bakırköy"], "Ankara": ["Çankaya", "Keçiören", "Yenimahalle", "Etimesgut"], "İzmir": ["Bornova", "Karşıyaka", "Konak", "Buca"]}'>
+ <div class="fb-panel"><div class="fb-head"><div><h3 id="soBaslik">Salon Öner</h3><p id="soAlt">Bildiğin bir salonu rehbere öner — editör onayıyla yayınlanır.</p></div><button class="fb-close" id="soKapat" type="button" aria-label="Kapat"><i class="fa-solid fa-xmark" aria-hidden="true"></i></button></div>
+ <div class="fb-body"><form id="soForm" novalidate>
+  <div class="mo-field"><label for="soAd">Salon adı</label><input type="text" id="soAd" placeholder="Örn. Moda Pilates Stüdyosu" required></div>
+  <div class="mo-row"><div class="mo-field"><label for="soIl">İl</label><select id="soIl" required><option value="">İl seç</option><option>İstanbul</option><option>Ankara</option><option>İzmir</option></select></div>
+   <div class="mo-field"><label for="soIlce">İlçe</label><select id="soIlce" disabled required><option value="">Önce il seç</option></select><span class="so-ipucu" id="soIpucu"><i class="fa-solid fa-circle-info" aria-hidden="true"></i> İl seçilince açılır.</span></div></div>
+  <div class="mo-field"><label for="soBrans">Branş <span class="opt">(opsiyonel)</span></label><input type="text" id="soBrans" placeholder="Örn. Pilates, yoga"></div>
+  <div class="mo-field"><label for="soNeden">Neden öneriyorsun?</label><textarea id="soNeden" placeholder="Bu salonu özel kılan ne? Dersler, antrenörler ya da ortam…" required></textarea></div>
+  <div class="mo-field"><label for="soDosya">Görsel <span class="opt">(opsiyonel)</span></label><label class="mo-up" id="soUp" for="soDosya"><i class="fa-solid fa-camera" aria-hidden="true"></i><span><b id="soUpAd" data-varsayilan="Fotoğraf ekle">Fotoğraf ekle</b><span>Salonun bir karesi önerini güçlendirir</span></span></label><input type="file" id="soDosya" accept="image/*" hidden></div>
+  <p class="so-hata" id="soHata" role="alert" hidden>Salon adı, il, ilçe ve öneri nedenini doldur.</p>
+  <div class="mo-foot"><button class="mo-submit" type="submit"><i class="fa-solid fa-paper-plane" aria-hidden="true"></i> Gönder</button><button class="mo-cancel" type="button" id="soVazgec">Vazgeç</button></div>
+ </form>
+ <div id="soTamam" hidden><div class="lib-empty show"><div class="ico"><i class="fa-solid fa-circle-check" aria-hidden="true"></i></div><h3>Önerin alındı</h3><p>Ekibimiz inceledikten sonra salon rehberde yayınlanır. Teşekkürler.</p><button class="btn btn-ghost" type="button" id="soTamamKapat">Kapat</button></div><p class="kucuk" style="text-align:center;margin-top:10px"><span class="ornek-veri"><i class="fa-solid fa-flask" aria-hidden="true"></i> Maket: öneri bir yere gönderilmez</span></p></div>
+ </div></div></div>
+</main><!-- /.page-main -->
+
+<!-- KABUK: alt katman (giris kapisi + footer + basa don) -->
+<div id="fitShellBottom"></div>
+
+<!-- DadaFit ortak kabuk JS (tek kaynak): markup + davranis -->
+<script src="assets/js/fit-shell.js"></script>
+<script src="assets/js/fit-ortak.js"></script>
+<script src="assets/js/fit-mesaj.js"></script>
+<script>
+/* ===== FİLTRE PANELİ DAVRANIŞI (A4) =====
+ Sol kolonun kendi işleri — filtreleme MOTORU değil (o aşağıdaki blokta).
+ Buradaki her şey sunum katmanı:
+ · .fct akordeonlarının açılıp kapanması
+ · her facet'teki aktif seçim sayacı (.fct-dot) ve .has-active durumu
+ · çiplerde aria-pressed (belge §20: filtrelerde aria-pressed kullanılmalı)
+ · ≤1024px'te panelin alttan çekmece olarak açılması/kapanması
+ Motorun state'ini OKUR, yazmaz: çip tıklanınca motor kendi işini bitirsin
+ diye durum setTimeout(...,0) ile sonradan senkronlanır (aynı desen .ff
+ bileşeninde de kullanılıyor — bkz. HANDOFF §3). */
+(function(){
+  var side=document.getElementById('libFilters');
+  if(!side)return;
+  var facets=Array.prototype.slice.call(side.querySelectorAll('.fct'));
+  var trigger=document.getElementById('filTrigger');
+  var overlay=document.getElementById('sheetOverlay');
+
+  /* ---- akordeon ---- */
+  facets.forEach(function(fct){
+    var head=fct.querySelector('.fct-head');
+    if(!head)return;
+    head.addEventListener('click',function(){
+      var open=fct.classList.toggle('open');
+      head.setAttribute('aria-expanded',open?'true':'false');
+    });
+  });
+
+  /* ---- aktif seçim sayaçları + aria-pressed ---- */
+  function sync(){
+    var totalActive=0;
+    facets.forEach(function(fct){
+      var g=fct.querySelector('.fgroup');
+      if(!g)return;
+      var chips=Array.prototype.slice.call(g.querySelectorAll('.df-fchip'));
+      /* "Tümü" bir seçim değil, seçimin YOKLUĞU — sayaca girmez */
+      var n=chips.filter(function(c){
+        return c.classList.contains('on') && c.getAttribute('data-val')!=='all';
+      }).length;
+      totalActive+=n;
+      fct.classList.toggle('has-active',n>0);
+      var dot=fct.querySelector('.fct-dot');
+      if(dot)dot.textContent=n;
+      chips.forEach(function(c){ c.setAttribute('aria-pressed',c.classList.contains('on')?'true':'false'); });
+    });
+    if(trigger){
+      trigger.classList.toggle('has-active',totalActive>0);
+      var td=trigger.querySelector('.fct-dot');
+      if(td)td.textContent=totalActive;
+    }
+  }
+  side.addEventListener('click',function(e){
+    if(e.target.closest('.df-fchip')) setTimeout(sync,0);   // motor bitsin, sonra oku
+  });
+  var fClear=document.getElementById('fClear');
+  if(fClear)fClear.addEventListener('click',function(){ setTimeout(sync,0); });
+  var emptyReset=document.getElementById('emptyReset');
+  if(emptyReset)emptyReset.addEventListener('click',function(){ setTimeout(sync,0); });
+  sync();
+
+  /* ---- ≤1024px: alttan çekmece ---- */
+  var LOCK=window.FIT_SHELL||{};
+  function openSheet(){
+    if(side.classList.contains('open'))return;              // durum korumalı (HANDOFF §4)
+    side.classList.add('open');
+    if(overlay)overlay.classList.add('open');
+    if(trigger)trigger.setAttribute('aria-expanded','true');
+    if(LOCK.lockScroll)LOCK.lockScroll();
+  }
+  function closeSheet(){
+    if(!side.classList.contains('open'))return;
+    side.classList.remove('open');
+    if(overlay)overlay.classList.remove('open');
+    if(trigger){trigger.setAttribute('aria-expanded','false');trigger.focus();}
+    if(LOCK.unlockScroll)LOCK.unlockScroll();
+  }
+  if(trigger)trigger.addEventListener('click',openSheet);
+  if(overlay)overlay.addEventListener('click',closeSheet);
+  var sClose=document.getElementById('sheetClose');
+  if(sClose)sClose.addEventListener('click',closeSheet);
+  var sApply=document.getElementById('sheetApply');
+  if(sApply)sApply.addEventListener('click',closeSheet);
+  /* çekmece başlığındaki "Sıfırla" masaüstü düğmesini vekil olarak çalıştırır */
+  side.querySelectorAll('[data-fil-clear]').forEach(function(b){
+    b.addEventListener('click',function(){ if(fClear)fClear.click(); });
+  });
+  document.addEventListener('keydown',function(e){ if(e.key==='Escape')closeSheet(); });
+  /* geniş ekrana dönülürse çekmece durumu takılı kalmasın */
+  window.matchMedia('(min-width:1025px)').addEventListener('change',function(m){ if(m.matches)closeSheet(); });
+
+  /* ---- BANNER EŞLEŞTİRME KAPISI (8. oturum) ------------------------------
+   Banner'daki birincil CTA kullanıcıyı bu panele getirir. Bilinçli olarak
+   BU IIFE'nin içinde: panelin sahibi burası, `side` / `trigger` / openSheet()
+   zaten burada tanımlı. Böylece ikinci bir motor kurulmuyor — CTA hiçbir
+   .coach-card'a, hiçbir style.display'e dokunmuyor (A4 çakışmasının kökü
+   tam olarak buydu). Yaptığı üç şey var: kaydır · dar ekranda çekmeceyi
+   MEVCUT openSheet() ile aç · ilk facet başlığına odaklan. */
+  var esleCta=document.getElementById('dzEsleCta');
+  if(esleCta){
+    esleCta.addEventListener('click',function(e){
+      e.preventDefault();
+      var dar=window.matchMedia('(max-width:1024px)').matches;
+      if(dar){
+        openSheet();                                  // çekmece kipi: panel ekranda zaten
+      }else{
+        /* sabit header'ın altına düşmesin diye ofsetli kaydırma */
+        var head=document.querySelector('.header');
+        var ofs=(head?head.getBoundingClientRect().height:0)+16;
+        var y=side.getBoundingClientRect().top+window.pageYOffset-ofs;
+        window.scrollTo({top:y<0?0:y,behavior:'smooth'});
+      }
+      /* açık olmayan ilk facet'i aç ve odağı oraya taşı — kullanıcı
+         "eşleştirme" düğmesine bastığında seçebileceği bir şey görsün */
+      var ilk=side.querySelector('.fct');
+      if(ilk){
+        var h=ilk.querySelector('.fct-head');
+        if(h){
+          if(!ilk.classList.contains('open')){
+            ilk.classList.add('open');
+            h.setAttribute('aria-expanded','true');
+          }
+          try{ h.focus({preventScroll:true}); }catch(err){ h.focus(); }
+        }
+      }
+    });
+  }
+})();
+</script>
+
+
+
+<!-- DADAFIT-ACTIVE-NAV — aktif nav item boş-tık feedback'i (aria-current + self smooth-scroll) -->
+
+
+
+
+
+<script src="assets/vendor/leaflet/leaflet.js"></script>
+<script src="assets/js/fit-salon-liste.js"></script>
+</body>
+</html>

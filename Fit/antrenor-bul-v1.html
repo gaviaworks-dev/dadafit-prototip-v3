@@ -1,0 +1,361 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8" />
+  <meta name="robots" content="noindex, nofollow" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Antrenör Bul — DadaFit</title>
+<link rel="icon" type="image/svg+xml" href="../kanon/varlik/dadafit-isaret.svg" />
+<link rel="icon" type="image/png" sizes="32x32" href="../kanon/varlik/dadafit-isaret-32.png" />
+<link rel="apple-touch-icon" sizes="180x180" href="../kanon/varlik/dadafit-isaret-180.png" />
+<!-- FontAwesome 6.5.2 (kilitli ikon seti) -->
+<link rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"
+      integrity="sha512-SnH5WK+bZxgPHs44uWIX+LLJAJ9/2PkPKZ5QiAj6Ta86w+fsb2TkcmfRyVX3pBnMFcV7oQPJkl9QevSCWr3W6A=="
+      crossorigin="anonymous" referrerpolicy="no-referrer" />
+<!-- DadaFit ortak kabuk (tek kaynak) -->
+<!-- KANON · yukleme sirasi: tokenlar -> markalar/fit (bilesenler YUKLENMEZ) -->
+<link rel="stylesheet" href="../kanon/tokenlar.css" />
+<link rel="stylesheet" href="../kanon/markalar/fit.css" />
+<link rel="stylesheet" href="assets/css/fit-shell.css" />
+<link rel="stylesheet" href="assets/css/fit-mesaj.css" />
+
+
+<!-- Metin yaslama katmani (tek kaynak) — sayfa stillerinden SONRA yuklenir,
+     boylece sayfa ici text-align kurallari yaslamayi geri alamaz -->
+<link rel="stylesheet" href="assets/css/fit-type.css" />
+<!-- Ortak bileşenler + şablon ekleri (brif · Tur 1) -->
+<link rel="stylesheet" href="assets/css/fit-ortak.css" />
+<!-- 🔴 ALT ÇUBUK BİLEŞENİ — EN SON YÜKLENİR. `:where()` kapsamı özgüllüğü
+     kabuğunkiyle eşitler; eşitlikte sonra yüklenen kazanır, o yüzden bu
+     satır kabuk CSS'inden SONRA gelmek zorunda. Tek kaynak:
+     kanon/alt-cubuk.css + kanon/alt-cubuk.html -->
+<link rel="stylesheet" href="../kanon/alt-cubuk.css">
+<link rel="stylesheet" href="../kanon/hero.css">
+<link rel="stylesheet" href="assets/css/fit-salon-liste.css" />
+<style>
+body .sb-top.ke-top{min-height:0;padding-bottom:10px}
+.sb-top .rd-crumb{display:flex;align-items:center;gap:12px;flex-wrap:wrap;font-size:14px;color:rgba(255,255,255,.72);margin-bottom:18px}.sb-top .rd-crumb a{color:rgba(255,255,255,.86);text-decoration:none;display:inline-flex;align-items:center;min-height:24px}.sb-top .rd-crumb a:hover{color:#fff}.sb-top .rd-crumb .cur{color:#fff;font-weight:700}.sb-top .rd-crumb>i{font-size:10px;opacity:.6}
+.ab-guven{display:flex;flex-wrap:wrap;gap:10px 22px;margin-top:18px;font-size:14px;color:rgba(255,255,255,.86)}.ab-guven span{display:inline-flex;align-items:center;gap:8px}.ab-guven i{color:var(--tomato)}
+.ab-alt{margin:-6px 0 18px;color:var(--metin-ikincil);font-size:15px}
+/* 1. adım · Diet örneğindeki gibi satır karolar: ikon solda, metin sola yaslı */
+#abKart .pick-grid.c2 .pick{flex-direction:row;align-items:center;text-align:left;gap:14px;padding:16px 46px 16px 18px;min-height:76px}
+#abKart .pick-grid.c2 .pk-ico{flex:none;width:44px;height:44px;border-radius:var(--radius-md);font-size:18px}
+#abKart .pick-grid.c2 .pk-txt{display:flex;flex-direction:column;gap:3px;min-width:0}
+#abKart .pick-grid.c2 .pk-check{top:50%;margin-top:-11px;right:16px}
+.ab-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px}.ab-grid .coach-card[hidden]{display:none !important}
+.pick:has(input:focus-visible){outline:3px solid var(--aksan);outline-offset:2px}
+@media(max-width:1024px){.ab-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.sb-top .rd-crumb a{min-height:44px;min-width:44px;justify-content:center}}
+@media(max-width:860px){.stepper{overflow-x:auto;scrollbar-width:none}.stp-lbl small{display:none}}
+@media(max-width:640px){.ab-grid{grid-template-columns:1fr}.stp:not(.active) .stp-lbl{display:none}.wiz-foot{flex-wrap:wrap}.wf-note{width:100%}.wiz-foot .wf-actions{margin-left:0;width:100%;flex-wrap:wrap}.wiz-foot .wf-actions .btn{flex:1;justify-content:center}.wf-skip{width:100%}.form-card{padding:20px 16px}.pick-grid.c2,.pick-grid.mb-grid-3{grid-template-columns:1fr}.res-edit{margin-left:0}}
+</style>
+</head>
+<body data-brand="fit" data-fit-page="antrenor-bul-v1" data-salon="bul" class="has-dark-hero">
+
+<!-- KABUK: ust katman (topbar+header+drawer+alt bar+gorus+cerez) — ortak kabuk JS basar -->
+<div id="fitShellTop"></div>
+
+<main class="page-main" id="pageMain">
+<section class="ke-top below-header sb-top"><div class="ke-hero-media" aria-hidden="true" style="--sl-hero:url(&quot;https://images.unsplash.com/photo-1534438327276-14e5300c3a48?w=1680&q=80&auto=format&fit=crop&quot;)"></div><div class="wrap">
+<nav class="rd-crumb" aria-label="Sayfa yolu"><a href="dadafit-hub-v1.html" aria-label="DadaFit ana sayfa"><i class="fa-solid fa-house" aria-hidden="true"></i></a><i class="fa-solid fa-chevron-right" aria-hidden="true"></i><a href="antrenorler-v1.html">Antrenörler</a><i class="fa-solid fa-chevron-right" aria-hidden="true"></i><span class="cur">Antrenör Bul</span></nav>
+<div class="ke-hero"><div class="ke-head">
+ <span class="eyebrow"><i class="fa-solid fa-wand-magic-sparkles" aria-hidden="true"></i> Sana Uygun Antrenörü Bul</span><h1>Birkaç soruyla <span class="accent">doğru antrenöre</span> ulaş</h1>
+ <p class="lead">Hedefini ve çalışma tercihini seç; DadaFit onaylı antrenörler arasından sana uygun olanları listeleyelim.</p>
+ <div class="ab-guven"><span><i class="fa-solid fa-shield-halved" aria-hidden="true"></i> DadaFit onaylı antrenörler</span><span><i class="fa-solid fa-video" aria-hidden="true"></i> Online veya yüz yüze</span><span><i class="fa-solid fa-stopwatch" aria-hidden="true"></i> 3 kısa soru</span></div>
+</div></div></div></section>
+<section class="mb-sec"><div class="wrap">
+ <div class="wiz-solo" id="abSihirbaz"><div class="stepper" id="abStepper"><div class="stp active" data-adim="0"><span class="stp-num"><span>1</span><i class="fa-solid fa-check" aria-hidden="true"></i></span><span class="stp-lbl"><b>Hedefin</b><small>Ne için destek?</small></span></div><span class="stp-line"></span><div class="stp" data-adim="1"><span class="stp-num"><span>2</span><i class="fa-solid fa-check" aria-hidden="true"></i></span><span class="stp-lbl"><b>Görüşme</b><small>Nasıl çalışırsın?</small></span></div><span class="stp-line"></span><div class="stp" data-adim="2"><span class="stp-num"><span>3</span><i class="fa-solid fa-check" aria-hidden="true"></i></span><span class="stp-lbl"><b>Tercih</b><small>Antrenör tercihin</small></span></div></div><div class="form-card attach" id="abKart"><div class="wstep active" data-adim="0"><div class="fc-head"><h2><i class="fa-solid fa-bullseye" aria-hidden="true"></i> Hangi konuda destek arıyorsun?</h2><span class="fc-step">Adım 1 / 3</span></div><p class="ab-alt">Sana en uygun uzmanlık alanını eşleştirelim.</p><div class="pick-grid c2"><label class="pick"><input type="radio" name="hedef" value="guc" class="sr-only"><span class="pk-ico"><i class="fa-solid fa-dumbbell" aria-hidden="true"></i></span><span class="pk-txt"><b>Güç &amp; Kas</b><small>Kuvvet kazan, kas geliştir</small></span><span class="pk-check"><i class="fa-solid fa-check" aria-hidden="true"></i></span></label><label class="pick"><input type="radio" name="hedef" value="kilo" class="sr-only"><span class="pk-ico"><i class="fa-solid fa-weight-scale" aria-hidden="true"></i></span><span class="pk-txt"><b>Kilo Yönetimi</b><small>Sağlıklı kiloya ulaş, koru</small></span><span class="pk-check"><i class="fa-solid fa-check" aria-hidden="true"></i></span></label><label class="pick"><input type="radio" name="hedef" value="kosu" class="sr-only"><span class="pk-ico"><i class="fa-solid fa-person-running" aria-hidden="true"></i></span><span class="pk-txt"><b>Koşu &amp; Dayanıklılık</b><small>Kondisyon ve yarış hazırlığı</small></span><span class="pk-check"><i class="fa-solid fa-check" aria-hidden="true"></i></span></label><label class="pick"><input type="radio" name="hedef" value="mobilite" class="sr-only"><span class="pk-ico"><i class="fa-solid fa-child-reaching" aria-hidden="true"></i></span><span class="pk-txt"><b>Mobilite &amp; Esneklik</b><small>Hareket açıklığını artır</small></span><span class="pk-check"><i class="fa-solid fa-check" aria-hidden="true"></i></span></label><label class="pick"><input type="radio" name="hedef" value="postur" class="sr-only"><span class="pk-ico"><i class="fa-solid fa-person" aria-hidden="true"></i></span><span class="pk-txt"><b>Postür &amp; Duruş</b><small>Duruşunu ve dengeni düzelt</small></span><span class="pk-check"><i class="fa-solid fa-check" aria-hidden="true"></i></span></label><label class="pick"><input type="radio" name="hedef" value="evde" class="sr-only"><span class="pk-ico"><i class="fa-solid fa-house" aria-hidden="true"></i></span><span class="pk-txt"><b>Evde Antrenman</b><small>Ekipmansız ya da az ekipmanla</small></span><span class="pk-check"><i class="fa-solid fa-check" aria-hidden="true"></i></span></label><label class="pick"><input type="radio" name="hedef" value="baslangic" class="sr-only"><span class="pk-ico"><i class="fa-solid fa-seedling" aria-hidden="true"></i></span><span class="pk-txt"><b>Yeni Başlıyorum</b><small>Temelden, adım adım</small></span><span class="pk-check"><i class="fa-solid fa-check" aria-hidden="true"></i></span></label><label class="pick"><input type="radio" name="hedef" value="hepsi" class="sr-only"><span class="pk-ico"><i class="fa-solid fa-compass" aria-hidden="true"></i></span><span class="pk-txt"><b>Emin Değilim</b><small>Tüm uzmanlıkları göster</small></span><span class="pk-check"><i class="fa-solid fa-check" aria-hidden="true"></i></span></label></div><p class="so-hata" id="abUyari" role="alert" hidden>Devam etmek için bir hedef seç.</p><div class="wiz-foot"><span class="wf-note"><i class="fa-solid fa-circle-check" aria-hidden="true"></i> 1 / 3 adım — istediğin an geri dönebilirsin.</span><div class="wf-actions"><a class="wf-skip" href="antrenorler-v1.html">Tüm antrenörlere geç</a><button class="btn btn-primary" type="button" data-ileri>Devam <i class="fa-solid fa-chevron-right" aria-hidden="true"></i></button></div></div></div><div class="wstep" data-adim="1"><div class="fc-head"><h2><i class="fa-solid fa-video" aria-hidden="true"></i> Nasıl çalışmak istersin?</h2><span class="fc-step">Adım 2 / 3</span></div><p class="ab-alt">Antrenörle nasıl buluşacağını seç.</p><div class="pick-grid mb-grid-3"><label class="pick"><input type="radio" name="format" value="online" class="sr-only"><span class="pk-ico"><i class="fa-solid fa-video" aria-hidden="true"></i></span><span class="pk-txt"><b>Online</b><small>Görüntülü, her yerden</small></span><span class="pk-check"><i class="fa-solid fa-check" aria-hidden="true"></i></span></label><label class="pick"><input type="radio" name="format" value="yuzyuze" class="sr-only"><span class="pk-ico"><i class="fa-solid fa-handshake" aria-hidden="true"></i></span><span class="pk-txt"><b>Yüz yüze</b><small>Salonda ya da stüdyoda</small></span><span class="pk-check"><i class="fa-solid fa-check" aria-hidden="true"></i></span></label><label class="pick"><input type="radio" name="format" value="hepsi" class="sr-only"><span class="pk-ico"><i class="fa-solid fa-shuffle" aria-hidden="true"></i></span><span class="pk-txt"><b>Fark etmez</b><small>İkisi de olur</small></span><span class="pk-check"><i class="fa-solid fa-check" aria-hidden="true"></i></span></label></div><div class="pick-note"><i class="fa-solid fa-circle-info" aria-hidden="true"></i> Hibrit çalışan antrenörler hem online hem yüz yüze seçiminde listelenir.</div><div class="wiz-foot"><span class="wf-note"><i class="fa-solid fa-circle-check" aria-hidden="true"></i> 2 / 3 adım — istediğin an geri dönebilirsin.</span><div class="wf-actions"><a class="wf-skip" href="antrenorler-v1.html">Tüm antrenörlere geç</a><button class="btn btn-ghost" type="button" data-geri><i class="fa-solid fa-chevron-left" aria-hidden="true"></i> Geri</button><button class="btn btn-primary" type="button" data-ileri>Devam <i class="fa-solid fa-chevron-right" aria-hidden="true"></i></button></div></div></div><div class="wstep" data-adim="2"><div class="fc-head"><h2><i class="fa-solid fa-user-group" aria-hidden="true"></i> Antrenör tercihin var mı?</h2><span class="fc-step">Adım 3 / 3</span></div><p class="ab-alt">İstersen atla — sana en uygun antrenörü öneririz.</p><div class="pick-grid mb-grid-3"><label class="pick"><input type="radio" name="cins" value="kadin" class="sr-only"><span class="pk-ico"><i class="fa-solid fa-venus" aria-hidden="true"></i></span><span class="pk-txt"><b>Kadın</b><small>Kadın antrenör</small></span><span class="pk-check"><i class="fa-solid fa-check" aria-hidden="true"></i></span></label><label class="pick"><input type="radio" name="cins" value="erkek" class="sr-only"><span class="pk-ico"><i class="fa-solid fa-mars" aria-hidden="true"></i></span><span class="pk-txt"><b>Erkek</b><small>Erkek antrenör</small></span><span class="pk-check"><i class="fa-solid fa-check" aria-hidden="true"></i></span></label><label class="pick"><input type="radio" name="cins" value="hepsi" class="sr-only"><span class="pk-ico"><i class="fa-solid fa-user-group" aria-hidden="true"></i></span><span class="pk-txt"><b>Fark etmez</b><small>En uygun antrenör</small></span><span class="pk-check"><i class="fa-solid fa-check" aria-hidden="true"></i></span></label></div><div class="wiz-foot"><span class="wf-note"><i class="fa-solid fa-circle-check" aria-hidden="true"></i> 3 / 3 adım — istediğin an geri dönebilirsin.</span><div class="wf-actions"><a class="wf-skip" href="antrenorler-v1.html">Tüm antrenörlere geç</a><button class="btn btn-ghost" type="button" data-geri><i class="fa-solid fa-chevron-left" aria-hidden="true"></i> Geri</button><button class="btn btn-primary" type="button" data-bitir><i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i> Uyan Antrenörleri Göster</button></div></div></div></div></div>
+ <div id="abSonuc" hidden>
+  <div class="res-summary"><span class="rs-lbl"><i class="fa-solid fa-sliders" aria-hidden="true"></i> Seçimlerin</span><span id="abCipler" style="display:contents"></span><button class="res-edit" type="button" id="abDuzenle">Seçimleri düzenle</button></div>
+  <div class="res-bar"><h2 id="abBaslik"></h2><p id="abAlt"></p></div>
+  <div class="ab-grid" id="abGrid"><a class="coach-card" href="antrenor-detay-v1.html?slug=selin-aksoy" data-uzmanlik="guc evde" data-format="online hibrit" data-durum="acik kadin" data-pop="98" data-name="Selin Aksoy">
+        <div class="coach-media" style="background-image:url('https://images.unsplash.com/photo-1518310383802-640c2de311b2?w=700&q=80&auto=format&fit=crop&exp=7&gam=6&sat=-12')">
+          <div class="coach-badges">
+            <span class="coach-verify"><i class="fa-solid fa-shield-halved"></i> DadaFit Onaylı</span>
+            <span class="coach-status"><span class="dot"></span> Danışan alıyor</span>
+          </div>
+          <div class="coach-id"><b>Selin Aksoy</b><span>Güç &amp; Kondisyon · Evde Antrenman</span></div>
+        </div>
+        <div class="coach-body">
+          <div class="coach-tags" data-tagrow><span>Evde antrenman</span><span>Kilo yönetimi</span><span>Başlangıç dostu</span></div>
+          <div class="coach-meta"><span class="m"><i class="fa-solid fa-star"></i> <b>4.9</b> · 120 değerlendirme</span><span class="m"><i class="fa-solid fa-video"></i> Online</span></div>
+          <div class="coach-foot"><span class="coach-cta">Profili Gör <i class="fa-solid fa-arrow-right"></i></span></div>
+        </div>
+      </a><a class="coach-card" href="antrenor-detay-v1.html?slug=derya-yildiz" data-uzmanlik="mobilite postur baslangic" data-format="online yuzyuze" data-durum="acik kadin" data-pop="95" data-name="Derya Yıldız">
+        <div class="coach-media" style="background-image:url('https://images.unsplash.com/photo-1544367567-0f2fcb009e0b?w=700&q=80&auto=format&fit=crop&exp=7&gam=6&sat=-12')">
+          <div class="coach-badges">
+            <span class="coach-verify"><i class="fa-solid fa-shield-halved"></i> DadaFit Onaylı</span>
+            <span class="coach-status"><span class="dot"></span> Danışan alıyor</span>
+          </div>
+          <div class="coach-id"><b>Derya Yıldız</b><span>Mobilite &amp; Pilates · Postür</span></div>
+        </div>
+        <div class="coach-body">
+          <div class="coach-tags" data-tagrow><span>Esneklik</span><span>Postür</span><span>Düşük tempo</span></div>
+          <div class="coach-meta"><span class="m"><i class="fa-solid fa-star"></i> <b>5.0</b> · 86 değerlendirme</span><span class="m"><i class="fa-solid fa-arrows-left-right"></i> Hibrit</span></div>
+          <div class="coach-foot"><span class="coach-cta">Profili Gör <i class="fa-solid fa-arrow-right"></i></span></div>
+        </div>
+      </a><a class="coach-card" href="antrenor-detay-v1.html?slug=ayse-kaplan" data-uzmanlik="kilo baslangic evde" data-format="online" data-durum="acik kadin" data-pop="91" data-name="Ayşe Kaplan">
+        <div class="coach-media" style="background-image:url('https://images.unsplash.com/photo-1506126613408-eca07ce68773?w=700&q=80&auto=format&fit=crop&exp=7&gam=6&sat=-12')">
+          <div class="coach-badges">
+            <span class="coach-verify"><i class="fa-solid fa-shield-halved"></i> DadaFit Onaylı</span>
+            <span class="coach-status"><span class="dot"></span> Danışan alıyor</span>
+          </div>
+          <div class="coach-id"><b>Ayşe Kaplan</b><span>Kilo Yönetimi · Başlangıç</span></div>
+        </div>
+        <div class="coach-body">
+          <div class="coach-tags" data-tagrow><span>Sürdürülebilir alışkanlık</span><span>Beden-pozitif</span><span>Evde</span></div>
+          <div class="coach-meta"><span class="m"><i class="fa-solid fa-star"></i> <b>4.8</b> · 64 değerlendirme</span><span class="m"><i class="fa-solid fa-video"></i> Online</span></div>
+          <div class="coach-foot"><span class="coach-cta">Profili Gör <i class="fa-solid fa-arrow-right"></i></span></div>
+        </div>
+      </a><a class="coach-card" href="antrenor-detay-v1.html?slug=merve-tan" data-uzmanlik="guc kilo" data-format="yuzyuze hibrit" data-durum="kadin" data-pop="86" data-name="Merve Tan">
+        <div class="coach-media" style="background-image:url('https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?w=700&q=80&auto=format&fit=crop&exp=7&gam=6&sat=-12')">
+          <div class="coach-badges">
+            <span class="coach-verify"><i class="fa-solid fa-shield-halved"></i> DadaFit Onaylı</span>
+            <span class="coach-status busy"><span class="dot"></span> Liste dolu</span>
+          </div>
+          <div class="coach-id"><b>Merve Tan</b><span>Güç &amp; Kondisyon · Kilo Yönetimi</span></div>
+        </div>
+        <div class="coach-body">
+          <div class="coach-tags" data-tagrow><span>Kuvvet temeli</span><span>Form odaklı</span><span>Stüdyo</span></div>
+          <div class="coach-meta"><span class="m"><i class="fa-solid fa-star"></i> <b>4.9</b> · 142 değerlendirme</span><span class="m"><i class="fa-solid fa-people-group"></i> Yüz yüze</span></div>
+          <div class="coach-foot"><span class="coach-cta">Profili Gör <i class="fa-solid fa-arrow-right"></i></span></div>
+        </div>
+      </a><a class="coach-card" href="antrenor-detay-v1.html?slug=zeynep-ari" data-uzmanlik="kosu baslangic" data-format="online hibrit" data-durum="acik kadin" data-pop="80" data-name="Zeynep Arı">
+        <div class="coach-media" style="background-image:url('https://images.unsplash.com/photo-1538805060514-97d9cc17730c?w=700&q=80&auto=format&fit=crop&exp=7&gam=6&sat=-12')">
+          <div class="coach-badges">
+            <span class="coach-verify"><i class="fa-solid fa-shield-halved"></i> DadaFit Onaylı</span>
+            <span class="coach-status"><span class="dot"></span> Danışan alıyor</span>
+          </div>
+          <div class="coach-id"><b>Zeynep Arı</b><span>Koşu &amp; Dayanıklılık · Başlangıç</span></div>
+        </div>
+        <div class="coach-body">
+          <div class="coach-tags" data-tagrow><span>İlk 5K</span><span>Tempo planı</span><span>Kademeli</span></div>
+          <div class="coach-meta"><span class="m"><i class="fa-solid fa-star"></i> <b>4.7</b> · 53 değerlendirme</span><span class="m"><i class="fa-solid fa-arrows-left-right"></i> Hibrit</span></div>
+          <div class="coach-foot"><span class="coach-cta">Profili Gör <i class="fa-solid fa-arrow-right"></i></span></div>
+        </div>
+      </a><a class="coach-card" href="antrenor-detay-v1.html?slug=burak-demir" data-uzmanlik="guc kosu" data-format="yuzyuze" data-durum="acik" data-pop="76" data-name="Burak Demir">
+        <div class="coach-media" style="background-image:url('https://images.unsplash.com/photo-1567013127542-490d757e51fc?w=700&q=80&auto=format&fit=crop&exp=7&gam=6&sat=-12')">
+          <div class="coach-badges">
+            <span class="coach-verify"><i class="fa-solid fa-shield-halved"></i> DadaFit Onaylı</span>
+            <span class="coach-status"><span class="dot"></span> Danışan alıyor</span>
+          </div>
+          <div class="coach-id"><b>Burak Demir</b><span>Güç &amp; Kondisyon · Dayanıklılık</span></div>
+        </div>
+        <div class="coach-body">
+          <div class="coach-tags" data-tagrow><span>Performans</span><span>Periyotlama</span><span>Stüdyo</span></div>
+          <div class="coach-meta"><span class="m"><i class="fa-solid fa-star"></i> <b>4.8</b> · 98 değerlendirme</span><span class="m"><i class="fa-solid fa-people-group"></i> Yüz yüze</span></div>
+          <div class="coach-foot"><span class="coach-cta">Profili Gör <i class="fa-solid fa-arrow-right"></i></span></div>
+        </div>
+      </a><a class="coach-card" href="antrenor-detay-v1.html?slug=elif-sahin" data-uzmanlik="mobilite postur" data-format="online" data-durum="acik kadin" data-pop="71" data-name="Elif Şahin">
+        <div class="coach-media" style="background-image:url('https://images.unsplash.com/photo-1518611012118-696072aa579a?w=700&q=80&auto=format&fit=crop&exp=7&gam=6&sat=-12')">
+          <div class="coach-badges">
+            <span class="coach-verify"><i class="fa-solid fa-shield-halved"></i> DadaFit Onaylı</span>
+            <span class="coach-status"><span class="dot"></span> Danışan alıyor</span>
+          </div>
+          <div class="coach-id"><b>Elif Şahin</b><span>Mobilite &amp; Pilates · Esneklik</span></div>
+        </div>
+        <div class="coach-body">
+          <div class="coach-tags" data-tagrow><span>Masa başı dostu</span><span>Nefes &amp; core</span><span>Online</span></div>
+          <div class="coach-meta"><span class="m"><i class="fa-solid fa-star"></i> <b>4.9</b> · 77 değerlendirme</span><span class="m"><i class="fa-solid fa-video"></i> Online</span></div>
+          <div class="coach-foot"><span class="coach-cta">Profili Gör <i class="fa-solid fa-arrow-right"></i></span></div>
+        </div>
+      </a><a class="coach-card" href="antrenor-detay-v1.html?slug=naz-erdem" data-uzmanlik="evde baslangic kilo" data-format="online hibrit" data-durum="acik kadin" data-pop="66" data-name="Naz Erdem">
+        <div class="coach-media" style="background-image:url('https://images.unsplash.com/photo-1541534741688-6078c6bfb5c5?w=700&q=80&auto=format&fit=crop&exp=7&gam=6&sat=-12')">
+          <div class="coach-badges">
+            <span class="coach-verify"><i class="fa-solid fa-shield-halved"></i> DadaFit Onaylı</span>
+            <span class="coach-status"><span class="dot"></span> Danışan alıyor</span>
+          </div>
+          <div class="coach-id"><b>Naz Erdem</b><span>Evde Antrenman · Başlangıç</span></div>
+        </div>
+        <div class="coach-body">
+          <div class="coach-tags" data-tagrow><span>Ekipmansız</span><span>15 dk rutin</span><span>Yeni başlayan</span></div>
+          <div class="coach-meta"><span class="m"><i class="fa-solid fa-star"></i> <b>4.7</b> · 41 değerlendirme</span><span class="m"><i class="fa-solid fa-arrows-left-right"></i> Hibrit</span></div>
+          <div class="coach-foot"><span class="coach-cta">Profili Gör <i class="fa-solid fa-arrow-right"></i></span></div>
+        </div>
+      </a></div>
+  <div class="res-empty" id="abBos"><div class="re-ico"><i class="fa-solid fa-user-slash" aria-hidden="true"></i></div><h3>Bu seçimlere uyan antrenör bulamadık</h3><p>Çalışma şeklini ya da antrenör tercihini gevşetmeyi dene; istersen tüm antrenörlere göz at.</p><div class="sira" style="justify-content:center"><button class="btn btn-primary" type="button" id="abDuzenle2"><i class="fa-solid fa-rotate-left" aria-hidden="true"></i> Seçimleri Düzenle</button><a class="btn btn-ghost" href="antrenorler-v1.html">Tüm Antrenörler</a></div></div>
+  <p class="pagi-note" style="margin-top:18px"><span class="ornek-veri"><i class="fa-solid fa-flask" aria-hidden="true"></i> Örnek veri · demo görseller</span></p>
+ </div>
+</div></section>
+</main><!-- /.page-main -->
+
+<!-- KABUK: alt katman (giris kapisi + footer + basa don) -->
+<div id="fitShellBottom"></div>
+
+<!-- DadaFit ortak kabuk JS (tek kaynak): markup + davranis -->
+<script src="assets/js/fit-shell.js"></script>
+<script src="assets/js/fit-ortak.js"></script>
+<script src="assets/js/fit-mesaj.js"></script>
+<script>
+/* ===== FİLTRE PANELİ DAVRANIŞI (A4) =====
+ Sol kolonun kendi işleri — filtreleme MOTORU değil (o aşağıdaki blokta).
+ Buradaki her şey sunum katmanı:
+ · .fct akordeonlarının açılıp kapanması
+ · her facet'teki aktif seçim sayacı (.fct-dot) ve .has-active durumu
+ · çiplerde aria-pressed (belge §20: filtrelerde aria-pressed kullanılmalı)
+ · ≤1024px'te panelin alttan çekmece olarak açılması/kapanması
+ Motorun state'ini OKUR, yazmaz: çip tıklanınca motor kendi işini bitirsin
+ diye durum setTimeout(...,0) ile sonradan senkronlanır (aynı desen .ff
+ bileşeninde de kullanılıyor — bkz. HANDOFF §3). */
+(function(){
+  var side=document.getElementById('libFilters');
+  if(!side)return;
+  var facets=Array.prototype.slice.call(side.querySelectorAll('.fct'));
+  var trigger=document.getElementById('filTrigger');
+  var overlay=document.getElementById('sheetOverlay');
+
+  /* ---- akordeon ---- */
+  facets.forEach(function(fct){
+    var head=fct.querySelector('.fct-head');
+    if(!head)return;
+    head.addEventListener('click',function(){
+      var open=fct.classList.toggle('open');
+      head.setAttribute('aria-expanded',open?'true':'false');
+    });
+  });
+
+  /* ---- aktif seçim sayaçları + aria-pressed ---- */
+  function sync(){
+    var totalActive=0;
+    facets.forEach(function(fct){
+      var g=fct.querySelector('.fgroup');
+      if(!g)return;
+      var chips=Array.prototype.slice.call(g.querySelectorAll('.df-fchip'));
+      /* "Tümü" bir seçim değil, seçimin YOKLUĞU — sayaca girmez */
+      var n=chips.filter(function(c){
+        return c.classList.contains('on') && c.getAttribute('data-val')!=='all';
+      }).length;
+      totalActive+=n;
+      fct.classList.toggle('has-active',n>0);
+      var dot=fct.querySelector('.fct-dot');
+      if(dot)dot.textContent=n;
+      chips.forEach(function(c){ c.setAttribute('aria-pressed',c.classList.contains('on')?'true':'false'); });
+    });
+    if(trigger){
+      trigger.classList.toggle('has-active',totalActive>0);
+      var td=trigger.querySelector('.fct-dot');
+      if(td)td.textContent=totalActive;
+    }
+  }
+  side.addEventListener('click',function(e){
+    if(e.target.closest('.df-fchip')) setTimeout(sync,0);   // motor bitsin, sonra oku
+  });
+  var fClear=document.getElementById('fClear');
+  if(fClear)fClear.addEventListener('click',function(){ setTimeout(sync,0); });
+  var emptyReset=document.getElementById('emptyReset');
+  if(emptyReset)emptyReset.addEventListener('click',function(){ setTimeout(sync,0); });
+  sync();
+
+  /* ---- ≤1024px: alttan çekmece ---- */
+  var LOCK=window.FIT_SHELL||{};
+  function openSheet(){
+    if(side.classList.contains('open'))return;              // durum korumalı (HANDOFF §4)
+    side.classList.add('open');
+    if(overlay)overlay.classList.add('open');
+    if(trigger)trigger.setAttribute('aria-expanded','true');
+    if(LOCK.lockScroll)LOCK.lockScroll();
+  }
+  function closeSheet(){
+    if(!side.classList.contains('open'))return;
+    side.classList.remove('open');
+    if(overlay)overlay.classList.remove('open');
+    if(trigger){trigger.setAttribute('aria-expanded','false');trigger.focus();}
+    if(LOCK.unlockScroll)LOCK.unlockScroll();
+  }
+  if(trigger)trigger.addEventListener('click',openSheet);
+  if(overlay)overlay.addEventListener('click',closeSheet);
+  var sClose=document.getElementById('sheetClose');
+  if(sClose)sClose.addEventListener('click',closeSheet);
+  var sApply=document.getElementById('sheetApply');
+  if(sApply)sApply.addEventListener('click',closeSheet);
+  /* çekmece başlığındaki "Sıfırla" masaüstü düğmesini vekil olarak çalıştırır */
+  side.querySelectorAll('[data-fil-clear]').forEach(function(b){
+    b.addEventListener('click',function(){ if(fClear)fClear.click(); });
+  });
+  document.addEventListener('keydown',function(e){ if(e.key==='Escape')closeSheet(); });
+  /* geniş ekrana dönülürse çekmece durumu takılı kalmasın */
+  window.matchMedia('(min-width:1025px)').addEventListener('change',function(m){ if(m.matches)closeSheet(); });
+
+  /* ---- BANNER EŞLEŞTİRME KAPISI (8. oturum) ------------------------------
+   Banner'daki birincil CTA kullanıcıyı bu panele getirir. Bilinçli olarak
+   BU IIFE'nin içinde: panelin sahibi burası, `side` / `trigger` / openSheet()
+   zaten burada tanımlı. Böylece ikinci bir motor kurulmuyor — CTA hiçbir
+   .coach-card'a, hiçbir style.display'e dokunmuyor (A4 çakışmasının kökü
+   tam olarak buydu). Yaptığı üç şey var: kaydır · dar ekranda çekmeceyi
+   MEVCUT openSheet() ile aç · ilk facet başlığına odaklan. */
+  var esleCta=document.getElementById('dzEsleCta');
+  if(esleCta){
+    esleCta.addEventListener('click',function(e){
+      e.preventDefault();
+      var dar=window.matchMedia('(max-width:1024px)').matches;
+      if(dar){
+        openSheet();                                  // çekmece kipi: panel ekranda zaten
+      }else{
+        /* sabit header'ın altına düşmesin diye ofsetli kaydırma */
+        var head=document.querySelector('.header');
+        var ofs=(head?head.getBoundingClientRect().height:0)+16;
+        var y=side.getBoundingClientRect().top+window.pageYOffset-ofs;
+        window.scrollTo({top:y<0?0:y,behavior:'smooth'});
+      }
+      /* açık olmayan ilk facet'i aç ve odağı oraya taşı — kullanıcı
+         "eşleştirme" düğmesine bastığında seçebileceği bir şey görsün */
+      var ilk=side.querySelector('.fct');
+      if(ilk){
+        var h=ilk.querySelector('.fct-head');
+        if(h){
+          if(!ilk.classList.contains('open')){
+            ilk.classList.add('open');
+            h.setAttribute('aria-expanded','true');
+          }
+          try{ h.focus({preventScroll:true}); }catch(err){ h.focus(); }
+        }
+      }
+    });
+  }
+})();
+</script>
+
+
+
+<!-- DADAFIT-ACTIVE-NAV — aktif nav item boş-tık feedback'i (aria-current + self smooth-scroll) -->
+
+
+
+
+
+<script>
+/* Antrenör Bul sihirbazı: 3 adım, tek seçimli karolar, eşleşme. Veri kartların data-* özniteliklerinden okunur (örnek veri). */
+(function(){var d=document,kart=d.getElementById('abKart');if(!kart)return;var adim=0,N=3;
+ function hepsi(s,k){return [].slice.call((k||d).querySelectorAll(s));}
+ function git(n){adim=Math.max(0,Math.min(N-1,n));hepsi('.wstep',kart).forEach(function(w){w.classList.toggle('active',+w.getAttribute('data-adim')===adim);});
+  hepsi('#abStepper .stp').forEach(function(s){var i=+s.getAttribute('data-adim');s.classList.toggle('active',i===adim);s.classList.toggle('done',i<adim);});
+  hepsi('#abStepper .stp-line').forEach(function(l,i){l.classList.toggle('done',i<adim);});
+  var k=d.getElementById('abSihirbaz');if(k.getBoundingClientRect().top<0)k.scrollIntoView({block:'start'});}
+ function esitle(){hepsi('.pick',kart).forEach(function(p){p.classList.toggle('sel',p.querySelector('input').checked);});}
+ function sec(ad){var i=kart.querySelector('input[name="'+ad+'"]:checked');return i?i.value:'';}
+ function etiket(ad){var i=kart.querySelector('input[name="'+ad+'"]:checked');return i?i.closest('.pick').querySelector('.pk-txt b').textContent:'';}
+ kart.addEventListener('change',function(){esitle();if(sec('hedef'))d.getElementById('abUyari').hidden=true;});
+ kart.addEventListener('click',function(e){if(e.target.closest('[data-ileri]')){if(adim===0&&!sec('hedef')){d.getElementById('abUyari').hidden=false;return;}git(adim+1);}else if(e.target.closest('[data-geri]'))git(adim-1);else if(e.target.closest('[data-bitir]'))bitir();});
+ d.getElementById('abStepper').addEventListener('click',function(e){var s=e.target.closest('.stp.done');if(s)git(+s.getAttribute('data-adim'));});
+ function cip(ik,m){return '<span class="res-chip"><i class="fa-solid fa-'+ik+'" aria-hidden="true"></i> '+m+'</span>';}
+ function var_(a,v){return (' '+(a||'')+' ').indexOf(' '+v+' ')>-1;}
+ function bitir(){var h=sec('hedef')||'hepsi',f=sec('format')||'hepsi',c=sec('cins')||'hepsi';
+  var g=d.getElementById('abGrid'),uyan=[];
+  hepsi('.coach-card',g).forEach(function(k){var a=k.dataset,ok=true,kadin=var_(a.durum,'kadin');
+   if(h!=='hepsi'&&!var_(a.uzmanlik,h))ok=false;
+   if(f!=='hepsi'&&!var_(a.format,f)&&!var_(a.format,'hibrit'))ok=false;
+   if(c==='kadin'&&!kadin)ok=false;if(c==='erkek'&&kadin)ok=false;
+   k.hidden=!ok;if(ok)uyan.push(k);});
+  uyan.sort(function(x,z){return (var_(z.dataset.durum,'acik')-var_(x.dataset.durum,'acik'))||((+z.dataset.pop)-(+x.dataset.pop));}).forEach(function(u){g.appendChild(u);});
+  d.getElementById('abCipler').innerHTML=cip('bullseye',h==='hepsi'?'Tüm uzmanlıklar':etiket('hedef'))+cip('video',f==='hepsi'?'Online veya yüz yüze':etiket('format'))+cip('user-group',c==='hepsi'?'Antrenör fark etmez':etiket('cins')+' antrenör');
+  d.getElementById('abBaslik').innerHTML=uyan.length?'Sana uyan <span class="q">'+uyan.length+' antrenör</span> bulduk':'Sonuç yok';
+  d.getElementById('abAlt').textContent=uyan.length?'Danışan alan antrenörler en üstte.':'';
+  g.hidden=!uyan.length;d.getElementById('abBos').classList.toggle('show',!uyan.length);
+  d.getElementById('abSihirbaz').hidden=true;var s=d.getElementById('abSonuc');s.hidden=false;var hd=d.querySelector('.header'),hb=hd?Math.max(0,hd.getBoundingClientRect().bottom):0;window.scrollTo(0,Math.max(0,s.getBoundingClientRect().top+window.pageYOffset-hb-20));}
+ function duzenle(){d.getElementById('abSonuc').hidden=true;d.getElementById('abSihirbaz').hidden=false;git(0);}
+ d.getElementById('abDuzenle').addEventListener('click',duzenle);d.getElementById('abDuzenle2').addEventListener('click',duzenle);
+ esitle();
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,97 @@
+/* =====================================================================
+   ETKİNLİKLER (liste + detay) — Dada Gourmet ölçülerine hizalama
+   2026-12-11 · Referans: dadagourmet.com/etkinlikler ve
+   dadagourmet.com/etkinlikler/<slug>, Playwright ile @1440 ve @390 ölçüldü.
+   Veri (fit-etkinlik-veri.js) ve işlev (fit-kesif.js) DEĞİŞMEDİ; yalnız
+   görünüm. Kapsam: body[data-kesif="etkinlik-liste|etkinlik-detay"] —
+   rotalar (aynı fit-kesif ailesi) etkilenmez.
+   ===================================================================== */
+
+/* ---------------- LİSTE ---------------- */
+/* Referans ölçüleri (@1440):
+   .ev-bolge   h54 · pad 4 · r12 · sekme min-h 44 · pad 10/18 · 13.5/700 · r8
+   .ev-filter  h51 · pad 4 · r12 · zemin #f9f9f9 · max-content, yatay kayar
+               chip 13.5/700 · pad 10/18 (h41) · r8 · alt boşluk 26
+   .vw-seg     zemin #f2f2f2 · pad 3 · r12 · .vs-btn 13/700 pad 9/14 r8,
+               etkin: beyaz zemin + aksan yazı + sh-sm
+   .searchcard @390 tek satır: girdi + "Ara" (67×47) yan yana
+   kart        .disc-card-foot üst boşluk 12 · btn-sm 12.5/700 pad 10/12 (h41)
+   kart @390   yatay kart: solda 132 px görsel, sağda metin; ayak tam satır */
+/* .ks-bolge · .ks-haplar/.ks-hap · .vw-seg · .sort-btn/.btn-filter →
+   fit-kesif-filtre.css (ORTAK, etkinlikler + rotalar; 2026-12-11 taşındı,
+   ölçüler aynı). */
+
+/* kart: ayak her satırda aynı hizada, referans boşluğuyla */
+body[data-kesif^="etkinlik"] .disc-grid{align-items:stretch}
+body[data-kesif^="etkinlik"] .ev-card .disc-card-foot{margin-top:auto;padding-top:12px;flex-wrap:nowrap}
+body[data-kesif^="etkinlik"] .ev-card .disc-card-foot .btn{min-height:41px;padding:10px 12px;font-size:12.5px;flex:1 1 0;min-width:0}
+body[data-kesif^="etkinlik"] .ev-card .ks-durum{align-self:flex-start}
+
+@media (max-width:640px){
+  /* arama: "Ara" girdinin yanında (referans @390 tek satır) */
+  body[data-kesif="etkinlik-liste"] .ks-ara .search-row{display:flex;flex-direction:row;flex-wrap:nowrap}
+  body[data-kesif="etkinlik-liste"] .ks-ara .search-input{flex:1 1 auto;min-width:0}
+  body[data-kesif="etkinlik-liste"] .ks-ara .search-row .btn{flex:none;width:auto;min-height:47px;padding:0 18px}
+  body[data-kesif="etkinlik-liste"] .ks-ara .search-row .btn i{display:none}
+
+  /* yatay kart (referans #evGrid @390) */
+  body[data-kesif="etkinlik-liste"] #ksGrid{gap:13px}
+  body[data-kesif="etkinlik-liste"] #ksGrid > .ev-card{background:var(--paper);border:1px solid var(--line);border-radius:var(--radius-lg);overflow:hidden;box-shadow:0 2px 10px rgba(33,30,22,.06)}
+  body[data-kesif="etkinlik-liste"] #ksGrid > .ev-card > .disc-card-link{display:grid;grid-template-columns:132px minmax(0,1fr);gap:0 14px;align-content:start;padding:12px 14px 0 0}
+  body[data-kesif="etkinlik-liste"] #ksGrid > .ev-card > .disc-card-link > .disc-fig{grid-area:1 / 1 / span 6;align-self:stretch;height:auto;min-height:0;aspect-ratio:auto;margin:-12px 0 0;border-radius:0}
+  body[data-kesif="etkinlik-liste"] #ksGrid > .ev-card > .disc-card-link > :not(.disc-fig){grid-column:2;min-width:0}
+  body[data-kesif="etkinlik-liste"] #ksGrid .ev-card .disc-cat,
+  body[data-kesif="etkinlik-liste"] #ksGrid .ev-card h3{padding-right:40px}
+  body[data-kesif="etkinlik-liste"] #ksGrid .ev-card .disc-cat{margin-top:0}
+  body[data-kesif="etkinlik-liste"] #ksGrid .ev-card h3{font-size:14.5px;line-height:1.25;margin-bottom:6px;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;min-height:0}
+  body[data-kesif="etkinlik-liste"] #ksGrid .ev-card p{font-size:12.5px;line-height:1.4;margin-bottom:8px;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;min-height:0}
+  body[data-kesif="etkinlik-liste"] #ksGrid .ev-card .ev-meta{flex-direction:column;align-items:flex-start;gap:4px;padding:8px 0 10px;margin-top:0}
+  body[data-kesif="etkinlik-liste"] #ksGrid .ev-card .ev-meta > span{max-width:100%}
+  body[data-kesif="etkinlik-liste"] #ksGrid .ev-card .ev-meta-sep{display:none}
+  body[data-kesif="etkinlik-liste"] #ksGrid .ev-card .ks-durum{margin:0 0 12px;font-size:11.5px}
+  body[data-kesif="etkinlik-liste"] #ksGrid .ev-card .disc-fig .disc-badges{top:13px;bottom:auto;left:10px;max-width:calc(100% - 20px)}
+  body[data-kesif="etkinlik-liste"] #ksGrid .ev-card .disc-fig .disc-badge{max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;display:block}
+  body[data-kesif="etkinlik-liste"] #ksGrid .ev-card .disc-fig .m-types{top:auto;bottom:10px;left:10px;right:auto;max-width:calc(100% - 20px)}
+  body[data-kesif="etkinlik-liste"] #ksGrid .ev-card .disc-fig .disc-price-pill{max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;display:block}
+  body[data-kesif="etkinlik-liste"] #ksGrid .ev-card .disc-save{top:8px;right:8px;width:36px;height:36px}
+  body[data-kesif="etkinlik-liste"] #ksGrid > .ev-card > .disc-card-foot{display:flex;flex-direction:row;gap:8px;margin:0;padding:10px 14px;border-top:1px solid var(--line)}
+  body[data-kesif="etkinlik-liste"] #ksGrid > .ev-card > .disc-card-foot > *{flex:1 1 0;justify-content:center;min-width:0;min-height:44px}
+}
+
+/* ---------------- DETAY ---------------- */
+/* Referans `.evd-top`: açık zemin · kırıntı (13/500 muted) · yuvarlatılmış
+   görsel sahne `.evd-stage` (1176×440 · r24 @1440) · rozet + H1 + konum/tarih
+   çipleri sahnenin SOL ALTINDA (`.evd-stage-info` pad 26/30) · sağ kartta
+   `.evd-card .btn` 14/700 pad 13/20 tam genişlik.
+   Bölüm sınıfı `ke-top` → kaldırıldı: kabuk `.ke-top`u koyu banner sayıp
+   header'ı şeffaf yapıyordu; açık zeminde header katı kalmalı. */
+body[data-kesif="etkinlik-detay"] .ks-detay-top{position:relative;padding:var(--fit-header-h,113px) 0 6px !important;min-height:0 !important;height:auto !important}
+body[data-kesif="etkinlik-detay"] .ks-detay-top.gorselli::before,
+body[data-kesif="etkinlik-detay"] .ks-detay-top.gorselli::after{content:none}
+
+body[data-kesif="etkinlik-detay"] .ks-evd-stage{position:relative;height:440px;border-radius:var(--radius-xl);overflow:hidden;background:#1b1913 var(--ks-gorsel,none) center/cover no-repeat;box-shadow:var(--sh-md);display:flex;align-items:flex-end}
+body[data-kesif="etkinlik-detay"] .ks-evd-stage::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(20,18,12,0) 35%,rgba(20,18,12,.78));pointer-events:none}
+body[data-kesif="etkinlik-detay"] .ks-evd-stage .ks-detay-bas{position:relative;z-index:1;padding:26px 30px;width:100%}
+body[data-kesif="etkinlik-detay"] .ks-detay-bas .disc-badges{margin:0 0 10px}
+body[data-kesif="etkinlik-detay"] .ks-detay-bas h1{color:#fff;font-size:40px;line-height:1.12;margin:0 0 16px;max-width:900px}
+/* çip satırları .etiket-serit (ortak) ile tek satır + yatay kaydırma; sarma yok */
+body[data-kesif="etkinlik-detay"] .evd-meta{gap:10px}
+body[data-kesif="etkinlik-detay"] .ks-detay-bas .evd-chip{padding:8px 14px;font-size:13px;border-radius:var(--radius-md);white-space:nowrap}
+body[data-kesif="etkinlik-detay"] #ksDetay{margin-top:0}
+body[data-kesif="etkinlik-detay"] .evd-card .btn{width:100%;justify-content:center;margin-top:16px;font-size:14px;padding:13px 20px;min-height:48px}
+
+@media (max-width:1024px){
+  body[data-kesif="etkinlik-detay"] .ks-evd-stage{height:380px}
+  body[data-kesif="etkinlik-detay"] .ks-detay-bas h1{font-size:32px}
+}
+@media (max-width:640px){
+  body[data-kesif="etkinlik-detay"] .ks-evd-stage{height:300px;border-radius:var(--radius-lg)}
+  body[data-kesif="etkinlik-detay"] .ks-evd-stage .ks-detay-bas{padding:18px 16px}
+  body[data-kesif="etkinlik-detay"] .ks-detay-bas h1{font-size:24px;margin-bottom:12px}
+  body[data-kesif="etkinlik-detay"] .evd-meta{gap:8px}
+  body[data-kesif="etkinlik-detay"] .ks-detay-bas .evd-chip{padding:7px 11px;font-size:12px}
+}
+/* kırıntı: ortak kural (fit-ortak.css §6) — açık şerit varyantı için nav'da `pf-crumb` var */
+/* sahne → gövde boşluğu (referans .evd-sec üst dolgusu 42) */
+body[data-kesif="etkinlik-detay"] .evd-sec{padding-top:42px !important}
+@media (max-width:640px){ body[data-kesif="etkinlik-detay"] .evd-sec{padding-top:28px !important} }

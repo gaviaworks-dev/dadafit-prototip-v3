@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8" />
+  <meta name="robots" content="noindex, nofollow" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Kullanıcı Profili — DadaFit</title>
+<link rel="icon" type="image/svg+xml" href="../kanon/varlik/dadafit-isaret.svg" />
+<link rel="icon" type="image/png" sizes="32x32" href="../kanon/varlik/dadafit-isaret-32.png" />
+<link rel="apple-touch-icon" sizes="180x180" href="../kanon/varlik/dadafit-isaret-180.png" />
+
+<link rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"
+      integrity="sha512-SnH5WK+bZxgPHs44uWIX+LLJAJ9/2PkPKZ5QiAj6Ta86w+fsb2TkcmfRyVX3pBnMFcV7oQPJkl9QevSCWr3W6A=="
+      crossorigin="anonymous" referrerpolicy="no-referrer" />
+
+<link rel="stylesheet" href="../kanon/tokenlar.css" />
+<link rel="stylesheet" href="../kanon/markalar/fit.css" />
+<link rel="stylesheet" href="assets/css/fit-shell.css" />
+<link rel="stylesheet" href="assets/css/fit-mesaj.css" />
+<style>
+/* SAYFA CSS — Kullanıcı Profili (Arayüz Tasarım Brifi). Yalnız sayfa yerleşimi;
+   bileşenler assets/css/fit-ortak.css + fit-shell.css'te. */
+.lib-top{--lib-img:url('https://images.unsplash.com/photo-1534438327276-14e5300c3a48?w=1680&q=80&auto=format&fit=crop&exp=7&gam=6&sat=-16');--lib-pos:center 40%}
+@media (max-width:1024px){ .sec{padding:var(--sec-pad) 0} }
+
+</style>
+
+<link rel="stylesheet" href="assets/css/fit-type.css" />
+<!-- Ortak bileşenler + şablon ekleri (brif) -->
+<link rel="stylesheet" href="assets/css/fit-ortak.css" />
+
+<link rel="stylesheet" href="../kanon/alt-cubuk.css">
+<link rel="stylesheet" href="../kanon/hero.css">
+</head>
+<body data-brand="fit" data-fit-page="kullanici-profili-v1">
+
+<div id="fitShellTop"></div>
+
+<main class="page-main" id="pageMain">
+
+<section class="lib-top">
+  <div class="wrap">
+    <nav class="lib-crumb" aria-label="Sayfa yolu">
+      <a href="dadafit-hub-v1.html" class="crumb-home"><i class="fa-solid fa-house" aria-hidden="true"></i><span class="sr-only">DadaFit ana sayfa</span></a>
+      <i class="fa-solid fa-chevron-right"></i>
+      <a href="challenge-merkezi-v1.html">Challenge</a>
+      <i class="fa-solid fa-chevron-right"></i>
+      <span class="cur">Kullanıcı Profili</span>
+    </nav>
+    <span class="eyebrow"><i class="fa-solid fa-user" aria-hidden="true"></i> Profil</span>
+    <h1>Katılımcı A</h1>
+    <p class="lib-sub">Seri, rozetler, aktif challenge'lar ve paylaşılan antrenmanlar.</p>
+    
+  </div>
+</section>
+
+<section class="sec sec-fit " style="background:var(--bg-white)" data-durum-kap>
+  <div class="wrap">
+    
+    <div class="durum-serit" role="group" aria-label="Tasarım durumu"><span><i class="fa-solid fa-layer-group" aria-hidden="true"></i> Durum</span><div class="fit-tabs" role="tablist"><button class="fit-tab" type="button" role="tab" data-durum="acik" aria-selected="true">Açık profil</button><button class="fit-tab" type="button" role="tab" data-durum="gizli" aria-selected="false">Gizli profil</button><button class="fit-tab" type="button" role="tab" data-durum="kendi" aria-selected="false">Kendi profilim</button></div></div>
+<div class="kutu"><div class="ag-bas"><span class="ag-ava ava-notr" aria-hidden="true" style="width:64px;height:64px;font-size:var(--yazi-24)"><i class="fa-solid fa-user" aria-hidden="true"></i></span><div class="ag-kim"><b style="font-size:var(--yazi-20)">Katılımcı A</b><small data-d="acik kendi">İzmir · 12 gün seri</small><small data-d="gizli">Bu profil gizli</small></div><span data-d="acik gizli"><button class="btn btn-ghost" type="button" ><i class="fa-solid fa-flag" aria-hidden="true"></i> Şikayet Et</button></span><span data-d="kendi" class="sira"><a class="btn btn-ghost" href="fit-hesabim.html" ><i class="fa-solid fa-pen" aria-hidden="true"></i> Profili Düzenle</a><label class="anahtar"><input type="checkbox"> Profilimi gizle</label></span></div><p class="kucuk"><span class="ornek-veri"><i class="fa-solid fa-flask" aria-hidden="true"></i> Örnek veri</span> Kilo, beden ölçüsü ve sağlık bilgisi hiçbir profilde görünmez.</p></div>
+<div data-d="gizli" style="margin-top:var(--bosluk-20)"><div class="lib-empty show"><div class="ico"><i class="fa-solid fa-lock" aria-hidden="true"></i></div><h3>Bu profil gizli</h3><p>Kullanıcı profilini gizledi; yalnızca adı görünür.</p></div></div>
+<div data-d="acik kendi" class="iki-kolon" style="margin-top:var(--bosluk-20)"><div class="yigin">
+  <div class="kutu " ><div class="kutu-bas"><h3>Aktif challenge'lar</h3></div><div class="ortak-izgara iki"><a class="chl-kart" href="challenge-v1.html"><div class="ck-ust"><span class="ck-tip"><i class="fa-solid fa-person-running" aria-hidden="true"></i> Hareket</span><span class="fp-badge ok">Herkese açık</span></div><div><h4>30 Günde Hareket Alışkanlığı</h4><p>Gün 7/30</p></div><ul class="ck-bilgi"><li><i class="fa-solid fa-calendar" aria-hidden="true"></i> 30 gün</li></ul><span class="ck-git">Challenge'ı Gör <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></span></a></div></div>
+  <div class="kutu-bas"><h3>Paylaştığı son antrenmanlar</h3></div><article class="akis-gonderi"><div class="ag-bas"><span class="ag-ava ava-notr" aria-hidden="true"><i class="fa-solid fa-user" aria-hidden="true"></i></span><div class="ag-kim"><b>Katılımcı A</b><small>2 gün önce</small></div><span class="ornek-veri"><i class="fa-solid fa-flask" aria-hidden="true"></i> Örnek veri</span></div><p class="ag-metin">Evde HIIT, ikinci hafta.</p><div class="ag-ozet"><div><b>24 dk</b><span>Süre</span></div><div><b>6</b><span>Hareket</span></div><div><b>18</b><span>Set</span></div></div><div class="ag-alt"><button class="ag-dugme" type="button" aria-pressed="false"><i class="fa-regular fa-thumbs-up" aria-hidden="true"></i> Alkışla</button><button class="ag-dugme" type="button"><i class="fa-regular fa-comment" aria-hidden="true"></i> Yorum yap</button><button class="ag-dugme kopyala" type="button"><i class="fa-regular fa-copy" aria-hidden="true"></i> Bu antrenmanı kopyala</button><button class="ag-dugme sag" type="button"><i class="fa-regular fa-flag" aria-hidden="true"></i> Şikayet et</button></div></article>
+</div><div class="yigin"><div class="seri-sayac"><span class="seri-halka" role="img" aria-label="Hareket 12 gün, beslenme 4 gün"><svg viewBox="0 0 44 44" aria-hidden="true"><circle class="sh-iz" cx="22" cy="22" r="19"/><circle class="sh-dolu sh-hareket" cx="22" cy="22" r="19" pathLength="100" style="--o:71"/><circle class="sh-iz" cx="22" cy="22" r="12.5"/><circle class="sh-dolu sh-beslenme" cx="22" cy="22" r="12.5" pathLength="100" style="--o:57"/></svg></span><div class="ss-govde"><div class="ss-sayi">12<small>gün seri</small></div><ul class="ss-ayrim"><li>Hareket · 12 gün</li><li class="beslenme">Beslenme · 4 gün</li></ul><span class="ss-telafi"><i class="fa-solid fa-rotate-left" aria-hidden="true"></i> Bu ay 1 telafi hakkın var</span></div></div><div class="kutu " ><div class="kutu-bas"><h3>Rozetler</h3><a class="see-all" href="fit-rozetlerim.html" data-d="kendi">Tümü <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a></div><ul class="satirlar"><li class="satir "><i class="fa-solid fa-shoe-prints" aria-hidden="true"></i><div><b>İlk Adım</b><span>İlk challenge günü</span></div></li><li class="satir "><i class="fa-solid fa-fire-flame-curved" aria-hidden="true"></i><div><b>5 Gün Seri</b><span>Beş gün üst üste hareket</span></div></li><li class="satir "><i class="fa-solid fa-medal" aria-hidden="true"></i><div><b>Yarı Yol</b><span>15. gün</span></div></li></ul></div></div></div>
+  </div>
+</section>
+
+</main>
+
+<div id="fitShellBottom"></div>
+
+<script src="assets/js/fit-shell.js"></script>
+<script src="assets/js/fit-ortak.js"></script>
+<script src="assets/js/fit-mesaj.js"></script>
+
+</body>
+</html>

@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8" />
+  <meta name="robots" content="noindex, nofollow" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Koçluk Paketi — DadaFit</title>
+<link rel="icon" type="image/svg+xml" href="../kanon/varlik/dadafit-isaret.svg" />
+<link rel="icon" type="image/png" sizes="32x32" href="../kanon/varlik/dadafit-isaret-32.png" />
+<link rel="apple-touch-icon" sizes="180x180" href="../kanon/varlik/dadafit-isaret-180.png" />
+
+<link rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"
+      integrity="sha512-SnH5WK+bZxgPHs44uWIX+LLJAJ9/2PkPKZ5QiAj6Ta86w+fsb2TkcmfRyVX3pBnMFcV7oQPJkl9QevSCWr3W6A=="
+      crossorigin="anonymous" referrerpolicy="no-referrer" />
+
+<link rel="stylesheet" href="../kanon/tokenlar.css" />
+<link rel="stylesheet" href="../kanon/markalar/fit.css" />
+<link rel="stylesheet" href="assets/css/fit-shell.css" />
+<link rel="stylesheet" href="assets/css/fit-mesaj.css" />
+<style>
+/* SAYFA CSS — Koçluk Paketi (Arayüz Tasarım Brifi). Yalnız sayfa yerleşimi;
+   bileşenler assets/css/fit-ortak.css + fit-shell.css'te. */
+.lib-top{--lib-img:url('https://images.unsplash.com/photo-1534438327276-14e5300c3a48?w=1680&q=80&auto=format&fit=crop&exp=7&gam=6&sat=-16');--lib-pos:center 40%}
+@media (max-width:1024px){ .sec{padding:var(--sec-pad) 0} }
+
+</style>
+
+<link rel="stylesheet" href="assets/css/fit-type.css" />
+<!-- Ortak bileşenler + şablon ekleri (brif) -->
+<link rel="stylesheet" href="assets/css/fit-ortak.css" />
+
+<link rel="stylesheet" href="../kanon/alt-cubuk.css">
+<link rel="stylesheet" href="../kanon/hero.css">
+</head>
+<body data-brand="fit" data-fit-page="kocluk-odeme-v1">
+
+<div id="fitShellTop"></div>
+
+<main class="page-main" id="pageMain">
+
+<section class="lib-top">
+  <div class="wrap">
+    <nav class="lib-crumb" aria-label="Sayfa yolu">
+      <a href="dadafit-hub-v1.html" class="crumb-home"><i class="fa-solid fa-house" aria-hidden="true"></i><span class="sr-only">DadaFit ana sayfa</span></a>
+      <i class="fa-solid fa-chevron-right"></i>
+      <a href="antrenorler-v1.html">Antrenörler</a>
+      <i class="fa-solid fa-chevron-right"></i>
+      <a href="antrenor-detay-v1.html">Antrenör profili</a>
+      <i class="fa-solid fa-chevron-right"></i>
+      <span class="cur">Koçluk Paketi</span>
+    </nav>
+    <span class="eyebrow"><i class="fa-solid fa-lock" aria-hidden="true"></i> Birebir koçluk</span>
+    <h1>Paketini tamamla</h1>
+    <p class="lib-sub">Paket özeti, iade koşulu ve ödeme. Pro ödemesiyle aynı desen.</p>
+    
+  </div>
+</section>
+
+<section class="sec sec-fit " style="background:var(--bg-white)" data-durum-kap>
+  <div class="wrap">
+    
+    <div class="durum-serit" role="group" aria-label="Tasarım durumu"><span><i class="fa-solid fa-layer-group" aria-hidden="true"></i> Durum</span><div class="fit-tabs" role="tablist"><button class="fit-tab" type="button" role="tab" data-durum="odeme" aria-selected="true">Ödeme</button><button class="fit-tab" type="button" role="tab" data-durum="basarili" aria-selected="false">Başarılı</button><button class="fit-tab" type="button" role="tab" data-durum="hata" aria-selected="false">Hata</button></div></div>
+<div data-d="odeme" class="iki-kolon"><div class="yigin">
+  <div class="kutu " ><div class="kutu-bas"><h3>Ödeme</h3></div><div class="fk-field"><label class="fk-label" for="koAd">Kart üzerindeki ad <span class="req">*</span></label><input class="fk-input" id="koAd" type="text" placeholder="Ad Soyad" value="" required /></div><div class="fk-field"><label class="fk-label" for="koNo">Kart numarası <span class="req">*</span></label><input class="fk-input" id="koNo" type="text" placeholder="0000 0000 0000 0000" value="" required /></div><div class="giris-sira"><div class="fk-field"><label class="fk-label" for="koSkt">Son kullanma <span class="req">*</span></label><input class="fk-input" id="koSkt" type="text" placeholder="AA/YY" value="" required /></div><div class="fk-field"><label class="fk-label" for="koCvv">CVV <span class="req">*</span></label><input class="fk-input" id="koCvv" type="text" placeholder="•••" value="" required /></div></div><label class="anahtar"><input type="checkbox"> Ön bilgilendirme ve mesafeli satış sözleşmesini onaylıyorum</label><div class="sira ust"><a class="btn btn-fit" href="kocluk-odeme-v1.html?durum=basarili" ><i class="fa-solid fa-lock" aria-hidden="true"></i> Ödemeyi Tamamla</a></div><div class="hr-note"><i class="fa-solid fa-flask" aria-hidden="true"></i><p><b>Bu ekran maket:</b> ödeme alınmaz, kart bilgisi hiçbir yere gönderilmez.</p></div></div>
+</div><div class="yigin">
+  <div class="kutu " ><div class="kutu-bas"><h3>Paket özeti</h3><span class="ornek-veri"><i class="fa-solid fa-flask" aria-hidden="true"></i> Örnek veri</span></div><ul class="satirlar"><li class="satir "><i class="fa-solid fa-box-open" aria-hidden="true"></i><div><b>Plan + mesaj + görüntülü görüşme</b><span>Örnek Antrenör · 1 ay</span></div></li><li class="satir "><i class="fa-solid fa-list-check" aria-hidden="true"></i><div><b>İçerik</b><span>Kişisel plan · sınırsız mesaj · 2 görüşme</span></div></li><li class="satir "><i class="fa-solid fa-rotate-left" aria-hidden="true"></i><div><b>İade koşulu</b><span>İlk 7 gün içinde, görüşme yapılmadıysa tam iade</span></div></li></ul><div class="kutu-bas" style="margin:var(--bosluk-14) 0 0"><b>Toplam</b><b>₺—</b></div></div>
+</div></div>
+<div data-d="basarili"><div class="kutu " ><div class="lib-empty show"><div class="ico"><i class="fa-solid fa-circle-check" aria-hidden="true"></i></div><h3>Paketin başladı</h3><p>Antrenörün ilk planını hazırlıyor. Mesajlaşma ve randevuların Antrenörüm sayfasında.</p><a class="btn btn-fit" href="fit-antrenorum.html" ><i class="fa-solid fa-arrow-right" aria-hidden="true"></i> Antrenörüm'e Git</a></div></div></div>
+<div data-d="hata"><div class="kutu " ><div class="lib-empty show"><div class="ico"><i class="fa-solid fa-triangle-exclamation" aria-hidden="true"></i></div><h3>Ödeme tamamlanamadı</h3><p>Kartından tahsilat yapılmadı. Bilgileri kontrol edip yeniden deneyebilirsin.</p><a class="btn btn-fit" href="kocluk-odeme-v1.html" ><i class="fa-solid fa-rotate-right" aria-hidden="true"></i> Yeniden Dene</a></div></div></div>
+  </div>
+</section>
+
+</main>
+
+<div id="fitShellBottom"></div>
+
+<script src="assets/js/fit-shell.js"></script>
+<script src="assets/js/fit-ortak.js"></script>
+<script src="assets/js/fit-mesaj.js"></script>
+
+</body>
+</html>

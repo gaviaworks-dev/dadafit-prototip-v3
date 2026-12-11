@@ -1,0 +1,269 @@
+<!doctype html>
+<html lang="tr"><head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Program ata · DadaFit Antrenör Paneli</title>
+<link rel="icon" href="../../kanon/varlik/dadafit-isaret-32.png">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+<link rel="stylesheet" href="../../kanon/tokenlar.css">
+<link rel="stylesheet" href="../../kanon/markalar/fit.css">
+<link rel="stylesheet" href="../../kanon/bilesenler.css">
+<link rel="stylesheet" href="../../kanon/admin.css">
+<!-- Dada Haber panel dili: Fit admin ile ortak katman (salt okunur bağlantı, kopya değil) -->
+<link rel="stylesheet" href="../admin/_ortak/panel-haber.css">
+<!-- Fit paylaşılan tarih/saat seçici: data-fts taşıyan alanlar kendiliğinden bağlanır -->
+<link rel="stylesheet" href="../assets/css/fit-tarih-secici.css">
+<link rel="stylesheet" href="_ortak/panel.css">
+</head>
+<body class="yetkili ap" data-marka="fit" data-ekran="programlar">
+<!-- ═══════════════════════════════════════════════════════════════════
+     DADAFIT ANTRENÖR PANELİ · KABUK
+     Kanon: kanon/admin.css + admin-kit.js (Fit admin kabuğuyla aynı
+     iskelet). Sayfadan sayfaya değişen: aktif menü kalemi, <title>,
+     kırıntı ve gövde. Panele özel ekler: _ortak/panel.css · panel.js.
+     ⚠ Maket: hiçbir eylem sunucuya gitmez. Örnek veri: _ortak/veri.js
+     ═══════════════════════════════════════════════════════════════════ -->
+
+<aside class="panel-ray" aria-label="Marka rayı">
+  <a class="panel-ray-ikon" href="genel-bakis.html" data-eko="fit" title="DadaFit · Antrenör paneli" aria-label="DadaFit antrenör paneli"><i class="fa-solid fa-dumbbell"></i></a>
+  <div class="panel-ray-alt">
+    <a class="panel-ray-imza" href="https://gaviaworks.com" target="_blank" rel="noopener" title="Gaviaworks" aria-label="Gaviaworks — gaviaworks.com"><span class="yalniz-okuyucu">Gaviaworks</span></a>
+  </div>
+</aside>
+
+<nav class="panel-menu" id="panelMenu" aria-label="Antrenör paneli menüsü">
+  <div class="panel-menu-bas">
+    <a class="panel-marka" href="genel-bakis.html" aria-label="DadaFit antrenör paneli"><span class="yalniz-okuyucu">DadaFit · Antrenör paneli</span></a>
+  </div>
+  <button type="button" class="panel-katla" aria-pressed="false" aria-label="Menüyü daralt"><i class="fa-solid fa-chevron-left" aria-hidden="true"></i></button>
+  <div class="panel-menu-govde">
+    <div class="panel-menu-bolum">01 Genel</div>
+    <a class="panel-menu-link" href="genel-bakis.html"><i class="fa-solid fa-gauge-high"></i>Genel Bakış</a>
+    <div class="panel-menu-bolum">02 Danışanlarım</div>
+    <a class="panel-menu-link" href="danisanlar.html"><i class="fa-solid fa-users"></i>Danışanlar</a>
+    <a class="panel-menu-link aktif" aria-current="page" href="programlar.html"><i class="fa-solid fa-clipboard-list"></i>Programlar</a>
+    <a class="panel-menu-link" href="randevular.html"><i class="fa-solid fa-calendar-days"></i>Randevular<span class="sayac" data-sayac="randevu" hidden></span></a>
+    <a class="panel-menu-link" href="mesajlar.html"><i class="fa-solid fa-comments"></i>Mesajlar<span class="sayac" data-sayac="mesaj" hidden></span></a>
+    <div class="panel-menu-bolum">03 İşim</div>
+    <a class="panel-menu-link" href="hizmetler.html"><i class="fa-solid fa-box-open"></i>Hizmetlerim</a>
+    <a class="panel-menu-link" href="kazanclar.html"><i class="fa-solid fa-wallet"></i>Kazançlar ve Ödemeler</a>
+    <a class="panel-menu-link" href="degerlendirmeler.html"><i class="fa-solid fa-star"></i>Değerlendirmeler</a>
+    <div class="panel-menu-bolum">04 Hesabım</div>
+    <a class="panel-menu-link" href="profilim.html"><i class="fa-solid fa-id-card"></i>Profilim</a>
+    <a class="panel-menu-link" href="ayarlar.html"><i class="fa-solid fa-sliders"></i>Ayarlar</a>
+  </div>
+  <div class="panel-menu-alt">
+    <a class="panel-menu-link" href="../antrenor-detay-v1.html" target="_blank" rel="noopener"><i class="fa-solid fa-arrow-up-right-from-square"></i>Profilimi sitede gör</a>
+  </div>
+</nav>
+
+<header class="panel-ust">
+  <button class="panel-ust-dugme panel-ac" type="button" aria-expanded="false" aria-controls="panelMenu" aria-label="Menüyü aç"><i class="fa-solid fa-bars" aria-hidden="true"></i></button>
+  <div class="panel-arama">
+    <i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i>
+    <input type="search" class="panel-arama-girdi" id="apUstAra" placeholder="Ekran ya da danışan ara" role="combobox" autocomplete="off" aria-label="Panelde ara" aria-expanded="false" aria-controls="apUstAraSonuc">
+    <div class="acilir-yuzey" id="apUstAraSonuc" role="listbox" aria-label="Arama sonuçları" hidden></div>
+  </div>
+  <div class="panel-ust-sag">
+    <a class="panel-ust-dugme" href="genel-bakis.html#dikkat" aria-label="Bildirimler"><i class="fa-solid fa-bell"></i><span class="benek" aria-hidden="true"></span></a>
+    <a class="panel-ust-dugme" href="../fit-cozum-merkezi.html" aria-label="Yardım ve destek"><i class="fa-solid fa-circle-question"></i></a>
+    <div class="acilir-kap">
+      <button class="panel-ust-ben" type="button" aria-expanded="false" aria-controls="hesapAcilir">
+        <span class="kisi-avatar" aria-hidden="true">SA</span>
+        <span><span class="ad">Selin Aksoy</span><span class="rol">Antrenör · DadaFit Onaylı</span></span>
+        <i class="fa-solid fa-chevron-down" aria-hidden="true"></i>
+      </button>
+      <div class="acilir-yuzey saga" id="hesapAcilir" role="menu" aria-label="Hesap" hidden>
+        <div class="acilir-bas">Selin Aksoy</div>
+        <a class="acilir-kalem" href="profilim.html" role="menuitem"><i class="fa-solid fa-id-card"></i>Profilim</a>
+        <a class="acilir-kalem" href="ayarlar.html" role="menuitem"><i class="fa-solid fa-sliders"></i>Ayarlar</a>
+        <a class="acilir-kalem" href="../hesabim-ozet-v1.html" role="menuitem"><i class="fa-solid fa-user"></i>Üye görünümüne geç</a>
+        <a class="acilir-kalem" href="../fit-giris.html" role="menuitem"><i class="fa-solid fa-right-from-bracket"></i>Çıkış yap</a>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main class="panel-govde">
+  <div class="panel-sayfa">
+    <nav class="ap-kirinti" aria-label="Konum"><a href="genel-bakis.html"><i class="fa-solid fa-house" aria-hidden="true"></i><span>Antrenör Paneli</span></a><i class="fa-solid fa-chevron-right ayrac" aria-hidden="true"></i><a href="programlar.html">Programlar</a><i class="fa-solid fa-chevron-right ayrac" aria-hidden="true"></i><span aria-current="page" data-kirinti-son>Program ata</span></nav>
+    <div class="panel-bas">
+      <div>
+        <h1 id="paBaslik">Program ata</h1>
+        <p>Kataloğundan bir program seç, danışanın günlerine yerleştir ve hareketleri ona göre uyarla. Kaydedince danışanın Antrenörüm › Antrenör Programları sekmesinde görünür.</p>
+      </div>
+    </div>
+
+    <form novalidate id="paForm">
+      <div class="form-duzen">
+        <div class="kart panel">
+          <div class="form-bolum">
+            <h3 class="form-bolum-bas"><i class="fa-solid fa-user" aria-hidden="true"></i> Danışan</h3>
+            <div class="alan-izgara c2">
+              <div class="alan"><label class="alan-etiket" for="paDanisan">Danışan <span class="zorunlu">*</span></label>
+                <select class="alan-secim" id="paDanisan" required></select>
+                <span class="alan-yardim" id="paDanisanYardim"></span></div>
+              <div class="alan"><label class="alan-etiket" for="paBaslangic">Başlangıç tarihi <span class="zorunlu">*</span></label>
+                <input class="alan-girdi" id="paBaslangic" type="date" data-fts value="2026-12-14" required></div>
+            </div>
+          </div>
+          <div class="form-bolum">
+            <h3 class="form-bolum-bas"><i class="fa-solid fa-layer-group" aria-hidden="true"></i> Program</h3>
+            <div class="ap-secim-kart" id="paProgramlar" role="radiogroup" aria-label="Program seç"></div>
+          </div>
+          <div class="form-bolum">
+            <h3 class="form-bolum-bas"><i class="fa-solid fa-calendar-week" aria-hidden="true"></i> Antrenman günleri</h3>
+            <div class="ap-gun-sec" id="paGunSec" role="group" aria-label="Antrenman günleri"></div>
+            <span class="alan-yardim"><i class="fa-solid fa-circle-info"></i><span> Programın önerdiği gün sayısı: <b id="paOnerGun">3</b>. Günler danışanın Programlarım takvimine düşer.</span></span>
+          </div>
+          <div class="form-bolum">
+            <h3 class="form-bolum-bas"><i class="fa-solid fa-dumbbell" aria-hidden="true"></i> Haftalık plan <span class="ap-not">— danışana göre uyarla</span></h3>
+            <div id="paGunler"></div>
+            <button class="dugme hayalet kucuk" type="button" id="paGunEkle"><i class="fa-solid fa-plus" aria-hidden="true"></i> Gün ekle</button>
+          </div>
+          <div class="form-bolum">
+            <h3 class="form-bolum-bas"><i class="fa-solid fa-message" aria-hidden="true"></i> Danışana not ve paylaşım</h3>
+            <div class="alan"><label class="alan-etiket" for="paNot">Not</label>
+              <textarea class="alan-metin" id="paNot" rows="3">Bu hafta tempoyu düşük tut; dizinde hassasiyet olursa kutuya oturuşa geç.</textarea></div>
+            <label class="ayar-satir" style="cursor:pointer"><span class="as-metin"><b>Mesajda program kartı olarak paylaş</b><span class="satir-kunye">Sohbete program kartı ve notun düşer (Mesajlar ekranı).</span></span>
+              <span class="anahtar"><input type="checkbox" id="paPaylas" checked><span class="anahtar-ray"></span></span></label>
+          </div>
+          <div class="form-eylem kart-alt">
+            <a class="dugme hayalet iptal" href="programlar.html">İptal</a>
+            <button class="dugme hayalet" type="button" id="paTaslak">Taslak kaydet</button>
+            <button class="dugme birincil" type="submit" id="paKaydet">Kaydet ve ata</button>
+          </div>
+        </div>
+
+        <aside class="form-yan">
+          <div class="kart panel">
+            <div class="kart-bas"><h2 class="kart-baslik">Özet</h2></div>
+            <div class="kart-govde"><dl class="ap-ozellik" id="paOzet"></dl></div>
+          </div>
+          <div class="kart panel" id="paKademeKart">
+            <div class="kart-bas"><h2 class="kart-baslik">Kademe ve erişim</h2></div>
+            <div class="kart-govde" id="paKademe"></div>
+          </div>
+          <div class="kart panel" id="paDurumKart" hidden>
+            <div class="kart-bas"><h2 class="kart-baslik">Atama durumu</h2></div>
+            <div class="kart-govde">
+              <div class="alan"><label class="alan-etiket" for="paDurum">Durum</label>
+                <select class="alan-secim" id="paDurum"><option value="devam">Devam ediyor</option><option value="duraklatildi">Duraklatıldı</option><option value="tamamlandi">Tamamlandı</option></select></div>
+              <button class="dugme hayalet tehlike tam-en" type="button" id="paKaldir"><i class="fa-solid fa-trash-can" aria-hidden="true"></i> Atamayı kaldır</button>
+              <p class="ap-not" style="margin-top:8px">Kaldırılan atamanın geçmiş antrenman kayıtları danışanda kalır.</p>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </form>
+  </div>
+</main>
+
+<script src="../assets/js/fit-paket.js"></script>
+<script src="../assets/js/fit-mesaj.js"></script>
+<script src="_ortak/veri.js"></script>
+<script src="_ortak/mesaj.js"></script>
+<script src="../../kanon/admin-kit.js"></script>
+<script src="../assets/js/fit-tarih-secici.js"></script>
+<script src="_ortak/panel.js"></script>
+<script src="../admin/_ortak/panel-haber.js"></script>
+<script>
+(function () {
+  var A = AP, e = A.esc, q = new URLSearchParams(location.search);
+  var at = q.get('atama') ? A.bul(A.atamalar, q.get('atama')) : null;
+  var secD = at ? at.danisan : (q.get('d') || ''), secP = at ? at.program : (q.get('p') || 'prg-evde-ilk-adim');
+  var GUN = ['Pzt', 'Sal', 'Çar', 'Per', 'Cum', 'Cmt', 'Paz'];
+  var gunler = JSON.parse(JSON.stringify(A.gunler));
+  var secGun = at ? at.gunler.slice() : ['Pzt', 'Çar', 'Cum'];
+
+  if (at) {
+    document.getElementById('paBaslik').textContent = 'Atamayı düzenle';
+    document.querySelector('[data-kirinti-son]').textContent = 'Atamayı düzenle';
+    document.getElementById('paDurumKart').hidden = false;
+    document.getElementById('paDurum').value = at.durum;
+    document.getElementById('paBaslangic').value = at.baslangic;
+    document.getElementById('paKaydet').textContent = 'Değişiklikleri kaydet';
+  }
+  var sel = document.getElementById('paDanisan');
+  sel.innerHTML = '<option value="">— danışan seç —</option>' + A.danisanlar.filter(function (d) { return d.durum === 'aktif'; })
+    .map(function (d) { return '<option value="' + d.id + '"' + (d.id === secD ? ' selected' : '') + '>' + e(d.ad) + ' · ' + e(d.paket) + '</option>'; }).join('');
+  document.getElementById('paProgramlar').innerHTML = A.programlar.map(function (p) {
+    return '<label><input type="radio" name="paProgram" value="' + p.id + '"' + (p.id === secP ? ' checked' : '') + '><span><b>' + e(p.ad) + '</b><small>' + p.seviye + ' · ' + p.hafta + ' hafta · haftada ' + p.gun + ' gün · ' + e(p.dk) + '</small></span></label>';
+  }).join('') + '<label><input type="radio" name="paProgram" value="bos"><span><b>Boş program</b><small>Günleri ve hareketleri sıfırdan kur.</small></span></label>';
+  document.getElementById('paGunSec').innerHTML = GUN.map(function (g) {
+    return '<label><input type="checkbox" value="' + g + '"' + (secGun.indexOf(g) > -1 ? ' checked' : '') + '><span>' + g + '</span></label>';
+  }).join('');
+
+  function gunCiz() {
+    document.getElementById('paGunler').innerHTML = gunler.map(function (g, gi) {
+      return '<section class="ap-gun-kart" data-gun="' + gi + '"><header><i class="fa-solid fa-grip-vertical ap-not" aria-hidden="true"></i>' +
+        '<input class="alan-girdi" style="flex:1;min-height:36px" aria-label="Gün adı" value="' + e(g.ad) + '" data-alan="ad">' +
+        '<span class="ap-not" style="white-space:nowrap">' + g.dk + ' dk</span>' +
+        '<button class="ikon-dugme" type="button" data-gun-sil="' + gi + '" aria-label="' + e(g.ad) + ' gününü sil"><i class="fa-solid fa-trash-can"></i></button></header>' +
+        '<div class="ap-hareket-bas"><span>Hareket</span><span>Set</span><span>Tekrar</span><span class="dinlenme">Dinlenme</span><span></span></div>' +
+        g.hareketler.map(function (h, hi) {
+          return '<div class="ap-hareket"><input class="alan-girdi" aria-label="Hareket" value="' + e(h.ad) + '" list="paHareketListe">' +
+            '<input class="alan-girdi" aria-label="Set" inputmode="numeric" value="' + h.set + '"><input class="alan-girdi" aria-label="Tekrar" value="' + e(h.tekrar) + '">' +
+            '<input class="alan-girdi dinlenme" aria-label="Dinlenme" value="' + e(h.dinlenme) + '">' +
+            '<button class="ikon-dugme" type="button" data-hareket-sil="' + gi + ':' + hi + '" aria-label="' + e(h.ad) + ' hareketini sil"><i class="fa-solid fa-xmark"></i></button></div>';
+        }).join('') +
+        '<div style="padding:8px 14px 12px"><button class="dugme hayalet kucuk" type="button" data-hareket-ekle="' + gi + '"><i class="fa-solid fa-plus" aria-hidden="true"></i> Hareket ekle</button></div></section>';
+    }).join('') + '<datalist id="paHareketListe"><option>Vücut ağırlığıyla squat</option><option>Dizden şınav</option><option>Glute köprü</option><option>Plank</option><option>Bulgar Split Squat</option><option>Burpee</option><option>Dağ Tırmanışı (Mountain Climber)</option><option>Dambıl Romanya Deadlift</option><option>Dambıl Omuz Press</option><option>Bant Çekme (Band Row)</option><option>Dead Bug (Ölü Böcek)</option></datalist>';
+  }
+  function topla() {
+    document.querySelectorAll('.ap-gun-kart').forEach(function (s) {
+      var g = gunler[+s.getAttribute('data-gun')]; g.ad = s.querySelector('[data-alan="ad"]').value;
+      s.querySelectorAll('.ap-hareket').forEach(function (r, i) { var f = r.querySelectorAll('input'); g.hareketler[i] = { ad: f[0].value, set: f[1].value, tekrar: f[2].value, dinlenme: f[3].value }; });
+    });
+  }
+  document.getElementById('paGunler').addEventListener('click', function (ev) {
+    var b = ev.target.closest('button'); if (!b) return; topla();
+    if (b.hasAttribute('data-hareket-ekle')) gunler[+b.getAttribute('data-hareket-ekle')].hareketler.push({ ad: '', set: 3, tekrar: '10', dinlenme: '60 sn' });
+    if (b.hasAttribute('data-hareket-sil')) { var p = b.getAttribute('data-hareket-sil').split(':'); gunler[+p[0]].hareketler.splice(+p[1], 1); }
+    if (b.hasAttribute('data-gun-sil')) gunler.splice(+b.getAttribute('data-gun-sil'), 1);
+    gunCiz(); ozet();
+  });
+  document.getElementById('paGunEkle').addEventListener('click', function () { topla(); gunler.push({ ad: 'Gün ' + (gunler.length + 1) + ' · ', dk: 30, ekipman: '', hareketler: [{ ad: '', set: 3, tekrar: '10', dinlenme: '60 sn' }] }); gunCiz(); ozet(); });
+
+  function program() { var r = document.querySelector('[name="paProgram"]:checked'); return r ? A.bul(A.programlar, r.value) : null; }
+  function ozet() {
+    var d = A.bul(A.danisanlar, sel.value), p = program();
+    var gs = [].slice.call(document.querySelectorAll('#paGunSec input:checked')).map(function (x) { return x.value; });
+    document.getElementById('paOnerGun').textContent = p ? p.gun : '—';
+    document.getElementById('paDanisanYardim').innerHTML = d ? '<i class="fa-solid fa-circle-info"></i><span> ' + d.seans.kalan + ' seans hakkı · hedef: ' + e(d.hedef) + (d.kisit ? ' · kısıt: ' + e(d.kisit) : '') + '</span>' : '';
+    document.getElementById('paOzet').innerHTML = '<dt>Danışan</dt><dd>' + (d ? e(d.ad) : '—') + '</dd><dt>Program</dt><dd>' + (p ? e(p.ad) : 'Boş program') + '</dd>' +
+      '<dt>Süre</dt><dd>' + (p ? p.hafta + ' hafta' : '—') + '</dd><dt>Günler</dt><dd>' + (gs.join(', ') || '—') + '</dd><dt>Plan</dt><dd>' + gunler.length + ' gün · ' +
+      gunler.reduce(function (t, g) { return t + g.hareketler.length; }, 0) + ' hareket</dd>';
+    var k = d ? A.kademe(d) : null;
+    document.getElementById('paKademe').innerHTML = !d ? '<p class="ap-not">Danışan seçince kademesi ve erişim notu burada görünür.</p>' :
+      '<div class="ap-serit" style="margin-bottom:10px">' + A.kademeRozet(k, d.kademe === 'uye-deposu') + (p ? A.kademeRozet(p.kademe).replace('</span>', ' içerik</span>') : '') + '</div>' +
+      (p && k === 'ucretsiz' && p.kademe !== 'ucretsiz'
+        ? '<div class="uyari-kutu"><p style="margin:0;font-size:13px"><b>Danışan Ücretsiz kademede, program Pro içeriği.</b> Antrenörün atadığı programın koçluk paketi kapsamında açıldığı varsayıldı <span class="ap-varsayim">varsayım</span>; karar Açık sorular listesinde.</p></div>'
+        : '<p class="ap-not" style="margin:0">Danışan bu programa kendi kademesiyle erişebiliyor.</p>');
+  }
+  document.getElementById('paForm').addEventListener('change', ozet);
+  gunCiz(); ozet();
+
+  function kaydet(taslak) {
+    var d = A.bul(A.danisanlar, sel.value);
+    if (!d) { sel.classList.add('hatali'); sel.closest('.alan').classList.add('hatali'); sel.focus(); AP_TOAST('Önce danışan seç.', 'hata'); return; }
+    sel.classList.remove('hatali'); sel.closest('.alan').classList.remove('hatali');
+    if (taslak) { AP_TOAST('Taslak kaydedildi (maket)'); return; }
+    var p = program();
+    if (document.getElementById('paPaylas').checked) {
+      AP_MESAJ.gonder(d.id, document.getElementById('paNot').value, { ad: p ? p.ad : 'Kişisel program', boyut: 0, tur: 'dadafit/program', ref: p ? p.id : 'bos' });
+    }
+    AP_TOAST((at ? 'Atama güncellendi' : 'Program atandı') + ' (maket)' + (document.getElementById('paPaylas').checked ? ' · kart sohbete düştü' : ''));
+    setTimeout(function () { location.href = 'danisan-detay.html?d=' + d.id + '#program'; }, 1200);
+  }
+  document.getElementById('paForm').addEventListener('submit', function (ev) { ev.preventDefault(); kaydet(false); });
+  document.getElementById('paTaslak').addEventListener('click', function () { kaydet(true); });
+  document.getElementById('paKaldir').addEventListener('click', function () {
+    AP_ONAY('Atama kaldırılsın mı?', 'Program danışanın listesinden kalkar; geçmiş antrenman kayıtları silinmez.', 'Kaldır', function (ok) {
+      if (ok) { AP_TOAST('Atama kaldırıldı (maket)'); setTimeout(function () { location.href = 'programlar.html'; }, 1000); }
+    });
+  });
+})();
+</script>
+</body></html>

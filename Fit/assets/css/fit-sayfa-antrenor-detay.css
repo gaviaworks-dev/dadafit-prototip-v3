@@ -1,0 +1,111 @@
+/* =====================================================================
+   ANTRENÖR DETAY — Gastro şef profili iskeleti (2026-12-11)
+   ---------------------------------------------------------------------
+   Referans: dadagastro.com/sefler/berkan.gunes (`.pf-top` · `.pf-banner` ·
+   `.pf-head` · `.pf-stats` · `.pf-tabbar`), Playwright ile @1440 ve @390
+   ölçüldü. Sıra: kırıntı → kapak görseli → kapağın alt kenarına binen
+   profil kartı → istatistik satırı → ortalanmış sekme hapı.
+   Referans ölçüleri:
+     .pf-top     beyaz zemin · üst dolgu = header yüksekliği
+     .pf-crumb   13/500 muted · pad 18/0/14 (≤640: 12px · 14/0/12)
+     .pf-banner  h280 · r24 · sh-md (≤640: h170 · r16)
+     .pf-head    margin -78 28 0 · pad 26/30/28 · gap 26 · r16 · sh-md
+                 (≤1024: -70 16 0 · pad 22/22/24)
+                 (≤640: kolon, ortalı · -52 4 0 · pad 20/18/22 · gap 14)
+     .pf-ava     128 · 4px beyaz çerçeve · margin-top -70 (≤640: 104 · -66)
+     h1          30px (≤640: 23px, ortalı)
+     .pf-actions yatay sıra · gap 9 (≤640: tam genişlik)
+     .pf-stats   kartla aynı kenar · margin-top 14 · r16 · gölgesiz
+                 (≤640: 2 kolon ızgara, son hücre tam satır)
+     .pf-tabbar  pad-top 24 · alt boşluk 22 · hap ortalı, max-content
+                 (≤640: pad-top 34 · alt boşluk 32 · hap tam genişlik, kayar)
+   Önceki hâl: koyu buğulu zemin (`.cp-top` + `.cp-bgblur`), kabuğun koyu
+   banner ailesine bağlı şeffaf header ve sabit yükseklik. Bölüm sınıfı
+   `.at-ust` oldu; kabuk bu sayfada header'ı KATI çiziyor (Gastro'daki gibi).
+   ===================================================================== */
+
+.at-ust{position:relative;background:var(--kagit,#fff);padding:var(--fit-header-h,113px) 0 0}
+.at-ust .wrap{position:relative}
+
+/* kırıntı — açık zemin */
+/* kırıntı: ölçü/renk ortak kuraldan (fit-ortak.css §6, duzen) — burada yazılmaz */
+
+/* kapak görseli */
+.at-ust .cp-banner{flex:none;height:280px;min-height:0;border-radius:var(--radius-xl);box-shadow:var(--sh-md);background-color:#211E16;background-size:cover;background-position:center 46%;position:relative;overflow:hidden}
+.at-ust .cp-banner::after{background:linear-gradient(180deg,rgba(33,30,22,.14),rgba(20,18,12,.38))}
+
+/* profil kartı — kapağın alt kenarına biner */
+.at-ust .cp-head{position:relative;z-index:3;width:auto;display:flex;gap:26px;align-items:flex-start;margin:-78px 28px 0;padding:26px 30px 28px;background:var(--paper);border:1px solid var(--line);border-radius:var(--radius-lg);box-shadow:var(--sh-md)}
+.at-ust .cp-ava{flex:none;width:128px;height:128px;margin-top:-70px;margin-bottom:0;border:4px solid #fff;box-shadow:var(--sh-md)}
+.at-ust .cp-id{flex:1;min-width:0}
+.at-ust .cp-id h1{display:flex;align-items:center;flex-wrap:wrap;gap:12px;font-size:30px;font-weight:700;line-height:1.15;letter-spacing:-.02em;color:var(--slate);margin:0;max-width:none}
+.at-ust .cp-bio{max-width:640px}
+
+/* eylemler — tek yatay sıra (referans `.pf-actions`) */
+.at-ust .cp-actions{flex:none;width:auto;display:flex;flex-direction:row;align-items:center;gap:9px}
+.at-ust .cp-actions .btn{width:auto;white-space:nowrap}
+.at-ust .cp-actions .cta-row{display:flex;gap:9px;flex:none;width:auto}
+.at-ust .cp-actions .cta-row .btn{flex:none}
+.at-ust .cp-mini{height:46px;align-self:stretch}
+
+/* istatistik satırı — kartla aynı kenar, gölgesiz */
+.at-ust .cp-exp{width:auto;margin:14px 28px 0}
+.at-ust .cp-exp-lbl{display:none}
+.at-ust .cp-stats{box-shadow:none;flex-wrap:nowrap}
+.at-ust .cps{flex:1 1 0}
+.at-ust .cps b{white-space:nowrap}
+
+/* sekmeler — ortalanmış hap, yapışkan değil (referans `.pf-tabbar`) */
+.cp-body{padding-top:0}
+.cp-body .cp-tabbar{position:static;background:transparent;border-bottom:0;padding:24px 0 0;margin-bottom:22px}
+.cp-body .cp-tabbar .fit-tabs{display:flex;width:max-content;max-width:100%;margin:0 auto;justify-content:flex-start}
+.ab-side{top:132px}
+
+@media (max-width:1024px){
+  .at-ust .cp-head{flex-wrap:nowrap;margin:-70px 16px 0;padding:22px 22px 24px;gap:20px}
+  .at-ust .cp-exp{margin:14px 16px 0}
+  .at-ust .cp-actions{width:auto;flex-direction:column;align-items:stretch}
+  .at-ust .cp-actions .btn{flex:none;width:100%}
+  .at-ust .cp-actions .cta-row{flex:none}
+  .at-ust .cp-actions .cta-row .btn{flex:1}
+}
+
+@media (max-width:640px){
+  .at-ust .cp-banner{height:170px;border-radius:var(--radius-lg)}
+  .at-ust .cp-head{flex-direction:column;align-items:center;text-align:center;gap:14px;margin:-52px 4px 0;padding:20px 18px 22px}
+  .at-ust .cp-ava{width:104px;height:104px;margin-top:-66px;margin-bottom:0}
+  .at-ust .cp-id{width:100%}
+  .at-ust .cp-id h1{font-size:23px;justify-content:center;gap:9px}
+  .at-ust .cp-meta{justify-content:center;gap:6px 16px;font-size:12.5px}
+  .at-ust .cp-actions{width:100%;flex-direction:column;align-items:stretch;margin-top:0}
+  .at-ust .cp-actions .btn{width:100%}
+  .at-ust .cp-actions .cta-row{width:100%}
+  .at-ust .cp-exp{margin:16px 0 0}
+  .at-ust .cp-stats{display:grid;grid-template-columns:1fr 1fr}
+  .at-ust .cps{padding:13px 14px}
+  .at-ust .cps+.cps{border-left:0}
+  .at-ust .cps:nth-child(2){border-left:1px solid var(--line)}
+  .at-ust .cps:nth-child(n+3){border-top:1px solid var(--line)}
+  .at-ust .cps:last-child:nth-child(odd){grid-column:1 / -1}
+  .at-ust .cps b{font-size:15px}
+  .cp-body .cp-tabbar{padding-top:34px;margin-bottom:32px}
+  .cp-body .cp-tabbar .fit-tabs{width:100%}
+}
+
+/* mobilde ortalı kart: alt başlık da ortalanır (fit-type.css sola yaslıyor) */
+@media (max-width:640px){ .at-ust .cp-spec{text-align:center} }
+
+/* 2026-12-11 · hizalama ajanının ortak profil başlığı değerleriyle eşitleme
+   (fit-hizalama.css .kimlik-bant ile aynı kurallar; Gastro berkan.gunes ölçümü):
+   · >640: avatar karttan TAŞMAZ (margin-top:0), kart align-items:center →
+     avatar ile metin bloğunun dikey merkezleri eşit
+   · istatistik satırı kartla birebir aynı kenarlarda, kartın 14 px (≤640: 12) altında
+   · kapak dar ekranda da 280 (Fit kanon kararı; Gastro 170) */
+@media (min-width:641px){
+  .at-ust .cp-head{align-items:center}
+  .at-ust .cp-ava{margin-top:0}
+}
+@media (max-width:640px){
+  .at-ust .cp-banner{height:280px}
+  .at-ust .cp-exp{margin:12px 4px 0}
+}

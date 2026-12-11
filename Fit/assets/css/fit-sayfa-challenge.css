@@ -1,0 +1,110 @@
+/* =====================================================================
+   CHALLENGE DETAY — Gastro tarif detayı başlık iskeleti (2026-12-11)
+   ---------------------------------------------------------------------
+   Gastro'da challenge sayfası yok (dadagastro.com/challenge → 404); en
+   yakın detay başlığı tarif detayı: dadagastro.com/tarif/<slug>.
+   Ölçülen referans (@1440 / 768 / 390):
+     kırıntı      y128 · 13px
+     .rd-gallery  grid · gap 14 · alt dolgu 18
+     .rd-stage    902×480 · r24 (≤640 r16) · yükseklik HER genişlikte 480
+                  rozet sol üst (pad 16) · başlık bloğu sol alt (pad 28)
+     .kunye-col   260 genişlik, sahneyle aynı yükseklik · kart r16 · 1px çizgi
+                  ≤1024: sahnenin ALTINA iner, tam genişlik, hücreler yan yana
+     .rd-head     sahnenin altında meta/eylem satırı · alt dolgu 24
+   Kabuk bağı: `.chl-hero` sınıfı kabukta koyu banner ailesine (şeffaf
+   header + sabit 560px yükseklik + overflow:hidden) bağlıydı. Bölüm
+   `.chl-ust` oldu: header katı, yükseklik içerikten — hiçbir şey kırpılmaz.
+   ===================================================================== */
+.chl-ust{position:relative;padding:var(--fit-header-h,113px) 0 8px;color:var(--slate)}
+.chl-ust .wrap{position:relative}
+
+/* galeri: sahne + künye */
+.chl-galeri{display:grid;grid-template-columns:minmax(0,1fr) 260px;gap:14px;align-items:stretch}
+
+.chl-sahne{
+  position:relative;height:480px;border-radius:var(--radius-xl);overflow:hidden;
+  background:#1b1913 var(--chl-gorsel,url('https://images.unsplash.com/photo-1518611012118-696072aa579a?w=1600&q=80&auto=format&fit=crop&exp=7&gam=6&sat=-16')) center 30%/cover no-repeat;
+  box-shadow:var(--sh-md);display:flex;flex-direction:column;justify-content:space-between
+}
+.chl-sahne::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(20,18,12,.18) 0%,rgba(20,18,12,0) 30%,rgba(20,18,12,.35) 55%,rgba(18,16,11,.86) 100%);pointer-events:none}
+.chl-sahne-ust{position:relative;z-index:1;display:flex;align-items:center;gap:8px;flex-wrap:wrap;padding:16px}
+.chl-donem{display:inline-flex;align-items:center;gap:7px;background:rgba(255,255,255,.94);color:var(--slate);font-size:11.5px;font-weight:700;padding:6px 12px;border-radius:var(--radius-sm);white-space:nowrap}
+.chl-donem i{color:var(--fit-deep,var(--marka-koyu));font-size:11px}
+.chl-ust .chl-live{margin:0;background:rgba(20,18,12,.55);border-color:rgba(255,255,255,.28);white-space:nowrap}
+.chl-sahne-bilgi{position:relative;z-index:1;padding:0 28px 26px}
+.chl-ust h1{color:#fff;font-size:40px;line-height:1.08;letter-spacing:-.025em;margin:0 0 10px;max-width:720px}
+.chl-ust h1 em{font-style:normal;color:var(--marka-parlak,#5cc3ef)}
+.chl-ust .chl-sub{color:rgba(255,255,255,.86);font-size:15px;line-height:1.55;font-weight:500;max-width:620px;margin:0}
+
+/* künye kartı (referans .kc-card) */
+.chl-kunye{display:flex;flex-direction:column;align-items:stretch;margin:0;padding:0;background:var(--paper);border:1px solid var(--line);border-radius:var(--radius-lg);overflow:hidden}
+/* 2026-12-11 · olgu satırları İÇERİK boyunda (Gastro .rdf: 258×91, pad 13/15,
+   gap 11). Kartın kalan yüksekliği alttaki .chl-kc bloğunda (Gastro .kc-chips) —
+   böylece kartın üst/alt kenarı sahneyle aynı kalır, satırlar boş şişmez. */
+.chl-kunye .chl-ks{flex:none;min-height:91px;display:flex;align-items:center;justify-content:flex-start;gap:11px;padding:13px 15px;margin:0;border:0;min-width:0;text-align:left}
+.chl-kunye .chl-ks + .chl-ks{border-top:1px solid var(--line)}
+.chl-kunye .chl-ks > i{flex:none;width:38px;height:38px;border-radius:var(--radius-md);background:var(--fit-tint,var(--marka-yikama-2));color:var(--fit-deep,var(--marka-koyu));display:grid;place-items:center;font-size:15px}
+.chl-kunye .chl-ks > div{min-width:0}
+.chl-kunye .chl-ks span{display:block;font-size:11.5px;font-weight:500;color:var(--muted);line-height:1.5}
+.chl-kunye .chl-ks b{display:block;font-size:15px;font-weight:700;color:var(--slate);line-height:1.4;white-space:nowrap}
+.chl-kunye .chl-ks b span{display:inline;font:inherit;color:inherit}
+.chl-kc{flex:1 1 auto;display:flex;flex-direction:column;align-items:stretch;gap:8px;padding:13px 15px 15px;border-top:1px solid var(--line);min-width:0}
+.chl-kc-cips{gap:6px}
+.chl-cip{display:inline-flex;align-items:center;gap:7px;height:36px;padding:0 12px;border-radius:var(--radius-md);background:var(--fit-tint,var(--marka-yikama-2));color:var(--fit-deep,var(--marka-koyu));font-size:12.5px;font-weight:600;white-space:nowrap}
+.chl-cip i{font-size:12px}
+.chl-cip.chl-cip-ton{background:var(--zemin-2,#f4f4f3);color:var(--slate)}
+.chl-kcl{display:block;margin-top:4px;font-size:10.5px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.chl-kc-not{margin:0;font-size:13px;line-height:1.5;color:var(--slate-2);text-align:left;text-align-last:auto}
+
+/* eylem satırı (referans .rd-head yeri) — düğmeler tek satır, metin sarmaz */
+.chl-eylem{display:flex;align-items:center;justify-content:space-between;gap:12px 24px;flex-wrap:wrap;padding:18px 0 24px;border-bottom:1px solid var(--line)}
+.chl-ust .chl-cta{display:flex;align-items:center;flex-wrap:nowrap;gap:10px;margin:0;min-width:0}
+.chl-ust .chl-cta .btn-fit,
+.chl-ust .chl-cta .btn-line{display:inline-flex;align-items:center;justify-content:center;gap:9px;white-space:nowrap;flex:none;width:auto;min-height:46px;padding:12px 20px;font-size:14px;font-weight:700;line-height:1.2;border-radius:var(--radius-md);box-shadow:none}
+.chl-ust .chl-cta .btn-line{background:var(--paper);color:var(--slate);border:1px solid var(--line)}
+.chl-ust .chl-cta .btn-line:hover{border-color:var(--fit,var(--marka));color:var(--fit-deep,var(--marka-koyu));background:var(--paper)}
+.chl-ust .chl-cta .btn-line i{color:var(--fit-deep,var(--marka-koyu))}
+.chl-ust .chl-cta .btn-line[disabled]{opacity:1;cursor:default;background:var(--fit-tint,var(--marka-yikama-2));border-color:transparent;color:var(--fit-deep,var(--marka-koyu))}
+/* Kaydet artık METİNLİ (team-lead: kullanıcı etiketli istedi); ikon + "Kaydet"/"Kaydedildi" */
+.chl-ust .chl-save{flex:none;width:auto;height:46px;display:inline-flex;align-items:center;justify-content:center;gap:9px;padding:0 18px;white-space:nowrap;font-family:inherit;font-size:14px;font-weight:700;border-radius:var(--radius-md);background:var(--paper);border:1px solid var(--line);color:var(--slate)}
+.chl-ust .chl-save i{color:var(--fit-deep,var(--marka-koyu))}
+.chl-ust .chl-save.is-on i{color:#fff}
+.chl-ust .chl-save:hover{background:var(--paper);border-color:var(--fit,var(--marka));color:var(--fit-deep,var(--marka-koyu))}
+.chl-ust .chl-save.is-on{background:var(--fit,var(--marka));border-color:var(--fit,var(--marka));color:#fff}
+.chl-ust .chl-join{margin:0;flex:1 1 280px;min-width:0}
+.chl-ust .chl-join p{color:var(--slate-2);font-size:13.5px;line-height:1.55;margin:0}
+.chl-ust .chl-join p b{color:var(--slate)}
+
+/* gövde artık banner'a binmiyor */
+.chl-body{margin-top:0;border-radius:0}
+
+@media (max-width:1024px){
+  .chl-galeri{grid-template-columns:1fr}
+  .chl-kunye{flex-direction:row;flex-wrap:wrap}
+  .chl-kunye .chl-ks{flex:1 1 0}
+  .chl-kunye .chl-ks + .chl-ks{border-top:0;border-left:1px solid var(--line)}
+  .chl-kc{flex:1 0 100%;flex-direction:row;flex-wrap:wrap;align-items:center;gap:8px 14px}
+  .chl-kc .chl-kcl{margin:0}
+  .chl-ust .chl-save{padding:0 16px;font-size:13.5px}
+  .chl-ust h1{font-size:34px}
+  .chl-ust .chl-cta .btn-fit,
+  .chl-ust .chl-cta .btn-line{padding:12px 16px;font-size:13.5px}
+}
+@media (max-width:640px){
+  .chl-sahne{border-radius:var(--radius-lg)}
+  .chl-sahne-ust{padding:14px}
+  .chl-sahne-bilgi{padding:0 16px 18px}
+  .chl-ust h1{font-size:26px;margin-bottom:8px}
+  .chl-ust .chl-sub{font-size:13.5px}
+  .chl-kunye .chl-ks{flex-direction:column;align-items:flex-start;gap:8px;padding:12px}
+  .chl-kunye .chl-ks > i{width:32px;height:32px;font-size:13px}
+  .chl-kunye .chl-ks b{font-size:14px}
+  /* 390: dört eylem tek satıra sığmaz — iki kolonlu ızgara; hiçbir düğme
+     metni sarmaz (nowrap), kaydet ikonu kendi hücresinde. */
+  .chl-ust .chl-cta{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);width:100%}
+  .chl-ust .chl-cta > [hidden]{display:none}
+  .chl-ust .chl-cta .btn-fit,
+  .chl-ust .chl-cta .btn-line{width:100%;min-width:0;padding:12px 10px;font-size:13.5px;min-height:46px}
+  .chl-ust .chl-save{width:100%}
+  .chl-ust .chl-join{flex-basis:100%}
+}

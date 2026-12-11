@@ -1,0 +1,71 @@
+/* DADA FIT · ANA SAYFA ROTA VİTRİNİ — renkler kanon değişkenlerinden */
+.rv{position:relative;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:30px 48px;align-items:center;padding:46px 48px;border-radius:24px;background:var(--marka-koyu-zemin,#211e16);background-image:radial-gradient(620px 300px at 88% 0%,rgba(0,147,208,.22),transparent 64%);color:#fff;overflow:hidden}
+.rv .rv-ust{display:inline-flex;align-items:center;gap:9px;font-size:12px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--marka-parlak-3,#87cce9)}
+.rv h2{margin:12px 0 12px;font-size:36px;line-height:1.14;letter-spacing:-.02em;color:#fff}.rv h2 span{color:var(--marka-parlak-3,#87cce9)}
+.rv p{font-size:15.5px;line-height:1.6;color:rgba(255,255,255,.78);max-width:480px}
+.rv-akt{display:flex;flex-wrap:wrap;gap:8px;margin:22px 0 26px}
+.rv-akt a{display:inline-flex;align-items:center;gap:9px;min-height:44px;padding:0 14px 0 6px;border-radius:999px;border:1px solid rgba(255,255,255,.18);background:rgba(255,255,255,.06);color:#fff;font-size:13.5px;text-decoration:none;transition:background .2s,border-color .2s}
+.rv-akt a span{display:grid;place-items:center;width:32px;height:32px;border-radius:50%;background:var(--marka,#0093d0);font-size:14px}
+.rv-akt a:hover{background:rgba(255,255,255,.14);border-color:rgba(255,255,255,.4)}
+.rv-eylem{display:flex;gap:12px;flex-wrap:wrap}
+.rv-eylem a{display:inline-flex;align-items:center;justify-content:center;gap:9px;min-height:50px;padding:0 24px;border-radius:12px;font-weight:700;font-size:15px;text-decoration:none;transition:background .2s,color .2s}
+.rv-eylem .rv-ana{background:#fff;color:var(--marka-koyu-zemin,#211e16)}.rv-eylem .rv-ana:hover{background:var(--marka-parlak-3,#87cce9)}
+.rv-eylem .rv-ikinci{border:1px solid rgba(255,255,255,.3);color:#fff}.rv-eylem .rv-ikinci:hover{background:rgba(255,255,255,.12)}
+.rv-olcu{display:flex;gap:40px;margin:22px 0 4px}
+.rv-olcu span{display:flex;flex-direction:column;gap:4px}.rv-olcu b{font-size:34px;line-height:1;letter-spacing:-.02em;color:var(--marka-parlak-3,#87cce9);font-variant-numeric:tabular-nums}.rv-olcu small{font-size:13.5px;color:rgba(255,255,255,.72)}
+.rv-cizgi{min-height:120px}
+.rt-cizgi{display:block;width:100%;height:auto;overflow:visible}
+.rt-cizgi-iz{fill:none;stroke:rgba(255,255,255,.16);stroke-width:5;stroke-linecap:round;stroke-linejoin:round}
+.rt-cizgi-yol{fill:none;stroke:#fff;stroke-width:5;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:1;stroke-dashoffset:1;animation:rtCiz 2.6s .25s cubic-bezier(.6,.1,.2,1) forwards}
+.rt-cizgi-bas circle{fill:var(--marka,#0093d0)}.rt-cizgi-bas path{fill:none;stroke:#fff;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+.rt-cizgi-dama rect{fill:var(--marka,#0093d0);opacity:0;animation:rtBelir .5s 2.6s forwards}
+.rt-cizgi-nokta{fill:var(--marka,#0093d0);stroke:#fff;stroke-width:3}
+@keyframes rtCiz{to{stroke-dashoffset:0}}@keyframes rtBelir{to{opacity:1}}
+@media(prefers-reduced-motion:reduce){.rt-cizgi-yol{animation:none;stroke-dashoffset:0}.rt-cizgi-dama rect{animation:none;opacity:1}}
+@media(max-width:1024px){.rv{grid-template-columns:1fr;padding:36px 30px}.rv h2{font-size:30px}}
+@media(max-width:640px){.rv{padding:28px 20px;border-radius:20px}.rv h2{font-size:26px}.rv-olcu{gap:26px}.rv-olcu b{font-size:30px}.rv-eylem a{flex:1 1 100%}}
+
+/* şehir kartı (Dada Gurme "Lezzet Rotaları" kartının Fit karşılığı) */
+.rv-sag{min-width:0}
+.rv-sehir{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:14px}
+.rv-sehir button{min-height:44px;padding:0 16px;border-radius:999px;border:1px solid rgba(255,255,255,.2);background:transparent;color:rgba(255,255,255,.82);font:inherit;font-size:13.5px;font-weight:700;cursor:pointer;transition:background .2s,color .2s,border-color .2s}
+.rv-sehir button:hover{border-color:rgba(255,255,255,.5);color:#fff}.rv-sehir button.on{background:var(--marka,#0093d0);border-color:var(--marka,#0093d0);color:#fff}
+.rv-kart{padding:24px;border-radius:22px;border:1px solid rgba(255,255,255,.16);background:rgba(255,255,255,.06);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);min-height:430px}
+.rv-kart-ust{display:flex;align-items:center;gap:14px}
+.rv-kart-ik{flex:none;display:grid;place-items:center;width:46px;height:46px;border-radius:12px;background:rgba(0,147,208,.28);color:#fff;font-size:18px}
+.rv-kart-ad{flex:1;min-width:0}.rv-kart-ad b{display:block;font-size:17px;color:#fff}.rv-kart-ad span{display:block;margin-top:2px;font-size:13.5px;color:rgba(255,255,255,.7);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.rv-kart-rozet{flex:none;display:inline-flex;align-items:center;gap:7px;padding:8px 12px;border-radius:10px;border:1px solid rgba(255,255,255,.22);font-size:11px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:#fff}
+.rv-kart-cizgi{margin:18px 0 12px}
+.rv-kart .rt-cizgi-yol{stroke:var(--marka-parlak-3,#87cce9);stroke-dasharray:.028 .02;stroke-dashoffset:0;animation:rtAk 1.4s linear infinite}
+.rv-kart .rt-cizgi-iz{stroke:rgba(255,255,255,.2);stroke-width:9}
+.rv-kart .rt-cizgi-dama rect{animation:none;opacity:1;fill:#fff}
+@keyframes rtAk{to{stroke-dashoffset:-.048}}
+@media(prefers-reduced-motion:reduce){.rv-kart .rt-cizgi-yol{animation:none}}
+.rv-kart-uc{display:flex;align-items:flex-end;gap:16px}
+.rv-kart-uc span{display:flex;flex-direction:column;gap:5px;min-width:0}.rv-kart-uc span:last-child{text-align:right}
+.rv-kart-uc small{font-size:11.5px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:rgba(255,255,255,.62)}.rv-kart-uc b{font-size:17px;color:#fff;line-height:1.25}
+.rv-kart-uc i{flex:1;height:1px;margin-bottom:10px;background:linear-gradient(90deg,rgba(255,255,255,.1),rgba(255,255,255,.5),rgba(255,255,255,.1))}
+.rv-kart-olcu{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;margin:16px 0;font-size:13.5px;font-weight:600;color:rgba(255,255,255,.85)}
+.rv-kart-olcu span{display:inline-flex;align-items:center;gap:7px}.rv-kart-olcu i{color:var(--marka-parlak-3,#87cce9)}
+.rv-kart-olcu .rt-zor{padding:4px 10px;border-radius:8px;font-weight:700}
+.rv .rt-zor-kolay{background:color-mix(in srgb,var(--kurumsal-yesil,#009d4f) 14%,#fff);color:var(--kurumsal-yesil-koyu,#2c9963)}
+.rv .rt-zor-orta{background:var(--marka-yikama,#e8f5fb);color:var(--marka-koyu,#00729f)}
+.rv .rt-zor-zor{background:var(--hs-warn-tint,#fdf3e4);color:var(--hs-warn,#8a4b00)}
+.rv .rt-zor-teknik{background:var(--tehlike-yikama,#fdecea);color:var(--tehlike,#b3261e)}
+.rv-kart-git{display:flex;align-items:center;justify-content:center;gap:10px;min-height:52px;border-radius:14px;background:var(--marka,#0093d0);color:#fff;font-weight:700;font-size:15.5px;text-decoration:none;transition:background .2s}
+.rv-kart-git:hover{background:var(--marka-koyu,#00729f)}
+@media(max-width:640px){.rv-kart{padding:18px;min-height:0}.rv-kart-rozet{display:none}.rv-kart-uc b{font-size:15px}}
+
+/* arka plan: soldan stok görsel, sağdaki karta doğru koyu zemine erir (yüklenmezse koyu zemin kalır) */
+.rv::before{content:"";position:absolute;inset:0 40% 0 0;background:var(--rv-gorsel) center/cover no-repeat;opacity:.42;-webkit-mask-image:linear-gradient(90deg,#000 30%,transparent);mask-image:linear-gradient(90deg,#000 30%,transparent);pointer-events:none}
+.rv>*{position:relative;z-index:1}
+@media(max-width:1024px){.rv::before{inset:0 0 45% 0;-webkit-mask-image:linear-gradient(180deg,#000 30%,transparent);mask-image:linear-gradient(180deg,#000 30%,transparent)}}
+.rv-kart{background:rgba(27,25,19,.62)}
+.rv-kart-cizgi{position:relative}
+.rv-kart-filigran{position:absolute;left:0;top:-4px;font-size:54px;font-weight:800;letter-spacing:-.02em;line-height:1;color:transparent;-webkit-text-stroke:1px rgba(255,255,255,.14);white-space:nowrap;pointer-events:none}
+.rt-siluet path,.rt-siluet circle{fill:rgba(255,255,255,.11)}.rt-siluet-cizgi circle,.rt-siluet-cizgi path{stroke:rgba(255,255,255,.14)}.rt-siluet-cizgi circle[fill="none"],.rt-siluet-cizgi path[fill="none"]{fill:none}
+.rv-kart-not{margin:6px 0 12px;font-size:11.5px;color:rgba(255,255,255,.5)}
+@media(max-width:640px){.rv-kart-filigran{font-size:38px}}
+
+/* ovallik kuralı (2026-12-11 · Gurme ölçüsü): hap biçimi yok; köşe 12px */
+.rv-akt a,.rv-sehir button{border-radius:12px}.rv-akt a span{border-radius:8px}

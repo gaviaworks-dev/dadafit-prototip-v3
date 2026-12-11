@@ -1,0 +1,15 @@
+/* =====================================================================
+   SPOR SÖZLÜĞÜ  (sozluk-v1.html)  — revize 10, 2026-12-11
+   Sayfalama bileşeninin BİÇİMİ burada değil: kabuğun ortak `nav.pagi >
+   button.pg` (fit-shell.css "SAYFALAMA" + fit-stil-uyum.css radius).
+   Davranış: assets/js/fit-sayfa-sozluk.js (FIT_PAGI'ye bağlanır).
+   ===================================================================== */
+
+/* sayfa dışında kalan terim satırları */
+.sz-item.sz-gizli{display:none}
+
+/* .etiket-serit (ortak, duzen) harf rayına da eklendi: ray tek satır kalır,
+   dar ekranda yatay kayar. Ortak kural çocukları `flex:0 0 auto` yapıyor;
+   harf cetveli (.sz-ruler) geniş ekranda kalan genişliğe YAYILMALI, yoksa
+   29 harf 1440'ta sola toplanıyor (ölçüldü: 1101 → 657 px). */
+.sz-letters.etiket-serit>.sz-ruler{flex:1 0 auto !important}

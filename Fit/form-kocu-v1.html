@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8" />
+  <meta name="robots" content="noindex, nofollow" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Form Koçu — DadaFit</title>
+<link rel="icon" type="image/svg+xml" href="../kanon/varlik/dadafit-isaret.svg" />
+<link rel="icon" type="image/png" sizes="32x32" href="../kanon/varlik/dadafit-isaret-32.png" />
+<link rel="apple-touch-icon" sizes="180x180" href="../kanon/varlik/dadafit-isaret-180.png" />
+
+<link rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"
+      integrity="sha512-SnH5WK+bZxgPHs44uWIX+LLJAJ9/2PkPKZ5QiAj6Ta86w+fsb2TkcmfRyVX3pBnMFcV7oQPJkl9QevSCWr3W6A=="
+      crossorigin="anonymous" referrerpolicy="no-referrer" />
+
+<link rel="stylesheet" href="../kanon/tokenlar.css" />
+<link rel="stylesheet" href="../kanon/markalar/fit.css" />
+<link rel="stylesheet" href="assets/css/fit-shell.css" />
+<link rel="stylesheet" href="assets/css/fit-mesaj.css" />
+<style>
+/* SAYFA CSS — Form Koçu (Arayüz Tasarım Brifi). Yalnız sayfa yerleşimi;
+   bileşenler assets/css/fit-ortak.css + fit-shell.css'te. */
+.lib-top{--lib-img:url('https://images.unsplash.com/photo-1534438327276-14e5300c3a48?w=1680&q=80&auto=format&fit=crop&exp=7&gam=6&sat=-16');--lib-pos:center 40%}
+@media (max-width:1024px){ .sec{padding:var(--sec-pad) 0} }
+
+</style>
+
+<link rel="stylesheet" href="assets/css/fit-type.css" />
+<!-- Ortak bileşenler + şablon ekleri (brif) -->
+<link rel="stylesheet" href="assets/css/fit-ortak.css" />
+
+<link rel="stylesheet" href="../kanon/alt-cubuk.css">
+<link rel="stylesheet" href="../kanon/hero.css">
+</head>
+<body data-brand="fit" data-fit-page="form-kocu-v1">
+
+<div id="fitShellTop"></div>
+
+<main class="page-main" id="pageMain">
+
+<section class="lib-top">
+  <div class="wrap">
+    <nav class="lib-crumb" aria-label="Sayfa yolu">
+      <a href="dadafit-hub-v1.html" class="crumb-home"><i class="fa-solid fa-house" aria-hidden="true"></i><span class="sr-only">DadaFit ana sayfa</span></a>
+      <i class="fa-solid fa-chevron-right"></i>
+      <a href="egzersiz-kutuphane-v1.html">Egzersizler</a>
+      <i class="fa-solid fa-chevron-right"></i>
+      <span class="cur">Form Koçu</span>
+    </nav>
+    <span class="eyebrow"><i class="fa-solid fa-camera" aria-hidden="true"></i> Sonraki aşama</span>
+    <h1>Formunu kamerayla kontrol et</h1>
+    <p class="lib-sub">Tekrar sayacı, 0–100 form puanı ve Türkçe sesli düzeltme. Görüntü cihazında kalır.</p>
+    
+  </div>
+</section>
+
+<section class="sec sec-fit " style="background:var(--bg-white)" data-durum-kap>
+  <div class="wrap">
+    
+    <div class="durum-serit" role="group" aria-label="Tasarım durumu"><span><i class="fa-solid fa-layer-group" aria-hidden="true"></i> Durum</span><div class="fit-tabs" role="tablist"><button class="fit-tab" type="button" role="tab" data-durum="izin" aria-selected="true">Kamera izni</button><button class="fit-tab" type="button" role="tab" data-durum="kayit" aria-selected="false">Kayıt sırasında</button><button class="fit-tab" type="button" role="tab" data-durum="son" aria-selected="false">Set sonu</button></div></div>
+<div class="kutu-bas"><div class="sira"><span class="ornek-veri sonraki-asama"><i class="fa-solid fa-forward" aria-hidden="true"></i> Sonraki aşama</span><span class="kucuk">İlk sürümde yayınlanmayacak; yönü görmek için tasarlandı.</span></div></div>
+<div class="iki-kolon"><div class="yigin">
+  <div data-d="izin"><div class="kutu " ><div class="lib-empty show"><div class="ico"><i class="fa-solid fa-camera" aria-hidden="true"></i></div><h3>Kamerana erişim gerekiyor</h3><p>Görüntü yalnızca cihazında işlenir, kaydedilmez ve hiçbir yere gönderilmez.</p><a class="btn btn-fit" href="form-kocu-v1.html?durum=kayit" ><i class="fa-solid fa-check" aria-hidden="true"></i> Kameraya İzin Ver</a></div></div></div>
+  <div data-d="kayit"><div class="yer-tutucu genis koyu"><i class="fa-solid fa-camera" aria-hidden="true"></i>Kamera görüntüsü<span class="fp-badge ok" style="position:absolute;top:var(--bosluk-12);left:var(--bosluk-12)">Tekrar 7</span><span class="fp-badge wait" style="position:absolute;top:var(--bosluk-12);right:var(--bosluk-12)">Form puanı 82 / 100</span></div><div class="sira ust"><label class="anahtar"><input type="checkbox" checked> Türkçe sesli düzeltme</label><a class="btn btn-fit" href="form-kocu-v1.html?durum=son" ><i class="fa-solid fa-flag-checkered" aria-hidden="true"></i> Seti Bitir</a></div><p class="kucuk">Görüntü cihazda işlenir, kaydedilmez.</p></div>
+  <div data-d="son"><div class="kutu"><div class="kutu-bas"><h3>Set özeti</h3><span class="ornek-veri"><i class="fa-solid fa-flask" aria-hidden="true"></i> Örnek veri</span></div><div class="sayilar uc"><div class="sayi-karo"><b>10</b><span>Tekrar</span></div><div class="sayi-karo"><b>84 / 100</b><span>Form puanı</span></div><div class="sayi-karo"><b>2</b><span>Düzeltme</span></div></div><ul class="satirlar"><li class="satir "><i class="fa-solid fa-circle-check" aria-hidden="true"></i><div><b>İyi giden</b><span>Derinlik ve tempo tutarlı</span></div></li><li class="satir "><i class="fa-solid fa-circle-info" aria-hidden="true"></i><div><b>Bir dahaki sefere</b><span>Dizlerini ayak ucunla aynı yöne it</span></div></li></ul><div class="sira ust"><button class="btn btn-fit" type="button" ><i class="fa-solid fa-share-nodes" aria-hidden="true"></i> Paylaşım Kartı Oluştur</button><a class="btn btn-ghost" href="form-kocu-v1.html?durum=kayit" ><i class="fa-solid fa-rotate-right" aria-hidden="true"></i> Yeni Set</a></div></div></div>
+</div><div class="yigin"><div class="kutu " ><div class="kutu-bas"><h3>Hareketini seç</h3></div><label class="fk-label">Hareket</label><div class="karolar uc" data-secim="tek" role="group" aria-label="Hareket seçimi"><button class="karo" type="button" aria-pressed="true"><i class="fa-solid fa-person" aria-hidden="true"></i>Squat</button><button class="karo" type="button" aria-pressed="false"><i class="fa-solid fa-person" aria-hidden="true"></i>Şınav</button><button class="karo" type="button" aria-pressed="false"><i class="fa-solid fa-person" aria-hidden="true"></i>Plank</button></div></div><div class="kutu " ><div class="kutu-bas"><h3>Nereden açılır?</h3></div><p>Egzersiz detayındaki “Formunu Kontrol Et” düğmesinden açılır.</p></div></div></div>
+  </div>
+</section>
+
+</main>
+
+<div id="fitShellBottom"></div>
+
+<script src="assets/js/fit-shell.js"></script>
+<script src="assets/js/fit-ortak.js"></script>
+<script src="assets/js/fit-mesaj.js"></script>
+
+</body>
+</html>

@@ -1,0 +1,643 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8" />
+  <meta name="robots" content="noindex, nofollow" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Challenge Merkezi — DadaFit · Aktif, yaklaşan ve tamamlanan challenge'lar</title>
+<link rel="icon" type="image/svg+xml" href="../kanon/varlik/dadafit-isaret.svg" />
+<link rel="icon" type="image/png" sizes="32x32" href="../kanon/varlik/dadafit-isaret-32.png" />
+<link rel="apple-touch-icon" sizes="180x180" href="../kanon/varlik/dadafit-isaret-180.png" />
+<!-- FontAwesome 6.5.2 (kilitli ikon seti) -->
+<link rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"
+      integrity="sha512-SnH5WK+bZxgPHs44uWIX+LLJAJ9/2PkPKZ5QiAj6Ta86w+fsb2TkcmfRyVX3pBnMFcV7oQPJkl9QevSCWr3W6A=="
+      crossorigin="anonymous" referrerpolicy="no-referrer" />
+<!-- DadaFit ortak kabuk (tek kaynak) -->
+<!-- KANON · yukleme sirasi: tokenlar -> markalar/fit (bilesenler YUKLENMEZ) -->
+<link rel="stylesheet" href="../kanon/tokenlar.css" />
+<link rel="stylesheet" href="../kanon/markalar/fit.css" />
+<link rel="stylesheet" href="assets/css/fit-shell.css" />
+<link rel="stylesheet" href="assets/css/fit-mesaj.css" />
+<style>
+/* SAYFA CSS — CHALLENGE MERKEZİ (belge §8.4)
+ Kabuk/banner/kart/çip/boş durum assets/css/fit-shell.css'te tek kaynakta. */
+.lib-top{--lib-img:url('https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?w=1680&q=80&auto=format&fit=crop&exp=7&gam=6&sat=-16');--lib-pos:center 30%}
+/* SÜZGEÇ · R16/1 — KABUĞUN ORTAK FİLTRE BİLEŞENİ (`.ff`).
+ ÖLÇÜLEN KUSUR (iki kez): panel önce dört etiketli satırdı, 15 çip ve
+ ~360 px yer kaplıyordu. Onu tek satıra indirdim ama BİR HATA YAPTIM:
+ paneli yeniden yazarken `ff` sınıfını ve `data-ff` sözleşmesini
+ düşürdüm. Oysa `egzersiz-kutuphane-v1`in ekranda görünen açılır
+ menülerini sayfa değil KABUK basıyor (`fit-shell.js` · ORTAK FİLTRE
+ BİLEŞENİ): sayfa yalnız `.fgroup[data-group]` + `.lbl` yazar, bileşen
+ onları facet düğmesine ve açılır panele çevirir, aktif çip şeridini ve
+ mobil çekmeceyi de kendisi kurar. Sözleşme düşünce challenge merkezi
+ çıplak çip yığını olarak kaldı — kit ikiye ayrıldı.
+ Panel artık sözleşmeye geri döndü; yerleşim kuralı YAZILMIYOR, kabuktan
+ geliyor. Sayfanın tek işi grupları katalogdan üretmek ve dolunca
+ `FIT_SHELL.filtreKur()` ile haber vermek. */
+.cm-count{margin:22px 0 18px;font-size:14px;font-weight:600;color:var(--muted)}
+.cm-count b{color:var(--slate);font-weight:800}
+@media (max-width:1024px){ .sec{padding:var(--sec-pad) 0} }
+@media (max-width:640px){ .sec{padding:var(--sec-pad) 0} }
+
+/* ================= R8/32 · SECTION İÇİ KART TUTARSIZLIĞI =================
+ ÖLÇÜM (düzeltmeden önce, iki genişlikte):
+   .cc-card  ×3 → 300 · 300 · 300 px  (maks−min 0)  ✓ zaten tutarlı
+   .fp-card  ×3 → 207 · 184 · 184 px @1440  (maks−min 23)
+                  199 · 176 · 176 px @390   (maks−min 23)
+   dolgu, görsel oranı ve başlık satır sayısı üç kartta da TEK değerdi —
+   tutarsızlık yalnız yükseklikte.
+ KÖK NEDEN: fit-shell.css:1630 `.fp-grid{align-items:start}`. Izgara öğeleri
+ esnemiyor, her kart kendi metni kadar oluyor; "Seri" kartının metni bir satır
+ uzun olduğu için +23 px.
+ KABUĞA DOKUNULMADI — .fp-grid'i 13 sayfa kullanıyor. Yalnız bu sayfadaki
+ üçlü ızgara esnetildi. */
+/* KAPSAM (Beyar/lead karari): esit yukseklik YALNIZ izgara varken anlamli.
+ <=640'ta .fp-grid tek kolona duser (fit-shell.css:1711); orada hizalanacak
+ bir komsu yok, esit yukseklik yalnizca kisa kartlarin altina 23 px olu
+ bosluk birakiyordu (olculdu: 199 vs kendi icerigi 176). Kural 641'den
+ itibaren gecerli — kirilma noktasi kabuk rampasiyla ayni (640). */
+@media (min-width:641px){
+  .cm-esit{align-items:stretch;grid-auto-rows:1fr}
+  .cm-esit>.fp-card{height:100%}
+}
+</style>
+<!-- Metin yaslama katmani (tek kaynak) — sayfa stillerinden SONRA yuklenir,
+     boylece sayfa ici text-align kurallari yaslamayi geri alamaz -->
+<link rel="stylesheet" href="assets/css/fit-type.css" />
+<!-- Ortak bileşenler + şablon ekleri (brif · Tur 1) -->
+<link rel="stylesheet" href="assets/css/fit-ortak.css" />
+<!-- 🔴 ALT ÇUBUK BİLEŞENİ — EN SON YÜKLENİR. `:where()` kapsamı özgüllüğü
+     kabuğunkiyle eşitler; eşitlikte sonra yüklenen kazanır, o yüzden bu
+     satır kabuk CSS'inden SONRA gelmek zorunda. Tek kaynak:
+     kanon/alt-cubuk.css + kanon/alt-cubuk.html -->
+<link rel="stylesheet" href="../kanon/alt-cubuk.css">
+<link rel="stylesheet" href="../kanon/hero.css">
+<style>#cmBolum[hidden]{display:none !important}</style>
+</head>
+<body data-brand="fit" data-fit-page="challenge-merkezi-v1">
+
+<!-- KABUK: ust katman (topbar+header+drawer+alt bar+gorus+cerez) — ortak kabuk JS basar -->
+<div id="fitShellTop"></div>
+
+<main class="page-main" id="pageMain">
+
+<!-- ===== BANNER + BREADCRUMB ===== -->
+<section class="lib-top">
+  <div class="wrap">
+    <nav class="lib-crumb" aria-label="Sayfa yolu">
+      <a href="dadafit-hub-v1.html" class="crumb-home"><i class="fa-solid fa-house" aria-hidden="true"></i><span class="sr-only">DadaFit ana sayfa</span></a>
+      <i class="fa-solid fa-chevron-right"></i>
+      <a href="programlar-merkezi-v1.html">Programlar</a>
+      <i class="fa-solid fa-chevron-right"></i>
+      <span class="cur">Challenge Merkezi</span>
+    </nav>
+    <span class="eyebrow"><i class="fa-solid fa-trophy"></i> Programlar · Challenge</span>
+    <h1>Kısa süreli, birlikte yapılan meydan okumalar</h1>
+    <p class="lib-sub">Challenge ayrı bir ürün değil — süreli bir program türü. Katıldığın challenge Fit Planım'a işlenir, serin ve rozetin orada birikir.</p>
+    <!-- ÖLÇÜLEN KUSUR (R16/1): bu üç sayı SABİTTİ ve katalogla çelişiyordu —
+         ekranda "1 aktif · 2 yaklaşan" yazıyordu, katalogda 2 aktif · 1
+         yaklaşan vardı. Artık katalogdan sayılıyor. -->
+    <div class="lib-stats" id="cmStats"></div>
+  </div>
+</section>
+
+<!-- ===== KATILDIĞIN CHALLENGE (Fit Planım'dan okunur) ===== -->
+<!-- ÖLÇÜLEN KUSUR (R15/5, düzeltmeden önce @1440): bölüm yüksekliği 371.1 px,
+     padding-top 74 px, padding-bottom 0 px, kartın altındaki boşluk 0 px —
+     kart section'ın tabanına yapışıktı. Kaynağı buradaki satır içi
+     `padding-bottom:0` idi. Kaldırıldı; bölüm artık kabuğun kendi 74/74
+     ritmine döndü ve kart dikeyde merkezde duruyor. -->
+<section class="sec sec-fit" id="cmBolum" style="background:var(--bg-white)" hidden>
+  <div class="wrap">
+    <!-- Stil uyumu: koyu `is-dark` yüzey tasarımda yok — sitenin beyaz panel
+         kartına (.fp-card: --radius-lg 16px · çizgi · --sh-sm) döndürüldü. -->
+    <div class="fp-card" id="cmMine" hidden>
+      <div class="fp-head">
+        <h3><i class="fa-solid fa-trophy"></i> Katıldığın challenge</h3>
+        <span class="fp-badge ok" id="cmBadge"><i class="fa-solid fa-play"></i> Devam ediyor</span>
+      </div>
+      <b style="font-size:19px" id="cmName">30 Günde Hareket Alışkanlığı</b>
+      <p style="margin-top:6px" id="cmLine">İlerlemen Fit Planım'a işleniyor.</p>
+      <div class="fp-bar"><span id="cmBar" style="width:3%"></span></div>
+      <!-- Ölçü satırı TİPE GÖRE kurulur (R15/5). Üç sabit span vardı ve
+           üçü de yalnız alışkanlık tipini anlatıyordu. -->
+      <div class="fp-meta" id="cmOlcu"></div>
+      <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:18px">
+        <a class="btn btn-primary" id="cmOpen" href="challenge-v1.html"><i class="fa-solid fa-play"></i> Bugünün görevini aç</a>
+        <a class="btn btn-ghost" href="fit-challengelarim.html">Challenge'larım</a>
+      </div>
+    </div>
+    <!-- "Henüz bir challenge'a katılmadın" şeridi kaldırıldı: liste hemen altta; katılım yokken bölüm hiç yer kaplamaz. -->
+  </div>
+</section>
+
+<!-- ===== FİLTRE + LİSTE ===== -->
+<section class="sec sec-fit" id="liste" style="background:var(--bg-cream)">
+  <div class="wrap">
+    <div class="sec-head">
+      <div>
+        <span class="eyebrow"><i class="fa-solid fa-layer-group"></i> Tüm challenge'lar</span>
+        <h2>Aktif, yaklaşan ve tamamlanan</h2>
+        <p class="lead">Her challenge'ın süresi, günlük yükü ve rozeti bellidir. Katılım ücretsizdir; istediğin an bırakır, istediğin an geri dönersin.</p>
+        <div class="sec-tools"><a class="see-all" href="programlar-merkezi-v1.html">Programlar Merkezi <i class="fa-solid fa-arrow-right"></i></a></div>
+      </div>
+    </div>
+
+    <!-- SÜZGEÇ · R16/1 — çip grupları KATALOGDAN basılır.
+         Eskiden dört grubun çipleri de elle yazılıydı: "Tamamlanan" diye bir
+         durum vardı ama katalogda o durum YOK, "mobilite" çipi ise kataloğun
+         kategorisi değişince sessizce boşa düşerdi. Süzgeç artık listelediği
+         şeyin kendisinden doğuyor; boş çip üretilemez. -->
+    <div class="cm-panel ff" id="cmPanel" data-ff
+         data-ff-count=".cm-count" data-ff-clear="#cmReset"></div>
+
+    <p class="cm-count"><b id="cmCount">0</b> challenge gösteriliyor</p>
+
+    <!-- LİSTE · R16/1 — üç SABİT kart kaldırıldı, katalogdan basılıyor.
+         Eski kartlar kataloğun ikinci kopyasıydı ve ölçüldü ki ÇELİŞİYORDU:
+         yürüyüş kartı "Tamamlandı" rozeti taşıyordu, katalog o challenge'a
+         `aktif` diyordu. Aynı soruya iki cevap. Kart artık tek kaynaktan
+         basılır ve KATIL DÜĞMESİ taşır — bu sayfadan katılmak mümkün değildi,
+         katılma yalnız Challenge'larım'dan yapılabiliyordu. -->
+    <div class="hub-grid cols-3" id="cmGrid"></div>
+
+    <div class="lib-empty" id="cmEmpty">
+      <span class="ico"><i class="fa-solid fa-trophy"></i></span>
+      <h3>Bu seçimle challenge bulamadık</h3>
+      <p>Filtreyi gevşetebilir ya da uzun soluklu bir programa göz atabilirsin.</p>
+      <div class="sec-tools">
+        <button class="btn btn-primary" type="button" id="cmReset"><i class="fa-solid fa-rotate-left"></i> Filtreyi sıfırla</button>
+        <!-- §D5 · boş durum kartında TEK eylem düğmesi bulunur.
+             İkincil düğme kaldırıldı; kalan düğme bu yüzeyin birincil
+             eylemidir (süzgeci sıfırlamak). -->
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== SERİ VE ROZET KURALLARI (belge §15 · §19) ===== -->
+<section class="sec sec-fit" style="background:var(--bg-white)">
+  <div class="wrap">
+    <div class="sec-head">
+      <div>
+        <span class="eyebrow"><i class="fa-solid fa-scale-balanced"></i> Kurallar</span>
+        <h2>Seri ve rozet nasıl işliyor?</h2>
+        <p class="lead">Baskı değil denge. Kurallar baştan açık olsun ki kaçırdığın gün sürpriz olmasın.</p>
+      </div>
+    </div>
+    <div class="fp-grid cols-3 cm-esit">
+      <div class="fp-card">
+        <div class="fp-head"><h3><i class="fa-solid fa-fire"></i> Seri</h3></div>
+        <p style="font-size:14px;color:var(--slate-2);font-weight:500;line-height:1.65">Seri, üst üste görevi tamamladığın gün sayısıdır. <b>Bir gün kaçırmak seriyi sıfırlamaz</b> — ay içinde iki telafi hakkın var. Üçüncü kaçırılan günde seri baştan başlar; challenge devam eder.</p>
+      </div>
+      <div class="fp-card">
+        <div class="fp-head"><h3><i class="fa-solid fa-medal"></i> Rozet</h3></div>
+        <p style="font-size:14px;color:var(--slate-2);font-weight:500;line-height:1.65">Rozetler kıyas için değil, <b>kendi kilometre taşların</b> için. İlk gün, beş günlük seri ve challenge sonu ayrı rozetlerdir; kazanılan rozet geri alınmaz. Her rozet <a href="fit-rozetlerim.html#puan">puan</a> da getirir.</p>
+      </div>
+      <!-- R15/5 · Buradaki eski kart "katılımcı sayıları gerçek veriyle
+           üretilir" diyordu. Bu prototipte sunucu yok, başka kullanıcı verisi
+           yok — söz tutulamıyordu. Yerine tutulabilir olan geldi: kanıt kuralı,
+           ki o gerçekten çalışıyor. -->
+      <div class="fp-card">
+        <div class="fp-head"><h3><i class="fa-solid fa-shield-halved"></i> Kanıt</h3></div>
+        <p style="font-size:14px;color:var(--slate-2);font-weight:500;line-height:1.65">İlerlemeni elle bastığın bir düğme değil, <b>antrenman kayıtların</b> belirler. Her kayıt neye dayandığını taşır: ölçüldü, cihazdan geldi ya da beyan. <b>Beyan alışkanlık serisini besler, sayısal hedefe girmez.</b></p>
+      </div>
+    </div>
+    <div class="hr-note">
+      <i class="fa-solid fa-circle-info"></i>
+      <p>Challenge içerikleri <b>genel bilgilendirme amaçlıdır</b>. Bir rahatsızlığın varsa ya da uzun süredir hareketsizsen katılmadan önce <a href="antrenorler-v1.html">bir uzmana danış</a>. Durma kriterleri: <a href="saglik-bilgilendirme-v1.html">Sağlık Bilgilendirmesi</a>.</p>
+    </div>
+  </div>
+</section>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<!-- BRİF EKİ · BAŞ (Challenge sayfası) -->
+<!-- Arayüz Tasarım Brifi'nin bu ekrandan istediği ve sayfada bulunmayan
+     bölümler. Mevcut bölümlere dokunulmadı; ek, ortak bileşenlerle kuruldu. -->
+<section class="sec sec-fit brif-eki" id="sekmeler" style="background:var(--bg-cream)" data-durum-kap>
+  <div class="wrap">
+    <div class="sec-head"><div>
+        <span class="eyebrow"><i class="fa-solid fa-trophy" aria-hidden="true"></i> Challenge</span>
+        <h2>Dada, arkadaşların ve şehrin</h2><p class="lead">Topluluk ayrı bir sosyal ağ değil; her challenge'ın kendi katılımcıları, sıralaması ve akışı var.</p>
+      </div></div>
+    <div class="kutu-bas"><div class="fit-tabs" role="tablist" aria-label="Challenge sekmeleri" id="chSekme"><button class="fit-tab" role="tab" type="button" aria-selected="true" data-sek="dada">Dada challenge'ları</button><button class="fit-tab" role="tab" type="button" aria-selected="false" data-sek="arkadas">Arkadaşlarım</button><button class="fit-tab" role="tab" type="button" aria-selected="false" data-sek="sehir">Şehrim</button></div><a class="btn btn-fit" href="challenge-olustur-v1.html" ><i class="fa-solid fa-plus" aria-hidden="true"></i> Challenge Oluştur</a></div>
+<div class="durum-serit" role="group" aria-label="Tasarım durumu"><span><i class="fa-solid fa-layer-group" aria-hidden="true"></i> Durum</span><div class="fit-tabs" role="tablist"><button class="fit-tab" type="button" role="tab" data-durum="dolu" aria-selected="true">Dolu</button><button class="fit-tab" type="button" role="tab" data-durum="bos" aria-selected="false">Boş</button><button class="fit-tab" type="button" role="tab" data-durum="girissiz" aria-selected="false">Girişsiz</button><button class="fit-tab" type="button" role="tab" data-durum="sehiryok" aria-selected="false">Şehir seçilmemiş</button></div></div>
+<div data-sekme="dada">
+  <div data-d="bos"><div class="lib-empty show"><div class="ico"><i class="fa-solid fa-trophy" aria-hidden="true"></i></div><h3>Şu an açık Dada challenge'ı yok</h3><p>Yeni challenge açıldığında burada görünür; o zamana kadar kendi challenge'ını açabilirsin.</p><a class="btn btn-fit" href="challenge-olustur-v1.html" ><i class="fa-solid fa-plus" aria-hidden="true"></i> Challenge Oluştur</a></div></div>
+  <div class="ortak-izgara uc" data-d="dolu girissiz sehiryok"><a class="chl-kart" href="challenge-v1.html"><div class="ck-ust"><span class="ck-tip"><i class="fa-solid fa-person-running" aria-hidden="true"></i> Hareket</span><span class="fp-badge ok">Herkese açık</span></div><div><h4>30 Günde Hareket Alışkanlığı</h4><p>Her gün küçük bir hareket; kaçırdığın gün seriyi sıfırlamaz.</p></div><ul class="ck-bilgi"><li><i class="fa-solid fa-calendar" aria-hidden="true"></i> 30 gün</li><li><i class="fa-solid fa-hourglass-half" aria-hidden="true"></i> 23 gün kaldı</li><li><i class="fa-solid fa-star" aria-hidden="true"></i> Bitişte +250 puan</li></ul><span class="ck-git">Challenge'ı Gör <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></span></a><a class="chl-kart" href="challenge-v1.html"><div class="ck-ust"><span class="ck-tip"><i class="fa-solid fa-utensils" aria-hidden="true"></i> Hareket + tarif</span><span class="fp-badge wait">3 gün sonra başlıyor</span></div><div><h4>Kış Sofrası, Kış Yürüyüşü</h4><p>Her gün bir antrenman ve bir sağlıklı tarif.</p></div><ul class="ck-bilgi"><li><i class="fa-solid fa-calendar" aria-hidden="true"></i> 21 gün</li></ul><span class="ck-git">Challenge'ı Gör <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></span><span class="ornek-veri"><i class="fa-solid fa-flask" aria-hidden="true"></i> Örnek veri</span></a><a class="chl-kart" href="challenge-v1.html"><div class="ck-ust"><span class="ck-tip"><i class="fa-solid fa-shoe-prints" aria-hidden="true"></i> Adım</span><span class="fp-badge off">Tamamlandı</span></div><div><h4>Adım Adım Kasım</h4><p>Günlük adım hedefi.</p></div><ul class="ck-bilgi"><li><i class="fa-solid fa-calendar" aria-hidden="true"></i> 30 gün</li></ul><span class="ck-git">Challenge'ı Gör <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></span><span class="ornek-veri"><i class="fa-solid fa-flask" aria-hidden="true"></i> Örnek veri</span></a></div>
+</div>
+<div data-sekme="arkadas" hidden>
+  <div data-d="dolu sehiryok"><div class="ortak-izgara uc"><a class="chl-kart" href="challenge-v1.html"><div class="ck-ust"><span class="ck-tip"><i class="fa-solid fa-utensils" aria-hidden="true"></i> Hareket + tarif</span><span class="fp-badge off">Sadece davetliler</span></div><div><h4>Aile Sofrası, Aile Yürüyüşü</h4><p>Arkadaşının açtığı challenge.</p></div><ul class="ck-bilgi"><li><i class="fa-solid fa-calendar" aria-hidden="true"></i> 14 gün</li><li><i class="fa-solid fa-hourglass-half" aria-hidden="true"></i> 9 gün kaldı</li><li class="ck-kisi"><i class="fa-solid fa-user-group" aria-hidden="true"></i> 6 katılımcı</li></ul><span class="ck-git">Challenge'ı Gör <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></span><span class="ornek-veri"><i class="fa-solid fa-flask" aria-hidden="true"></i> Örnek veri</span></a></div></div>
+  <div data-d="bos"><div class="lib-empty show"><div class="ico"><i class="fa-solid fa-trophy" aria-hidden="true"></i></div><h3>İlk challenge'ı sen aç</h3><p>Arkadaşlarını davet et, aynı hedefe birlikte yürüyün.</p><a class="btn btn-fit" href="challenge-olustur-v1.html" ><i class="fa-solid fa-plus" aria-hidden="true"></i> Challenge Oluştur</a></div></div>
+  <div data-d="girissiz"><div class="lib-empty show"><div class="ico"><i class="fa-solid fa-user" aria-hidden="true"></i></div><h3>Arkadaşlarının challenge'ları için giriş yap</h3><p>Davet edildiğin ve açtığın challenge'lar burada görünür.</p><a class="btn btn-fit" href="fit-giris.html?return=challenge-merkezi-v1.html" ><i class="fa-solid fa-user" aria-hidden="true"></i> Giriş Yap</a></div></div>
+</div>
+<div data-sekme="sehir" hidden>
+  <div data-d="dolu"><div class="iki-kolon"><div class="yigin"><div class="kutu " ><div class="kutu-bas"><h3>Şehir ligi sıralaması</h3><span class="ornek-veri"><i class="fa-solid fa-flask" aria-hidden="true"></i> Örnek veri</span></div><ul class="satirlar"><li class="satir "><span class="no">1</span><div><b>İzmir</b><span>kişi başı 41 dk / hafta</span></div></li><li class="satir "><span class="no">2</span><div><b>Eskişehir</b><span>kişi başı 37 dk / hafta</span></div></li><li class="satir "><span class="no">3</span><div><b>Ankara</b><span>kişi başı 33 dk / hafta</span></div></li><li class="satir ben"><span class="no">4</span><div><b>İstanbul · şehrin</b><span>kişi başı 31 dk / hafta</span></div></li><li class="satir "><span class="no">5</span><div><b>Antalya</b><span>kişi başı 27 dk / hafta</span></div></li></ul></div>
+    <div class="kutu " ><div class="kutu-bas"><h3>Şehrinin en aktif salonları</h3><span class="ornek-veri"><i class="fa-solid fa-flask" aria-hidden="true"></i> Örnek veri</span></div><ul class="satirlar"><li class="satir "><i class="fa-solid fa-building" aria-hidden="true"></i><div><b>Örnek Spor Merkezi</b><span>Kadıköy · bu hafta en çok giriş</span></div><span class="son">Partner</span></li><li class="satir "><i class="fa-solid fa-building" aria-hidden="true"></i><div><b>Örnek Pilates Stüdyosu</b><span>Moda</span></div></li></ul></div>
+    <!-- R2:r10 --><div class="kutu"><div class="r2" id="takvim" data-durum-kap ><div class="durum-serit" role="group" aria-label="Tasarım durumu"><span><i class="fa-solid fa-layer-group" aria-hidden="true"></i> R10 · Takvim</span><div class="fit-tabs" role="tablist"><button class="fit-tab" type="button" role="tab" data-durum="r10-liste" aria-selected="true">Liste (etkinlik var)</button><button class="fit-tab" type="button" role="tab" data-durum="r10-bos" aria-selected="false">Filtre sonucu boş</button><button class="fit-tab" type="button" role="tab" data-durum="r10-sehiryok" aria-selected="false">Şehirde etkinlik yok</button><button class="fit-tab" type="button" role="tab" data-durum="r10-detay" aria-selected="false">Detay paneli açık</button><button class="fit-tab" type="button" role="tab" data-durum="r10-hedef" aria-selected="false">Hedef seçili</button><button class="fit-tab" type="button" role="tab" data-durum="r10-kisa" aria-selected="false">Süre kısa uyarısı</button><button class="fit-tab" type="button" role="tab" data-durum="r10-gecmis" aria-selected="false">Geçmiş etkinlik</button></div></div><div class="kutu-bas"><h3>Yarış ve etkinlik takvimi</h3><span class="ornek-veri"><i class="fa-solid fa-flask" aria-hidden="true"></i> Örnek veri</span></div>
+<div data-d="r10-liste r10-detay"><div data-takvim><div class="suzgec-sira">
+      <div class="fk-field"><label class="fk-label" for="r10Sehir">Şehir</label><select class="fk-select" data-suz="sehir" id="r10Sehir"><option value="">Tüm Türkiye</option><option selected>İstanbul</option><option>Ankara</option><option>İzmir</option><option>Antalya</option></select></div>
+      <div class="fk-field"><label class="fk-label" for="r10Tur">Tür</label><select class="fk-select" data-suz="tur" id="r10Tur"><option value="">Tümü</option><option>Koşu</option><option>Yürüyüş</option><option>Bisiklet</option><option>Yüzme</option></select></div>
+      <div class="fk-field"><label class="fk-label" for="r10Mes">Mesafe</label><select class="fk-select" data-suz="mesafe" id="r10Mes"><option value="">Tümü</option><option>5K</option><option>10K</option><option>21K</option><option>42K</option><option>Diğer</option></select></div>
+      <div class="fk-field"><label class="fk-label" for="r10Ay">Ay</label><select class="fk-select" data-suz="ay" id="r10Ay"><option value="">Tümü</option><option value="2027-02">Şubat 2027</option><option value="2027-03">Mart 2027</option><option value="2027-04">Nisan 2027</option></select></div>
+    </div>
+    <div class="ay-grup"><h4>Şubat 2027</h4><div class="etkinlik-kart" role="button" tabindex="0" data-ac="#r10Detay" data-sehir="İstanbul" data-tur="Koşu" data-mesafe="5K 10K" data-ay="2027-02" aria-label="Örnek 10K Koşusu, ayrıntıları aç">
+      <span class="tarih-rozet"><b>07</b><span>Şub</span></span><div class="et-govde"><h4>Örnek 10K Koşusu</h4><p>İstanbul · Örnek Spor Kulübü</p><ul class="dayanaklar"><li>5K</li><li>10K</li></ul></div><div class="et-son"><small>Kalan: 9 hafta</small><button class="btn btn-ghost" type="button" data-hedef="Örnek 10K Koşusu" aria-pressed="false"><i class="fa-solid fa-bullseye" aria-hidden="true"></i> Hedefim yap</button></div></div><div class="etkinlik-kart" role="button" tabindex="0" data-ac="#r10Detay" data-sehir="İstanbul" data-tur="Yürüyüş" data-mesafe="5K" data-ay="2027-02" aria-label="Örnek Sahil Yürüyüşü, ayrıntıları aç">
+      <span class="tarih-rozet"><b>21</b><span>Şub</span></span><div class="et-govde"><h4>Örnek Sahil Yürüyüşü</h4><p>İstanbul · Örnek Belediye</p><ul class="dayanaklar"><li>5K</li></ul></div><div class="et-son"><small>Kalan: 11 hafta</small><button class="btn btn-ghost" type="button" data-hedef="Örnek Sahil Yürüyüşü" aria-pressed="false"><i class="fa-solid fa-bullseye" aria-hidden="true"></i> Hedefim yap</button></div></div></div>
+    <div class="ay-grup"><h4>Mart 2027</h4><div class="etkinlik-kart" role="button" tabindex="0" data-ac="#r10Detay" data-sehir="İstanbul" data-tur="Koşu" data-mesafe="10K 21K" data-ay="2027-03" aria-label="Örnek Yarı Maraton, ayrıntıları aç">
+      <span class="tarih-rozet"><b>14</b><span>Mar</span></span><div class="et-govde"><h4>Örnek Yarı Maraton</h4><p>İstanbul · Örnek Spor Kulübü</p><ul class="dayanaklar"><li>10K</li><li>21K</li></ul></div><div class="et-son"><small>Kalan: 14 hafta</small><button class="btn btn-ghost" type="button" data-hedef="Örnek Yarı Maraton" aria-pressed="false"><i class="fa-solid fa-bullseye" aria-hidden="true"></i> Hedefim yap</button></div></div><div class="etkinlik-kart" role="button" tabindex="0" data-ac="#r10Detay" data-sehir="İzmir" data-tur="Bisiklet" data-mesafe="Diğer" data-ay="2027-03" aria-label="Örnek Bisiklet Turu, ayrıntıları aç">
+      <span class="tarih-rozet"><b>28</b><span>Mar</span></span><div class="et-govde"><h4>Örnek Bisiklet Turu</h4><p>İzmir · Örnek Dernek</p><ul class="dayanaklar"><li>Diğer</li></ul></div><div class="et-son"><small>Kalan: 16 hafta</small><button class="btn btn-ghost" type="button" data-hedef="Örnek Bisiklet Turu" aria-pressed="false"><i class="fa-solid fa-bullseye" aria-hidden="true"></i> Hedefim yap</button></div></div></div>
+    <div class="ay-grup"><h4>Nisan 2027</h4><div class="etkinlik-kart" role="button" tabindex="0" data-ac="#r10Detay" data-sehir="Ankara" data-tur="Koşu" data-mesafe="10K 21K 42K" data-ay="2027-04" aria-label="Örnek Maraton, ayrıntıları aç">
+      <span class="tarih-rozet"><b>11</b><span>Nis</span></span><div class="et-govde"><h4>Örnek Maraton</h4><p>Ankara · Örnek Federasyon</p><ul class="dayanaklar"><li>10K</li><li>21K</li><li>42K</li></ul></div><div class="et-son"><small>Kalan: 18 hafta</small><button class="btn btn-ghost" type="button" data-hedef="Örnek Maraton" aria-pressed="false"><i class="fa-solid fa-bullseye" aria-hidden="true"></i> Hedefim yap</button></div></div><div class="etkinlik-kart" role="button" tabindex="0" data-ac="#r10Detay" data-sehir="Antalya" data-tur="Yüzme" data-mesafe="Diğer" data-ay="2027-04" aria-label="Örnek Açık Su Yüzme, ayrıntıları aç">
+      <span class="tarih-rozet"><b>25</b><span>Nis</span></span><div class="et-govde"><h4>Örnek Açık Su Yüzme</h4><p>Antalya · Örnek Kulüp</p><ul class="dayanaklar"><li>Diğer</li></ul></div><div class="et-son"><small>Kalan: 20 hafta</small><button class="btn btn-ghost" type="button" data-hedef="Örnek Açık Su Yüzme" aria-pressed="false"><i class="fa-solid fa-bullseye" aria-hidden="true"></i> Hedefim yap</button></div></div></div>
+    <div data-takvim-bos hidden><div class="lib-empty show"><div class="ico"><i class="fa-solid fa-calendar-xmark" aria-hidden="true"></i></div><h3>Bu filtreyle etkinlik bulamadık</h3><p>Şehri “Tüm Türkiye” yapmayı ya da tür ve mesafeyi genişletmeyi dene.</p><button class="btn btn-ghost" type="button" data-suz-temizle><i class="fa-solid fa-rotate-left" aria-hidden="true"></i> Filtreleri Temizle</button></div></div></div></div>
+<div data-d="r10-bos"><div class="lib-empty show"><div class="ico"><i class="fa-solid fa-calendar-xmark" aria-hidden="true"></i></div><h3>Bu filtreyle etkinlik bulamadık</h3><p>Şehri “Tüm Türkiye” yapmayı ya da tür ve mesafeyi genişletmeyi dene.</p><button class="btn btn-ghost" type="button" data-durum-git="r10-liste"><i class="fa-solid fa-rotate-left" aria-hidden="true"></i> Filtreleri Temizle</button></div></div>
+<div data-d="r10-hedef"><div data-takvim><div class="suzgec-sira">
+      <div class="fk-field"><label class="fk-label" for="r10Sehirh">Şehir</label><select class="fk-select" data-suz="sehir" id="r10Sehirh"><option value="">Tüm Türkiye</option><option selected>İstanbul</option><option>Ankara</option><option>İzmir</option><option>Antalya</option></select></div>
+      <div class="fk-field"><label class="fk-label" for="r10Turh">Tür</label><select class="fk-select" data-suz="tur" id="r10Turh"><option value="">Tümü</option><option>Koşu</option><option>Yürüyüş</option><option>Bisiklet</option><option>Yüzme</option></select></div>
+      <div class="fk-field"><label class="fk-label" for="r10Mesh">Mesafe</label><select class="fk-select" data-suz="mesafe" id="r10Mesh"><option value="">Tümü</option><option>5K</option><option>10K</option><option>21K</option><option>42K</option><option>Diğer</option></select></div>
+      <div class="fk-field"><label class="fk-label" for="r10Ayh">Ay</label><select class="fk-select" data-suz="ay" id="r10Ayh"><option value="">Tümü</option><option value="2027-02">Şubat 2027</option><option value="2027-03">Mart 2027</option><option value="2027-04">Nisan 2027</option></select></div>
+    </div>
+    <div class="ay-grup"><h4>Şubat 2027</h4><div class="etkinlik-kart hedef" role="button" tabindex="0" data-ac="#r10Detay" data-sehir="İstanbul" data-tur="Koşu" data-mesafe="5K 10K" data-ay="2027-02" aria-label="Örnek 10K Koşusu, ayrıntıları aç">
+      <span class="tarih-rozet"><b>07</b><span>Şub</span></span><div class="et-govde"><h4>Örnek 10K Koşusu</h4><p>İstanbul · Örnek Spor Kulübü</p><ul class="dayanaklar"><li>5K</li><li>10K</li></ul></div><div class="et-son"><small>Kalan: 9 hafta</small><button class="btn btn-ghost" type="button" data-hedef="Örnek 10K Koşusu" aria-pressed="true"><i class="fa-solid fa-check" aria-hidden="true"></i> Hedefin</button></div></div><div class="etkinlik-kart" role="button" tabindex="0" data-ac="#r10Detay" data-sehir="İstanbul" data-tur="Yürüyüş" data-mesafe="5K" data-ay="2027-02" aria-label="Örnek Sahil Yürüyüşü, ayrıntıları aç">
+      <span class="tarih-rozet"><b>21</b><span>Şub</span></span><div class="et-govde"><h4>Örnek Sahil Yürüyüşü</h4><p>İstanbul · Örnek Belediye</p><ul class="dayanaklar"><li>5K</li></ul></div><div class="et-son"><small>Kalan: 11 hafta</small><button class="btn btn-ghost" type="button" data-hedef="Örnek Sahil Yürüyüşü" aria-pressed="false"><i class="fa-solid fa-bullseye" aria-hidden="true"></i> Hedefim yap</button></div></div></div>
+    <div class="ay-grup"><h4>Mart 2027</h4><div class="etkinlik-kart" role="button" tabindex="0" data-ac="#r10Detay" data-sehir="İstanbul" data-tur="Koşu" data-mesafe="10K 21K" data-ay="2027-03" aria-label="Örnek Yarı Maraton, ayrıntıları aç">
+      <span class="tarih-rozet"><b>14</b><span>Mar</span></span><div class="et-govde"><h4>Örnek Yarı Maraton</h4><p>İstanbul · Örnek Spor Kulübü</p><ul class="dayanaklar"><li>10K</li><li>21K</li></ul></div><div class="et-son"><small>Kalan: 14 hafta</small><button class="btn btn-ghost" type="button" data-hedef="Örnek Yarı Maraton" aria-pressed="false"><i class="fa-solid fa-bullseye" aria-hidden="true"></i> Hedefim yap</button></div></div><div class="etkinlik-kart" role="button" tabindex="0" data-ac="#r10Detay" data-sehir="İzmir" data-tur="Bisiklet" data-mesafe="Diğer" data-ay="2027-03" aria-label="Örnek Bisiklet Turu, ayrıntıları aç">
+      <span class="tarih-rozet"><b>28</b><span>Mar</span></span><div class="et-govde"><h4>Örnek Bisiklet Turu</h4><p>İzmir · Örnek Dernek</p><ul class="dayanaklar"><li>Diğer</li></ul></div><div class="et-son"><small>Kalan: 16 hafta</small><button class="btn btn-ghost" type="button" data-hedef="Örnek Bisiklet Turu" aria-pressed="false"><i class="fa-solid fa-bullseye" aria-hidden="true"></i> Hedefim yap</button></div></div></div>
+    <div class="ay-grup"><h4>Nisan 2027</h4><div class="etkinlik-kart" role="button" tabindex="0" data-ac="#r10Detay" data-sehir="Ankara" data-tur="Koşu" data-mesafe="10K 21K 42K" data-ay="2027-04" aria-label="Örnek Maraton, ayrıntıları aç">
+      <span class="tarih-rozet"><b>11</b><span>Nis</span></span><div class="et-govde"><h4>Örnek Maraton</h4><p>Ankara · Örnek Federasyon</p><ul class="dayanaklar"><li>10K</li><li>21K</li><li>42K</li></ul></div><div class="et-son"><small>Kalan: 18 hafta</small><button class="btn btn-ghost" type="button" data-hedef="Örnek Maraton" aria-pressed="false"><i class="fa-solid fa-bullseye" aria-hidden="true"></i> Hedefim yap</button></div></div><div class="etkinlik-kart" role="button" tabindex="0" data-ac="#r10Detay" data-sehir="Antalya" data-tur="Yüzme" data-mesafe="Diğer" data-ay="2027-04" aria-label="Örnek Açık Su Yüzme, ayrıntıları aç">
+      <span class="tarih-rozet"><b>25</b><span>Nis</span></span><div class="et-govde"><h4>Örnek Açık Su Yüzme</h4><p>Antalya · Örnek Kulüp</p><ul class="dayanaklar"><li>Diğer</li></ul></div><div class="et-son"><small>Kalan: 20 hafta</small><button class="btn btn-ghost" type="button" data-hedef="Örnek Açık Su Yüzme" aria-pressed="false"><i class="fa-solid fa-bullseye" aria-hidden="true"></i> Hedefim yap</button></div></div></div>
+    <div data-takvim-bos hidden><div class="lib-empty show"><div class="ico"><i class="fa-solid fa-calendar-xmark" aria-hidden="true"></i></div><h3>Bu filtreyle etkinlik bulamadık</h3><p>Şehri “Tüm Türkiye” yapmayı ya da tür ve mesafeyi genişletmeyi dene.</p><button class="btn btn-ghost" type="button" data-suz-temizle><i class="fa-solid fa-rotate-left" aria-hidden="true"></i> Filtreleri Temizle</button></div></div></div></div>
+<div data-d="r10-gecmis"><div data-takvim><div class="suzgec-sira">
+      <div class="fk-field"><label class="fk-label" for="r10Sehirg">Şehir</label><select class="fk-select" data-suz="sehir" id="r10Sehirg"><option value="">Tüm Türkiye</option><option selected>İstanbul</option><option>Ankara</option><option>İzmir</option><option>Antalya</option></select></div>
+      <div class="fk-field"><label class="fk-label" for="r10Turg">Tür</label><select class="fk-select" data-suz="tur" id="r10Turg"><option value="">Tümü</option><option>Koşu</option><option>Yürüyüş</option><option>Bisiklet</option><option>Yüzme</option></select></div>
+      <div class="fk-field"><label class="fk-label" for="r10Mesg">Mesafe</label><select class="fk-select" data-suz="mesafe" id="r10Mesg"><option value="">Tümü</option><option>5K</option><option>10K</option><option>21K</option><option>42K</option><option>Diğer</option></select></div>
+      <div class="fk-field"><label class="fk-label" for="r10Ayg">Ay</label><select class="fk-select" data-suz="ay" id="r10Ayg"><option value="">Tümü</option><option value="2027-02">Şubat 2027</option><option value="2027-03">Mart 2027</option><option value="2027-04">Nisan 2027</option></select></div>
+    </div><div class="ay-grup"><h4>Kasım 2026</h4><div class="etkinlik-kart gecmis" role="button" tabindex="0" data-ac="#r10Detay" data-sehir="İstanbul" data-tur="Koşu" data-mesafe="5K 10K" data-ay="2026-11" aria-label="Örnek Sonbahar Koşusu, ayrıntıları aç">
+      <span class="tarih-rozet"><b>15</b><span>Kas</span></span><div class="et-govde"><h4>Örnek Sonbahar Koşusu</h4><p>İstanbul · Örnek Düzenleyen</p><ul class="dayanaklar"><li>5K</li><li>10K</li></ul></div><div class="et-son"><small>Tamamlandı</small></div></div></div>
+    <div class="ay-grup"><h4>Şubat 2027</h4><div class="etkinlik-kart" role="button" tabindex="0" data-ac="#r10Detay" data-sehir="İstanbul" data-tur="Koşu" data-mesafe="5K 10K" data-ay="2027-02" aria-label="Örnek 10K Koşusu, ayrıntıları aç">
+      <span class="tarih-rozet"><b>07</b><span>Şub</span></span><div class="et-govde"><h4>Örnek 10K Koşusu</h4><p>İstanbul · Örnek Spor Kulübü</p><ul class="dayanaklar"><li>5K</li><li>10K</li></ul></div><div class="et-son"><small>Kalan: 9 hafta</small><button class="btn btn-ghost" type="button" data-hedef="Örnek 10K Koşusu" aria-pressed="false"><i class="fa-solid fa-bullseye" aria-hidden="true"></i> Hedefim yap</button></div></div><div class="etkinlik-kart" role="button" tabindex="0" data-ac="#r10Detay" data-sehir="İstanbul" data-tur="Yürüyüş" data-mesafe="5K" data-ay="2027-02" aria-label="Örnek Sahil Yürüyüşü, ayrıntıları aç">
+      <span class="tarih-rozet"><b>21</b><span>Şub</span></span><div class="et-govde"><h4>Örnek Sahil Yürüyüşü</h4><p>İstanbul · Örnek Belediye</p><ul class="dayanaklar"><li>5K</li></ul></div><div class="et-son"><small>Kalan: 11 hafta</small><button class="btn btn-ghost" type="button" data-hedef="Örnek Sahil Yürüyüşü" aria-pressed="false"><i class="fa-solid fa-bullseye" aria-hidden="true"></i> Hedefim yap</button></div></div></div>
+    <div class="ay-grup"><h4>Mart 2027</h4><div class="etkinlik-kart" role="button" tabindex="0" data-ac="#r10Detay" data-sehir="İstanbul" data-tur="Koşu" data-mesafe="10K 21K" data-ay="2027-03" aria-label="Örnek Yarı Maraton, ayrıntıları aç">
+      <span class="tarih-rozet"><b>14</b><span>Mar</span></span><div class="et-govde"><h4>Örnek Yarı Maraton</h4><p>İstanbul · Örnek Spor Kulübü</p><ul class="dayanaklar"><li>10K</li><li>21K</li></ul></div><div class="et-son"><small>Kalan: 14 hafta</small><button class="btn btn-ghost" type="button" data-hedef="Örnek Yarı Maraton" aria-pressed="false"><i class="fa-solid fa-bullseye" aria-hidden="true"></i> Hedefim yap</button></div></div><div class="etkinlik-kart" role="button" tabindex="0" data-ac="#r10Detay" data-sehir="İzmir" data-tur="Bisiklet" data-mesafe="Diğer" data-ay="2027-03" aria-label="Örnek Bisiklet Turu, ayrıntıları aç">
+      <span class="tarih-rozet"><b>28</b><span>Mar</span></span><div class="et-govde"><h4>Örnek Bisiklet Turu</h4><p>İzmir · Örnek Dernek</p><ul class="dayanaklar"><li>Diğer</li></ul></div><div class="et-son"><small>Kalan: 16 hafta</small><button class="btn btn-ghost" type="button" data-hedef="Örnek Bisiklet Turu" aria-pressed="false"><i class="fa-solid fa-bullseye" aria-hidden="true"></i> Hedefim yap</button></div></div></div>
+    <div class="ay-grup"><h4>Nisan 2027</h4><div class="etkinlik-kart" role="button" tabindex="0" data-ac="#r10Detay" data-sehir="Ankara" data-tur="Koşu" data-mesafe="10K 21K 42K" data-ay="2027-04" aria-label="Örnek Maraton, ayrıntıları aç">
+      <span class="tarih-rozet"><b>11</b><span>Nis</span></span><div class="et-govde"><h4>Örnek Maraton</h4><p>Ankara · Örnek Federasyon</p><ul class="dayanaklar"><li>10K</li><li>21K</li><li>42K</li></ul></div><div class="et-son"><small>Kalan: 18 hafta</small><button class="btn btn-ghost" type="button" data-hedef="Örnek Maraton" aria-pressed="false"><i class="fa-solid fa-bullseye" aria-hidden="true"></i> Hedefim yap</button></div></div><div class="etkinlik-kart" role="button" tabindex="0" data-ac="#r10Detay" data-sehir="Antalya" data-tur="Yüzme" data-mesafe="Diğer" data-ay="2027-04" aria-label="Örnek Açık Su Yüzme, ayrıntıları aç">
+      <span class="tarih-rozet"><b>25</b><span>Nis</span></span><div class="et-govde"><h4>Örnek Açık Su Yüzme</h4><p>Antalya · Örnek Kulüp</p><ul class="dayanaklar"><li>Diğer</li></ul></div><div class="et-son"><small>Kalan: 20 hafta</small><button class="btn btn-ghost" type="button" data-hedef="Örnek Açık Su Yüzme" aria-pressed="false"><i class="fa-solid fa-bullseye" aria-hidden="true"></i> Hedefim yap</button></div></div></div>
+    <div data-takvim-bos hidden><div class="lib-empty show"><div class="ico"><i class="fa-solid fa-calendar-xmark" aria-hidden="true"></i></div><h3>Bu filtreyle etkinlik bulamadık</h3><p>Şehri “Tüm Türkiye” yapmayı ya da tür ve mesafeyi genişletmeyi dene.</p><button class="btn btn-ghost" type="button" data-suz-temizle><i class="fa-solid fa-rotate-left" aria-hidden="true"></i> Filtreleri Temizle</button></div></div></div></div>
+<div data-d="r10-kisa"><div class="ay-grup"><h4>Aralık 2026</h4><div class="etkinlik-kart" role="button" tabindex="0" data-ac="#r10Kisa" data-sehir="İstanbul" data-tur="Koşu" data-mesafe="5K 10K" data-ay="2026-12" aria-label="Örnek Kış Koşusu, ayrıntıları aç">
+      <span class="tarih-rozet"><b>28</b><span>Ara</span></span><div class="et-govde"><h4>Örnek Kış Koşusu</h4><p>İstanbul · Örnek Spor Kulübü</p><ul class="dayanaklar"><li>5K</li><li>10K</li></ul></div><div class="et-son"><small>Kalan: 3 hafta</small><button class="btn btn-ghost" type="button" data-hedef="Örnek Kış Koşusu" aria-pressed="false"><i class="fa-solid fa-bullseye" aria-hidden="true"></i> Hedefim yap</button></div></div></div><p class="kucuk">Kartı açınca süre kısa uyarısı ve kalan süreye sığan öneri görünür.</p></div>
+<div data-d="r10-sehiryok"><div class="lib-empty show"><div class="ico"><i class="fa-solid fa-location-dot" aria-hidden="true"></i></div><h3>Şehrinde yaklaşan etkinlik yok</h3><p>Yakın şehirlerde ve Türkiye genelinde etkinlikler var.</p><button class="btn btn-ghost" type="button" data-durum-git="r10-liste"><i class="fa-solid fa-earth-europe" aria-hidden="true"></i> Tüm Türkiye'ye Bak</button></div></div>
+<p class="kucuk">Dada Fit etkinliğe kayıt almaz; kayıt düzenleyenin sitesinde yapılır. Aynı anda tek etkinlik hedef seçilebilir.</p><aside class="yan-panel " id="r10Detay" data-panel hidden role="dialog" aria-label="Etkinlik ayrıntısı" data-durum-panel="r10-detay"><div class="yp-bas"><h3>Etkinlik ayrıntısı</h3><button class="simge-dugme" type="button" data-kapat aria-label="Kapat"><i class="fa-solid fa-xmark" aria-hidden="true"></i></button></div><div class="yp-govde"><div class="sira"><span class="tarih-rozet"><b>07</b><span>Şub</span></span><div><b>Örnek 10K Koşusu</b><p class="kucuk"><span class="ornek-veri"><i class="fa-solid fa-flask" aria-hidden="true"></i> Örnek veri</span></p></div></div>
+      <ul class="satirlar"><li class="satir "><i class="fa-solid fa-calendar" aria-hidden="true"></i><div><b>Tarih</b><span>7 Şubat 2027, Pazar · 09:00</span></div></li><li class="satir "><i class="fa-solid fa-location-dot" aria-hidden="true"></i><div><b>Yer</b><span>İstanbul · Örnek Sahil Parkuru</span></div></li><li class="satir "><i class="fa-solid fa-route" aria-hidden="true"></i><div><b>Mesafeler</b><span>5K · 10K</span></div></li><li class="satir "><i class="fa-solid fa-building" aria-hidden="true"></i><div><b>Düzenleyen</b><span>Örnek Spor Kulübü</span></div></li></ul>
+      <div class="sira"><a class="metin-dugme" href="#" rel="noopener"><i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i> Resmî site</a><button class="metin-dugme" type="button"><i class="fa-solid fa-calendar-plus" aria-hidden="true"></i> Takvime ekle</button></div>
+      <p class="kucuk">Dada Fit etkinliğe kayıt almaz; kayıt düzenleyenin sitesinde yapılır.</p>
+      <div><h4>Bu yarışa hazırlan</h4><div style="height:var(--bosluk-10)"></div><div class="yigin"><a class="hub-card" href="program-detay-v1.html?slug=12-hafta-guc-temeli"><div class="hub-media notr"><i class="fa-solid fa-person-running" aria-hidden="true"></i><span class="hub-cat fit">Koşu</span><div class="hub-tags"><span class="hub-tag"><i class="fa-regular fa-calendar" aria-hidden="true"></i> 8 hafta</span><span class="hub-tag"><i class="fa-solid fa-signal" aria-hidden="true"></i> Başlangıç</span></div></div><div class="hub-body"><h4>8 haftada 10K</h4><p>Kalan 9 haftaya sığar; bir hafta payın kalır.</p><div class="hub-foot"><span><i class="fa-solid fa-calendar-week" aria-hidden="true"></i> Haftada 3 gün</span><span class="go">Programı Aç <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></span></div></div></a><a class="hub-card" href="program-detay-v1.html?slug=12-hafta-guc-temeli"><div class="hub-media notr"><i class="fa-solid fa-person-running" aria-hidden="true"></i><span class="hub-cat fit">Koşu</span><div class="hub-tags"><span class="hub-tag"><i class="fa-regular fa-calendar" aria-hidden="true"></i> 6 hafta</span><span class="hub-tag"><i class="fa-solid fa-signal" aria-hidden="true"></i> Başlangıç</span></div></div><div class="hub-body"><h4>6 haftada 5K</h4><p>Daha kısa mesafe için.</p><div class="hub-foot"><span><i class="fa-solid fa-calendar-week" aria-hidden="true"></i> Haftada 3 gün</span><span class="go">Programı Aç <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></span></div></div></a></div></div></div><div class="yp-alt"><button class="btn btn-fit" type="button" data-hedef="Örnek 10K Koşusu" aria-pressed="false" style="width:100%;justify-content:center"><i class="fa-solid fa-bullseye" aria-hidden="true"></i> Hedefim Yap</button></div></aside><aside class="yan-panel " id="r10Kisa" data-panel hidden role="dialog" aria-label="Etkinlik ayrıntısı" data-durum-panel="r10-kisa"><div class="yp-bas"><h3>Etkinlik ayrıntısı</h3><button class="simge-dugme" type="button" data-kapat aria-label="Kapat"><i class="fa-solid fa-xmark" aria-hidden="true"></i></button></div><div class="yp-govde"><div class="sira"><span class="tarih-rozet"><b>28</b><span>Ara</span></span><div><b>Örnek Kış Koşusu</b><p class="kucuk"><span class="ornek-veri"><i class="fa-solid fa-flask" aria-hidden="true"></i> Örnek veri</span></p></div></div>
+      <ul class="satirlar"><li class="satir "><i class="fa-solid fa-calendar" aria-hidden="true"></i><div><b>Tarih</b><span>28 Aralık 2026, Pazar · 09:00</span></div></li><li class="satir "><i class="fa-solid fa-location-dot" aria-hidden="true"></i><div><b>Yer</b><span>İstanbul · Örnek Sahil Parkuru</span></div></li><li class="satir "><i class="fa-solid fa-route" aria-hidden="true"></i><div><b>Mesafeler</b><span>5K · 10K</span></div></li><li class="satir "><i class="fa-solid fa-building" aria-hidden="true"></i><div><b>Düzenleyen</b><span>Örnek Spor Kulübü</span></div></li></ul>
+      <div class="sira"><a class="metin-dugme" href="#" rel="noopener"><i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i> Resmî site</a><button class="metin-dugme" type="button"><i class="fa-solid fa-calendar-plus" aria-hidden="true"></i> Takvime ekle</button></div>
+      <p class="kucuk">Dada Fit etkinliğe kayıt almaz; kayıt düzenleyenin sitesinde yapılır.</p>
+      <div><h4>Bu yarışa hazırlan</h4><div style="height:var(--bosluk-10)"></div><div class="yigin"><div class="hr-note" style="margin-top:0"><i class="fa-solid fa-circle-info" aria-hidden="true"></i><p>Bu etkinliğe 3 hafta var; tam program için kısa. Yürüyüş parkuruna katılabilirsin.</p></div><a class="hub-card" href="program-detay-v1.html?slug=12-hafta-guc-temeli"><div class="hub-media notr"><i class="fa-solid fa-person-walking" aria-hidden="true"></i><span class="hub-cat fit">Yürüyüş</span><div class="hub-tags"><span class="hub-tag"><i class="fa-regular fa-calendar" aria-hidden="true"></i> 3 hafta</span><span class="hub-tag"><i class="fa-solid fa-signal" aria-hidden="true"></i> Başlangıç</span></div></div><div class="hub-body"><h4>5K Yürüyüşe Hazırlık</h4><p>Kalan süreye sığan hafif tempo.</p><div class="hub-foot"><span><i class="fa-solid fa-calendar-week" aria-hidden="true"></i> Haftada 3 gün</span><span class="go">Programı Aç <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></span></div></div></a></div></div></div><div class="yp-alt"><button class="btn btn-fit" type="button" data-hedef="Örnek Kış Koşusu" aria-pressed="false" style="width:100%;justify-content:center"><i class="fa-solid fa-bullseye" aria-hidden="true"></i> Hedefim Yap</button></div></aside></div></div>
+    <!-- /R2:r10 --><div class="kutu" id="bulusmalar" data-durum-kap><div class="kutu-bas"><h3>Buluşmalar</h3><span class="ornek-veri sonraki-asama"><i class="fa-solid fa-forward" aria-hidden="true"></i> Sonraki aşama</span></div><div class="durum-serit" role="group" aria-label="Tasarım durumu"><span><i class="fa-solid fa-layer-group" aria-hidden="true"></i> Buluşma</span><div class="fit-tabs" role="tablist"><button class="fit-tab" type="button" role="tab" data-durum="var" aria-selected="true">Buluşma var</button><button class="fit-tab" type="button" role="tab" data-durum="yok" aria-selected="false">Buluşma yok</button></div></div>
+      <div data-d="var"><ul class="satirlar"><li class="satir "><i class="fa-solid fa-person-walking" aria-hidden="true"></i><div><b>Sahil yürüyüşü</b><span>Cumartesi 09:00 · Caddebostan Sahili · Dada ekibi · 14 katılımcı</span></div><span class="son"><button class="btn btn-ghost" type="button" ><i class="fa-solid fa-check" aria-hidden="true"></i> Katılıyorum</button></span></li><li class="satir "><i class="fa-solid fa-person-running" aria-hidden="true"></i><div><b>Başlangıç koşusu 3 km</b><span>Pazar 08:30 · Yoğurtçu Parkı · Örnek Spor Merkezi · 8 katılımcı</span></div><span class="son"><button class="btn btn-ghost" type="button" ><i class="fa-solid fa-check" aria-hidden="true"></i> Katılıyorum</button></span></li></ul><p class="kucuk"><span class="ornek-veri"><i class="fa-solid fa-flask" aria-hidden="true"></i> Örnek veri</span> Buluşmaları Dada ekibi ve partner salonlar açar.</p></div>
+      <div data-d="yok"><div class="lib-empty show"><div class="ico"><i class="fa-solid fa-person-walking" aria-hidden="true"></i></div><h3>Şehrinde yaklaşan buluşma yok</h3><p>Yeni yürüyüş ve koşu buluşmaları açıldığında burada görünür.</p></div></div></div>
+  </div><div class="yigin"><div class="kutu " ><div class="kutu-bas"><h3>Geçmiş şampiyonlar</h3><span class="ornek-veri"><i class="fa-solid fa-flask" aria-hidden="true"></i> Örnek veri</span></div><ul class="satirlar"><li class="satir "><i class="fa-solid fa-trophy" aria-hidden="true"></i><div><b>Kasım 2026</b><span>İzmir</span></div></li><li class="satir "><i class="fa-solid fa-trophy" aria-hidden="true"></i><div><b>Ekim 2026</b><span>Eskişehir</span></div></li><li class="satir "><i class="fa-solid fa-trophy" aria-hidden="true"></i><div><b>Eylül 2026</b><span>İzmir</span></div></li></ul></div><div class="kutu " ><div class="kutu-bas"><h3>Lig nasıl işler?</h3></div><p>Sıralama kişi başı ortalama hareketle hesaplanır. Yeterli katılımcısı olmayan şehir listelenmez.</p></div></div></div></div>
+  <div data-d="bos"><div class="lib-empty show"><div class="ico"><i class="fa-solid fa-city" aria-hidden="true"></i></div><h3>Lig tablosu ilk katılımcılarını bekliyor</h3><p>Yeterli katılımcısı olan şehirler listelenir.</p></div></div>
+  <div data-d="girissiz"><div class="kutu " ><div class="kutu-bas"><h3>Şehir ligi sıralaması</h3><span class="ornek-veri"><i class="fa-solid fa-flask" aria-hidden="true"></i> Örnek veri</span></div><ul class="satirlar"><li class="satir "><span class="no">1</span><div><b>İzmir</b><span>kişi başı 41 dk / hafta</span></div></li><li class="satir "><span class="no">2</span><div><b>Eskişehir</b><span>kişi başı 37 dk / hafta</span></div></li><li class="satir "><span class="no">3</span><div><b>Ankara</b><span>kişi başı 33 dk / hafta</span></div></li><li class="satir ben"><span class="no">4</span><div><b>İstanbul · şehrin</b><span>kişi başı 31 dk / hafta</span></div></li><li class="satir "><span class="no">5</span><div><b>Antalya</b><span>kişi başı 27 dk / hafta</span></div></li></ul></div></div>
+  <div data-d="sehiryok"><div class="lib-empty show"><div class="ico"><i class="fa-solid fa-location-dot" aria-hidden="true"></i></div><h3>Şehrini seç</h3><p>Şehrinin sırasını ve en aktif salonları görmek için şehrini belirle.</p><a class="btn btn-fit" href="fit-hesabim.html" ><i class="fa-solid fa-location-dot" aria-hidden="true"></i> Şehrimi Seç</a></div></div>
+</div>
+<script>(function(){var s=document.getElementById('chSekme');if(!s)return;var kap=s.closest('.wrap');s.addEventListener('click',function(e){var b=e.target.closest('[data-sek]');if(!b)return;s.querySelectorAll('[data-sek]').forEach(function(x){x.setAttribute('aria-selected',x===b?'true':'false');});kap.querySelectorAll('[data-sekme]').forEach(function(p){p.hidden=p.getAttribute('data-sekme')!==b.getAttribute('data-sek');});});var m=/[?&]sekme=(dada|arkadas|sehir)/.exec(location.search);if(m){var b=s.querySelector('[data-sek="'+m[1]+'"]');if(b)b.click();}})();</script>
+  </div>
+</section>
+<!-- BRİF EKİ · SON -->
+</main>
+
+<!-- KABUK: alt katman (giris kapisi + footer + basa don) -->
+<div id="fitShellBottom"></div>
+
+<!-- DadaFit ortak kabuk JS (tek kaynak): markup + davranis -->
+<script src="assets/js/fit-shell.js"></script>
+<script src="assets/js/fit-ortak.js"></script>
+<script src="assets/js/fit-mesaj.js"></script>
+<!-- CHALLENGE MOTORU (R15/5) — katalog, üç tip, ilerleme hesabı -->
+<script src="assets/js/fit-challenge.js"></script>
+<!-- ROZET · PUAN — challenge bitince rozet buradan mühürlenir -->
+<script src="assets/js/fit-rozet.js"></script>
+<script>
+/* =====================================================================
+   CHALLENGE MERKEZİ   (R16/1)
+   ---------------------------------------------------------------------
+   ESKİ HÂL (ölçüldü, 2026-08-30): bu sayfa kataloğun İKİNCİ KOPYASIYDI.
+   Üç kart elle yazılmıştı, dört süzgeç grubunun çipleri elle yazılmıştı,
+   hero'daki üç sayı elle yazılmıştı. Üçü de kataloğa göre eskimişti:
+     · hero "1 aktif · 2 yaklaşan" diyordu — katalog 2 aktif · 1 yaklaşan
+     · yürüyüş kartı "Tamamlandı" rozeti taşıyordu — katalog `aktif` diyordu
+     · süzgeçte "Tamamlanan" çipi vardı — katalogda öyle bir durum yok
+   Ve en önemlisi: **katıl düğmesi yoktu**. Keşif yüzeyinden katılmak
+   mümkün değildi; kullanıcı önce Challenge'larım'a gitmek zorundaydı.
+
+   YENİ HÂL: sayfa hiçbir challenge bilgisi TAŞIMAZ, yalnız çizer. Kart,
+   çip, sayaç ve hero sayıları `FIT_CHALLENGE.KATALOG`tan doğar; katılım
+   durumu `ilerleme()`den okunur. Yeni bir challenge katalog dizisine bir
+   satır olarak eklenir ve bu sayfa onu kendiliğinden gösterir.
+   ===================================================================== */
+(function(){
+  var C = window.FIT_CHALLENGE;
+  var grid  = document.getElementById('cmGrid');
+  var panel = document.getElementById('cmPanel');
+  var count = document.getElementById('cmCount');
+  var empty = document.getElementById('cmEmpty');
+  var stats = document.getElementById('cmStats');
+  if(!C || !grid || !panel) return;
+
+  function esc(t){ return String(t==null?'':t).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
+  function n(x){ return Number(x||0).toLocaleString('tr-TR'); }
+
+  /* Hedefin tek cümlesi — tip başına ayrı, çünkü üç tip ayrı şey ölçer. */
+  function hedefMetni(k){
+    return k.tip==='sureli' ? n(k.hedef.deger)+' '+esc(k.hedef.ad)
+         : k.tip==='seri'   ? k.adimlar.length+' adım, sırayla'
+         : 'her gün işaretle';
+  }
+
+  /* ---------- süzgeç durumu ---------- */
+  var sel = {durum:new Set(), benim:new Set(), tip:new Set(), sure:new Set()};
+
+  /* Bir challenge'ın KULLANICIYA GÖRE durumu. Katalog durumu (aktif/yaklaşan)
+     challenge'ın kendi takvimidir; bu ise üyenin onunla ilişkisi. İkisi ayrı
+     eksen olduğu için ayrı süzgeç grubu — tek grupta birleştirilseydi
+     "aktif ama katılmadığım" seçilemezdi. */
+  function benimDurum(i){
+    if(!i.katildi) return 'yok';
+    if(i.durum==='tamamlandi') return 'tamamladim';
+    if(i.durum==='devam')      return 'katildim';
+    return 'biraktim';
+  }
+
+  var BENIM_AD = {katildim:'Katıldıklarım', tamamladim:'Tamamladıklarım',
+                  biraktim:'Bıraktıklarım', yok:'Katılmadıklarım'};
+  var BENIM_IKO= {katildim:'fa-solid fa-person-running', tamamladim:'fa-solid fa-check',
+                  biraktim:'fa-solid fa-circle-half-stroke', yok:'fa-regular fa-circle'};
+  var DURUM_AD = {aktif:'Aktif', yaklasan:'Yaklaşan', gecmis:'Geçmiş'};
+  var DURUM_IKO= {aktif:'fa-solid fa-play', yaklasan:'fa-regular fa-clock', gecmis:'fa-solid fa-flag-checkered'};
+
+  /* ---------- süzgeç panelini KATALOGDAN kur ----------
+     Boş çip üretilemez: her çip, o değeri gerçekten taşıyan en az bir
+     challenge olduğu için vardır. */
+  function panelKur(){
+    var K = C.KATALOG;
+    function benzersiz(f){
+      var g=[]; K.forEach(function(k){ var v=f(k); if(v!=null && g.indexOf(v)<0) g.push(v); }); return g;
+    }
+    var gruplar = [
+      { anahtar:'tip', ad:'Tip',
+        secenek: benzersiz(function(k){return k.tip;}).map(function(v){
+          return {val:v, ad:C.TIP[v].etiket, iko:C.TIP[v].ikon}; }) },
+      { anahtar:'benim', ad:'Benim',
+        secenek: ['katildim','tamamladim','yok'].map(function(v){
+          return {val:v, ad:BENIM_AD[v], iko:BENIM_IKO[v]}; }) },
+      { anahtar:'durum', ad:'Durum',
+        secenek: benzersiz(function(k){return k.durum;}).map(function(v){
+          return {val:v, ad:DURUM_AD[v]||v, iko:DURUM_IKO[v]||'fa-solid fa-circle'}; }) }
+    ];
+    /* SÜRE EKSENİ KATALOĞA GÖRE DOĞAR.
+       Üç challenge varken süreler 7 · 21 · 30 idi: her çip tam bir kartı
+       süzüyordu, yani süzgeç değil ikinci bir kart listesiydi. Süre zaten
+       her kartın olgu satırında yazılı. Katalog sekizi geçince eksen
+       kendiliğinden geri gelir — panel, süzdüğü listeye göre büyür. */
+    var sureler = benzersiz(function(k){return k.gun;});
+    if (K.length >= 8 && sureler.length >= 2) {
+      gruplar.push({ anahtar:'sure', ad:'Süre',
+        secenek: sureler.sort(function(a,b){return a-b;}).map(function(v){
+          return {val:String(v), ad:v+' gün', iko:null}; }) });
+    }
+
+    /* Grup başına "Tümü" çipi GERİ GELDİ. Bir önceki turda "seçim yoksa
+       zaten tümü" diye kaldırmıştım; kabuğun bileşeni onu bir SÖZLEŞME
+       olarak okuyor (`isAll(chip)` → `data-val="all"`) ve açılır panelin
+       içinde o facet'i tek dokunuşla temizlemenin yolu odur. Kütüphane
+       sayfası da aynısını yazıyor; iki yüzey aynı kalıbı paylaşır. */
+    panel.innerHTML = gruplar.map(function(g){
+      return '<div class="fgroup" data-group="'+g.anahtar+'" role="group" aria-label="'+esc(g.ad)+' filtresi">'+
+        '<span class="lbl">'+esc(g.ad)+'</span>'+
+        '<button class="df-fchip on" type="button" data-val="all">Tümü</button>'+
+        g.secenek.map(function(o){
+          return '<button class="df-fchip" type="button" data-val="'+esc(o.val)+'">'+
+                 (o.iko?'<i class="'+o.iko+'"></i> ':'')+esc(o.ad)+'</button>';
+        }).join('')+'</div>';
+    }).join('');
+
+    /* Panel VERİDEN doldu; kabuğun filtre bileşeni betik yüklenirken bir
+       kez tarama yaptığı için burayı görememişti. Doldurduğumuzu söylüyoruz;
+       açılır menüleri, aktif çip şeridini ve mobil çekmeceyi o kuruyor. */
+    if(window.FIT_SHELL && FIT_SHELL.filtreKur) FIT_SHELL.filtreKur(panel);
+  }
+
+  /* ---------- kart ----------
+     Kart bir <div>; başlık bağlantısı ve KATIL düğmesi ayrı hedeflerdir.
+     Kartın tamamı bağlantı olsaydı düğme onun içinde kalırdı — kabuğun
+     `.kyt-btn` deseninde çözülen aynı iç içe etkileşim kusuru. */
+  function kart(k){
+    var i = C.ilerleme(k.slug);
+    var t = C.TIP[k.tip];
+    var b = benimDurum(i);
+    var rozet = b==='tamamladim'
+        ? '<span class="cm-state done"><i class="fa-solid fa-check"></i> Tamamladın</span>'
+      : b==='katildim'
+        ? '<span class="cm-state"><i class="fa-solid fa-person-running"></i> Katıldın</span>'
+      : k.durum==='yaklasan'
+        ? '<span class="cm-state wait"><i class="fa-regular fa-clock"></i> Yaklaşan</span>'
+        : '<span class="cm-state"><i class="fa-solid fa-play"></i> Aktif</span>';
+
+    /* Katıldıysan kart senin ilerlemeni gösterir, tanıtımını değil. */
+    var govde = (b==='katildim' || b==='tamamladim')
+      ? '<div class="fp-bar" style="margin-top:10px"><span style="width:'+i.oran+'%"></span></div>'+
+        '<p style="font-size:12.5px;color:var(--fit-bright);font-weight:700;margin-top:8px">'+
+          (k.tip==='sureli' ? n(i.biriken)+' / '+n(i.hedef)+' '+esc(i.birimAd)
+         : k.tip==='seri'   ? i.biriken+' / '+i.hedef+' adım kapandı'
+         : i.biriken+' / '+i.hedef+' gün · '+i.seri+' gün üst üste')+
+        ' · %'+i.oran+'</p>'
+      : '<p style="font-size:12.5px;color:var(--fit-bright);font-weight:700;margin-top:8px">'+
+          esc(hedefMetni(k))+' · '+k.gun+' gün · +'+k.odul.puan+' puan</p>';
+
+    var eylem = b==='katildim'
+      ? '<a class="btn btn-primary" href="challenge-v1.html?slug='+esc(k.slug)+'"><i class="fa-solid fa-play"></i> Devam et</a>'
+      : b==='tamamladim'
+        ? '<button class="btn btn-primary" type="button" data-katil="'+esc(k.slug)+'"><i class="fa-solid fa-rotate-right"></i> Yeniden başla</button>'
+        : '<button class="btn btn-primary" type="button" data-katil="'+esc(k.slug)+'"><i class="fa-solid fa-plus"></i> Katıl ve başla</button>';
+
+    return '<div class="cc-card'+(b==='tamamladim'?' is-past':'')+'"'+
+      ' data-durum="'+esc(k.durum)+'" data-benim="'+b+'" data-tip="'+esc(k.tip)+'" data-sure="'+k.gun+'"'+
+      ' style="min-height:300px;background-image:url(\''+esc(k.gorsel)+'\')">'+
+      /* İKİ KÖŞE, İKİ EKSEN: solda üyenin bu challenge'la ilişkisi, sağda
+         challenge'ın TİPİ — süzgecin de ayırdığı iki şey. Süre köşeden
+         indi, çünkü aşağıdaki olgu satırında zaten hedefin yanında duruyor
+         ve orada anlamı var ("7 adım · 7 gün"), köşede yalnız bir sayıydı.
+         Tip için `.pstat` denendi ve ÖLÇÜLDÜ: sınıfın taban kuralında zemin
+         YOK (zemin `.ok/.wait/.off` durum ekleriyle geliyor), fotoğrafın
+         üstünde zemin​siz bir nokta+metin oluyordu. `.cm-len` bu kartın kendi
+         koyu saydam rozetidir; yeni sınıf üretmedik, doğru olanı kullandık. */
+      rozet+'<span class="cm-len"><i class="'+t.ikon+'"></i> '+esc(t.etiket)+'</span>'+
+      '<div style="position:relative;z-index:2;padding:22px">'+
+        '<b style="display:block;font-size:19px;color:#fff;margin:0 0 6px">'+esc(k.ad)+'</b>'+
+        '<p style="font-size:13.5px;color:rgba(255,255,255,.82);font-weight:500;line-height:1.55">'+esc(k.ozet)+'</p>'+
+        govde+
+        '<div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:14px">'+
+          eylem+
+          '<a class="btn btn-ghost" href="challenge-v1.html?slug='+esc(k.slug)+'">İncele</a>'+
+        '</div>'+
+      '</div></div>';
+  }
+
+  /* ---------- süzme ---------- */
+  function uygula(){
+    var kartlar = Array.prototype.slice.call(grid.querySelectorAll('.cc-card'));
+    var say=0;
+    kartlar.forEach(function(c){
+      var ok = Object.keys(sel).every(function(g){
+        return !sel[g].size || sel[g].has(c.getAttribute('data-'+g));
+      });
+      c.style.display = ok?'':'none'; if(ok) say++;
+    });
+    count.textContent = say;
+    if(empty) empty.classList.toggle('show', say===0);
+    grid.style.display = say===0?'none':'';
+    var qs=[]; Object.keys(sel).forEach(function(g){ if(sel[g].size) qs.push(g+'='+Array.from(sel[g]).join(',')); });
+    history.replaceState(null,'',location.pathname+(qs.length?'?'+qs.join('&'):''));
+  }
+
+  function cipBagla(){
+    panel.querySelectorAll('.fgroup[data-group]').forEach(function(g){
+      var grup=g.getAttribute('data-group');
+      g.querySelectorAll('.df-fchip').forEach(function(btn){
+        btn.addEventListener('click',function(){
+          var val=btn.getAttribute('data-val');
+          if(val==='all'){
+            sel[grup].clear();
+            g.querySelectorAll('.df-fchip').forEach(function(x){ x.classList.toggle('on', x===btn); });
+          } else {
+            var acik = !sel[grup].has(val);
+            if(acik) sel[grup].add(val); else sel[grup].delete(val);
+            btn.classList.toggle('on', acik);
+            var all=g.querySelector('.df-fchip[data-val="all"]');
+            if(all) all.classList.toggle('on', sel[grup].size===0);
+          }
+          uygula();
+        });
+      });
+    });
+  }
+
+  /* Süzgeci sıfırla — hem şeritteki çip hem boş durumdaki düğme burayı çağırır;
+     iki ayrı sıfırlama mantığı yazmak ikisinin ayrışması demekti. */
+  function sifirlaSuzgec(){
+    Object.keys(sel).forEach(function(g){ sel[g].clear(); });
+    panel.querySelectorAll('.df-fchip').forEach(function(c){
+      c.classList.toggle('on', c.getAttribute('data-val')==='all');
+    });
+    uygula();
+  }
+
+  function derin(){
+    var p=new URLSearchParams(location.search);
+    Object.keys(sel).forEach(function(g){
+      var ham=p.get(g); if(!ham) return;
+      ham.split(',').forEach(function(v){
+        var b=panel.querySelector('.fgroup[data-group="'+g+'"] .df-fchip[data-val="'+v+'"]');
+        if(b){ sel[g].add(v); b.classList.add('on'); }
+      });
+      var all=panel.querySelector('.fgroup[data-group="'+g+'"] .df-fchip[data-val="all"]');
+      if(all && sel[g].size) all.classList.remove('on');
+    });
+  }
+
+  /* ---------- hero sayıları — katalogdan sayılır ---------- */
+  function statBas(){
+    if(!stats) return;
+    var K=C.KATALOG;
+    var aktif=K.filter(function(k){return k.durum==='aktif';}).length;
+    var yak  =K.filter(function(k){return k.durum==='yaklasan';}).length;
+    var gunler=K.map(function(k){return k.gun;});
+    var katildim=K.filter(function(k){ var i=C.ilerleme(k.slug); return i.katildi && i.durum==='devam'; }).length;
+    var hucre=[[aktif,'aktif'],[yak,'yaklaşan'],
+               [Math.min.apply(null,gunler)+'–'+Math.max.apply(null,gunler),'günlük süre']];
+    if(katildim) hucre.push([katildim,'katıldığın']);
+    stats.innerHTML = hucre.map(function(h){
+      return '<div class="lib-stat"><b>'+h[0]+'</b><span>'+h[1]+'</span></div>';
+    }).join('');
+  }
+
+  /* ---------- katılma ---------- */
+  grid.addEventListener('click', function(e){
+    var b = e.target.closest && e.target.closest('[data-katil]');
+    if(!b) return;
+    C.katil(b.getAttribute('data-katil'));       /* fit-challenge-degisti → boya() */
+  });
+
+  var kuruldu=false;
+  function boya(){
+    grid.innerHTML = C.KATALOG.map(kart).join('');
+    if(!kuruldu){ panelKur(); cipBagla(); derin(); kuruldu=true; }
+    statBas();
+    uygula();
+    paintMine();
+  }
+
+  /* ---------- KATILDIĞIN CHALLENGE (üst kart) — motordan okunur ----------
+     Üç tip aynı cümleyi paylaşamaz: süreli hedef sayısal ölçü sayar, seri
+     adım sayar, alışkanlık gün sayar. Ölçü satırı tipe göre kurulur. */
+  function paintMine(){
+    var devam = C.ozet().devam;
+    var var_ = devam.length > 0;
+    document.getElementById('cmMine').hidden = !var_;
+    document.getElementById('cmBolum').hidden = !var_;   /* katılım yoksa bölüm tümüyle gizli */
+    if(!var_) return;
+
+    var x = devam[0], k = x.katalog, i = x.ilerleme, t = C.TIP[k.tip];
+    document.getElementById('cmName').textContent = k.ad;
+    var b = document.getElementById('cmBadge');
+    b.className = 'fp-badge ' + (i.suresiDoldu ? 'wait' : 'ok');
+    b.innerHTML = '<i class="' + t.ikon + '"></i> ' + esc(t.etiket);
+    document.getElementById('cmBar').style.width = i.oran + '%';
+    document.getElementById('cmOlcu').innerHTML =
+      (k.tip === 'sureli'
+        ? '<span><b>' + n(i.biriken) + '</b> / ' + n(i.hedef) + ' ' + esc(i.birimAd) + '</span>' +
+          '<span><b>' + i.gecenGun + '</b> / ' + i.toplamGun + ' gün geçti</span>'
+        : k.tip === 'seri'
+          ? '<span><b>' + i.biriken + '</b> / ' + i.hedef + ' adım</span>' +
+            '<span>Sırada: <b>' + esc(i.siradaki ? i.siradaki.ad : 'kalmadı') + '</b></span>'
+          : '<span><b>' + i.biriken + '</b> / ' + i.hedef + ' gün</span>' +
+            '<span><b>' + i.seri + '</b> gün üst üste</span>' +
+            '<span>Telafi hakkı: <b>' + i.telafiKalan + '</b> / ' + C.TELAFI_HAKKI + '</span>') +
+      (devam.length > 1 ? '<span><b>' + (devam.length - 1) + '</b> challenge daha sürüyor</span>' : '');
+    document.getElementById('cmOpen').setAttribute('href','challenge-v1.html?slug=' + k.slug);
+    document.getElementById('cmLine').textContent = i.suresiDoldu
+      ? 'Süre doldu. Hedefe ulaşmadın ama kazandığın rozetler sende kaldı.'
+      : t.aciklama + ' ' + t.kanit;
+  }
+
+  var sifirla = document.getElementById('cmReset');
+  if(sifirla) sifirla.addEventListener('click', sifirlaSuzgec);
+
+  C.dinle(boya);
+})();
+</script>
+</body>
+</html>

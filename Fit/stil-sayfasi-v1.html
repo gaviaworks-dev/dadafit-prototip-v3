@@ -1,0 +1,815 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8" />
+  <meta name="robots" content="noindex, nofollow" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Stil Sayfası ve Ortak Bileşenler — DadaFit</title>
+<link rel="icon" type="image/svg+xml" href="../kanon/varlik/dadafit-isaret.svg" />
+<link rel="icon" type="image/png" sizes="32x32" href="../kanon/varlik/dadafit-isaret-32.png" />
+<link rel="apple-touch-icon" sizes="180x180" href="../kanon/varlik/dadafit-isaret-180.png" />
+
+<link rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"
+      integrity="sha512-SnH5WK+bZxgPHs44uWIX+LLJAJ9/2PkPKZ5QiAj6Ta86w+fsb2TkcmfRyVX3pBnMFcV7oQPJkl9QevSCWr3W6A=="
+      crossorigin="anonymous" referrerpolicy="no-referrer" />
+
+<link rel="stylesheet" href="../kanon/tokenlar.css" />
+<link rel="stylesheet" href="../kanon/markalar/fit.css" />
+<link rel="stylesheet" href="assets/css/fit-shell.css" />
+<link rel="stylesheet" href="assets/css/fit-mesaj.css" />
+<style>
+/* =====================================================================
+ SAYFA CSS — STİL SAYFASI (brif · Tur 1 · "Stil sayfası ve bileşenler")
+ Yalnız SAYFA YERLEŞİMİ: örnek kutuları, renk karoları, ölçek satırları.
+ Bileşenlerin kendisi assets/css/fit-ortak.css + fit-shell.css'te;
+ burada bileşen biçimi YAZILMAZ.
+ ===================================================================== */
+.lib-top{--lib-img:url('https://images.unsplash.com/photo-1534438327276-14e5300c3a48?w=1680&q=80&auto=format&fit=crop&exp=7&gam=6&sat=-16');--lib-pos:center 40%}
+.st-nav{display:flex;flex-wrap:wrap;gap:var(--bosluk-8);margin-top:var(--bosluk-24)}
+.st-blok{margin-top:var(--bosluk-48)}
+.st-blok:first-child{margin-top:0}
+.st-blok>h3{font-size:var(--yazi-20);letter-spacing:var(--aralik-sik);margin:0 0 var(--bosluk-6)}
+.st-not{margin:0 0 var(--bosluk-18);max-width:var(--olcu);font-size:var(--yazi-14);font-weight:var(--agirlik-govde);line-height:var(--satir-genis);color:var(--metin-ikincil)}
+.st-not b{color:var(--murekkep-yumusak);font-weight:var(--agirlik-kalin)}
+.st-durum{display:flex;align-items:center;gap:var(--bosluk-8);margin:var(--bosluk-24) 0 var(--bosluk-12);font-size:var(--yazi-12);
+  font-weight:var(--agirlik-kalin);letter-spacing:var(--aralik-versal);text-transform:uppercase;color:var(--murekkep-yumusak)}
+.st-durum::after{content:"";flex:1;height:1px;background:var(--cizgi)}
+.st-sira{display:flex;flex-wrap:wrap;align-items:center;gap:var(--bosluk-12)}
+.st-koyu{padding:var(--bosluk-20);border-radius:var(--yuvarlak-lg);background:var(--koyu-zemin)}
+/* renk karoları */
+.st-renkler{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:var(--bosluk-12)}
+.st-renk{border:var(--cizgi-1) solid var(--cizgi);border-radius:var(--yuvarlak-md);overflow:hidden;background:var(--kagit)}
+.st-renk i{display:block;height:64px;background:var(--r)}
+.st-renk div{padding:var(--bosluk-10) var(--bosluk-12)}
+.st-renk b{display:block;font-size:var(--yazi-12-5);font-weight:var(--agirlik-kalin);color:var(--murekkep);overflow-wrap:anywhere}
+.st-renk small{display:block;margin-top:var(--bosluk-2);font-size:var(--yazi-11);font-weight:var(--agirlik-govde);color:var(--metin-ikincil);overflow-wrap:anywhere}
+/* yazı ölçeği */
+.st-olcek{display:grid;gap:var(--bosluk-4)}
+.st-olcek div{display:grid;grid-template-columns:120px minmax(0,1fr);align-items:baseline;gap:var(--bosluk-16);
+  padding:var(--bosluk-8) 0;border-bottom:var(--cizgi-1) solid var(--cizgi)}
+.st-olcek small{font-size:var(--yazi-12);font-weight:var(--agirlik-orta);color:var(--metin-ikincil)}
+.st-olcek span{min-width:0;overflow-wrap:anywhere;color:var(--murekkep);line-height:var(--satir-sik-2)}
+/* köşe / boşluk / gölge */
+.st-kutular{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:var(--bosluk-12)}
+.st-kutu{display:grid;place-items:center;gap:var(--bosluk-6);min-height:92px;padding:var(--bosluk-10);background:var(--kagit);
+  border:var(--cizgi-1) solid var(--cizgi-vurgu);font-size:var(--yazi-11-5);font-weight:var(--agirlik-kalin);color:var(--murekkep-yumusak);text-align:center}
+.st-bosluk{display:flex;flex-wrap:wrap;align-items:flex-end;gap:var(--bosluk-12)}
+.st-bosluk span{display:grid;justify-items:center;gap:var(--bosluk-6);font-size:var(--yazi-11);font-weight:var(--agirlik-orta);color:var(--metin-ikincil)}
+.st-bosluk i{display:block;width:var(--b);height:var(--b);background:var(--aksan-yikama);border:var(--cizgi-1) solid var(--aksan-cizgi);border-radius:var(--bosluk-3)}
+.st-form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--bosluk-16) var(--bosluk-24);max-width:860px}
+.st-form .fk-field{margin-bottom:0}
+.st-paylasim{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:var(--bosluk-16)}
+.st-dar{max-width:420px}
+.st-orta{max-width:640px}
+.st-tablo{width:100%;border-collapse:collapse;font-size:var(--yazi-13-5)}
+.st-tablo th,.st-tablo td{padding:var(--bosluk-10) var(--bosluk-12);border-bottom:var(--cizgi-1) solid var(--cizgi);text-align:left;vertical-align:top}
+.st-tablo th{font-size:var(--yazi-12);font-weight:var(--agirlik-kalin);letter-spacing:var(--aralik-versal);text-transform:uppercase;color:var(--murekkep-yumusak);background:var(--tablo-bas-zemin)}
+.st-tablo td{font-weight:var(--agirlik-govde);color:var(--murekkep-yumusak)}
+.st-tablo-kap{overflow-x:auto;border:var(--cizgi-1) solid var(--cizgi);border-radius:var(--yuvarlak-md);background:var(--kagit)}
+@media (max-width:1024px){
+  .st-renkler,.st-kutular{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .st-paylasim{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .sec{padding:var(--sec-pad) 0}
+}
+@media (max-width:640px){
+  .st-renkler,.st-kutular{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .st-form{grid-template-columns:minmax(0,1fr)}
+  .st-olcek div{grid-template-columns:76px minmax(0,1fr);gap:var(--bosluk-10)}
+  .st-blok{margin-top:var(--bosluk-36)}
+  .st-sira .btn{flex:1 1 100%}
+  .st-tablo{min-width:520px}
+  .sec{padding:var(--sec-pad) 0}
+}
+</style>
+
+<link rel="stylesheet" href="assets/css/fit-type.css" />
+<!-- Ortak bileşenler + şablon ekleri (brif · Tur 1) -->
+<link rel="stylesheet" href="assets/css/fit-ortak.css" />
+
+<link rel="stylesheet" href="../kanon/alt-cubuk.css">
+<link rel="stylesheet" href="../kanon/hero.css">
+</head>
+<body data-brand="fit" data-fit-page="stil-sayfasi-v1">
+
+<div id="fitShellTop"></div>
+
+<main class="page-main" id="pageMain">
+
+<section class="lib-top">
+  <div class="wrap">
+    <nav class="lib-crumb" aria-label="Sayfa yolu">
+      <a href="dadafit-hub-v1.html" class="crumb-home"><i class="fa-solid fa-house" aria-hidden="true"></i><span class="sr-only">DadaFit ana sayfa</span></a>
+      <i class="fa-solid fa-chevron-right"></i>
+      <span class="cur">Stil Sayfası</span>
+    </nav>
+    <span class="eyebrow"><i class="fa-solid fa-swatchbook"></i> Tasarım brifi · Tur 1</span>
+    <h1>Stil sayfası ve ortak bileşenler</h1>
+    <p class="lib-sub">Renk, yazı, köşe ve boşluk değerleri mevcut DadaFit kodundan okunur; yeni marka dili üretilmedi. On altı ortak bileşen burada bir kez çizilir, sonraki turlar olduğu gibi kullanır.</p>
+    <div class="lib-stats">
+      <div class="lib-stat"><b>16</b><span>ortak bileşen</span></div>
+      <div class="lib-stat"><b>2</b><span>ana kırılım</span></div>
+      <div class="lib-stat"><b>1</b><span>yazı ailesi</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- =================== 1 · TEMEL DEĞERLER =================== -->
+<section class="sec sec-fit" id="temel" style="background:var(--bg-white)">
+  <div class="wrap">
+    <div class="sec-head">
+      <div>
+        <span class="eyebrow"><i class="fa-solid fa-palette"></i> Temel değerler</span>
+        <h2>Renk, yazı, köşe ve boşluk</h2>
+        <p class="lead">Karolar değeri CSS değişkeninden canlı okur; değişken değişirse bu sayfa da değişir.</p>
+      </div>
+    </div>
+
+    <div class="st-blok">
+      <h3>Renkler</h3>
+      <p class="st-not">Marka rengi <b>Pantone 299 C</b>. Beyaz üstünde kontrastı 3.45:1 olduğu için yalnız vurgu, ikon ve çipte kullanılır; düğme zemini ve küçük metin koyu adımdan (<b>--marka-koyu</b>) gelir. Sitede koyu tema yok; yalnız açık tema çizildi. Koyu zeminli bantlar (hero, challenge, footer) temanın değil sayfanın parçasıdır.</p>
+      <div class="st-renkler" id="stRenkler"></div>
+    </div>
+
+    <div class="st-blok">
+      <h3>Yazı</h3>
+      <p class="st-not">Tek aile: <b>Gilroy</b>. Gövde 500, vurgu 700, başlık 800; marka kilidinde 300. Ölçek 0,5 px adımlı sabit bir merdivendir, rol adı değil boy adı taşır.</p>
+      <div class="st-olcek" id="stOlcek"></div>
+    </div>
+
+    <div class="st-blok">
+      <h3>Köşe yarıçapı</h3>
+      <p class="st-not">Kart, düğme, form alanı ve görsel aynı ölçekten okur. En sık değer 12 px (düğme, çip, alan); kart 16 px, büyük bant 24 px.</p>
+      <div class="st-kutular">
+        <div class="st-kutu" style="border-radius:var(--yuvarlak-rozet)">6 · rozet</div>
+        <div class="st-kutu" style="border-radius:var(--yuvarlak-sm)">8 · sm</div>
+        <div class="st-kutu" style="border-radius:var(--yuvarlak-md)">12 · md</div>
+        <div class="st-kutu" style="border-radius:var(--yuvarlak-lg)">16 · lg</div>
+        <div class="st-kutu" style="border-radius:var(--yuvarlak-xl)">24 · xl</div>
+        <div class="st-kutu" style="border-radius:var(--yuvarlak-hap)">hap</div>
+      </div>
+    </div>
+
+    <div class="st-blok">
+      <h3>Boşluk ve gölge</h3>
+      <p class="st-not">Boşluk tek ölçekten: 4 px tabanlı ana kademeler, 2 px ara kademeler. Bölüm nefesi masaüstünde 74 px, mobilde 44 px. Kap 1240 px; yan dolgu 32 px, mobilde 16 px.</p>
+      <div class="st-bosluk" id="stBosluk"></div>
+      <div class="st-kutular" style="margin-top:var(--bosluk-24)">
+        <div class="st-kutu" style="border-radius:var(--yuvarlak-lg);box-shadow:var(--golge-sm)">gölge sm · kart</div>
+        <div class="st-kutu" style="border-radius:var(--yuvarlak-lg);box-shadow:var(--golge-md)">gölge md · hover</div>
+        <div class="st-kutu" style="border-radius:var(--yuvarlak-lg);box-shadow:var(--golge-lg)">gölge lg · panel</div>
+      </div>
+    </div>
+
+    <div class="st-blok">
+      <h3>Kırılımlar ve görsel içerik</h3>
+      <div class="st-tablo-kap">
+        <table class="st-tablo">
+          <thead><tr><th>Konu</th><th>Değer</th><th>Kural</th></tr></thead>
+          <tbody>
+            <tr><td>Masaüstü</td><td>1025 px ve üstü</td><td>Üst şerit + header, menü açık</td></tr>
+            <tr><td>Tablet</td><td>1024 px ve altı</td><td>Menü çekmeceye geçer (hamburger), ızgaralar iki kolona iner</td></tr>
+            <tr><td>Mobil</td><td>640 px ve altı</td><td>Üst şerit gizlenir, alt gezinme çubuğu gelir, ızgaralar tek kolon</td></tr>
+            <tr><td>Egzersiz videosu</td><td>Oran 4:3 · 6–10 sn</td><td>Sessiz, döngülü, otomatik; video yokken nötr yer tutucu</td></tr>
+            <tr><td>Kişi görseli</td><td>Nötr yer tutucu</td><td>Gerçek kişi fotoğrafı ve adı kullanılmaz</td></tr>
+            <tr><td>Dokunma alanı</td><td>En az 44 px</td><td>Mobilde tüm düğme, sekme ve bağlantı satırları</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- =================== 2 · DÜĞME VE FORM =================== -->
+<section class="sec sec-fit" id="dugme-form" style="background:var(--bg-cream)">
+  <div class="wrap">
+    <div class="sec-head">
+      <div>
+        <span class="eyebrow"><i class="fa-solid fa-hand-pointer"></i> Etkileşim</span>
+        <h2>Düğmeler ve form alanları</h2>
+        <p class="lead">Her adımda tek ana düğme bulunur; ikinci eylem çerçeveli düğmeyle verilir.</p>
+      </div>
+    </div>
+
+    <div class="st-blok">
+      <h3>Düğmeler</h3>
+      <div class="st-sira">
+        <button class="btn btn-fit" type="button"><i class="fa-solid fa-play" aria-hidden="true"></i> Ana eylem</button>
+        <button class="btn btn-primary" type="button">Vurgu</button>
+        <button class="btn btn-ghost" type="button">İkincil</button>
+        <button class="btn btn-fit" type="button" disabled>Devre dışı</button>
+        <a class="see-all" href="#dugme-form">Tümünü gör <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
+        <a class="btn-pro" href="pro-v1.html"><i class="fa-solid fa-crown" aria-hidden="true"></i><span>Pro'ya Geç</span></a>
+      </div>
+      <div class="st-durum">Çip ve sekme</div>
+      <div class="st-sira">
+        <button class="chip" type="button">Bacak</button>
+        <button class="chip" type="button">Ekipmansız</button>
+        <div class="fit-tabs" role="tablist" aria-label="Örnek sekmeler">
+          <button class="fit-tab" role="tab" type="button" aria-selected="true">Dada challenge'ları</button>
+          <button class="fit-tab" role="tab" type="button" aria-selected="false">Arkadaşlarım</button>
+          <button class="fit-tab" role="tab" type="button" aria-selected="false">Şehrim</button>
+        </div>
+      </div>
+      <div class="st-durum">Etiketler</div>
+      <div class="st-sira">
+        <span class="fp-badge ok">Ücretsiz</span>
+        <span class="fp-badge wait">Yaklaşıyor</span>
+        <span class="fp-badge off">Arşiv</span>
+        <span class="fp-badge stop">Süresi doldu</span>
+        <span class="ornek-veri"><i class="fa-solid fa-flask" aria-hidden="true"></i> Örnek veri</span>
+        <span class="ornek-veri sonraki-asama"><i class="fa-solid fa-forward" aria-hidden="true"></i> Sonraki aşama</span>
+      </div>
+    </div>
+
+    <div class="st-blok">
+      <h3>Form alanları</h3>
+      <div class="st-form">
+        <div class="fk-field">
+          <label class="fk-label" for="stAd">Ad <span class="req">*</span></label>
+          <input class="fk-input" id="stAd" type="text" placeholder="Adın" />
+        </div>
+        <div class="fk-field">
+          <label class="fk-label" for="stSehir">Şehir <span class="req">*</span></label>
+          <select class="fk-select" id="stSehir"><option value="" selected disabled>Şehir seç</option><option>İstanbul</option><option>Ankara</option><option>İzmir</option></select>
+        </div>
+        <div class="fk-field">
+          <label class="fk-label" for="stKod">Davet kodu <span class="opt">isteğe bağlı</span></label>
+          <input class="fk-input" id="stKod" type="text" placeholder="Varsa davet kodun" />
+          <p class="fk-help"><i class="fa-solid fa-circle-info" aria-hidden="true"></i> Davet eden kişi, sen ilk antrenmanını bitirince puan kazanır.</p>
+        </div>
+        <div class="fk-field">
+          <label class="fk-label" for="stEposta">E-posta <span class="req">*</span></label>
+          <input class="fk-input is-err" id="stEposta" type="email" value="ornek@" aria-invalid="true" aria-describedby="stEpostaHata" />
+          <p class="fk-hata show" id="stEpostaHata"><i class="fa-solid fa-circle-exclamation" aria-hidden="true"></i> E-posta adresi eksik görünüyor.</p>
+        </div>
+        <div class="fk-field" style="grid-column:1/-1">
+          <label class="fk-label" for="stNot">Kısa not <span class="opt">isteğe bağlı</span></label>
+          <textarea class="fk-textarea" id="stNot" placeholder="Bugün nasıl geçti?"></textarea>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- =================== 3 · ORTAK BİLEŞENLER =================== -->
+<section class="sec sec-fit" id="bilesenler" style="background:var(--bg-white)">
+  <div class="wrap">
+    <div class="sec-head">
+      <div>
+        <span class="eyebrow"><i class="fa-solid fa-shapes"></i> Ortak bileşenler</span>
+        <h2>On altı bileşen, tüm durumlarıyla</h2>
+        <p class="lead">Kişi, sayı ve puan içeren her örnek “Örnek veri” olarak işaretlidir; gerçek kullanıcı, katılımcı ya da yorum değildir.</p>
+      </div>
+    </div>
+    <nav class="st-nav" aria-label="Bileşenler">
+      <a class="chip" href="#b-egzersiz">1 Egzersiz kartı</a><a class="chip" href="#b-program">2 Program kartı</a>
+      <a class="chip" href="#b-challenge">3 Challenge kartı</a><a class="chip" href="#b-antrenor">4 Antrenör kartı</a>
+      <a class="chip" href="#b-salon">5 Salon kartı</a><a class="chip" href="#b-paylasim">6 Paylaşım kartı</a>
+      <a class="chip" href="#b-bos">7 Boş durum</a><a class="chip" href="#b-kilit">8 Pro kilidi</a>
+      <a class="chip" href="#b-puan">9 Puan rozeti</a><a class="chip" href="#b-seri">10 Seri sayacı</a>
+      <a class="chip" href="#b-kanit">11 Kanıt paneli</a><a class="chip" href="#b-akis">12 Akış gönderisi</a>
+      <a class="chip" href="#b-enerji">13 Enerji dengesi</a><a class="chip" href="#b-tarif">14 Tarif bloğu</a>
+      <a class="chip" href="#b-rekor">15 Rekor kutlaması</a><a class="chip" href="#b-kas">16 Kas haritası</a>
+    </nav>
+
+    <!-- 1 -->
+    <div class="st-blok" id="b-egzersiz">
+      <h3>1 · Egzersiz kartı</h3>
+      <p class="st-not">Egzersizler, programlar, ana sayfa. Döngü video önizleme, ad, kas grubu, seviye, ekipman, Pro kilidi. Mevcut kartın (<b>.hub-card</b>) görsel alanı video alanına döndü.</p>
+      <div class="hub-grid">
+        <a class="hub-card" href="egzersiz-detay-v1.html?slug=hava-squat">
+          <div class="hub-media video">
+            <span class="hub-cat fit">Bacak</span>
+            <span class="vd-sure"><i class="fa-solid fa-rotate" aria-hidden="true"></i> 8 sn</span>
+            <span class="vd-yer"><i class="fa-solid fa-circle-play" aria-hidden="true"></i>Döngü video</span>
+            <div class="hub-tags"><span class="hub-tag"><i class="fa-solid fa-signal"></i> Başlangıç</span><span class="hub-tag"><i class="fa-solid fa-person"></i> Ekipmansız</span></div>
+          </div>
+          <div class="hub-body">
+            <h4>Hava Squat (Bodyweight Squat)</h4>
+            <p>Ağırlıksız squat — kalça ve diz mekaniğini öğrenmenin en güvenli yolu.</p>
+            <div class="hub-foot"><span><i class="fa-regular fa-clock"></i> 3 dk anlatım</span><span class="go">İncele <i class="fa-solid fa-arrow-right"></i></span></div>
+          </div>
+        </a>
+        <a class="hub-card" href="egzersiz-detay-v1.html?slug=dambil-kurek">
+          <div class="hub-media video">
+            <span class="hub-cat fit">Sırt</span>
+            <span class="vd-sure"><i class="fa-solid fa-rotate" aria-hidden="true"></i> 6 sn</span>
+            <span class="vd-yer"><i class="fa-solid fa-circle-play" aria-hidden="true"></i>Döngü video</span>
+            <div class="hub-tags"><span class="hub-tag"><i class="fa-solid fa-signal"></i> Orta</span><span class="hub-tag"><i class="fa-solid fa-dumbbell"></i> Dambıl</span></div>
+          </div>
+          <div class="hub-body">
+            <h4>Dambıl Kürek Çekme</h4>
+            <p>Sırt ve postür için temel çekme hareketi — tek dambılla evde yapılır.</p>
+            <div class="hub-foot"><span><i class="fa-regular fa-clock"></i> 3 dk anlatım</span><span class="go">İncele <i class="fa-solid fa-arrow-right"></i></span></div>
+          </div>
+        </a>
+        <a class="hub-card kart-kilitli" href="pro-v1.html" data-pro-gate data-pro-title="Bu hareket Pro'da" data-pro-desc="Kettlebell Swing ve diğer ileri hareketler DadaFit Pro ile açılır.">
+          <div class="hub-media video">
+            <span class="hub-cat fit">Tüm vücut</span>
+            <span class="hub-pro"><i class="fa-solid fa-lock" aria-hidden="true"></i> Pro'da açılır</span>
+            <span class="vd-sure"><i class="fa-solid fa-rotate" aria-hidden="true"></i> 7 sn</span>
+            <span class="vd-yer"><i class="fa-solid fa-circle-play" aria-hidden="true"></i>Döngü video</span>
+            <div class="hub-tags"><span class="hub-tag"><i class="fa-solid fa-signal"></i> İleri</span><span class="hub-tag"><i class="fa-solid fa-weight-hanging"></i> Kettlebell</span></div>
+          </div>
+          <div class="hub-body">
+            <h4>Kettlebell Swing</h4>
+            <p>Kalça itişiyle güç ve dayanıklılık — kalça menteşesi formu önemli.</p>
+            <div class="hub-foot"><span><i class="fa-solid fa-lock"></i> Pro</span><span class="go">Kilidi gör <i class="fa-solid fa-arrow-right"></i></span></div>
+          </div>
+        </a>
+        <a class="hub-card" href="egzersiz-detay-v1.html?slug=superman">
+          <div class="hub-media video">
+            <span class="hub-cat fit">Sırt</span>
+            <span class="vd-yer"><i class="fa-solid fa-video-slash" aria-hidden="true"></i>Video hazırlanıyor</span>
+            <div class="hub-tags"><span class="hub-tag"><i class="fa-solid fa-signal"></i> Başlangıç</span><span class="hub-tag"><i class="fa-solid fa-person"></i> Ekipmansız</span></div>
+          </div>
+          <div class="hub-body">
+            <h4>Superman (Yüzüstü Uzanma)</h4>
+            <p>Yüzüstü uzanıp kol ve bacakları kaldırmak — sırt ve bel için aktivasyon.</p>
+            <div class="hub-foot"><span><i class="fa-regular fa-clock"></i> 2 dk anlatım</span><span class="go">İncele <i class="fa-solid fa-arrow-right"></i></span></div>
+          </div>
+        </a>
+      </div>
+    </div>
+
+    <!-- 2 -->
+    <div class="st-blok" id="b-program">
+      <h3>2 · Program kartı</h3>
+      <p class="st-not">Programlar, ana sayfa, Programlarım. Ad, süre (hafta), seviye, ekipman, tek erişim etiketi; başlatılmışsa ilerleme yüzdesi.</p>
+      <div class="hub-grid">
+        <a class="hub-card" href="program-detay-v1.html">
+          <div class="hub-media" style="background-image:url('https://images.unsplash.com/photo-1518310383802-640c2de311b2?w=600&q=80&auto=format&fit=crop')">
+            <span class="hub-cat fit">Başlangıç</span>
+            <div class="hub-tags"><span class="hub-tag"><i class="fa-regular fa-calendar"></i> 4 hafta</span><span class="hub-tag"><i class="fa-solid fa-signal"></i> Başlangıç</span><span class="hub-tag"><i class="fa-solid fa-person"></i> Ekipmansız</span></div>
+          </div>
+          <div class="hub-body">
+            <span class="fp-badge ok">Ücretsiz</span>
+            <h4>Yeni Başlayan 4 Hafta</h4><p>Hareketle ilk tanışma, baskısız.</p>
+            <div class="hub-foot"><span><i class="fa-solid fa-calendar-week"></i> Haftada 3 gün</span><span class="go">Programı Aç <i class="fa-solid fa-arrow-right"></i></span></div>
+          </div>
+        </a>
+        <a class="hub-card kart-kilitli" href="pro-v1.html" data-pro-gate data-pro-title="Bu program Pro'da" data-pro-desc="Tüm programlar ve video serileri DadaFit Pro ile açılır.">
+          <div class="hub-media" style="background-image:url('https://images.unsplash.com/photo-1605296867304-46d5465a13f1?w=600&q=80&auto=format&fit=crop')">
+            <span class="hub-cat fit">Kettlebell</span>
+            <span class="hub-pro"><i class="fa-solid fa-lock" aria-hidden="true"></i> Pro'da açılır</span>
+            <div class="hub-tags"><span class="hub-tag"><i class="fa-regular fa-calendar"></i> 6 hafta</span><span class="hub-tag"><i class="fa-solid fa-signal"></i> İleri</span></div>
+          </div>
+          <div class="hub-body">
+            <h4>Kettlebell Temel</h4><p>Tek ağırlıkla tüm vücut — teknik odaklı.</p>
+            <div class="hub-foot"><span><i class="fa-solid fa-calendar-week"></i> Haftada 3 gün</span><span class="go">Kilidi gör <i class="fa-solid fa-arrow-right"></i></span></div>
+          </div>
+        </a>
+        <a class="hub-card" href="program-detay-v1.html">
+          <div class="hub-media" style="background-image:url('https://images.unsplash.com/photo-1541534741688-6078c6bfb5c5?w=600&q=80&auto=format&fit=crop')">
+            <span class="hub-cat fit">Güç</span>
+            <div class="hub-tags"><span class="hub-tag"><i class="fa-regular fa-calendar"></i> 8 hafta</span><span class="hub-tag"><i class="fa-solid fa-signal"></i> Orta</span></div>
+          </div>
+          <div class="hub-body">
+            <h4>8 Haftalık Güç Temeli</h4><p>Dambılla kademeli güç gelişimi.</p>
+            <div class="kart-ilerleme">
+              <div class="ki-ust"><span>Seans 5/24</span><b>%21</b></div>
+              <div class="olcer" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="21" aria-label="Program ilerlemesi" style="--o:21"><i></i></div>
+            </div>
+            <div class="hub-foot"><span class="ornek-veri"><i class="fa-solid fa-flask" aria-hidden="true"></i> Örnek veri</span><span class="go">Devam Et <i class="fa-solid fa-arrow-right"></i></span></div>
+          </div>
+        </a>
+        <a class="hub-card" href="program-detay-v1.html">
+          <div class="hub-media" style="background-image:url('https://images.unsplash.com/photo-1545205597-3d9d02c29597?w=600&q=80&auto=format&fit=crop')">
+            <span class="hub-cat fit">Esneklik</span>
+            <div class="hub-tags"><span class="hub-tag"><i class="fa-regular fa-calendar"></i> 4 hafta</span><span class="hub-tag"><i class="fa-solid fa-signal"></i> Başlangıç</span></div>
+          </div>
+          <div class="hub-body">
+            <h4>Mobilite &amp; Esneklik</h4><p>Eklem sağlığı ve günlük rahatlık.</p>
+            <div class="kart-ilerleme">
+              <div class="ki-ust"><span>Tamamlandı</span><b>%100</b></div>
+              <div class="olcer" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="100" aria-label="Program ilerlemesi" style="--o:100"><i></i></div>
+            </div>
+            <div class="hub-foot"><span class="ornek-veri"><i class="fa-solid fa-flask" aria-hidden="true"></i> Örnek veri</span><span class="go">Özeti Gör <i class="fa-solid fa-arrow-right"></i></span></div>
+          </div>
+        </a>
+      </div>
+    </div>
+
+    <!-- 3 -->
+    <div class="st-blok" id="b-challenge">
+      <h3>3 · Challenge kartı</h3>
+      <p class="st-not">Challenge, ana sayfa, Challengelarım. Ad, şablon tipi, süre, kalan gün, görünürlük. Katılımcı sayısı yalnızca veri varsa basılır; ilk kartta veri yok, satır da yok.</p>
+      <div class="ortak-izgara uc">
+        <a class="chl-kart" href="challenge-v1.html">
+          <div class="ck-ust"><span class="ck-tip"><i class="fa-solid fa-person-running" aria-hidden="true"></i> Hareket</span><span class="fp-badge ok">Herkese açık</span></div>
+          <div><h4>30 Günde Hareket Alışkanlığı</h4><p>Her gün küçük bir hareket; kaçırdığın gün seriyi sıfırlamaz.</p></div>
+          <ul class="ck-bilgi"><li><i class="fa-regular fa-calendar" aria-hidden="true"></i> 30 gün</li><li><i class="fa-solid fa-hourglass-half" aria-hidden="true"></i> 23 gün kaldı</li><li><i class="fa-solid fa-star" aria-hidden="true"></i> Bitişte +250 puan</li></ul>
+          <span class="ck-git">Challenge'ı Gör <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></span>
+        </a>
+        <a class="chl-kart" href="challenge-v1.html">
+          <div class="ck-ust"><span class="ck-tip"><i class="fa-solid fa-utensils" aria-hidden="true"></i> Hareket + tarif</span><span class="fp-badge off">Sadece davetliler</span></div>
+          <div><h4>Aile Sofrası, Aile Yürüyüşü</h4><p>Her gün bir antrenman ve bir sağlıklı tarif işaretlenir.</p></div>
+          <ul class="ck-bilgi"><li><i class="fa-regular fa-calendar" aria-hidden="true"></i> 14 gün</li><li><i class="fa-solid fa-hourglass-half" aria-hidden="true"></i> 9 gün kaldı</li><li class="ck-kisi"><i class="fa-solid fa-user-group" aria-hidden="true"></i> 6 katılımcı</li></ul>
+          <span class="ck-git">Challenge'ı Gör <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></span>
+          <span class="ornek-veri"><i class="fa-solid fa-flask" aria-hidden="true"></i> Örnek veri</span>
+        </a>
+        <a class="chl-kart koyu" href="challenge-v1.html">
+          <div class="ck-ust"><span class="ck-tip"><i class="fa-solid fa-shoe-prints" aria-hidden="true"></i> Adım</span><span class="fp-badge wait">3 gün sonra başlıyor</span></div>
+          <div><h4>Şehrim Yürüyor</h4><p>Koyu zeminli bantlarda aynı kart; şehir ligi ve dönem bandında kullanılır.</p></div>
+          <ul class="ck-bilgi"><li><i class="fa-regular fa-calendar" aria-hidden="true"></i> 21 gün</li><li><i class="fa-solid fa-city" aria-hidden="true"></i> Şehir ligi</li></ul>
+          <span class="ck-git">Challenge'ı Gör <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></span>
+        </a>
+      </div>
+    </div>
+
+    <!-- 4 -->
+    <div class="st-blok" id="b-antrenor">
+      <h3>4 · Antrenör kartı</h3>
+      <p class="st-not">Antrenörler, salon detay, ana sayfa. Fotoğraf alanı, ad, onay rozeti, uzmanlık, çalışma şekli, başlangıç fiyatı, puan (varsa). Fotoğraf yerine nötr yer tutucu; puan satırı ikinci kartta yok çünkü değerlendirme yok.</p>
+      <div class="hub-grid">
+        <a class="coach-card" href="antrenor-detay-v1.html">
+          <div class="coach-media notr">
+            <i class="fa-solid fa-user" aria-hidden="true"></i>
+            <div class="coach-badges"><span class="coach-verify"><i class="fa-solid fa-circle-check"></i> DadaFit Onaylı</span><span class="coach-status"><span class="dot"></span> Danışan alıyor</span></div>
+            <div class="coach-id"><b>Örnek Antrenör</b><span>Güç &amp; Kondisyon</span></div>
+          </div>
+          <div class="coach-body">
+            <div class="coach-tags"><span>Evde antrenman</span><span>Yeni başlayan</span></div>
+            <div class="coach-meta"><span><i class="fa-solid fa-star"></i> <b>4,8</b> · 12 değerlendirme</span><span>Online</span></div>
+            <div class="coach-fiyat"><span>Başlangıç</span><b>₺— / ay</b></div>
+            <span class="ornek-veri"><i class="fa-solid fa-flask" aria-hidden="true"></i> Örnek veri</span>
+          </div>
+        </a>
+        <a class="coach-card" href="antrenor-detay-v1.html">
+          <div class="coach-media notr">
+            <i class="fa-solid fa-user" aria-hidden="true"></i>
+            <div class="coach-badges"><span class="coach-verify"><i class="fa-solid fa-circle-check"></i> DadaFit Onaylı</span><span class="coach-status busy"><span class="dot"></span> Liste dolu</span></div>
+            <div class="coach-id"><b>Örnek Antrenör</b><span>Mobilite &amp; Pilates</span></div>
+          </div>
+          <div class="coach-body">
+            <div class="coach-tags"><span>Postür</span><span>Esneklik</span></div>
+            <div class="coach-meta"><span>Henüz değerlendirme yok</span><span>Hibrit</span></div>
+            <div class="coach-fiyat"><span>Başlangıç</span><b>₺— / ay</b></div>
+            <span class="ornek-veri"><i class="fa-solid fa-flask" aria-hidden="true"></i> Örnek veri</span>
+          </div>
+        </a>
+      </div>
+    </div>
+
+    <!-- 5 -->
+    <div class="st-blok" id="b-salon">
+      <h3>5 · Salon kartı</h3>
+      <p class="st-not">Salonlar, ana sayfa, Şehrim. Fotoğraf, ad, branşlar, mesafe, fiyat aralığı, şimdi açık, kadınlara özel saat, partner rozeti. Zorunlu alan yalnız ad, branş ve konum; ikinci kartta diğer alanların verisi yok ve hiçbiri basılmadı.</p>
+      <div class="hub-grid">
+        <article class="hub-card salon-kart">
+          <div class="hub-media notr"><i class="fa-solid fa-building" aria-hidden="true"></i><span class="salon-partner"><i class="fa-solid fa-handshake" aria-hidden="true"></i> Partner</span></div>
+          <div class="hub-body">
+            <h4>Örnek Spor Merkezi</h4>
+            <ul class="salon-brans"><li>Fitness</li><li>Pilates</li><li>Yoga</li></ul>
+            <ul class="salon-bilgi">
+              <li><i class="fa-solid fa-location-dot" aria-hidden="true"></i> Kadıköy · 1,2 km</li>
+              <li><i class="fa-solid fa-turkish-lira-sign" aria-hidden="true"></i> ₺₺</li>
+              <li class="acik">Şimdi açık</li>
+              <li><i class="fa-solid fa-venus" aria-hidden="true"></i> Kadınlara özel saat</li>
+            </ul>
+            <div class="hub-foot"><span class="ornek-veri"><i class="fa-solid fa-flask" aria-hidden="true"></i> Örnek veri</span><span class="go">Salonu Gör <i class="fa-solid fa-arrow-right"></i></span></div>
+          </div>
+        </article>
+        <article class="hub-card salon-kart">
+          <div class="hub-media notr"><i class="fa-solid fa-building" aria-hidden="true"></i></div>
+          <div class="hub-body">
+            <h4>Örnek Yüzme Havuzu</h4>
+            <ul class="salon-brans"><li>Yüzme</li></ul>
+            <ul class="salon-bilgi"><li><i class="fa-solid fa-location-dot" aria-hidden="true"></i> Çankaya</li></ul>
+            <div class="hub-foot"><span class="ornek-veri"><i class="fa-solid fa-flask" aria-hidden="true"></i> Örnek veri</span><span class="go">Salonu Gör <i class="fa-solid fa-arrow-right"></i></span></div>
+          </div>
+        </article>
+      </div>
+    </div>
+
+    <!-- 6 -->
+    <div class="st-blok" id="b-paylasim">
+      <h3>6 · Paylaşım kartı</h3>
+      <p class="st-not">Dikey hikâye (9:16) ve kare (1:1). Her kartta Dada Fit logosu ve dadafit.com.tr. Sekiz tür, her birinin gövde düzeni ayrı. Kilo ve beden ölçüsü hiçbir kartta bulunmaz. Sayıların tümü örnek veridir.</p>
+      <div class="st-durum">Dikey hikâye · 9:16</div>
+      <div class="st-paylasim" id="stPaylasimDikey"></div>
+      <div class="st-durum">Kare · 1:1</div>
+      <div class="st-paylasim" id="stPaylasimKare"></div>
+    </div>
+
+    <!-- 7 -->
+    <div class="st-blok" id="b-bos">
+      <h3>7 · Boş durum</h3>
+      <p class="st-not">Tüm liste, sayaç, sıralama ve haritalar. İkon, kısa cümle, tek eylem düğmesi. Sıfır sayısı gösterilmez.</p>
+      <div class="ortak-izgara uc">
+        <div class="lib-empty show">
+          <div class="ico"><i class="fa-solid fa-trophy" aria-hidden="true"></i></div>
+          <h3>İlk challenge'ı sen aç</h3>
+          <p>Arkadaşlarını davet et, aynı hedefe birlikte yürüyün.</p>
+          <a class="btn btn-fit" href="challenge-merkezi-v1.html"><i class="fa-solid fa-plus" aria-hidden="true"></i> Challenge Oluştur</a>
+        </div>
+        <div class="lib-empty show">
+          <div class="ico"><i class="fa-solid fa-user-tie" aria-hidden="true"></i></div>
+          <h3>Antrenörler yakında</h3>
+          <p>Liste dolduğunda burada göreceksin. Antrenörsen başvurabilirsin.</p>
+          <a class="btn btn-fit" href="fit-antrenor-ol.html"><i class="fa-solid fa-id-badge" aria-hidden="true"></i> Antrenör Ol</a>
+        </div>
+        <div class="lib-empty show">
+          <div class="ico"><i class="fa-solid fa-location-dot" aria-hidden="true"></i></div>
+          <h3>Şehrindeki ilk salonu öner</h3>
+          <p>Bildiğin bir spor merkezini ekle, ekibimiz inceleyip yayına alsın.</p>
+          <a class="btn btn-fit" href="isletme-ekle-v1.html"><i class="fa-solid fa-plus" aria-hidden="true"></i> Salon Öner</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- 8 -->
+    <div class="st-blok" id="b-kilit">
+      <h3>8 · Pro kilidi</h3>
+      <p class="st-not">Kilitli içerik gizlenmez. Kartın üstünde tek tip rozet durur; tıklayınca kısa açıklama ve “Pro'ya Geç” düğmesi açılır. Kilitli kart örnekleri 1 ve 2 numaralı bileşenlerde.</p>
+      <div class="st-sira">
+        <span class="hub-pro" style="position:static"><i class="fa-solid fa-lock" aria-hidden="true"></i> Pro'da açılır</span>
+        <button class="btn btn-ghost" type="button" data-pro-gate data-pro-title="Bu içerik Pro'da" data-pro-desc="Tüm programlar, video serileri ve sınırsız geçmiş DadaFit Pro ile açılır."><i class="fa-solid fa-lock" aria-hidden="true"></i> Kilit açıklamasını göster</button>
+      </div>
+    </div>
+
+    <!-- 9 -->
+    <div class="st-blok" id="b-puan">
+      <h3>9 · Puan rozeti</h3>
+      <p class="st-not">Header, antrenman özeti, Rozetlerim. Ekosistem puanının mevcut dili kullanılır; ayrı bir puan ya da para birimi yok. Değer her yerde değişkendir: “+N puan”. Sitede bugün yazan tek değer challenge bitişi için +250 puandır.</p>
+      <div class="st-sira">
+        <span class="puan-rozet"><i class="fa-solid fa-star" aria-hidden="true"></i> +N puan</span>
+        <span class="puan-rozet"><i class="fa-solid fa-star" aria-hidden="true"></i> +250 puan</span>
+        <span class="puan-rozet buyuk" id="stPuanAn"><i class="fa-solid fa-star" aria-hidden="true"></i> +250 puan</span>
+        <button class="btn btn-ghost" type="button" id="stPuanOynat"><i class="fa-solid fa-play" aria-hidden="true"></i> Kazanma anını oynat</button>
+      </div>
+      <div class="st-durum">Header'da · seri ile birlikte</div>
+      <div class="st-sira">
+        <span class="seri-puan" style="display:inline-flex"><span class="sp-seri"><span class="seri-halka" role="img" aria-label="Hareket serisi 12 gün"><svg viewBox="0 0 44 44" aria-hidden="true"><circle class="sh-iz" cx="22" cy="22" r="19"/><circle class="sh-dolu sh-hareket" cx="22" cy="22" r="19" pathLength="100" style="--o:71"/><circle class="sh-iz" cx="22" cy="22" r="12.5"/><circle class="sh-dolu sh-beslenme" cx="22" cy="22" r="12.5" pathLength="100" style="--o:57"/></svg></span><b>12</b><small>gün</small></span><span class="sp-puan"><i class="fa-solid fa-star" aria-hidden="true"></i><b>1.250</b><small>puan</small></span></span>
+        <span class="seri-puan" style="display:inline-flex"><span class="seri-halka" role="img" aria-label="Seri henüz başlamadı"><svg viewBox="0 0 44 44" aria-hidden="true"><circle class="sh-iz" cx="22" cy="22" r="19"/><circle class="sh-iz" cx="22" cy="22" r="12.5"/></svg></span><span class="sp-bos">Seriyi başlat</span></span>
+        <span class="ornek-veri"><i class="fa-solid fa-flask" aria-hidden="true"></i> Örnek veri</span>
+      </div>
+    </div>
+
+    <!-- 10 -->
+    <div class="st-blok" id="b-seri">
+      <h3>10 · Seri sayacı</h3>
+      <p class="st-not">Header, ana sayfa, Hesabım, Enerji Defterim. İki halka: dışta hareket, içte beslenme. Gün sayısı ve kalan telafi hakkı. Halka serinin yedi günlük dilimini gösterir. Kaçırılan gün seriyi sıfırlamaz; ayda iki telafi hakkı vardır.</p>
+      <div class="ortak-izgara uc">
+        <div class="seri-sayac">
+          <span class="seri-halka" role="img" aria-label="Hareket 12 gün, beslenme 4 gün"><svg viewBox="0 0 44 44" aria-hidden="true"><circle class="sh-iz" cx="22" cy="22" r="19"/><circle class="sh-dolu sh-hareket" cx="22" cy="22" r="19" pathLength="100" style="--o:71"/><circle class="sh-iz" cx="22" cy="22" r="12.5"/><circle class="sh-dolu sh-beslenme" cx="22" cy="22" r="12.5" pathLength="100" style="--o:57"/></svg></span>
+          <div class="ss-govde">
+            <div class="ss-sayi">12<small>gün seri</small></div>
+            <ul class="ss-ayrim"><li>Hareket · 12 gün</li><li class="beslenme">Beslenme · 4 gün</li></ul>
+            <span class="ss-telafi"><i class="fa-solid fa-rotate-left" aria-hidden="true"></i> Bu ay 1 telafi hakkın var</span>
+          </div>
+        </div>
+        <div class="seri-sayac">
+          <span class="seri-halka" role="img" aria-label="Hareket 3 gün, beslenme bağlı değil"><svg viewBox="0 0 44 44" aria-hidden="true"><circle class="sh-iz" cx="22" cy="22" r="19"/><circle class="sh-dolu sh-hareket" cx="22" cy="22" r="19" pathLength="100" style="--o:43"/><circle class="sh-iz" cx="22" cy="22" r="12.5"/></svg></span>
+          <div class="ss-govde">
+            <div class="ss-sayi">3<small>gün seri</small></div>
+            <ul class="ss-ayrim"><li>Hareket · 3 gün</li><li class="beslenme">Beslenme · Gastro'da öğün işaretleyince dolar</li></ul>
+            <span class="ss-telafi"><i class="fa-solid fa-rotate-left" aria-hidden="true"></i> Bu ay 2 telafi hakkın var</span>
+          </div>
+        </div>
+        <div class="seri-sayac">
+          <span class="seri-halka" role="img" aria-label="Seri henüz başlamadı"><svg viewBox="0 0 44 44" aria-hidden="true"><circle class="sh-iz" cx="22" cy="22" r="19"/><circle class="sh-iz" cx="22" cy="22" r="12.5"/></svg></span>
+          <div class="ss-govde">
+            <div class="ss-sayi"><small>Serin bugün başlayabilir</small></div>
+            <ul class="ss-ayrim"><li>Hareket</li><li class="beslenme">Beslenme</li></ul>
+          </div>
+        </div>
+      </div>
+      <div class="st-durum">Koyu zeminde</div>
+      <div class="st-koyu"><div class="seri-sayac koyu st-dar">
+        <span class="seri-halka" role="img" aria-label="Hareket 12 gün, beslenme 4 gün"><svg viewBox="0 0 44 44" aria-hidden="true"><circle class="sh-iz" cx="22" cy="22" r="19"/><circle class="sh-dolu sh-hareket" cx="22" cy="22" r="19" pathLength="100" style="--o:71"/><circle class="sh-iz" cx="22" cy="22" r="12.5"/><circle class="sh-dolu sh-beslenme" cx="22" cy="22" r="12.5" pathLength="100" style="--o:57"/></svg></span>
+        <div class="ss-govde"><div class="ss-sayi">12<small>gün seri</small></div><ul class="ss-ayrim"><li>Hareket · 12 gün</li><li class="beslenme">Beslenme · 4 gün</li></ul></div>
+      </div></div>
+      <p class="st-not" style="margin-top:var(--bosluk-12)"><span class="ornek-veri"><i class="fa-solid fa-flask" aria-hidden="true"></i> Örnek veri</span></p>
+    </div>
+
+    <!-- 11 -->
+    <div class="st-blok" id="b-kanit">
+      <h3>11 · Kanıt ekleme paneli</h3>
+      <p class="st-not">Challenge detay. Fotoğraf, video, kayıtlı antrenman seçimi, tarif fotoğrafı ve kısa not alanı. Üç kanıt düzeyi: beyan en az, kayıt ve medya daha çok puan getirir.</p>
+      <div class="kanit-panel st-orta">
+        <h4>Bugünü işaretle</h4>
+        <p>Gün 7/30 · Bir kanıt ekle ya da yalnızca işaretle.</p>
+        <div class="kanit-tipler" role="group" aria-label="Kanıt tipi">
+          <button class="kanit-tip" type="button" aria-pressed="true"><i class="fa-solid fa-camera" aria-hidden="true"></i>Fotoğraf<small>Medya</small></button>
+          <button class="kanit-tip" type="button" aria-pressed="false"><i class="fa-solid fa-video" aria-hidden="true"></i>Kısa video<small>Medya</small></button>
+          <button class="kanit-tip" type="button" aria-pressed="false"><i class="fa-solid fa-dumbbell" aria-hidden="true"></i>Kayıtlı antrenman<small>Kayıt</small></button>
+          <button class="kanit-tip" type="button" aria-pressed="false"><i class="fa-solid fa-utensils" aria-hidden="true"></i>Tarif fotoğrafı<small>Medya</small></button>
+        </div>
+        <label class="sr-only" for="stKanitNot">Kısa not</label>
+        <textarea class="kanit-not" id="stKanitNot" placeholder="Kısa bir not ekle (isteğe bağlı)"></textarea>
+        <div class="kanit-alt">
+          <span class="puan-rozet"><i class="fa-solid fa-star" aria-hidden="true"></i> +N puan</span>
+          <button class="btn btn-fit" type="button"><i class="fa-solid fa-check" aria-hidden="true"></i> Bugünü İşaretle</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- 12 -->
+    <div class="st-blok" id="b-akis">
+      <h3>12 · Akış gönderisi</h3>
+      <p class="st-not">Challenge akışı, kullanıcı profili. Ad, gün, medya ya da antrenman özeti, tepkiler, yorum, şikayet; gönderi antrenmansa “Bu antrenmanı kopyala”. Akış yalnız challenge'ın içindedir.</p>
+      <div class="ortak-izgara iki ust">
+        <article class="akis-gonderi">
+          <div class="ag-bas"><span class="ag-ava ava-notr" aria-hidden="true"><i class="fa-solid fa-user"></i></span><div class="ag-kim"><b>Katılımcı A</b><small>Gün 7/30</small></div><span class="ornek-veri"><i class="fa-solid fa-flask" aria-hidden="true"></i> Örnek veri</span></div>
+          <p class="ag-metin">Bugünkü yürüyüşü sahilde tamamladım.</p>
+          <div class="ag-medya"><i class="fa-regular fa-image" aria-hidden="true"></i>Fotoğraf alanı</div>
+          <div class="ag-alt">
+            <button class="ag-dugme" type="button" aria-pressed="false"><i class="fa-regular fa-thumbs-up" aria-hidden="true"></i> Alkışla</button>
+            <button class="ag-dugme" type="button"><i class="fa-regular fa-comment" aria-hidden="true"></i> Yorum yap</button>
+            <button class="ag-dugme sag" type="button"><i class="fa-regular fa-flag" aria-hidden="true"></i> Şikayet et</button>
+          </div>
+        </article>
+        <article class="akis-gonderi">
+          <div class="ag-bas"><span class="ag-ava ava-notr" aria-hidden="true"><i class="fa-solid fa-user"></i></span><div class="ag-kim"><b>Katılımcı B</b><small>Gün 12/30</small></div><span class="ornek-veri"><i class="fa-solid fa-flask" aria-hidden="true"></i> Örnek veri</span></div>
+          <p class="ag-metin">Evde HIIT, ikinci hafta.</p>
+          <div class="ag-ozet"><div><b>24 dk</b><span>Süre</span></div><div><b>6</b><span>Hareket</span></div><div><b>18</b><span>Set</span></div></div>
+          <div class="ag-alt">
+            <button class="ag-dugme" type="button" aria-pressed="true"><i class="fa-solid fa-thumbs-up" aria-hidden="true"></i> Alkışladın</button>
+            <button class="ag-dugme" type="button"><i class="fa-regular fa-comment" aria-hidden="true"></i> Yorum yap</button>
+            <button class="ag-dugme kopyala" type="button"><i class="fa-regular fa-copy" aria-hidden="true"></i> Bu antrenmanı kopyala</button>
+            <button class="ag-dugme sag" type="button"><i class="fa-regular fa-flag" aria-hidden="true"></i> Şikayet et</button>
+          </div>
+        </article>
+      </div>
+    </div>
+
+    <!-- 13 -->
+    <div class="st-blok" id="b-enerji">
+      <h3>13 · Enerji dengesi kartı</h3>
+      <p class="st-not">Enerji Defterim, Hesabım özet, ana sayfa. Yenen, yakılan, hedef; tek bakışta okunur. Yenen kalori Diet'ten, yakılan Fit'ten gelir. Suçlayıcı dil yok; paylaşımda kilo ya da hedef kilo görünmez.</p>
+      <div class="ortak-izgara iki">
+        <div class="enerji-kart">
+          <div class="ek-bas"><h4>Bugünün enerji dengesi</h4><span class="ornek-veri"><i class="fa-solid fa-flask" aria-hidden="true"></i> Örnek veri</span></div>
+          <div class="ek-satir yenen">
+            <div class="ek-ust"><span class="ek-etiket"><i class="fa-solid fa-utensils" aria-hidden="true"></i> Yenen</span><span class="ek-deger">1.840<small>kcal</small></span></div>
+            <div class="olcer beslenme" style="--o:77"><i></i></div>
+          </div>
+          <div class="ek-satir">
+            <div class="ek-ust"><span class="ek-etiket"><i class="fa-solid fa-fire-flame-curved" aria-hidden="true"></i> Yakılan</span><span class="ek-deger">520<small>kcal</small></span></div>
+            <div class="olcer" style="--o:22"><i></i></div>
+          </div>
+          <div class="ek-net"><i class="fa-solid fa-scale-balanced" aria-hidden="true"></i><div><b>Hedefine 907 kcal alan var</b><span>Hedef 2.227 kcal · hareketin bugün 520 kcal alan açtı.</span></div></div>
+        </div>
+        <div class="enerji-kart">
+          <div class="ek-bas"><h4>Bugünün enerji dengesi</h4></div>
+          <div class="lib-empty show" style="padding:var(--bosluk-12) 0 0">
+            <div class="ico"><i class="fa-solid fa-link" aria-hidden="true"></i></div>
+            <h3>Dada Diet bağlı değil</h3>
+            <p>Yediklerin Diet'ten gelir. Bağlayınca denge kendiliğinden dolar.</p>
+            <a class="btn btn-fit" href="bagli-uygulamalar-v1.html"><i class="fa-solid fa-plug" aria-hidden="true"></i> Diet'i Bağla</a>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 14 -->
+    <div class="st-blok" id="b-tarif">
+      <h3>14 · Tarif öneri bloğu</h3>
+      <p class="st-not">Antrenman özeti, dönem programları, hareket + tarif challenge'ı. Gastro'dan üç tarif kartı: fotoğraf, ad, kalori; Gastro'ya bağlanır. Altında partner restoran indirimi için yer ayrılır.</p>
+      <div class="tarif-blok">
+        <div class="tb-bas"><h4>Bu antrenmana uygun üç tarif</h4><span class="tb-kaynak"><i class="fa-solid fa-utensils" aria-hidden="true"></i> Dada Gastro'dan</span></div>
+        <div class="tarif-izgara">
+          <a class="tarif-kart" href="#b-tarif"><div class="tk-gorsel"><i class="fa-solid fa-bowl-food" aria-hidden="true"></i></div><div class="tk-govde"><b>Izgara Tavuklu Sezar Salata</b><span class="tk-kcal"><i class="fa-solid fa-fire" aria-hidden="true"></i> 420 kcal</span></div></a>
+          <a class="tarif-kart" href="#b-tarif"><div class="tk-gorsel"><i class="fa-solid fa-bowl-food" aria-hidden="true"></i></div><div class="tk-govde"><b>Köz Domatesli Ev Çorbası</b><span class="tk-kcal"><i class="fa-solid fa-fire" aria-hidden="true"></i> 180 kcal</span></div></a>
+          <a class="tarif-kart" href="#b-tarif"><div class="tk-gorsel"><i class="fa-solid fa-bowl-food" aria-hidden="true"></i></div><div class="tk-govde"><b>Zeytinyağlı Enginar Dolması</b><span class="tk-kcal"><i class="fa-solid fa-fire" aria-hidden="true"></i> 260 kcal</span></div></a>
+        </div>
+        <p class="tb-partner">Partner restoran indirimi alanı · indirim tanımlıysa burada görünür, tanımlı değilse bu satır basılmaz.</p>
+        <p class="st-not" style="margin:var(--bosluk-12) 0 0"><span class="ornek-veri"><i class="fa-solid fa-flask" aria-hidden="true"></i> Örnek veri</span> Tarif adları sitedeki mevcut tarif bandından; kalori değerleri örnektir.</p>
+      </div>
+    </div>
+
+    <!-- 15 -->
+    <div class="st-blok" id="b-rekor">
+      <h3>15 · Rekor kutlaması</h3>
+      <p class="st-not">Antrenman ekranı ve özeti, İlerlemem. Hareket, yeni değer, önceki değer ve paylaş düğmesi. Karşılaştırma yalnız kişinin kendi önceki değeriyle yapılır.</p>
+      <div class="rekor st-orta">
+        <span class="rk-ikon"><i class="fa-solid fa-medal" aria-hidden="true"></i></span>
+        <div class="rk-govde">
+          <span class="rk-ust">Yeni kişisel rekor</span>
+          <span class="rk-ad">Goblet Squat</span>
+          <div class="rk-deger"><b>16 kg × 10</b><span>Önceki: 14 kg × 10</span><span class="ornek-veri"><i class="fa-solid fa-flask" aria-hidden="true"></i> Örnek veri</span></div>
+        </div>
+        <button class="btn btn-fit" type="button"><i class="fa-solid fa-share-nodes" aria-hidden="true"></i> Paylaş</button>
+      </div>
+    </div>
+
+    <!-- 16 -->
+    <div class="st-blok" id="b-kas">
+      <h3>16 · Kas haritası</h3>
+      <p class="st-not">Antrenman özeti, İlerlemem, egzersiz detay. Mevcut Anatomi sayfasındaki gövde figürü kullanılır; çalışılan kaslar yoğunluğa göre boyanır. Figür iki vücut modelinde de vardır.</p>
+      <div class="ortak-izgara iki">
+        <div>
+          <div class="kas-harita" data-kas-harita data-model="kadin" data-kaslar="quadriceps:3,karin-duz:2,gogus:1,deltoid-on:1,gluteus-maximus:3,hamstring:2,latissimus:1"></div>
+          <ul class="kas-lejant"><li class="y1">Az</li><li class="y2">Orta</li><li class="y3">Çok</li></ul>
+        </div>
+        <div>
+          <div class="kas-harita" data-kas-harita data-model="erkek" data-yon="on" data-kaslar="gogus:3,deltoid-on:2,biceps:1,karin-duz:1"></div>
+          <ul class="kas-lejant"><li class="y1">Az</li><li class="y2">Orta</li><li class="y3">Çok</li></ul>
+        </div>
+      </div>
+      <p class="st-not" style="margin-top:var(--bosluk-12)"><span class="ornek-veri"><i class="fa-solid fa-flask" aria-hidden="true"></i> Örnek veri</span></p>
+    </div>
+
+  </div>
+</section>
+<!-- R2:stil -->
+<section class="sec sec-fit" id="revize2" style="background:var(--bg-cream)"><div class="wrap"><div class="sec-head"><div><span class="eyebrow"><i class="fa-solid fa-layer-group" aria-hidden="true"></i> Revize 2</span><h2>Revize 2 bileşenleri</h2><p class="lead">Arayüz Revize Brifi 2 ile eklenen ortak bileşenler. Sayfalar bunları kullanır; yeni renk, yazı ya da köşe değeri yoktur.</p></div><div class="sec-tools"><span class="ornek-veri"><i class="fa-solid fa-flask" aria-hidden="true"></i> Örnek veri</span></div></div>
+<div class="ortak-izgara iki">
+<div class="kutu"><div class="kutu-bas"><h3>Mentor kartı ve dayanak çipleri</h3><code class="kucuk">.mentor-kart · .dayanaklar · .geri-bildirim</code></div><div class="mentor-kart"><p class="mk-govde">Bugün 6 hareketi 24 dakikada tamamladın.</p><ul class="dayanaklar"><li>Geçen hafta: 10 tekrar</li><li>Bu hafta: 12 tekrar</li></ul><div class="mk-alt"><button class="metin-dugme" type="button" data-mentor-ac="Örnek bağlam"><i class="fa-solid fa-compass" aria-hidden="true"></i> Mentor'a sor</button><span class="geri-bildirim"><button class="simge-dugme" type="button" aria-pressed="false" aria-label="Yararlı"><i class="fa-solid fa-thumbs-up" aria-hidden="true"></i></button><button class="simge-dugme" type="button" aria-pressed="false" aria-label="Yararlı değil"><i class="fa-solid fa-thumbs-down" aria-hidden="true"></i></button></span></div></div></div>
+<div class="kutu"><div class="kutu-bas"><h3>Hazır olma şeridi</h3><code class="kucuk">.hazir-serit .hafif / .normal / .guclu</code></div><div class="hazir-serit hafif"><span class="hs-ikon"><i class="fa-solid fa-feather" aria-hidden="true"></i></span><div class="hs-govde"><b>Hafif gün</b><span>Bugün hafif tut; esneme ya da kısa yürüyüş yeter.</span><small>Sabah yanıtından</small></div></div><div class="hazir-serit normal"><span class="hs-ikon"><i class="fa-solid fa-equals" aria-hidden="true"></i></span><div class="hs-govde"><b>Normal gün</b><span>Bugün planındaki antrenman uygun görünüyor.</span><small>Saat verinden</small></div></div><div class="hazir-serit guclu"><span class="hs-ikon"><i class="fa-solid fa-bolt" aria-hidden="true"></i></span><div class="hs-govde"><b>Güçlü gün</b><span>Bugün enerjin yerinde; planını rahatça tamamlayabilirsin.</span><small>Sabah yanıtından</small></div></div><p class="kucuk">Renk tek başına anlam taşımaz: her seviyenin simgesi ve metni var. Kırmızı kullanılmaz.</p></div>
+<div class="kutu"><div class="kutu-bas"><h3>Dada Mentor paneli</h3><code class="kucuk">.mentor-fab · .yan-panel.mentor-panel</code></div><div class="durum-serit" role="group" aria-label="Mentor paneli durumu"><span><i class="fa-solid fa-layer-group" aria-hidden="true"></i> R3 · Mentor</span><div class="fit-tabs" role="tablist"><button class="fit-tab" type="button" role="tab" data-mentor-durum="kapali" data-baglam="" aria-selected="true">Kapalı</button><button class="fit-tab" type="button" role="tab" data-mentor-durum="bos" data-baglam="" aria-selected="false">Açık, boş</button><button class="fit-tab" type="button" role="tab" data-mentor-durum="yaziyor" data-baglam="Goblet Squat hakkında" aria-selected="false">Yazıyor</button><button class="fit-tab" type="button" role="tab" data-mentor-durum="yanit" data-baglam="Goblet Squat hakkında" aria-selected="false">Yanıt (metin)</button><button class="fit-tab" type="button" role="tab" data-mentor-durum="kartli" data-baglam="Goblet Squat hakkında" aria-selected="false">Yanıt (kartlı)</button><button class="fit-tab" type="button" role="tab" data-mentor-durum="agri" data-baglam="Goblet Squat hakkında" aria-selected="false">Ağrı sorusu uyarısı</button><button class="fit-tab" type="button" role="tab" data-mentor-durum="giris" data-baglam="" aria-selected="false">Giriş yapılmamış</button><button class="fit-tab" type="button" role="tab" data-mentor-durum="hata" data-baglam="Goblet Squat hakkında" aria-selected="false">Yanıt alınamadı</button><button class="fit-tab" type="button" role="tab" data-mentor-durum="gecmis" data-baglam="" aria-selected="false">Geçmiş listesi</button></div></div><p class="kucuk">Şerit, sağ alttaki yüzen düğmenin açtığı gerçek paneli sürer. Masaüstünde 380 px yan panel, mobilde tam ekran alt panel. Mentor’un ekosistemdeki simgesi ve panel düzeni depoda bulunmadığı için sade bir sohbet paneli kuruldu.</p></div>
+<div class="kutu"><div class="kutu-bas"><h3>Onay satırı ve koşullu düğme</h3><code class="kucuk">.onay-satir · [data-kosul]</code></div><label class="onay-satir" for="stOnay"><input type="checkbox" id="stOnay"> <span>Hekimimden onay aldım</span></label><div class="sira ust"><button class="btn btn-fit" type="button" data-onay-kosul="#stOnay"><i class="fa-solid fa-play" aria-hidden="true"></i> Programa Başla</button></div></div>
+<div class="kutu"><div class="kutu-bas"><h3>Sesli seans oynatıcı</h3><code class="kucuk">.sesli · .bolum-cubuk</code></div><div class="sesli"><div class="ss-ust"><b>Örnek sesli seans</b></div><div class="ss-sure">07:18</div><div class="ss-bolum">Koşu · 0:42 kaldı</div><div class="bolum-cubuk"><i class="isin gecti" style="--b:2"></i><i class="yuru gecti" style="--b:2"></i><i class="kos simdi" style="--b:1"></i><i class="yuru" style="--b:2"></i><i class="soguma" style="--b:2"></i></div><div class="ss-kontrol"><button type="button" aria-label="15 saniye geri"><i class="fa-solid fa-rotate-left" aria-hidden="true"></i></button><button class="ana" type="button" aria-label="Duraklat"><i class="fa-solid fa-pause" aria-hidden="true"></i></button><button type="button" aria-label="Bölümü geç"><i class="fa-solid fa-forward-step" aria-hidden="true"></i></button></div></div></div>
+<div class="kutu"><div class="kutu-bas"><h3>Katılımcı şeridi ve tepkiler</h3><code class="kucuk">.katilim-serit · .tepkiler · .tepki-balon</code></div><div data-tepki-kap><div class="katilim-serit"><span class="ks-etiket"><i class="fa-solid fa-user-group" aria-hidden="true"></i> Birlikte</span><button class="ks-kisi" type="button"><span>S</span><span>3/6</span></button><button class="ks-kisi bitti" type="button"><span>A</span><span>Bitti</span></button><button class="simge-dugme ks-daralt" type="button" aria-expanded="true" aria-label="Şeridi daralt"><i class="fa-solid fa-chevron-up" aria-hidden="true"></i></button></div><div class="tepkiler"><button class="chip" type="button" data-tepki><i class="fa-solid fa-hands-clapping" aria-hidden="true"></i> Alkış</button><button class="chip" type="button" data-tepki>Devam!</button><button class="chip" type="button" data-tepki>Bitti!</button></div><span class="tepki-balon" hidden role="status"></span></div></div>
+<div class="kutu"><div class="kutu-bas"><h3>Cihaz çerçeveleri</h3><code class="kucuk">.saat.kare / .yuvarlak · .widget · .kilit</code></div><div class="cihazlar"><figure class="cihaz-kap"><div class="saat kare"><b>Goblet Squat</b><span>Hedef 10 tekrar</span><span class="st-eylem">Tamam</span></div><figcaption>Saat · kare</figcaption></figure><figure class="cihaz-kap"><div class="saat yuvarlak"><span class="st-halka">0:32</span><span class="st-eylem">Geç</span></div><figcaption>Saat · yuvarlak</figcaption></figure><figure class="cihaz-kap"><div class="widget kucuk"><span>Seri</span><div><span class="wg-sayi">12</span> <span>gün</span></div></div><figcaption>Widget · küçük</figcaption></figure></div><div class="sira ust"><a class="see-all" href="saat-ve-widget-v1.html">Tüm ekranlar <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a></div></div>
+<div class="kutu"><div class="kutu-bas"><h3>Telefon bildirimi</h3><code class="kucuk">.tel-bildirim</code></div><div class="tel-bildirim"><div class="tb-ust"><i class="fa-solid fa-bolt" aria-hidden="true"></i> DADA FIT <time>şimdi</time></div><b>Mola zamanı: 3 dakikalık boyun ve omuz</b><p>Kısa bir hareket molası iyi gelir.</p><div class="tb-eylem"><a class="btn btn-fit" href="antrenman-ekrani-v1.html?durum=r9-mola#r9" >Başla</a><button class="btn btn-ghost" type="button" >1 Saat Sonra</button></div></div></div>
+<div class="kutu"><div class="kutu-bas"><h3>Etkinlik kartı</h3><code class="kucuk">.etkinlik-kart · .tarih-rozet</code></div><div class="etkinlik-kart"><span class="tarih-rozet"><b>07</b><span>Şub</span></span><div class="et-govde"><h4>Örnek 10K Koşusu</h4><p>İstanbul · Örnek Spor Kulübü</p><ul class="dayanaklar"><li>5K</li><li>10K</li></ul></div><div class="et-son"><small>Kalan: 9 hafta</small><button class="btn btn-ghost" type="button" data-hedef="Stil örneği" aria-pressed="false"><i class="fa-solid fa-bullseye" aria-hidden="true"></i> Hedefim yap</button></div></div></div>
+<div class="kutu"><div class="kutu-bas"><h3>Not satırı, ayar satırı, okunaklı kip</h3><code class="kucuk">.not-satir · .ayar-satir · .okunakli</code></div><div class="not-satir"><i class="fa-solid fa-leaf" aria-hidden="true"></i><span>Bu evrede enerjin düşük olabilir; bugün hafif tutmak iyi gelebilir.</span><button class="metin-dugme" type="button" data-gizle=".not-satir">Gizle</button></div><div class="ayar-satir"><div><b>Döngüme göre öneri al</b><span>İsteğe bağlı, varsayılan kapalı.</span></div><label class="anahtar"><input type="checkbox" aria-label="Örnek ayar"> Kapalı</label></div><div class="okunakli"><p>Okunaklı kipte gövde metni bir kademe büyük, satır aralığı geniştir.</p></div></div>
+</div></div></section>
+<!-- /R2:stil -->
+</main>
+
+<div id="fitShellBottom"></div>
+
+<script src="assets/js/fit-shell.js"></script>
+<script src="assets/js/fit-ortak.js"></script>
+<script src="assets/js/fit-mesaj.js"></script>
+<script>
+/* =====================================================================
+ SAYFA JS — STİL SAYFASI
+ Karolar ve ölçek satırları CSS değişkenlerinden CANLI okunur (değer bu
+ dosyaya yazılmaz). Paylaşım kartları sekiz türün şablonundan basılır.
+ ===================================================================== */
+(function(){
+  var cs = getComputedStyle(document.documentElement);
+  function rgbHex(v){
+    var m = /rgba?\((\d+)[, ]+(\d+)[, ]+(\d+)/.exec(v), k = 1;
+    if(!m){ m = /color\(srgb ([\d.]+) ([\d.]+) ([\d.]+)/.exec(v); k = 255; }   /* color-mix sonucu */
+    if(!m) return v;
+    return '#' + [1,2,3].map(function(i){ return ('0' + Math.round(parseFloat(m[i])*k).toString(16)).slice(-2); }).join('').toUpperCase();
+  }
+  /* 1 · renkler */
+  var RENK = [
+    ['--marka','Marka · vurgu'],['--marka-koyu','Düğme zemini'],['--marka-koyu-2','Düğme hover'],
+    ['--marka-yikama','Açık yıkama'],['--marka-cizgi','Marka çizgisi'],['--marka-parlak','Koyu zeminde vurgu'],
+    ['--murekkep','Başlık, koyu metin'],['--murekkep-yumusak','İkincil koyu metin'],['--metin-ikincil','Yardımcı metin'],
+    ['--cizgi','Ayraç'],['--zemin','Sayfa zemini'],['--kagit','Kart zemini'],
+    ['--koyu-zemin','Koyu bant'],['--food','Yemek · beslenme'],['--altin-zemin','Pro · zemin'],
+    ['--altin-metin','Pro · metin'],['--tehlike','Hata'],['--uyari','Uyarı']
+  ];
+  var kap = document.getElementById('stRenkler'), prob = document.createElement('i');
+  prob.style.display = 'none'; document.body.appendChild(prob);
+  kap.innerHTML = RENK.map(function(r){
+    prob.style.color = 'var(' + r[0] + ')';
+    var hex = rgbHex(getComputedStyle(prob).color);
+    return '<div class="st-renk" style="--r:var(' + r[0] + ')"><i></i><div><b>' + r[1] + '</b><small>' + r[0] + ' · ' + hex + '</small></div></div>';
+  }).join('');
+  prob.remove();
+  /* 2 · yazı ölçeği */
+  var OLCEK = [['--yazi-42','800','Banner başlığı'],['--yazi-34','800','Bölüm başlığı'],['--yazi-24','800','Mobil bölüm başlığı'],
+    ['--yazi-20','700','Alt başlık'],['--yazi-16-5','700','Kart başlığı'],['--yazi-15-5','500','Giriş metni'],
+    ['--yazi-14','500','Gövde · menü'],['--yazi-13-5','500','Kart açıklaması'],['--yazi-12','700','Etiket · versal'],['--yazi-11','700','Mikro etiket']];
+  document.getElementById('stOlcek').innerHTML = OLCEK.map(function(o){
+    var px = cs.getPropertyValue(o[0]).trim();
+    return '<div><small>' + px + ' · ' + o[1] + '</small><span style="font-size:var(' + o[0] + ');font-weight:' + o[1] + '">' + o[2] + ' — hareketi alışkanlığa çevir</span></div>';
+  }).join('');
+  /* 3 · boşluk */
+  document.getElementById('stBosluk').innerHTML = [4,8,12,16,20,24,32,40,48,64].map(function(n){
+    return '<span><i style="--b:var(--bosluk-' + n + ')"></i>' + n + '</span>';
+  }).join('');
+  /* 4 · puan anı */
+  var an = document.getElementById('stPuanAn');
+  document.getElementById('stPuanOynat').addEventListener('click', function(){
+    an.classList.remove('kazanildi'); void an.offsetWidth; an.classList.add('kazanildi');
+  });
+  /* 6 · paylaşım kartları — sekiz tür, iki oran */
+  var H = (window.FIT_ORTAK && window.FIT_ORTAK.seriHalka) || function(){ return ''; };
+  function sayilar(d, iki){
+    return '<div class="pk-sayilar' + (iki ? ' iki' : '') + '">' + d.map(function(x){ return '<div class="pk-sayi"><b>' + x[0] + '</b><span>' + x[1] + '</span></div>'; }).join('') + '</div>';
+  }
+  var gunler = ''; for(var g=1; g<=30; g++) gunler += '<i' + (g<=7 ? ' class="tamam"' : '') + '></i>';
+  var TUR = [
+    ['Antrenman özeti', '<p class="pk-baslik">Evde HIIT tamam</p>' + sayilar([['24 dk','Süre'],['6','Hareket'],['210','kcal']]) + '<p class="pk-alt">Seri 12 gün · Gün 7/30</p>'],
+    ['Kişisel rekor', '<p class="pk-alt">Goblet Squat</p><div class="pk-buyuk">16<small>kg × 10</small></div><p class="pk-alt">Önceki en iyi: 14 kg × 10</p>'],
+    ['Rozet', '<span class="pk-madalya"><i class="fa-solid fa-fire-flame-curved" aria-hidden="true"></i></span><p class="pk-baslik">5 Gün Seri</p><p class="pk-alt">Beş gün üst üste hareket.</p>'],
+    ['Challenge günü', '<p class="pk-baslik">Gün 7/30</p><div class="pk-gunler">' + gunler + '</div><p class="pk-alt">30 Günde Hareket Alışkanlığı</p>'],
+    ['Challenge bitişi', '<span class="pk-madalya"><i class="fa-solid fa-flag-checkered" aria-hidden="true"></i></span><p class="pk-baslik">30 gün tamam</p>' + sayilar([['30','Gün'],['+250','Puan']], true)],
+    ['Fit Test sonucu', '<p class="pk-baslik">Plank testi</p><div class="pk-onsonra"><div class="pk-sayi"><b>45 sn</b><span>Önce</span></div><i class="fa-solid fa-arrow-right" aria-hidden="true"></i><div class="pk-sayi"><b>70 sn</b><span>Sonra</span></div></div><p class="pk-alt">Karşılaştırma yalnız kendi önceki sonucunla.</p>'],
+    ['Enerji dengesi', '<p class="pk-baslik">Bugün dengede</p><div class="pk-denge"><div><span>Yenen <b>1.840 kcal</b></span><div class="olcer beslenme" style="--o:77"><i></i></div></div><div><span>Yakılan <b>520 kcal</b></span><div class="olcer" style="--o:22"><i></i></div></div></div>'],
+    ['Ay özeti', '<p class="pk-alt">Kasım 2026</p><p class="pk-baslik">Dada Ayın</p>' + sayilar([['14','Antrenman'],['9 gün','En uzun seri'],['2','Rekor']])]
+  ];
+  var LOGO = (window.FIT_ORTAK && window.FIT_ORTAK.kelimeMarka) ? window.FIT_ORTAK.kelimeMarka() : '';
+  function kart(t, kare){
+    return '<article class="paylasim' + (kare ? ' kare' : '') + '" data-tur="' + t[0] + '" aria-label="' + t[0] + ' paylaşım kartı, örnek veri">' +
+      '<div class="pk-ust"><span class="pk-logo" role="img" aria-label="DadaFit">' + LOGO + '</span><span class="pk-tur">' + t[0] + '</span></div>' +
+      '<div class="pk-govde">' + t[1] + '</div>' +
+      '<div class="pk-dip"><b>dadafit.com.tr</b><span>Örnek veri</span></div></article>';
+  }
+  document.getElementById('stPaylasimDikey').innerHTML = TUR.map(function(t){ return kart(t,false); }).join('');
+  document.getElementById('stPaylasimKare').innerHTML  = TUR.map(function(t){ return kart(t,true); }).join('');
+})();
+</script>
+</body>
+</html>

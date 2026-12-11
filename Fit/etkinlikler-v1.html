@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8" />
+  <meta name="robots" content="noindex, nofollow" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Etkinlikler — DadaFit</title>
+<link rel="icon" type="image/svg+xml" href="../kanon/varlik/dadafit-isaret.svg" />
+<link rel="icon" type="image/png" sizes="32x32" href="../kanon/varlik/dadafit-isaret-32.png" />
+<link rel="apple-touch-icon" sizes="180x180" href="../kanon/varlik/dadafit-isaret-180.png" />
+<!-- FontAwesome 6.5.2 (kilitli ikon seti) -->
+<link rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"
+      integrity="sha512-SnH5WK+bZxgPHs44uWIX+LLJAJ9/2PkPKZ5QiAj6Ta86w+fsb2TkcmfRyVX3pBnMFcV7oQPJkl9QevSCWr3W6A=="
+      crossorigin="anonymous" referrerpolicy="no-referrer" />
+<!-- DadaFit ortak kabuk (tek kaynak) -->
+<!-- KANON · yukleme sirasi: tokenlar -> markalar/fit (bilesenler YUKLENMEZ) -->
+<link rel="stylesheet" href="../kanon/tokenlar.css" />
+<link rel="stylesheet" href="../kanon/markalar/fit.css" />
+<link rel="stylesheet" href="assets/css/fit-shell.css" />
+<link rel="stylesheet" href="assets/css/fit-mesaj.css" />
+
+
+<!-- Metin yaslama katmani (tek kaynak) — sayfa stillerinden SONRA yuklenir,
+     boylece sayfa ici text-align kurallari yaslamayi geri alamaz -->
+<link rel="stylesheet" href="assets/css/fit-type.css" />
+<!-- Ortak bileşenler + şablon ekleri (brif · Tur 1) -->
+<link rel="stylesheet" href="assets/css/fit-ortak.css" />
+<!-- 🔴 ALT ÇUBUK BİLEŞENİ — EN SON YÜKLENİR. `:where()` kapsamı özgüllüğü
+     kabuğunkiyle eşitler; eşitlikte sonra yüklenen kazanır, o yüzden bu
+     satır kabuk CSS'inden SONRA gelmek zorunda. Tek kaynak:
+     kanon/alt-cubuk.css + kanon/alt-cubuk.html -->
+<link rel="stylesheet" href="../kanon/alt-cubuk.css">
+<link rel="stylesheet" href="../kanon/hero.css">
+<link rel="stylesheet" href="assets/vendor/leaflet/leaflet.css" />
+<link rel="stylesheet" href="assets/css/fit-kesif.css" />
+<link rel="stylesheet" href="assets/css/fit-salon-liste.css" />
+<link rel="stylesheet" href="assets/css/fit-kesif-ek.css" />
+<!-- Sayfaya özel: Dada Gourmet etkinlik ölçüleri (2026-12-11) -->
+<link rel="stylesheet" href="assets/css/fit-kesif-filtre.css" />
+<link rel="stylesheet" href="assets/css/fit-sayfa-etkinlikler.css" />
+</head>
+<body data-brand="fit" data-fit-page="etkinlikler-v1" data-salon="kesif" data-kesif="etkinlik-liste" class="has-dark-hero">
+
+<div id="fitShellTop"></div>
+
+<main class="page-main" id="pageMain">
+<section class="ke-top below-header"><div class="ke-hero-media" aria-hidden="true" style="--sl-hero:url(&quot;https://images.unsplash.com/photo-1552674605-db6ffd4facb5?w=1680&q=80&auto=format&fit=crop&quot;)"></div><div class="wrap"><div class="ke-hero"><div class="ke-head">
+<nav class="rd-crumb ks-liste-yol" aria-label="Sayfa yolu"><a href="dadafit-hub-v1.html" aria-label="DadaFit ana sayfa"><i class="fa-solid fa-house" aria-hidden="true"></i></a><i class="fa-solid fa-chevron-right" aria-hidden="true"></i><span class="cur">Etkinlikler</span></nav>
+<span class="eyebrow"><i class="fa-solid fa-calendar-days" aria-hidden="true"></i> Etkinlikler · Spor &amp; Hareket Takvimi</span>
+<h1><span class="accent">Spor ve Wellness</span> Etkinliklerini Keşfet</h1>
+<p class="lead">Maratonlardan açık hava antrenmanlarına, kamplardan fuarlara: Türkiye’de ve dünyada kaynağı doğrulanmış spor etkinlikleri tek takvimde.</p>
+<form class="searchcard mkl-hero-search ks-ara" id="ksAraForm" role="search"><div class="search-row">
+<label class="search-input"><span class="sr-only">Etkinlik, şehir, branş veya tesis ara</span><i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i><input type="text" name="q" id="ksAra" placeholder="Etkinlik, şehir, branş veya tesis ara" autocomplete="off"></label>
+<button class="btn btn-primary" type="submit"><i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i> Ara</button></div></form>
+
+<div class="ke-cta-ikili ks-cta"><div class="ke-cta-kol"><button class="btn btn-suggest" type="button" id="ksOnerBtn" aria-haspopup="dialog" aria-controls="ksModal" data-lg-gate data-lg-title="Etkinlik Öner için giriş yap" data-lg-desc="Önerin editör onayına gider; takibi için üye girişi gerekir."><i class="fa-solid fa-calendar-plus" aria-hidden="true"></i> Etkinlik Öner</button><p><b>Etkinlik Öner</b> — bildiğin bir etkinliği takvime öner; editör onayıyla yayınlanır.</p></div></div>
+</div><div class="ks-hero-yan"><div class="ke-stats" id="ksSayac" aria-live="polite"></div></div></div></div></section>
+<div id="ksPane"><section class="lst-sec"><div class="wrap">
+<div class="ks-bolge" id="ksBolge" role="group" aria-label="Bölge"><button type="button" data-bolge="turkiye" class="on" aria-pressed="true"><i class="fa-solid fa-location-dot" aria-hidden="true"></i> Türkiye <span data-n>0</span></button><button type="button" data-bolge="global" aria-pressed="false"><i class="fa-solid fa-earth-europe" aria-hidden="true"></i> Uluslararası <span data-n>0</span></button></div>
+<div class="ks-haplar ks-kat etiket-serit" id="ksSerit" role="group" aria-label="Etkinlik kategorileri"><a class="ks-hap active" href="#" data-kat="all" role="button" aria-pressed="true"><i class="fa-solid fa-layer-group" aria-hidden="true"></i> Tümü <span data-n>0</span></a><a class="ks-hap" href="#" data-kat="kosu-maraton" role="button" aria-pressed="false"><i class="fa-solid fa-person-running" aria-hidden="true"></i> Koşu & Maraton <span data-n>0</span></a><a class="ks-hap" href="#" data-kat="grup-antrenman" role="button" aria-pressed="false"><i class="fa-solid fa-people-group" aria-hidden="true"></i> Grup Antrenmanları <span data-n>0</span></a><a class="ks-hap" href="#" data-kat="yoga-pilates" role="button" aria-pressed="false"><i class="fa-solid fa-spa" aria-hidden="true"></i> Yoga & Pilates <span data-n>0</span></a><a class="ks-hap" href="#" data-kat="outdoor-doga" role="button" aria-pressed="false"><i class="fa-solid fa-mountain-sun" aria-hidden="true"></i> Outdoor & Doğa Sporları <span data-n>0</span></a><a class="ks-hap" href="#" data-kat="wellness-nefes" role="button" aria-pressed="false"><i class="fa-solid fa-wind" aria-hidden="true"></i> Wellness & Nefes Kampları <span data-n>0</span></a><a class="ks-hap" href="#" data-kat="bisiklet-triatlon" role="button" aria-pressed="false"><i class="fa-solid fa-person-biking" aria-hidden="true"></i> Bisiklet & Triatlon <span data-n>0</span></a><a class="ks-hap" href="#" data-kat="raket-dovus" role="button" aria-pressed="false"><i class="fa-solid fa-table-tennis-paddle-ball" aria-hidden="true"></i> Raket & Dövüş Sporları <span data-n>0</span></a><a class="ks-hap" href="#" data-kat="yarisma-turnuva" role="button" aria-pressed="false"><i class="fa-solid fa-trophy" aria-hidden="true"></i> Yarışmalar & Turnuvalar <span data-n>0</span></a><a class="ks-hap" href="#" data-kat="fuar-zirve" role="button" aria-pressed="false"><i class="fa-solid fa-building-columns" aria-hidden="true"></i> Spor Fuarları & Zirveler <span data-n>0</span></a><a class="ks-hap" href="#" data-kat="cocuk-aile" role="button" aria-pressed="false"><i class="fa-solid fa-children" aria-hidden="true"></i> Çocuk & Aile Sporları <span data-n>0</span></a></div>
+<div class="lst-layout"><form id="filterForm"><aside class="lst-side" id="lstSide" aria-label="Filtreler">
+<div class="sheet-head"><h3><i class="fa-solid fa-sliders" aria-hidden="true"></i> Filtrele</h3><div class="sh-right"><a class="fil-clear" href="#" data-temizle>Tümünü Temizle</a><button class="sheet-close" id="sheetClose" type="button" aria-label="Filtre panelini kapat"><i class="fa-solid fa-xmark" aria-hidden="true"></i></button></div></div>
+<div class="sheet-body"><div class="fil-top"><h3><i class="fa-solid fa-sliders" aria-hidden="true"></i> Filtreler</h3><a class="fil-clear" href="#" data-temizle>Tümünü Temizle</a></div><div id="ksGruplar"></div></div>
+<div class="sheet-foot"><button class="btn btn-primary" id="sheetApply" type="submit">Etkinlikleri Göster</button></div>
+</aside><div class="sheet-overlay" id="sheetOverlay"></div></form>
+<div class="lst-main"><div class="lst-bar"><p class="lst-sum" id="lstSum" aria-live="polite"><b>0 etkinlik</b> listeleniyor</p>
+<div class="lst-tools"><button class="btn-filter" id="btnFilter" type="button"><i class="fa-solid fa-sliders" aria-hidden="true"></i> Filtrele <span class="fb-count" id="filCount" hidden>0</span></button>
+<div class="vw-seg" id="ksGorunum" role="group" aria-label="Görünüm"><button type="button" class="vs-btn is-on" data-view="liste" aria-label="Liste görünümü" title="Liste" aria-pressed="true"><i class="fa-solid fa-list" aria-hidden="true"></i><span class="vs-ad">Liste</span></button><button type="button" class="vs-btn" data-view="takvim" aria-label="Takvim görünümü" title="Takvim" aria-pressed="false"><i class="fa-solid fa-table-cells" aria-hidden="true"></i><span class="vs-ad">Takvim</span></button><button type="button" class="vs-btn" data-view="harita" aria-label="Harita görünümü" title="Harita" aria-pressed="false"><i class="fa-solid fa-map-location-dot" aria-hidden="true"></i><span class="vs-ad">Harita</span></button></div>
+<div class="sort-dd" id="sortDd"><button class="sort-btn" id="sortBtn" type="button" aria-haspopup="true" aria-expanded="false"><i class="fa-solid fa-arrow-down-wide-short" aria-hidden="true"></i><span class="sb-lbl">Sıralama:</span><span id="sortCur">Önerilen</span><i class="fa-solid fa-chevron-down sb-car" aria-hidden="true"></i></button><div class="sort-menu" role="menu"><a href="#" class="active" role="menuitem" data-sira="onerilen"><i class="fa-solid fa-wand-magic-sparkles" aria-hidden="true"></i> Önerilen</a><a href="#" role="menuitem" data-sira="yeni"><i class="fa-solid fa-calendar-plus" aria-hidden="true"></i> En Yeni</a><a href="#" role="menuitem" data-sira="fiyat"><i class="fa-solid fa-arrow-up-short-wide" aria-hidden="true"></i> Fiyat: Düşükten Yükseğe</a><a href="#" role="menuitem" data-sira="acik"><i class="fa-solid fa-clock" aria-hidden="true"></i> Şimdi Açık</a><a href="#" role="menuitem" data-sira="rezervasyon"><i class="fa-solid fa-calendar-check" aria-hidden="true"></i> Rezervasyon Uygunluğu</a></div></div>
+</div></div>
+<a class="ks-bant" href="rotalar-v1.html" style="--ks-bant-gorsel:url('https://images.unsplash.com/photo-1476480862126-209bfaa8edc8?w=1400&q=70&auto=format&fit=crop')"><span class="ks-bant-ik"><i class="fa-solid fa-route" aria-hidden="true"></i></span><span class="ks-bant-yazi"><b>Antrenman rotanı mı arıyorsun?</b><span>Koşu, yüzme, bisiklet ve doğa parkurları: mesafesi, zemini ve zorluğuyla.</span></span><span class="ks-bant-set" aria-hidden="true"><i class="fa-solid fa-person-running" aria-hidden="true"></i><i class="fa-solid fa-person-swimming" aria-hidden="true"></i><i class="fa-solid fa-person-biking" aria-hidden="true"></i><i class="fa-solid fa-person-hiking" aria-hidden="true"></i></span><span class="ks-bant-git">Rotalar <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></span></a>
+<div class="disc-grid" id="ksGrid"></div>
+<div id="ksTakvim" hidden></div>
+<div class="mkl-map-wrap" id="ksHarita" hidden><div class="mkl-map" id="ksMap"></div></div>
+<nav class="pagi" id="pagi" aria-label="Sayfalama"></nav>
+</div></div></div></section></div>
+</main><!-- /.page-main -->
+
+<div class="fb-overlay" id="ksOverlay"></div>
+<div class="fb-modal so-modal" id="ksModal" role="dialog" aria-modal="true" aria-hidden="true" aria-labelledby="ksMBas" aria-describedby="ksMAlt"><div class="fb-panel">
+<div class="fb-head"><div><h3 id="ksMBas">Etkinlik Öner</h3><p id="ksMAlt">bildiğin bir etkinliği takvime öner; editör onayıyla yayınlanır.</p></div><button class="fb-close" type="button" data-kapat aria-label="Kapat"><i class="fa-solid fa-xmark" aria-hidden="true"></i></button></div>
+<div class="fb-body"><form id="ksForm" novalidate><div class="mo-field"><label for="ksAd">Etkinlik adı</label><input type="text" id="ksAd" placeholder="Örn. Moda Sahil Koşusu" required></div><div class="mo-row"><div class="mo-field"><label for="ksSehir">Şehir / konum</label><input type="text" id="ksSehir" placeholder="Örn. İzmir, Kordon" required></div><div class="mo-field"><label for="ksTur">Tür</label><select id="ksTur" required><option value="">Seç</option><option>Maraton / Yarış</option><option>Açık Hava Antrenmanı</option><option>Atölye / Workshop</option><option>Kamp / Retreat</option><option>Turnuva</option><option>Fuar / Expo</option><option>Söyleşi / Seminer</option><option>Topluluk Buluşması</option><option>Online Seans</option></select></div></div><div class="mo-field"><label for="ksAck">Açıklama</label><textarea id="ksAck" placeholder="Tarih, organizatör ve varsa resmî bağlantıyı yaz." required></textarea></div>
+<div class="mo-field"><label for="ksDosya">Görsel <span class="opt">(opsiyonel)</span></label><label class="mo-up" for="ksDosya"><i class="fa-solid fa-camera" aria-hidden="true"></i><span><b id="ksDosyaAd" data-varsayilan="Görsel ekle">Görsel ekle</b><span>Afiş ya da etkinlik fotoğrafı</span></span></label><input type="file" id="ksDosya" accept="image/*" hidden></div>
+<p class="so-hata" id="ksHata" role="alert" hidden>Etkinlik adı, şehir, tür ve açıklamayı doldur.</p>
+<p class="so-ipucu"><i class="fa-solid fa-circle-info" aria-hidden="true"></i> Önerin editör onayından sonra yayınlanır; uygun bulunmayan öneriler yayınlanmaz.</p>
+<div class="mo-foot"><button class="mo-submit" type="submit"><i class="fa-solid fa-paper-plane" aria-hidden="true"></i> Gönder</button><button class="mo-cancel" type="button" data-kapat>Vazgeç</button></div></form>
+<div class="so-tamam" id="ksTamam" hidden><div class="so-tamam-ik"><i class="fa-solid fa-circle-check" aria-hidden="true"></i></div><h4>Önerin alındı</h4><p>Editör ekibi önerini inceleyecek; onaylanırsa takvimde yer alacak.</p><button class="mo-submit" type="button" data-kapat>Tamam</button></div>
+</div></div></div>
+<div id="fitShellBottom"></div>
+
+<script src="assets/js/fit-shell.js"></script>
+<script src="assets/js/fit-ortak.js"></script>
+<script src="assets/js/fit-mesaj.js"></script>
+<script src="assets/vendor/leaflet/leaflet.js"></script>
+<script src="assets/js/fit-etkinlik-veri.js"></script>
+<script src="assets/js/fit-rota-veri.js"></script>
+<script>window.KESIF={tip:"etkinlik",sayfa:"liste"};</script>
+<script src="assets/js/fit-kesif.js"></script>
+</body>
+</html>

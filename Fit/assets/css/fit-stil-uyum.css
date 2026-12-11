@@ -1,0 +1,143 @@
+/* =====================================================================
+   DADAFIT — STİL UYUMU (köşe yuvarlaklığı / stile uymayan bileşenler)
+   ---------------------------------------------------------------------
+   fit-ortak.css'in EN BAŞINDA @import ile yüklenir → iki aileye de
+   (*-v1.html ve fit-*.html) ulaşır.
+
+   DEĞER UYDURULMADI — kaynak:
+   · kanon/tokenlar.css  --yuvarlak-sm 8 · -md 12 · -lg 16 · -xl 24
+     (kabuk eşleri fit-shell.css --radius-sm/md/lg/xl aynı değerler)
+   · Ölçüm (headless, getComputedStyle, 86 sayfa @1440 + @390):
+     beyaz panel/kart (≥300×120, zemin beyaz, kenarlık ya da gölge)
+     → 16px: 395/426 @1440 · 582/717 @390  ⇒ panel radius'u = --yuvarlak-lg.
+
+   ÖZGÜLLÜK: sayfa içi <style> blokları ve sayfa CSS'leri fit-ortak.css'ten
+   SONRA yükleniyor; eşit özgüllükte onlar kazanırdı. Bu yüzden kurallar
+   `html body` önekiyle (+2 tip seçici) yazıldı — !important kullanılmadı.
+   ===================================================================== */
+
+/* ---- 1 · SAYFALAMA — panel radius'u -------------------------------------
+   Kapsam: kabuk motoru FIT_PAGI (`nav.pagi` > `button.pg`, fit-shell.css),
+   keşif listesi (`#pagi` > `.pg`, fit-kesif.css) ve fit-* ailesinin gömülü
+   `.sayfalama` > `.sayfa-dugme` bileşeni. Önce 12px (--yuvarlak-md). */
+html body .pg,
+html body .sayfa-dugme{ border-radius:var(--yuvarlak-lg, 16px); }
+
+/* ---- 2 · SALON SAYFALARI — referanstan kalan kanon dışı ölçüler ---------
+   salonlar-v1 / salon-detay-v1 (+ fit-salon-liste.css) Dada Gurme ekran
+   görüntülerinden 9/14/18/20/22/28px taşıyordu; kanon merdivenine çekildi. */
+html body .sd-bilgi,
+html body .sd-yan,
+html body .sd-bant,
+html body .sl-bant,
+html body .sd-cubuk,
+html body .sk .disc-fig{ border-radius:var(--yuvarlak-lg, 16px); }
+html body .sd-kapak{ border-radius:var(--yuvarlak-xl, 24px); }          /* kapak görseli = .evd-stage ile aynı */
+html body .sk .mkl-actions .btn{ border-radius:var(--yuvarlak-md, 12px); }
+html body .sk .disc-fig .disc-match,
+html body .sk-hap,
+html body .sd-cipler span,
+html body .sd-yan .sd-ik{ border-radius:var(--yuvarlak-sm, 8px); }
+
+/* ---- 3 · ANATOMİ — segment düğmesi 9px → --yuvarlak-sm ------------------ */
+html body .an-seg button{ border-radius:var(--yuvarlak-sm, 8px); }
+
+/* ---- 4 · BANT PANELİNE DÜŞEN AVANTAJ ŞERİDİ (fit-antrenor-ol) -----------
+   `.fit-band-panel>*` (fit-shell.css) çocuğu koyu panele çeviriyor ama
+   `.ol-bene`nin kendi köşesi/dolgusu yok → 0px köşeli, çipleri kenara
+   yapışık koyu şerit. Diğer bant panelleri (.chl-time vb.) gibi 16px köşe
+   ve iç dolgu verildi. Koyu zemin kabuk kararı — dokunulmadı. */
+html body .fit-band-panel > .ol-bene{
+  border-radius:var(--yuvarlak-lg, 16px);
+  padding:var(--bosluk-16, 16px);
+}
+
+/* =====================================================================
+   5 · HERO → GÖVDE GEÇİŞİ — hero'ya binen, üstten yuvarlak gövde paneli
+   ---------------------------------------------------------------------
+   Referans (salt okunur ölçüm, headless, 1440 ve 390 — iki genişlikte AYNI):
+   dadagourmet.com/etkinlikler → `section.ev-sec` (hero `section.ke-top`):
+     border-radius 22px 22px 0 0 · margin-top -22px · position:relative ·
+     z-index 2 · TAM GENİŞLİK (kenar payı 0) · hero padding-bottom 48px
+     (hero içeriği panelin 26px üstünde biter) · breadcrumb HERO'NUN İÇİNDE.
+   Fit'te aynı kalıp zaten vardı: v1 ailesi `.fit-seam.is-onbanner`
+   (fit-shell.js basar, --seam-r 22px), fit-* ailesi `.dikis.bant-ustunde`
+   (kanon --dikis-r 22px). Değerler burada TEK token'a bağlandı.
+   Gölge: Gourmet `0 -12px 32px rgba(20,16,10,.18)` taşıyor; Fit'te
+   Beyar kararıyla (R12/S1, 2026-08-24) gölge yok — o karar korunuyor.
+   ===================================================================== */
+:root{
+  --hero-panel-r:22px;                     /* Gourmet ev-sec üst köşe = kanon --dikis-r */
+  --hero-bindirme:22px;                    /* Gourmet ev-sec margin-top:-22px */
+  --seam-r:var(--hero-panel-r);            /* kabuk dikişi aynı kaynaktan okusun */
+}
+html body .fit-seam,
+html body .dikis{
+  border-top-left-radius:var(--hero-panel-r);
+  border-top-right-radius:var(--hero-panel-r);
+}
+html body .fit-seam.is-onbanner,
+html body .dikis.bant-ustunde{
+  position:relative; z-index:2;
+  margin-top:calc(-1 * var(--hero-bindirme));
+}
+
+/* 5a · Köşeyi örten zebra çocuğu. Panel saydam/aynı zeminli bir kapsayıcı,
+   ilk çocuğu tam-en zebra bölümü olduğunda (salonlar · etkinlikler ·
+   rotalar: `#paneSalon/#ksPane > section.lst-sec.zebra-a`, rota-detay:
+   `#ksDetay > section.evd-sec.zebra-a`) çocuğun köşesiz zemini panelin
+   yuvarlak köşesinin üstüne boyanıyor → geçiş düz çizgi görünüyordu.
+   `overflow` ile kırpılmadı: gövdelerde yapışkan filtre kolonu yaşıyor. */
+html body :is(.fit-seam, .dikis) > :is(.zebra-a, .zebra-b):first-child{
+  border-top-left-radius:inherit;
+  border-top-right-radius:inherit;
+}
+
+/* 5b · JS zamanlaması. fit-shell.js dikişi sayfa açılırken basıyor; sonra
+   sayfa betiği bir bölümü gizleyince/gösterince dikiş yanlış yerde kalıyor.
+   HERO = fit-shell.js'in banner listesi (BAN). */
+/* (i) dikiş basılan bölüm SONRADAN gizlendi (program-detay: tasarım-durumu
+   şeridi `[data-goster-on][hidden]`) → dikiş bir sonraki görünür bölüme. */
+html body :is(.lib-top,.cp-top,.kp-top,.ol-top,.ed-top,.fs-top,.pd-hero,.chl-hero,.df-top,.au-top,.ke-top)
+  + .fit-seam.is-onbanner[hidden] + :not([hidden]){
+  position:relative; z-index:2;
+  margin-top:calc(-1 * var(--hero-bindirme));
+  border-top-left-radius:var(--hero-panel-r);
+  border-top-right-radius:var(--hero-panel-r);
+}
+/* (ii) hero ile dikiş arasına SONRADAN görünür bir bölüm girdi
+   (challenge-merkezi: "Katıldığın challenge" `#cmBolum` katılım varsa
+   açılıyor) → bindirme o bölüme geçer, eski dikiş sıradan bölüm olur. */
+html body :is(.lib-top,.cp-top,.kp-top,.ol-top,.ed-top,.fs-top,.pd-hero,.chl-hero,.df-top,.au-top,.ke-top)
+  + section:not([hidden]):not(.fit-seam):has(+ .fit-seam.is-onbanner){
+  position:relative; z-index:2;
+  margin-top:calc(-1 * var(--hero-bindirme));
+  border-top-left-radius:var(--hero-panel-r);
+  border-top-right-radius:var(--hero-panel-r);
+}
+html body :is(.lib-top,.cp-top,.kp-top,.ol-top,.ed-top,.fs-top,.pd-hero,.chl-hero,.df-top,.au-top,.ke-top)
+  + section:not([hidden]):not(.fit-seam) + .fit-seam.is-onbanner{
+  margin-top:0;
+  border-top-left-radius:0;
+  border-top-right-radius:0;
+}
+
+/* 5c · Hero ile gövde arasında saydam sekme rayı (antrenor-panelim:
+   `.lib-top + .pf-tabbar.ap-rail`, yapışkan DEĞİL). Ray gövdenin
+   başlığı sayılır: panelin yuvarlak üstü raya taşınır, gövde onun
+   devamı olur. Rayın eski 24px üst nefesi iç dolguya çevrildi. */
+html body .lib-top + .pf-tabbar.ap-rail{
+  position:relative; z-index:2;
+  top:auto;                                /* .pf-tabbar mobilde `top:62px` taşıyor; static iken etkisizdi, relative'de 62px kaydırıyordu */
+  margin-top:calc(-1 * var(--hero-bindirme));
+  padding-top:24px;
+  margin-bottom:0; padding-bottom:22px;    /* eski margin-bottom:22px → dolgu (zemin kesilmesin) */
+  background-color:var(--bg-white, #fff);  /* = .ap-body.zebra-a zemini (ölçüldü: #fff) */
+  border-top-left-radius:var(--hero-panel-r);
+  border-top-right-radius:var(--hero-panel-r);
+}
+html body .lib-top + .pf-tabbar.ap-rail + .ap-body.fit-seam{
+  border-top:0;
+  border-top-left-radius:0;
+  border-top-right-radius:0;
+}
