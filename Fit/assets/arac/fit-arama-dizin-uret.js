@@ -77,6 +77,22 @@ const ekle = (o) => { dizin.push(o); };
   });
 }
 
+/* 2b · DÖNEM PROGRAMLARI — ad donem-detay-v1.html'in kendi başlığından
+   (`[data-d] h3`), tarih ve açıklama donem-programlari-v1.html afişinden. */
+{
+  const det = oku('donem-detay-v1.html'), lst = oku('donem-programlari-v1.html');
+  const gor = {};
+  det.replace(/<div data-d="([a-z]+)"><div class="kutu-bas"><h3>([^<]+)<\/h3>/g, (m, d, h) => {
+    if (gor[d]) return m; gor[d] = 1;
+    const a = new RegExp('<a class="dn-afis" href="donem-detay-v1\\.html\\?durum=' + d + '"[\\s\\S]*?</a>').exec(lst);
+    const tarih = a ? (/<small>([^<]*)<\/small>/.exec(a[0]) || [])[1] : '';
+    const ack = a ? (/<span class="dn-afis-ack">([^<]*)<\/span>/.exec(a[0]) || [])[1] : '';
+    ekle({ tur: 'program', ad: etiketsiz(h), alt: ['Dönem programı', etiketsiz(tarih)].filter(Boolean).join(' · '),
+      ozet: etiketsiz(ack), href: 'donem-detay-v1.html?durum=' + d, gorsel: '', ek: '' });
+    return m;
+  });
+}
+
 /* 3 · CHALLENGE — assets/js/fit-challenge.js · KATALOG (tek kaynak) */
 {
   const K = literal(oku('assets/js/fit-challenge.js'), 'KATALOG');
@@ -120,7 +136,7 @@ const ekle = (o) => { dizin.push(o); };
     const img = /background-image:url\(&quot;(.*?)&quot;\)/.exec(blok);
     ekle({
       tur: 'salon', ad: oz(bas, 'data-ad'), alt: [oz(bas, 'data-bransad'), oz(bas, 'data-yer')].filter(Boolean).join(' · '),
-      ozet: 'Örnek veri', href: href ? varlik(href[1]) : 'salon-detay-v1.html', gorsel: img ? img[1] : '', ek: oz(bas, 'data-brans')
+      ozet: 'Spor salonu', href: href ? varlik(href[1]) : 'salon-detay-v1.html', gorsel: img ? img[1] : '', ek: oz(bas, 'data-brans')
     });
     return blok;
   });

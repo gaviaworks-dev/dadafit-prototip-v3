@@ -77,6 +77,14 @@
 
 /* gövde artık banner'a binmiyor */
 .chl-body{margin-top:0;border-radius:0}
+/* 2026-12-11 · ZEBRA (düzen kuralı: her bölüm başlığı kendi bandında, aynı zemin
+   alt alta yok). Gövde opak beyaz olduğu için zebraKur onu TEK bant sayıyordu;
+   içindeki bölümlerin zeminini sayfa kendisi elle veriyordu (beyaz/krem
+   sırası, "Diğer challenge'lar" ile kapanış CTA'sı alt alta beyaz).
+   Gövde ve bölümler saydam → zebraKur gövdeyi ve sekme panelini açar, her
+   <section> kendi bandı olur, renk ve dolgu ortak kuraldan gelir. */
+.chl-body{background:transparent}
+.chl-track,.chl-how,.chl-earn,.chl-comm,.chl-more,.chl-cta-sec,.wt-sec,.wt-history{background:transparent}
 
 @media (max-width:1024px){
   .chl-galeri{grid-template-columns:1fr}
@@ -108,3 +116,8 @@
   .chl-ust .chl-save{width:100%}
   .chl-ust .chl-join{flex-basis:100%}
 }
+
+/* 2026-12-11 · Su sekmesindeki ilk bant (wt-sec) 56/36 dolguyla Hareket
+   sekmesinin ilk bandından (#takip 74/44) farklıydı (düzen ölçtü). Bant
+   dolgusu ortak --sec-pad'e bağlandı; iki sekme rayın altında aynı başlar. */
+.wt-sec{padding-top:var(--sec-pad,74px);padding-bottom:var(--sec-pad,74px)}

@@ -55,16 +55,16 @@
 
    NEDEN fit-shell.js'in İÇİNDE DEĞİL: 22 kanon ekranı (fit-*.html)
    fit-shell.js yüklemez; kabukları sayfaya basılıdır. Yeni şablon
-   davranışı (arama paneli, seri/puan, Pro kapısı bağı) iki ailede de
+   davranışı (seri/puan, Pro kapısı bağı) iki ailede de
    çalışsın diye ayrı dosyada durur ve her sayfadan <script> ile çağrılır.
 
    İÇİNDEKİLER
      1 · Seri + puan   → [data-seri-puan] · [data-seri-sayac]
-     2 · Arama paneli  → #fitAra (beş grup)
+     2 · Eski arama paneli bağlantısı → ?ara= arama sayfasına (fit-ara-v1.html)
      3 · Pro kapısı    → [data-pro-gate]
      4 · Kas haritası  → [data-kas-harita]
      5 · Pro durumu    → body.is-pro
-     Demo parametreleri: ?ara=1 · ?ornek=1 · ?seri= · ?puan= · ?beslenme= · ?pro=1
+     Demo parametreleri: ?ara=… (→ arama sayfası) · ?ornek=1 · ?seri= · ?puan= · ?beslenme= · ?pro=1
 
    SAYI UYDURULMAZ: seri ve puan FIT_ROZET'in ölçtüğü değerdir (yerel
    kayıt). Ölçüm yoksa sıfır basılmaz, boş durum cümlesi basılır.
@@ -98,14 +98,6 @@
     });
   }
   function sayi(n) { return Number(n).toLocaleString('tr-TR'); }
-  /* Türkçe duyarlı sadeleştirme — ana sayfanın arama kutusuyla aynı kural. */
-  function sade(s) {
-    return (s || '').toLocaleLowerCase('tr-TR')
-      .replace(/ı/g, 'i').replace(/ş/g, 's').replace(/ğ/g, 'g')
-      .replace(/ü/g, 'u').replace(/ö/g, 'o').replace(/ç/g, 'c')
-      .replace(/â/g, 'a').replace(/î/g, 'i').replace(/û/g, 'u')
-      .replace(/\s+/g, ' ').trim();
-  }
 
   /* ==================================================================
      1 · SERİ + PUAN
@@ -181,152 +173,24 @@
         '</div>';
       el.innerHTML = h;
       if (o.ornek && !el.querySelector('.ornek-veri')) {
-        el.insertAdjacentHTML('beforeend', '<span class="ornek-veri"><i class="fa-solid fa-flask" aria-hidden="true"></i> Örnek veri</span>');
+        /* örnek-veri etiketi kaldırıldı (2026-12-11) */
       }
     });
   }
 
   /* ==================================================================
-     2 · ARAMA PANELİ — beş grup
+     2 · ARAMA — açılır panel KALDIRILDI (2026-12-11, kullanıcı kararı)
      ------------------------------------------------------------------
-     Dizin: egzersiz ve program adları Egzersizler / Tüm Programlar
-     sayfalarının kartlarından alındı (uydurulmadı). Challenge tek kalem
-     (sitedeki 30 günlük challenge). Antrenör ve salon listesi henüz
-     dolmadı → o iki grup "yakında" cümlesi basar, sahte sonuç basmaz.
+     Header'daki arama ikonu artık doğrudan arama sayfasına gider
+     (fit-ara-v1.html, Gastro/Gourmet düzeni). Panelin dizini, çizimi,
+     odak tuzağı ve stili silindi. Eski demo bağlantısı `?ara=…`
+     (ör. _ekranlar.html → dadafit-hub-v1.html?ara=plank) kırılmasın diye
+     yalnız bu yönlendirme kaldı: sorgu sayfaya `?q=` olarak taşınır.
      ================================================================== */
-  var KAS = { bacak: 'Bacak', karin: 'Karın', sirt: 'Sırt', gogus: 'Göğüs', omuz: 'Omuz', kalca: 'Kalça',
-    triceps: 'Triceps', biceps: 'Biceps', tumvucut: 'Tüm vücut' };
-  var EKIPMAN = { ekipmansiz: 'Ekipmansız', dambil: 'Dambıl', kettlebell: 'Kettlebell',
-    direncbandi: 'Direnç bandı', barfiksbari: 'Barfiks barı', vucut: 'Vücut ağırlığı', bant: 'Bant' };
-  var SEVIYE = { 1: 'Başlangıç', 2: 'Orta', 3: 'İleri' };
-  var HEDEF = { guc: 'Güç', kilo: 'Yağ yakımı', mobilite: 'Mobilite', dayaniklilik: 'Dayanıklılık' };
-
-  var EGZERSIZ = [
-    ['Goblet Squat', 'bacak', 'dambil', 2, 'goblet-squat'], ['Hava Squat (Bodyweight Squat)', 'bacak', 'ekipmansiz', 1, 'hava-squat'],
-    ['Plank (Şınav Duruşu)', 'karin', 'ekipmansiz', 2, 'plank'], ['Burpee', 'tumvucut', 'ekipmansiz', 3, 'burpee'],
-    ['Dambıl Kürek Çekme', 'sirt', 'dambil', 2, 'dambil-kurek'], ['Dağ Tırmanışı (Mountain Climber)', 'karin', 'ekipmansiz', 2, 'dag-tirmanisi'],
-    ['Barfiks (Pull-up)', 'sirt', 'barfiksbari', 3, 'barfiks'], ['Şınav (Push-up)', 'gogus', 'ekipmansiz', 2, 'sinav'],
-    ['Hamle (Lunge)', 'bacak', 'ekipmansiz', 1, 'hamle'], ['Dambıl Göğüs Press', 'gogus', 'dambil', 2, 'dambil-gogus-press'],
-    ['Dambıl Omuz Press', 'omuz', 'dambil', 2, 'dambil-omuz-press'], ['Yan Plank', 'karin', 'ekipmansiz', 2, 'yan-plank'],
-    ['Sehpa Dips (Bench Dips)', 'triceps', 'ekipmansiz', 2, 'sehpa-dips'], ['Dambıl Biceps Curl', 'biceps', 'dambil', 1, 'dambil-biceps'],
-    ['Dead Bug (Ölü Böcek)', 'karin', 'ekipmansiz', 1, 'dead-bug'], ['Bulgar Split Squat', 'bacak', 'ekipmansiz', 3, 'bulgar-split-squat'],
-    ['Kettlebell Swing', 'tumvucut', 'kettlebell', 3, 'kettlebell-swing'], ['Dambıl Romanya Deadlift', 'bacak', 'dambil', 2, 'dambil-romanya'],
-    ['Ters Şınav (Inverted Row)', 'sirt', 'ekipmansiz', 2, 'ters-sinav'], ['Bant Çekme (Band Row)', 'sirt', 'direncbandi', 1, 'bant-cekme'],
-    ['Superman (Yüzüstü Uzanma)', 'sirt', 'ekipmansiz', 1, 'superman'], ['Köprü (Glute Bridge)', 'kalca', 'ekipmansiz', 2, 'kopru'],
-    ['Tek Bacak Köprü', 'kalca', 'ekipmansiz', 2, 'tek-bacak-kopru'], ['Bant Yana Açma', 'omuz', 'direncbandi', 2, 'bant-yana-acma'],
-    ['Yüzücü (Y-T-W Kaldırış)', 'sirt', 'ekipmansiz', 1, 'yuzucu']
-  ].map(function (x) {
-    return { ad: x[0], alt: KAS[x[1]] + ' · ' + SEVIYE[x[3]] + ' · ' + EKIPMAN[x[2]], href: 'egzersiz-detay-v1.html?slug=' + x[4] };
-  });
-  var PROGRAM = [
-    ['8 Haftalık Güç Temeli', 'guc', 8, 2, '4-hafta-ev-antrenmani'], ['Evde HIIT', 'kilo', 4, 2, '8-hafta-mobilite'],
-    ['Yeni Başlayan 4 Hafta', 'guc', 4, 1, '12-hafta-guc-temeli'], ['Mobilite & Esneklik', 'mobilite', 4, 1, '8-hafta-salon-kondisyon'],
-    ['Düşük Tempo Kondisyon', 'dayaniklilik', 8, 1, '4-hafta-ev-antrenmani'], ['Dik Duruş Programı', 'mobilite', 12, 2, '8-hafta-mobilite'],
-    ['Yağ Yakım Devresi', 'kilo', 8, 2, '12-hafta-guc-temeli'], ['Koşuya Hazırlık 12 Hafta', 'dayaniklilik', 12, 3, '8-hafta-salon-kondisyon'],
-    ['İleri Güç & Hacim', 'guc', 12, 3, '4-hafta-ev-antrenmani']
-  ].map(function (x) {
-    return { ad: x[0], alt: HEDEF[x[1]] + ' · ' + x[2] + ' hafta · ' + SEVIYE[x[3]], href: 'program-detay-v1.html?slug=' + x[4] };
-  });
-  var CHALLENGE = [
-    { ad: '30 Günde Hareket Alışkanlığı', alt: 'Dada challenge’ı · 30 gün', href: 'challenge-v1.html' }
-  ];
-
-  var GRUPLAR = [
-    { key: 'egzersiz', ad: 'Egzersiz', ikon: 'fa-solid fa-dumbbell', veri: EGZERSIZ, tumu: 'Tüm egzersizler', href: 'egzersiz-kutuphane-v1.html' },
-    { key: 'program', ad: 'Program', ikon: 'fa-solid fa-clipboard-list', veri: PROGRAM, tumu: 'Tüm programlar', href: 'program-liste-v1.html' },
-    { key: 'challenge', ad: 'Challenge', ikon: 'fa-solid fa-trophy', veri: CHALLENGE, tumu: 'Challenge sayfası', href: 'challenge-merkezi-v1.html' },
-    { key: 'antrenor', ad: 'Antrenör', ikon: 'fa-solid fa-user-tie', veri: [], tumu: 'Antrenörler sayfası', href: 'antrenorler-v1.html',
-      bos: 'Antrenör listesi yakında dolacak.' },
-    { key: 'salon', ad: 'Salon', ikon: 'fa-solid fa-location-dot', veri: [], tumu: 'Salonlar sayfası', href: 'salonlar-v1.html',
-      bos: 'Salon rehberi dolunca burada aranır.' }
-  ];
-  GRUPLAR.forEach(function (g) { g.veri.forEach(function (v) { v.anahtar = sade(v.ad + ' ' + v.alt); }); });
-  var EN_COK = 4;
-
-  function araBas(q) {
-    var govde = d.getElementById('fitAraGovde');
-    if (!govde) return;
-    var s = sade(q), toplam = 0;
-    var kolonlar = GRUPLAR.map(function (g) {
-      var bas = '<h3><i class="' + g.ikon + '" aria-hidden="true"></i> ' + g.ad;
-      var ic = '';
-      if (!s) {
-        bas += '</h3>';
-        ic = g.href ? '<a class="ara-tumu" href="' + g.href + '">' + g.tumu + ' <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>'
-                    : '<p class="ara-yok">' + g.bos + '</p>';
-      } else {
-        var bulunan = g.veri.filter(function (v) { return v.anahtar.indexOf(s) > -1; });
-        toplam += bulunan.length;
-        bas += (bulunan.length ? '<span class="say">' + bulunan.length + '</span>' : '') + '</h3>';
-        if (bulunan.length) {
-          ic = bulunan.slice(0, EN_COK).map(function (v) {
-            return '<a class="ara-sonuc" href="' + v.href + '"><b>' + kacis(v.ad) + '</b><small>' + kacis(v.alt) + '</small></a>';
-          }).join('');
-          if (bulunan.length > EN_COK && g.href) {
-            ic += '<a class="ara-tumu" href="' + g.href + '">' + (bulunan.length - EN_COK) + ' sonuç daha <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>';
-          }
-        } else {
-          ic = '<p class="ara-yok">' + (g.veri.length ? 'Bu grupta eşleşme yok.' : g.bos) + '</p>';
-        }
-      }
-      return '<section class="ara-grup" data-ara-grup="' + g.key + '">' + bas + ic + '</section>';
-    }).join('');
-
-    if (s && !toplam) {
-      /* Boş durum: ikon, kısa cümle, tek eylem (kabuğun .lib-empty'si). */
-      govde.innerHTML =
-        '<div class="lib-empty show"><div class="ico"><i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i></div>' +
-        '<h3>“' + kacis(q) + '” için sonuç bulamadık</h3>' +
-        '<p>Hareket adı, kas grubu ya da program adıyla yeniden dene.</p>' +
-        '<button class="btn btn-fit" type="button" data-ara-temizle><i class="fa-solid fa-rotate-left" aria-hidden="true"></i> Aramayı temizle</button></div>';
-      return;
-    }
-    govde.innerHTML =
-      '<p class="ara-ipucu">' + (s ? '<b>' + toplam + '</b> sonuç · beş grupta' : 'Beş grupta ararız: egzersiz, program, challenge, antrenör, salon.') + '</p>' +
-      '<div class="ara-gruplar">' + kolonlar + '</div>';
-  }
-
   function aramaKur() {
-    var panel = d.getElementById('fitAra'), ac = d.getElementById('fitAraAc'), girdi = d.getElementById('fitAraGirdi');
-    if (!panel || !ac || !girdi) return;
-    var oncekiOdak = null;
-    function kilit(ac_) {
-      var S = kok.FIT_SHELL;
-      if (S && S.lockScroll && S.unlockScroll) { ac_ ? S.lockScroll() : S.unlockScroll(); }
-      else { d.documentElement.style.overflow = ac_ ? 'hidden' : ''; }
-    }
-    function acik() { return !panel.hidden; }
-    function goster() {
-      if (acik()) return;
-      oncekiOdak = d.activeElement;
-      panel.hidden = false; ac.setAttribute('aria-expanded', 'true'); kilit(true);
-      araBas(girdi.value);
-      setTimeout(function () { girdi.focus(); }, 0);
-    }
-    function gizle() {
-      if (!acik()) return;
-      panel.hidden = true; ac.setAttribute('aria-expanded', 'false'); kilit(false);
-      if (oncekiOdak && oncekiOdak.focus) oncekiOdak.focus();
-    }
-    ac.addEventListener('click', function (e) { e.preventDefault(); acik() ? gizle() : goster(); });
-    panel.addEventListener('click', function (e) {
-      if (e.target.closest('[data-ara-kapat]')) { gizle(); return; }
-      if (e.target.closest('[data-ara-temizle]')) { girdi.value = ''; araBas(''); girdi.focus(); }
-    });
-    girdi.addEventListener('input', function () { araBas(girdi.value); });
-    d.addEventListener('keydown', function (e) {
-      if (!acik()) return;
-      if (e.key === 'Escape') { e.preventDefault(); gizle(); return; }
-      if (e.key !== 'Tab') return;
-      /* odak panelin içinde döner */
-      var od = panel.querySelectorAll('a[href],button:not([disabled]),input');
-      if (!od.length) return;
-      var ilk = od[0], son = od[od.length - 1];
-      if (e.shiftKey && d.activeElement === ilk) { e.preventDefault(); son.focus(); }
-      else if (!e.shiftKey && d.activeElement === son) { e.preventDefault(); ilk.focus(); }
-    });
-    if (qs('ara') !== null) { var q = qs('ara'); if (q && q !== '1') girdi.value = q; goster(); }
-    kok.FIT_ORTAK.aramaAc = goster; kok.FIT_ORTAK.aramaKapat = gizle;
+    var q = qs('ara');
+    if (q === null || /(^|\/)fit-ara-v1\.html$/.test(location.pathname)) return;
+    location.replace('fit-ara-v1.html' + (q && q !== '1' ? '?q=' + encodeURIComponent(q) : ''));
   }
 
   /* ==================================================================
@@ -416,7 +280,7 @@
             '<img class="kas-yedek" alt="' + (yon === 'arka' ? 'Arka' : 'Ön') + ' gövde figürü" src="' + kok +
             '../dump/fit-prototip/assets/img/anatomi/govde-' + model + '-' + yon + '.png">');
           if (!el.querySelector('.kas-yedek-not')) el.insertAdjacentHTML('beforeend',
-            '<p class="ara-yok kas-yedek-not">Kas boyaması, sayfa bir sunucudan açıldığında görünür; dosyadan açınca tarayıcı izin vermez.</p>');
+            '<p class="ara-yok kas-yedek-not">Kas haritası şu an yüklenemedi. Sayfayı yenileyip tekrar dene.</p>');
         });
       });
     });
@@ -590,10 +454,10 @@
       suz();
     });
     d.addEventListener('click', function (e) {
-      var h = e.target.closest('[data-hedef]'); if (!h) return;
+      var h = e.target.closest('button[data-hedef]'); if (!h) return; /* yalnız hedef düğmeleri; kartlardaki data-hedef süzgeç özniteliği hariç (2026-12-11 acil düzeltme) */
       e.preventDefault(); e.stopPropagation();
       var ad = h.getAttribute('data-hedef'), ac = h.getAttribute('aria-pressed') !== 'true';
-      hepsi('[data-hedef]').forEach(function (x) {
+      hepsi('button[data-hedef]').forEach(function (x) {
         var benim = x.getAttribute('data-hedef') === ad && ac;
         x.setAttribute('aria-pressed', benim ? 'true' : 'false');
         x.innerHTML = benim ? ik('check') + ' Hedefin' : ik('bullseye') + ' Hedefim yap';
@@ -795,17 +659,16 @@
         if (fab && gorunur(fab)) { fab.style.bottom = ''; var fb = parseFloat(getComputedStyle(fab).bottom) || 22; if (cr.left < 260 && cr.top < H - fb + 4) fab.style.bottom = Math.round(H - cr.top + 12) + 'px'; } }
       else if (fab) fab.style.bottom = '';
       d.body.style.setProperty('--cerez-pay', pay + 'px');
-      /* "Gavia Works" imzası (sağ alt) ve alt bilgi satırı: düğmeler üstüne binmez, kalkar */
-      var imza = d.querySelector('.foot-bottom a[href*="gaviaworks"]'), kalk = 0, fbot = d.querySelector('.foot-bottom');
-      var enAlt = Math.min.apply(null, [msj, ust].filter(gorunur).map(function (e) { return parseFloat(getComputedStyle(e).bottom) || 22; }).concat([9999]));
-      if (imza && enAlt < 9999) { var r = imza.getBoundingClientRect(); if (r.height && r.top < H) kalk = Math.max(0, H - r.top + 10 - enAlt); }
-      if (fbot && fab && gorunur(fab)) { var fr = fbot.getBoundingClientRect(), b0 = parseFloat(getComputedStyle(fab).bottom) || 22; if (fr.height && fr.top < H) solKalk = Math.max(0, H - fr.top + 10 - b0); }
-/* HİZA KURALI (2026-12-11): alt bilgi sabit ve içeriğin ALTINDA durur; yalnız gerçekten göründüğünde kalkılır ve
-         sol (Mentör) ile sağ (sohbet · yukarı) AYNI miktarda kalkar — iki yan hep aynı hizada kalır. */
-      var acik = false; if (fbot) { var f2 = fbot.getBoundingClientRect(); if (f2.height && f2.top < H) { var ue = d.elementFromPoint(Math.round(W / 2), Math.min(H - 2, Math.round(f2.top + f2.height / 2))); acik = !!(ue && ue.closest && ue.closest('.footer')); } }
-      var ortak = acik ? Math.max(kalk, solKalk) : 0;
-      d.body.style.setProperty('--imza-kalk', ortak + 'px');
-      d.body.style.setProperty('--imza-kalk-sol', ortak + 'px');
+      /* ALT BİLGİDE (2026-12-11 · uikit · dadagastro.com /kabuk/mentor.js birebir): yüzen düğmeler footer'da
+         KALKMAZ (eski "imza kalkışı" kullanıcı revizesiyle kaldırıldı). Mentör, sayfanın dibine 260px kala
+         `foot-hide` ile aşağı kayıp kaybolur (kaydırılabilir boy > 320 iken); sağ sütun (sohbet · yukarı)
+         yerinde kalır. Geçiş: fit-uikit.css §6. */
+      var en = d.documentElement.scrollHeight - H, y = kok.scrollY || d.documentElement.scrollTop || 0;
+      if (fab) fab.classList.toggle('foot-hide', en > 320 && en - y < 260);
+      /* sona ≤120px: sohbet FAB'ı ≤1024'te imza/telif satırını örtmesin (dadadiet.com `dg-sonda`, kenar-dugmeler.js) */
+      d.documentElement.classList.toggle('fit-sonda', en - y <= 120);
+      d.body.style.setProperty('--imza-kalk', '0px');
+      d.body.style.setProperty('--imza-kalk-sol', '0px');
     }
     kok.addEventListener('scroll', olc, { passive: true }); kok.addEventListener('resize', olc);
     olc(); setTimeout(olc, 400); setTimeout(olc, 1500); setTimeout(olc, 3500);
@@ -868,7 +731,17 @@
       var o = [];
       [].forEach.call(kap.children, function (k) {
         if (!gorunur(k)) return;
+        /* şeffaf yüzen kart sarmalayıcıları bant değildir (kabuk dikişi de onları atlar); ≤640'ta tam genişliğe ulaşıp
+           zemin boyası almasınlar — challenge-v1 390'da iki panel a/b boyanıyordu, 1440'ta dar oldukları için boyanmıyordu */
+        if (k.matches('.fit-band-panel, .fp-gate')) return;
         var ic = [].filter.call(k.children, function (z) { return gorunur(z) && tam(z); });
+        /* Hesap/profil modül gövdesi: görünen sekme panelinde iki ya da daha çok tam genişlik blok varsa her biri bant olur
+           (ilki kimlik yüzeyinde kalır, sonrakiler almaşır — Diyet diyetisyen profili: kimlik F + gövde F → sonraki bant W). */
+        if (k.classList.contains('modul-govde')) {
+          var gc = [].filter.call(k.children, gorunur), pn = gc.length === 1 && gc[0].classList.contains('fit-pane') ? gc[0] : null;
+          var pc = pn ? [].filter.call(pn.children, function (z) { return gorunur(z) && tam(z); }) : [];
+          if (pc.length >= 2 && pc.length === [].filter.call(pn.children, gorunur).length && pc.every(function (z) { return z.tagName === 'SECTION'; })) { o.push.apply(o, pc); return; }
+        }
         if (!HERO.test(k.className) && !KIMLIK.test(k.className) && seffaf(getComputedStyle(k)) && ic.length >= 2 && tam(k)) o.push.apply(o, bantlar(k)); else o.push(k);
       });
       return o;
@@ -896,21 +769,101 @@
           sira = suzmeMi(s) ? 1 : 0;
         }
         if (!acikMi(c) || s.querySelector(':scope > iframe, :scope > [class*="map"] > iframe')) { o.tur = 'dis'; son = null; sira = 1 - sira; ilk = false; continue; }
+        /* data-zebra="devam": bant bir öncekinin rengini alır, sırayı çevirmez (ör. arama boş sonuç + öneri bölümü tek yüzey; Gastro /ara) */
+        if (s.getAttribute('data-zebra') === 'devam' && son != null) { o.tur = 'bant'; o.devam = true; o.renk = son; o.ilk = ilk; o.kimlikSonrasi = kimlikSonrasi; s.classList.add(son ? 'zebra-b' : 'zebra-a'); sira = 1 - son; ilk = false; kimlikSonrasi = false; continue; }
         if (s.offsetHeight < 200) { o.tur = 'serit'; o.renk = son == null ? sira : son; s.classList.add(o.renk ? 'zebra-b' : 'zebra-a'); continue; }
         o.tur = 'bant'; o.renk = sira; o.ilk = ilk; o.kimlikSonrasi = kimlikSonrasi;
         s.classList.add(sira ? 'zebra-b' : 'zebra-a'); son = sira; sira = 1 - sira; ilk = false; kimlikSonrasi = false;
       }
+      for (var h = 0; h < bas; h++) liste[h].tur = 'hero';
+      kok.__zebraBant = liste;   /* ölçüm/denetim betikleri için (salt okunur): {s: öğe, tur: hero|kimlik|bant|serit|dis, renk, ilk} */
       /* dolgu: bant üst = alt = --sec-pad (ilk panelin üstü ve kimliğe bitişik gövde hariç) — yalnız SECTION bantlarında */
       var P = parseFloat(getComputedStyle(d.documentElement).getPropertyValue('--sec-pad')) || 74;
       liste.forEach(function (o) {
-        if (o.tur !== 'bant' || o.s.tagName !== 'SECTION' || o.kimlikSonrasi) return;
-        if (!o.ilk && parseFloat(o.c.paddingTop) < P - 1) o.s.classList.add('zebra-pt');
+        if (o.tur !== 'bant' || o.s.tagName !== 'SECTION') return;
+        if (!o.ilk && !o.kimlikSonrasi && parseFloat(o.c.paddingTop) < P - 1) o.s.classList.add('zebra-pt');   /* kimliğe bitişik gövdenin üstü sayfanın kendi değeri */
         if (parseFloat(o.c.paddingBottom) < P - 1) o.s.classList.add('zebra-pb');
       });
+      bolumBosluk(liste);   /* zebra dolgusundan SONRA: yalnız hâlâ eksik kalanı tamamlar */
     }
     var t; function sonra() { clearTimeout(t); t = setTimeout(uygula, 200); }
     uygula(); kok.addEventListener('load', function () { setTimeout(uygula, 300); }); kok.addEventListener('resize', sonra);
     d.addEventListener('click', function () { setTimeout(uygula, 300); });
+  }
+  /* BÖLÜM İÇ BOŞLUĞU (2026-12-11 · kesin kural): hiçbir kutu, kart, info/uyarı bloğu ya da metin bir bölümün üst/alt
+     sınırına yaklaşmaz; bölümün normal dolgusu her yerde korunur.
+       · Bölüm = zemini aynı olan ardışık zebra bantları (görünen yüzey; aynı renkli iki bant arasındaki dikiş sınır değildir).
+       · İçerik = görünen metin satırı, görsel/svg/form öğesi ve kendi zemini/kenarlığı/gölgesi olan kutu. Negatif marjla
+         taşan ve absolute öğeler dahil; fixed öğeler, kapalı <details> içi ve taşma kırpmasıyla gizlenen kısım hariç.
+       · Hedef: --sec-pad (74 · ≤640'ta 44). Hero'dan sonraki ilk panelin üstü Gastro liste ölçüsü: 38 · ≤640'ta 24.
+       · Muaf (bilinçli): hero'nun kendisi, kendi zeminli ince şerit ve harita/görsel bandı (zebra 'dis').
+     Eksik kalan kadar dolgu bölümün ilk bandının üstüne / son bandının altına satır içi eklenir ([data-bb]). */
+  function bolumBosluk(liste) {
+    var m = d.querySelector('main'); if (!m || !liste || !liste.length) return;
+    hepsi('[data-bb]').forEach(function (e) { e.removeAttribute('data-bb'); (e.__bbOrj || []).forEach(function (o) { if (o[1]) e.style.setProperty(o[0], o[1], o[2]); else e.style.removeProperty(o[0]); }); });
+    var P = parseFloat(getComputedStyle(d.documentElement).getPropertyValue('--sec-pad')) || 74;
+    var PI = kok.matchMedia && kok.matchMedia('(max-width: 640px)').matches ? 24 : 38;
+    var REP = /^(IMG|SVG|VIDEO|CANVAS|IFRAME|INPUT|SELECT|TEXTAREA|BUTTON|PICTURE)$/i;
+    function seffaf(c) { return c.backgroundImage === 'none' && (c.backgroundColor === 'transparent' || /, 0\)$/.test(c.backgroundColor)); }
+    var govde = getComputedStyle(d.body).backgroundColor;
+    function zemin(e, i) { var c = getComputedStyle(e); return c.backgroundImage !== 'none' ? 'gorsel' + i : seffaf(c) ? govde : c.backgroundColor; }
+    var kos = [];
+    liste.forEach(function (o, i) { var z = zemin(o.s, i), s = kos[kos.length - 1]; if (s && s.z === z) s.b.push(o); else kos.push({ z: z, b: [o] }); });
+    /* zemin bölüm zemininden GÖRÜNÜR biçimde farklı mı: yarı saydam zemin bölüm rengi üstüne karıştırılır; kanal farkı ≤3 ise
+       aynı sayılır (ör. arama sekme rayı rgba(255,255,255,.93) beyaz panelde kutu değildir) */
+    function rgb(x) { var m = /rgba?\(([\d.]+), ([\d.]+), ([\d.]+)(?:, ([\d.]+))?\)/.exec(x || ''); return m ? [+m[1], +m[2], +m[3], m[4] == null ? 1 : +m[4]] : null; }
+    function farkli(bg, z) { var a = rgb(bg), b = rgb(z); if (!a || !b) return true;
+      return [0, 1, 2].some(function (i) { return Math.abs(a[3] * a[i] + (1 - a[3]) * b[i] - b[i]) > 3; }); }
+    function uc(bant, z) {   /* bandın görünen içeriğinin en üst / en alt kenarı (sayfa koordinatı) */
+      var r0 = bant.getBoundingClientRect(), ust = 1e9, alt = -1e9, sy = kok.pageYOffset;
+      function koy(t, b, k) { t = Math.max(t, k[0]); b = Math.min(b, k[1]); if (b - t < 1) return; ust = Math.min(ust, t); alt = Math.max(alt, b); }
+      /* dy: atadan gelen saf kaydırma (açılış animasyonu translateY) — ölçüm animasyon bitmiş yerleşime göre yapılır */
+      (function gez(e, k, dy) {
+        var c = getComputedStyle(e), tm = /^matrix\(1, 0, 0, 1, [-\d.e]+, ([-\d.e]+)\)$/.exec(c.transform); if (tm) dy += +tm[1];
+        if (c.display === 'none' || c.position === 'fixed' || c.visibility === 'hidden' && !e.children.length) return;
+        if (e.tagName === 'DETAILS' && !e.open) { var sm = e.querySelector(':scope > summary'); if (sm) gez(sm, k, dy); return; }
+        if (+c.opacity === 0) return;
+        var q0 = e.getBoundingClientRect(), q = { top: q0.top - dy, bottom: q0.bottom - dy, width: q0.width, height: q0.height }, kirpar = c.overflowX !== 'visible' || c.overflowY !== 'visible' || c.clipPath !== 'none';
+        if (e !== bant && kirpar && (!q.width || !q.height)) return;   /* kapalı akordeon (yükseklik 0 + overflow:hidden) */
+        if (e !== bant && q.width && q.height) {
+          if (c.position === 'absolute' && q.width >= r0.width * 0.95 && q.height >= r0.height * 0.9) return;   /* zemin/dekor katmanı */
+          if (c.visibility === 'visible') {
+            if (REP.test(e.tagName) || c.backgroundImage !== 'none' || (!seffaf(c) && farkli(c.backgroundColor, z)) || c.boxShadow !== 'none') koy(q.top + sy, q.bottom + sy, k);
+            else {   /* yalnız kenarlık: yalnız çizilen kenar sayılır (üst çizgili ayraç bölümün altına "değmez") */
+              var kn = function (y) { return parseFloat(c['border' + y + 'Width']) > 0 && !/, 0\)$|transparent/.test(c['border' + y + 'Color']); };
+              if (kn('Left') || kn('Right')) koy(q.top + sy, q.bottom + sy, k);
+              else { if (kn('Top')) koy(q.top + sy, q.top + sy + parseFloat(c.borderTopWidth), k); if (kn('Bottom')) koy(q.bottom + sy - parseFloat(c.borderBottomWidth), q.bottom + sy, k); }
+            }
+          }
+          if (kirpar) k = [Math.max(k[0], q.top + sy), Math.min(k[1], q.bottom + sy)];
+        }
+        if (/^svg$/i.test(e.tagName)) return;
+        for (var n = e.firstChild; n; n = n.nextSibling) {
+          if (n.nodeType === 1) gez(n, k, dy);
+          else if (n.nodeType === 3 && c.visibility === 'visible' && n.textContent.trim()) { var rg = d.createRange(); rg.selectNodeContents(n); var t = rg.getBoundingClientRect(); if (t.width && t.height) koy(t.top - dy + sy, t.bottom - dy + sy, k); }
+        }
+      })(bant, [-1e9, 1e9], 0);
+      return [ust, alt];
+    }
+    function ekle(e, y, px) {
+      if (!e.__bbOrj) e.__bbOrj = ['padding-top', 'padding-bottom'].map(function (p) { return [p, e.style.getPropertyValue(p), e.style.getPropertyPriority(p)]; });
+      e.style.setProperty('padding-' + y, (parseFloat(getComputedStyle(e).getPropertyValue('padding-' + y)) || 0) + px + 'px', 'important'); e.setAttribute('data-bb', '');
+    }
+    kos.forEach(function (k, i) {
+      var ilkB = k.b[0], sonB = k.b[k.b.length - 1];
+      if (k.b.every(function (o) { return o.tur === 'hero' || o.tur === 'dis'; })) return;
+      var heroSonrasi = i > 0 && kos[i - 1].b.every(function (o) { return o.tur === 'hero'; });
+      for (var tur = 0; tur < 3; tur++) {
+        var z = k.z.indexOf('gorsel') === 0 ? '' : k.z, ust = 1e9, alt = -1e9, sy = kok.pageYOffset;
+        k.b.forEach(function (o) { var u = uc(o.s, z); ust = Math.min(ust, u[0]); alt = Math.max(alt, u[1]); });
+        if (ust >= 1e9) return;
+        var top = ilkB.s.getBoundingClientRect().top + sy, bot = sonB.s.getBoundingClientRect().bottom + sy, is = false;
+        var hu = heroSonrasi ? PI : P;
+        if (ilkB.tur !== 'hero' && ilkB.tur !== 'dis' && ust - top < hu - 1) { ekle(ilkB.s, 'top', hu - (ust - top)); is = true; }
+        if (sonB.tur !== 'hero' && sonB.tur !== 'dis' && bot - alt < P - 1) { ekle(sonB.s, 'bottom', P - (bot - alt)); is = true; }
+        if (!is) break;
+      }
+    });
   }
   /* HESAP EKRANLARI · DEMO: bu ekranlar boş bir hesabın sabit görüntüsüdür (motorları makette yüklü değil). Demo açıkken
      sayaçlar ve "katıldığın challenge" alanı, demo deposundaki kayıtlardan hesaplanıp doldurulur. ÖRNEK VERİ. */
@@ -924,7 +877,7 @@
     var kad = KAD.filter(function (k) { return puan >= k[1] && aktifGun >= k[2]; }).pop(), sonraki = KAD[KAD.indexOf(kad) + 1];
     var SAY = { 'Tamamlanan antrenman': g.length, 'Aktif program': dm.program ? 1 : 0, 'Kazanılan rozet': rozet, 'Challenge': Object.keys(ch).length, 'Toplam puan': puan, 'Aktif gün': aktifGun };
     hepsi('.sayac').forEach(function (s) { var l = s.querySelector('span'), b = s.querySelector('b'); if (l && b && SAY[l.textContent.trim()] != null) b.textContent = SAY[l.textContent.trim()]; });
-    var DEMO = ' <span class="ornek-veri"><i class="fa-solid fa-flask" aria-hidden="true"></i> Demo veri</span>';
+    var DEMO = '';
     var a = d.getElementById('chmAktif');
     if (a && a.querySelector('.bos-durum')) {
       var h = '';
@@ -938,7 +891,7 @@
     var st = d.getElementById('rzStat');
     if (st) { var bl = st.querySelectorAll('.galeri-hap b'); if (bl[0] && bl[1]) { var top = (+bl[0].textContent || 0) + (+bl[1].textContent || 0); bl[0].textContent = rozet; bl[1].textContent = Math.max(0, top - rozet); } if (bl[3]) bl[3].textContent = puan; }
     var rk = d.getElementById('rzRank');
-    if (rk && rk.classList.contains('bos-durum') && kad) { rk.classList.remove('bos-durum'); rk.innerHTML = '<div class="ozet-bas"><h3><i class="fa-solid fa-stairs" aria-hidden="true"></i> Kademen: ' + kad[0] + '</h3><span class="fp-badge ok">' + puan + ' puan · ' + aktifGun + ' aktif gün</span></div>' + (sonraki ? '<p>Sıradaki kademe <b>' + sonraki[0] + '</b>: ' + sonraki[1] + ' puan ve ' + sonraki[2] + ' aktif gün ister.</p><div class="fp-bar"><span style="width:' + Math.min(100, Math.round(Math.min(puan / sonraki[1], aktifGun / sonraki[2]) * 100)) + '%"></span></div>' : '') + '<p class="fpx-note">' + DEMO + '</p>'; }
+    if (rk && rk.classList.contains('bos-durum') && kad) { rk.classList.remove('bos-durum'); rk.innerHTML = '<div class="ozet-bas"><h3><i class="fa-solid fa-stairs" aria-hidden="true"></i> Kademen: ' + kad[0] + '</h3><span class="fp-badge ok">' + puan + ' puan · ' + aktifGun + ' aktif gün</span></div>' + (sonraki ? '<p>Sıradaki kademe <b>' + sonraki[0] + '</b>: ' + sonraki[1] + ' puan ve ' + sonraki[2] + ' aktif gün ister.</p><div class="fp-bar"><span style="width:' + Math.min(100, Math.round(Math.min(puan / sonraki[1], aktifGun / sonraki[2]) * 100)) + '%"></span></div>' : '') ; }
   }
   /* BOŞLUK: aynı kabın içinde alt alta gelen iki kutu (zemini/kenarlığı ve yuvarlak köşesi olan blok) birbirine yapışmaz —
      aralarında 8 px'ten az boşluk varsa alttakine tasarım dilindeki kart aralığı (20 px) verilir. Bilerek bitişik kurulan
@@ -990,24 +943,54 @@
   /* ETİKET ŞERİDİ (.etiket-serit · fit-ortak.css §7): taşma varsa uçlara yumuşak silinme sınıfı verir.
      ETIKET_SERIT: mevcut sayfalardaki etiket/çip/filtre satırlarının kapları — bunlara sınıf burada eklenir
      (veriden çizilen kartlar dahil; sonradan eklenen içerik MutationObserver ile yakalanır). */
-  var ETIKET_SERIT = '.rv-akt, .rv-sehir, .fpx-sert, .cipler:has(> .cip), .st-nav, .lib-sort, .ed-meta, .ed-musc-tags, .evd-meta, .evd-tag-row, .ab-spec, .macro-row, .paket-ozellikler, .ft-rail, .chips:has(> .chip), .pd-meta, .sd-cipler, .ik-suzgec, .lg-menu, .hub-tags, .coach-tags, .coach-badges, .pr-tags, .rev-tags, .ad-meta, .disc-badges, .fy-filtre, .pp-cips, .ft-meta, .yer-fmt, .isb-for, .salon-brans, .tepkiler';
+  var ETIKET_SERIT = '.rv-akt, .rv-sehir, .fpx-sert, .cipler:has(> .cip), .st-nav, .lib-sort, .ed-meta, .ed-musc-tags, .evd-meta, .evd-tag-row, .ab-spec, .macro-row, .paket-ozellikler, .ft-rail, .chips:has(> .chip), .pd-meta, .sd-cipler, .ik-suzgec, .lg-menu, .hub-tags, .coach-tags, .coach-badges, .pr-tags, .rev-tags, .ad-meta, .disc-badges, .fy-filtre, .pp-cips, .ft-meta, .yer-fmt, .isb-for, .salon-brans, .tepkiler, .sira:has(> .puan-rozet):has(> .fp-badge)';
   function etiketSeritKur() {
     var bekl = null;
     function olc() {
       bekl = null;
       if (ETIKET_SERIT) hepsi(ETIKET_SERIT).forEach(function (e) { if (!e.classList.contains('etiket-serit')) e.classList.add('etiket-serit'); });
       hepsi('.etiket-serit').forEach(function (e) {
-        if (!e.__esm) {   /* kabın kendi marjını sınıfsız ölç (CSS payı bunun üstüne -6px ekler) */
-          e.__esm = 1; e.classList.remove('etiket-serit'); var mc = getComputedStyle(e);
-          ['Top', 'Right', 'Bottom', 'Left'].forEach(function (y) { e.style.setProperty('--es-m' + y.charAt(0).toLowerCase(), (parseFloat(mc['margin' + y]) || 0) + 'px'); });
-          e.classList.add('etiket-serit');
-        }
+        if (!e.hasAttribute('data-es')) ayarla(e);
         var tas = e.scrollWidth - e.clientWidth > 2, x = Math.abs(e.scrollLeft);
         e.classList.toggle('tasiyor-sag', tas && x < e.scrollWidth - e.clientWidth - 2);
         e.classList.toggle('tasiyor-sol', tas && x > 2);
         if (!e.__esd) { e.__esd = 1; e.addEventListener('scroll', function () { if (!bekl) bekl = kok.requestAnimationFrame(olc); }, { passive: true }); surukle(e); }
       });
     }
+    /* Kırpmasız pay (fit-ortak.css §7): şeridi paysız ölç (ilk çipin üstü + ardından gelen öğenin üstü), [data-es] ile 6px
+       payı aç, sonra ikisi de eski yerine oturana dek üst/alt düzeltmeyi ayarla. Blok akışta negatif marj komşu marjla
+       çökebildiği için (ör. önceki öğenin margin-bottom'u büyükse) düzeltme birkaç turda bulunur. Görünmeyen şerit beklemede kalır. */
+    var YON = ['top', 'right', 'bottom', 'left'];
+    function ayarla(e) {
+      var ilk = [].filter.call(e.children, function (k) { return k.getBoundingClientRect().height; })[0];
+      if (!ilk || !e.offsetHeight) return;
+      var mc = getComputedStyle(e), m = {}, oto = {}, pd = {}, ek = {}, dis = [e.style.getPropertyValue('display'), e.style.getPropertyPriority('display')];
+      YON.forEach(function (y) { m[y] = parseFloat(mc.getPropertyValue('margin-' + y)) || 0; pd[y] = parseFloat(mc.getPropertyValue('padding-' + y)) || 0; ek[y] = Math.max(0, 6 - pd[y]); });
+      e.style.setProperty('display', 'none', 'important');   /* görünmezken getComputedStyle 'auto'yu olduğu gibi verir */
+      var ms = getComputedStyle(e); YON.forEach(function (y) { oto[y] = ms.getPropertyValue('margin-' + y) === 'auto'; });
+      if (dis[0]) e.style.setProperty('display', dis[0], dis[1]); else e.style.removeProperty('display');
+      var n = e, tak = null;
+      while (n && n !== d.body && !tak) { var x = n.nextElementSibling; while (x && (!x.getBoundingClientRect().height || /absolute|fixed|sticky/.test(getComputedStyle(x).position))) x = x.nextElementSibling; if (x) tak = x; else n = n.parentElement; }
+      function alt() { return tak ? tak.getBoundingClientRect().top : e.parentElement.getBoundingClientRect().bottom; }
+      var t0 = ilk.getBoundingClientRect().top, a0 = alt(), p0 = e.parentElement.getBoundingClientRect().top, dt = 0, db = 0, kay = 0, i, f;
+      if (!e.__esOrj) e.__esOrj = ['margin-top', 'margin-right', 'margin-bottom', 'margin-left', 'padding-top', 'padding-right', 'padding-bottom', 'padding-left', 'position', 'top'].map(function (p) { return [p, e.style.getPropertyValue(p), e.style.getPropertyPriority(p)]; });
+      /* kay: üst marj auto ise ya da negatif üst marj ebeveynin içinden çöküp ebeveyni de kaydırıyorsa üst taraf marjla değil
+         position:relative; top:-(pay) ile telafi edilir (üst marj olduğu gibi kalır, alt marj iki payı birden geri alır). */
+      function yaz() { var v = { top: kay ? m.top : m.top - ek.top + dt, right: m.right - ek.right, bottom: m.bottom - ek.bottom - (kay ? ek.top : 0) + db, left: m.left - ek.left };
+        YON.forEach(function (y) { if (!oto[y] && !(kay && y === 'top') && (ek[y] || (y === 'top' ? dt : y === 'bottom' ? db || kay : 0))) e.style.setProperty('margin-' + y, v[y] + 'px', 'important'); });
+        if (kay) { e.style.setProperty('position', 'relative', 'important'); e.style.setProperty('top', -ek.top + 'px', 'important'); } }
+      if (!ek.top && !ek.right && !ek.bottom && !ek.left) { e.setAttribute('data-es', ''); return; }   /* dolgusu zaten yetiyor */
+      YON.forEach(function (y) { if (ek[y]) e.style.setProperty('padding-' + y, pd[y] + ek[y] + 'px', 'important'); });
+      e.setAttribute('data-es', ''); yaz();
+      if (!oto.top) for (i = 0; i < 10; i++) { f = ilk.getBoundingClientRect().top - t0; if (Math.abs(f) < 0.5) break; dt -= f; if (Math.abs(dt) > 30) { dt = 0; yaz(); break; } yaz(); }
+      if (ek.top && (oto.top || Math.abs(e.parentElement.getBoundingClientRect().top - p0) > 0.5) && mc.position === 'static') {
+        kay = 1; dt = 0; e.style.removeProperty('margin-top'); yaz();
+        if (e.__esOrj[0][1]) e.style.setProperty('margin-top', e.__esOrj[0][1], e.__esOrj[0][2]);
+      }
+      for (i = 0; i < 10; i++) { f = alt() - a0; if (Math.abs(f) < 0.5) break; db -= f; if (Math.abs(db) > 30) { db = 0; yaz(); break; } yaz(); }
+    }
+    function sifirla() { hepsi('.etiket-serit[data-es]').forEach(function (e) { e.removeAttribute('data-es');
+      (e.__esOrj || []).forEach(function (o) { if (o[1]) e.style.setProperty(o[0], o[1], o[2]); else e.style.removeProperty(o[0]); }); }); }
     /* Fareyle sürükleyerek kaydırma (dokunmatik zaten doğal kayar; kabuğun .drag-scroll'u varsa ona bırakılır). */
     function surukle(e) {
       if (e.classList.contains('drag-scroll')) return;
@@ -1019,18 +1002,25 @@
       e.addEventListener('click', function (v) { if (oynadi) { v.preventDefault(); v.stopPropagation(); oynadi = false; } }, true);
     }
     function sonra() { if (!bekl) bekl = kok.requestAnimationFrame(olc); }
-    olc(); kok.addEventListener('resize', sonra); kok.addEventListener('load', sonra); setTimeout(olc, 900); setTimeout(olc, 2000);
+    var rz; olc(); kok.addEventListener('resize', function () { sonra(); clearTimeout(rz); rz = setTimeout(function () { sifirla(); olc(); }, 200); });
+    kok.addEventListener('load', function () { sifirla(); olc(); }); setTimeout(olc, 900); setTimeout(olc, 2000);
+    d.addEventListener('click', function () { setTimeout(olc, 300); }, true);   /* sekme/akordeonla görünür olan şeritler */
     if (kok.MutationObserver) { var t; new MutationObserver(function () { clearTimeout(t); t = setTimeout(olc, 120); }).observe(d.body, { childList: true, subtree: true }); }
   }
   /* KIRINTI ALT BOŞLUĞU: kırıntının altı her sayfada 20 px (fit-ortak.css §6). Kap flex/grid ise ve kendi satır aralığı
      (row-gap) varsa, ikisi toplanmasın diye kırıntının alt marjı aradaki farka iner. */
   function kirintiKur() {
+    var EB = '.eyebrow,.ust-etiket,.fpx-kicker';
+    function kirintiEb(n) { return parseFloat(getComputedStyle(n).getPropertyValue('--kirinti-eb')) || 24; }
     function olc() {
       hepsi('nav[aria-label="Sayfa yolu"], nav[aria-label="breadcrumb"]').forEach(function (n) {
         n.style.removeProperty('margin-bottom');
         var p = n.parentElement; if (!p) return; var c = getComputedStyle(p);
         if (!/flex|grid/.test(c.display) || (c.display.indexOf('flex') > -1 && c.flexDirection.indexOf('column') < 0)) return;
-        var g = parseFloat(c.rowGap) || 0; if (g > 0) n.style.setProperty('margin-bottom', Math.max(0, 20 - g) + 'px', 'important');
+        /* hedef 20; altında eyebrow varsa --kirinti-eb (24 · ≤640 16 — fit-ortak.css §6, hero 2026-12-11) */
+        var s = n.nextElementSibling; while (s && !s.matches(EB) && s.firstElementChild) s = s.firstElementChild;   /* ilk içerik zinciri */
+        var h = (s && s.matches(EB)) ? kirintiEb(n) : 20;
+        var g = parseFloat(c.rowGap) || 0; if (g > 0) n.style.setProperty('margin-bottom', Math.max(0, h - g) + 'px', 'important');
       });
       /* Banner'a raptiyeli (absolute) kırıntı: altındaki içerik kırıntıya 20 px'ten fazla yaklaşmasın (kısa banner'larda
          ortalanan içerik kırıntının altına giriyordu — yasal-v1, fit-testi-sonuc-v1 @390). */
@@ -1043,8 +1033,10 @@
         if (!k) return;
         for (var tur = 0; tur < 4; tur++) {   /* kap içeriği dikeyde ortalıyorsa marjın yarısı yansır: birkaç turda oturur */
           var ust = 1e9; r = n.getBoundingClientRect();
-          [k].concat([].slice.call(k.querySelectorAll('*'))).forEach(function (x) { if (x.children.length && x !== k) return; var q = x.getBoundingClientRect(); if (!q.height || q.left > r.left + Math.max(r.width, 300) || q.right < r.left) return; ust = Math.min(ust, q.top); });
-          var eksik = 20 - (ust - r.bottom); if (ust >= 1e9 || eksik <= 0.5) break;
+          var ustEb = false, yaprak = 1e9;   /* en üstteki içerik eyebrow ise hedef --kirinti-eb, ölçü eyebrow kutusunun üstünden */
+          [k].concat([].slice.call(k.querySelectorAll('*'))).forEach(function (x) { if (x.children.length && x !== k) return; var e = x.closest(EB), q = (e || x).getBoundingClientRect(); if (!q.height || q.left > r.left + Math.max(r.width, 300) || q.right < r.left) return; ust = Math.min(ust, q.top); if (x !== k && q.top < yaprak) { yaprak = q.top; ustEb = !!e; } });
+          if (yaprak - ust > 1) ustEb = false;   /* kabın kendi üst dolgusu varsa eyebrow en üstte sayılmaz */
+          var eksik = (ustEb ? kirintiEb(n) : 20) - (ust - r.bottom); if (ust >= 1e9 || eksik <= 0.5) break;
           k.style.setProperty('margin-top', (parseFloat(getComputedStyle(k).marginTop) || 0) + eksik + 'px', 'important'); k.setAttribute('data-kirinti-pay', '1');
         }
       });
@@ -1055,3 +1047,32 @@
   if (d.readyState === 'loading') d.addEventListener('DOMContentLoaded', kur); else kur();
 })(window);
 /* ==== REVİZE 2 SON ==== */
+
+/* ==== GÖRÜŞ BİLDİR · fit-* AİLESİ GÖNDERİM ADIMI (hero · 2026-12-11) ====
+   v1 ailesinde fit-shell.js formu yakalayıp başarı ekranını (#fbSuccess)
+   gösteriyor; fit-* ailesi fit-shell.js'i yüklemediği için form tarayıcının
+   kendi gönderimine düşüyor, sayfa yeniden yükleniyordu. İki aile aynı sonucu
+   versin diye fit-shell.js'teki davranışın aynısı (yerel; ağ isteği YOK).
+   fit-shell.js yüklüyse hiçbir şey yapmaz (çift bağlama olmasın). */
+(function (d) {
+  if (d.querySelector('script[src*="fit-shell.js"]')) return;
+  function kur() {
+    var m = d.getElementById('fbModal'), f = d.getElementById('fbForm'), s = d.getElementById('fbSuccess');
+    if (!m || !f || !s || f.hasAttribute('data-gorus-kur')) return;
+    f.setAttribute('data-gorus-kur', '1');
+    f.addEventListener('submit', function (e) {
+      e.preventDefault(); f.hidden = true; s.hidden = false;
+      s.setAttribute('tabindex', '-1'); s.focus();
+    });
+    var g = d.getElementById('fbAgain');
+    if (g) g.addEventListener('click', function () {
+      s.hidden = true; f.hidden = false; var i = f.querySelector('.fb-topic'); if (i) i.focus();
+    });
+    /* kapanınca forma dön (fit-shell.js close() ile aynı: 300 ms sonra) */
+    new MutationObserver(function () {
+      if (m.classList.contains('show')) return;
+      setTimeout(function () { if (m.classList.contains('show')) return; f.hidden = false; s.hidden = true; f.reset(); }, 300);
+    }).observe(m, { attributes: true, attributeFilter: ['class'] });
+  }
+  if (d.readyState === 'loading') d.addEventListener('DOMContentLoaded', kur); else kur();
+})(document);

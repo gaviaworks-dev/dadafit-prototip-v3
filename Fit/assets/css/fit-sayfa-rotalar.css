@@ -1,0 +1,84 @@
+/* =====================================================================
+   ROTALAR — rota kartı (.rk-kart) · 2026-12-11
+   Kart dili antrenör kartından (.coach-card · fit-shell.css) alındı;
+   ölçüler antrenorler-v1 @1440/@390 Playwright ölçümüyle eşlendi:
+     kart      r16 · 1px --line · sh-sm · hover -6px + sh-lg
+     görsel    275×268 @1440 (oran sabit) · alt gradyan .72
+     rozetler  üst 12/12 · 11/700 · pad 6/11 · r8 · ara 8
+               (branş = --fit zemin · zorluk = beyaz + renkli nokta)
+     ad/alt    sol 16 · alt 14 · 18/800 beyaz · 12.5/600 %82 beyaz
+     gövde     pad 15/18 · satır arası 12
+     etiketler h30 · 11.5/600 · pad 5/11 · r8 · --fit-tint/--fit-line
+     bilgi     h20 · 12.5/500 --muted · ikon 12 --fit-deep · değer 800
+     düğme     ayak üst çizgi + 14 · tam genişlik · 13.5/700 · pad 11/14
+               · r12 · --fit-deep (hover #005989, ok +3px)
+   Kartı fit-kesif.js kart() çizer (rota dalı); kullanan sayfalar:
+   rotalar-v1.html (#ksGrid) ve rota-detay-v1.html ("Yakındaki diğer
+   rotalar"). Sekme/filtre şeridi: fit-kesif-filtre.css (ortak).
+   ===================================================================== */
+.disc-grid:has(> .rk-kart){align-items:stretch}
+
+.rk-kart{position:relative;display:flex;flex-direction:column;min-width:0;background:var(--paper);border:1px solid var(--line);border-radius:var(--radius-lg);overflow:hidden;box-shadow:var(--sh-sm);transition:transform .3s var(--ease),box-shadow .3s var(--ease),border-color .3s var(--ease)}
+.rk-kart:hover{transform:translateY(-6px);border-color:#dcdcdc;box-shadow:var(--sh-lg)}
+.rk-kart:focus-within{border-color:#dcdcdc}
+.rk-link{display:flex;flex-direction:column;flex:1 1 auto;min-width:0;color:inherit;text-decoration:none}
+.rk-link:focus-visible{outline:3px solid var(--fit);outline-offset:-3px;border-radius:var(--radius-lg)}
+
+/* görsel: branş stok görseli üstte; yoksa ya da yüklenmezse alttaki branş ikonu görünür */
+.rk-medya{position:relative;aspect-ratio:275/268;overflow:hidden;display:grid;place-items:center;background:var(--zemin-2,#f2f2f2)}
+.rk-yedek{font-size:var(--yazi-51,51px);color:var(--cizgi-vurgu-koyu,#c9c9c9);line-height:1}
+.rk-foto{position:absolute;inset:0;background-size:cover;background-position:center}
+.rk-medya::after{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;background:linear-gradient(180deg,rgba(33,30,22,0) 40%,rgba(18,16,11,.72))}
+
+.rk-rozetler{position:absolute;top:12px;left:12px;right:56px;z-index:2;gap:8px}
+.rk-brans,.rk-durum{display:inline-flex;align-items:center;font-size:11px;font-weight:700;line-height:1.55;padding:6px 11px;border-radius:var(--radius-sm)}
+.rk-brans{gap:7px;background:var(--fit);color:#fff;letter-spacing:.01em;box-shadow:0 2px 8px color-mix(in srgb,var(--marka-murekkep,#00638c) 34%,transparent)}
+.rk-brans i{font-size:11.5px}
+.rk-durum{gap:6px;background:rgba(255,255,255,.94);color:var(--slate)}
+.rk-durum .dot{width:7px;height:7px;border-radius:50%;display:block;background:var(--muted)}
+.rk-zor-kolay .dot{background:var(--kurumsal-yesil,#009d4f)}
+.rk-zor-orta .dot{background:var(--fit,#0093d0)}
+.rk-zor-zor .dot{background:#e08a00}
+.rk-zor-teknik .dot{background:var(--tehlike,#b3261e)}
+
+.rk-id{position:absolute;left:16px;right:16px;bottom:14px;z-index:2;min-width:0}
+.rk-id h3{margin:0;color:#fff;font-size:18px;font-weight:800;letter-spacing:-.01em;line-height:1.2;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.rk-id span{display:block;margin-top:3px;color:rgba(255,255,255,.82);font-size:12.5px;font-weight:600;line-height:1.55;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.rk-id span i{font-size:11.5px;margin-right:2px}
+
+.rk-kart .disc-save{top:12px;right:12px;z-index:3}
+
+/* gövde: etiket satırı + bilgi satırı */
+.rk-govde{display:flex;flex-direction:column;gap:12px;flex:1 1 auto;padding:15px 18px 12px}
+.rk-etiket{gap:8px}
+.rk-etiket>span{display:inline-flex;align-items:center;gap:6px;font-size:11.5px;font-weight:600;line-height:1.5;color:var(--slate-2);background:var(--fit-tint);border:1px solid var(--fit-line);padding:5px 11px;border-radius:var(--radius-sm)}
+.rk-etiket>.rk-uzak{color:var(--fit-deep)}
+.rk-etiket i{font-size:10.5px}
+.rk-bilgi{display:flex;align-items:center;gap:14px;min-height:20px;font-size:12.5px;font-weight:500;line-height:20px;color:var(--muted);white-space:nowrap;min-width:0}
+.rk-bilgi .m{display:inline-flex;align-items:center;gap:6px;min-width:0;overflow:hidden;text-overflow:ellipsis}
+.rk-bilgi .m:first-child{flex:0 0 auto}
+.rk-bilgi i{flex:0 0 auto;color:var(--fit-deep);font-size:12px}
+.rk-bilgi b{color:var(--slate);font-weight:800}
+
+/* ayak: tam genişlik tek düğme, her kartta aynı alt hizada */
+.rk-kart .rk-ayak{display:flex;margin:auto 18px 18px;padding-top:14px;border-top:1px solid var(--line)}
+.rk-kart .rk-cta{display:flex;flex:1 1 auto;width:100%;align-items:center;justify-content:center;gap:8px;min-height:43px;padding:11px 14px;border:0;border-radius:var(--radius-md);background:var(--fit-deep);color:#fff;font-size:13.5px;font-weight:700;line-height:1.55;box-shadow:none;transition:background .2s var(--ease)}
+.rk-kart .rk-cta i{transition:transform .2s var(--ease)}
+.rk-kart:hover .rk-cta,.rk-kart .rk-cta:focus-visible{background:#005989;color:#fff}
+.rk-kart:hover .rk-cta i{transform:translateX(3px)}
+
+@media (max-width:1280px){ .rk-medya{aspect-ratio:4/3} }
+@media (max-width:1024px){
+  .rk-kart .disc-save{width:44px;height:44px;top:8px;right:8px}
+  .rk-rozetler{right:60px}
+}
+@media (max-width:640px){
+  .rk-medya{aspect-ratio:6/5}
+  .rk-id h3{font-size:16px}
+  .rk-govde{padding:13px 14px 12px}
+  .rk-kart .rk-ayak{margin:auto 14px 15px}
+}
+@media (prefers-reduced-motion:reduce){
+  .rk-kart,.rk-kart:hover{transform:none}
+  .rk-kart:hover .rk-cta i{transform:none}
+}

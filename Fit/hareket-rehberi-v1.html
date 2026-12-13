@@ -2,6 +2,7 @@
 <html lang="tr">
 <head>
 <meta charset="utf-8" />
+<script src="assets/js/fit-tohum-surum.js"></script>
   <meta name="robots" content="noindex, nofollow" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <title>Hareket Rehberi — DadaFit · Doğru Hareket & Günlük Aktivite</title>
@@ -198,7 +199,7 @@ a.hub-card:hover .hub-foot .go i{transform:translateX(3px)}
         <p class="lead">Her kategori hareketi listelemekle kalmaz — nasıl ve neden yapıldığını da anlatır. İlk rehber hazır, diğerleri sırada.</p>
       </div>
     </div>
-    <div class="hr-grid">
+    <div class="hr-grid" data-sayfala="12" data-sayfala-birim="kategori">
 
       <!-- 1 · YENİ BAŞLAYANLAR — AKTİF (pilot makale) -->
       <a class="hub-card reveal" href="hareket-yeni-baslayanlar-v1.html">
@@ -322,9 +323,7 @@ a.hub-card:hover .hub-foot .go i{transform:translateX(3px)}
   var cards=Array.prototype.slice.call(grid.querySelectorAll('.ex-card'));
   var filters=document.getElementById('libFilters');
   var countEl=document.getElementById('libCount');
-  var moreSeen=document.getElementById('moreSeen');
   var emptyEl=document.getElementById('libEmpty');
-  var moreWrap=document.getElementById('libMore');
  // aktif seçim: her grup için Set (all = filtre yok)
   var sel={kas:new Set(),ekipman:new Set(),seviye:new Set()};
 
@@ -363,9 +362,7 @@ a.hub-card:hover .hub-foot .go i{transform:translateX(3px)}
       if(ok)shown++;
     });
     countEl.textContent=shown;
-    if(moreSeen)moreSeen.textContent=shown;
     emptyEl.classList.toggle('show',shown===0);
-    if(moreWrap)moreWrap.style.display=shown===0?'none':'';
   }
 
   filters.querySelectorAll('.fgroup').forEach(function(g){
@@ -417,26 +414,7 @@ a.hub-card:hover .hub-foot .go i{transform:translateX(3px)}
         if(ok)shown++;
       });
       countEl.textContent=shown;
-      if(moreSeen)moreSeen.textContent=shown;
       emptyEl.classList.toggle('show',shown===0);
-      if(moreWrap)moreWrap.style.display=shown===0?'none':'';
-    });
-  }
-
- // "daha fazla yükle" — mockup: aynı kartları klonlayıp ekler (gerçekte API sayfası)
-  var loadMore=document.getElementById('loadMore');
-  if(loadMore){
-    var loaded=false;
-    loadMore.addEventListener('click',function(){
-      if(loaded){loadMore.parentElement.style.display='none';return;}
-      cards.slice(0,8).forEach(function(card){
-        var clone=card.cloneNode(true);
-        grid.appendChild(clone);
-        cards.push(clone);
-      });
-      loaded=true;
-      apply();
-      loadMore.innerHTML='<i class="fa-solid fa-check"></i> Tüm hareketler yüklendi';
     });
   }
 
@@ -489,5 +467,7 @@ a.hub-card:hover .hub-foot .go i{transform:translateX(3px)}
 
 
 
+<!-- sayfalama: liste/kart gösteren her sayfada (kullanıcı kuralı 2026-12-11) -->
+<script src="assets/js/fit-sayfalama-bagla.js"></script>
 </body>
 </html>

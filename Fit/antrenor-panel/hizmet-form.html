@@ -38,23 +38,22 @@
   </div>
   <button type="button" class="panel-katla" aria-pressed="false" aria-label="Menüyü daralt"><i class="fa-solid fa-chevron-left" aria-hidden="true"></i></button>
   <div class="panel-menu-govde">
-    <div class="panel-menu-bolum">01 Genel</div>
     <a class="panel-menu-link" href="genel-bakis.html"><i class="fa-solid fa-gauge-high"></i>Genel Bakış</a>
-    <div class="panel-menu-bolum">02 Danışanlarım</div>
+    <div class="panel-menu-bolum">Danışanlarım</div>
     <a class="panel-menu-link" href="danisanlar.html"><i class="fa-solid fa-users"></i>Danışanlar</a>
     <a class="panel-menu-link" href="programlar.html"><i class="fa-solid fa-clipboard-list"></i>Programlar</a>
     <a class="panel-menu-link" href="randevular.html"><i class="fa-solid fa-calendar-days"></i>Randevular<span class="sayac" data-sayac="randevu" hidden></span></a>
     <a class="panel-menu-link" href="mesajlar.html"><i class="fa-solid fa-comments"></i>Mesajlar<span class="sayac" data-sayac="mesaj" hidden></span></a>
-    <div class="panel-menu-bolum">03 İşim</div>
+    <div class="panel-menu-bolum">İşim</div>
     <a class="panel-menu-link aktif" aria-current="page" href="hizmetler.html"><i class="fa-solid fa-box-open"></i>Hizmetlerim</a>
     <a class="panel-menu-link" href="kazanclar.html"><i class="fa-solid fa-wallet"></i>Kazançlar ve Ödemeler</a>
     <a class="panel-menu-link" href="degerlendirmeler.html"><i class="fa-solid fa-star"></i>Değerlendirmeler</a>
-    <div class="panel-menu-bolum">04 Hesabım</div>
+    <div class="panel-menu-bolum">Hesabım</div>
     <a class="panel-menu-link" href="profilim.html"><i class="fa-solid fa-id-card"></i>Profilim</a>
     <a class="panel-menu-link" href="ayarlar.html"><i class="fa-solid fa-sliders"></i>Ayarlar</a>
   </div>
   <div class="panel-menu-alt">
-    <a class="panel-menu-link" href="../antrenor-detay-v1.html" target="_blank" rel="noopener"><i class="fa-solid fa-arrow-up-right-from-square"></i>Profilimi sitede gör</a>
+    <a class="panel-menu-link" href="../fit-giris.html"><i class="fa-solid fa-right-from-bracket" aria-hidden="true"></i>Çıkış</a>
   </div>
 </nav>
 
@@ -87,17 +86,19 @@
 
 <main class="panel-govde">
   <div class="panel-sayfa">
-    <nav class="ap-kirinti" aria-label="Konum"><a href="genel-bakis.html"><i class="fa-solid fa-house" aria-hidden="true"></i><span>Antrenör Paneli</span></a><i class="fa-solid fa-chevron-right ayrac" aria-hidden="true"></i><a href="hizmetler.html">Hizmetlerim</a><i class="fa-solid fa-chevron-right ayrac" aria-hidden="true"></i><span aria-current="page" data-kirinti-son>Yeni paket</span></nav>
     <div class="panel-bas">
       <div><h1 id="hfBaslik">Yeni paket</h1><p>Paketin adı, kapsamı ve ücreti. Kaydettiğin paket DadaFit ekibinin onayına gider; onaylanınca profilinde "Seanslar" sekmesinde yayına girer.</p></div>
+      <div class="eylem-satiri">
+        <a class="dugme hayalet geri-bag" href="hizmetler.html"><i class="fa-solid fa-arrow-left" aria-hidden="true"></i> <span>Hizmetlerim</span></a>
+      </div>
     </div>
     <form novalidate id="hfForm">
       <div class="form-duzen">
         <div class="kart panel">
           <div class="form-bolum">
             <h3 class="form-bolum-bas"><i class="fa-solid fa-id-card" aria-hidden="true"></i> Künye</h3>
+            <div class="alan"><label class="alan-etiket" for="hfAd">Paket adı <span class="zorunlu">*</span></label><input class="alan-girdi" type="text" id="hfAd" required placeholder="Örn. Aylık Paket" maxlength="60"></div>
             <div class="alan-izgara c2">
-              <div class="alan"><label class="alan-etiket" for="hfAd">Paket adı <span class="zorunlu">*</span></label><input class="alan-girdi" id="hfAd" required placeholder="Örn. Aylık Paket" maxlength="60"></div>
               <div class="alan"><label class="alan-etiket" for="hfTip">Tip</label><select class="alan-secim" id="hfTip"><option>Görüşme</option><option>Tek seans</option><option>Seans paketi</option><option>Aylık paket</option><option>Program</option></select></div>
             </div>
             <div class="alan"><label class="alan-etiket" for="hfAciklama">Ne içeriyor <span class="zorunlu">*</span></label>
@@ -119,9 +120,9 @@
             <div class="alan-izgara c2">
               <div class="alan"><label class="alan-etiket" for="hfFiyat">Fiyat (₺)</label><input class="alan-girdi" id="hfFiyat" inputmode="decimal" placeholder="Örn. 1600">
                 <span class="alan-yardim"><i class="fa-solid fa-circle-info"></i><span> Fiyatı sen belirlersin; komisyon danışana gösterilmez. Boş ya da 0 = ücretsiz.</span></span></div>
-              <div class="alan"><span class="alan-etiket">Senin payın <span class="ap-varsayim">varsayım %10</span></span>
+              <div class="alan"><span class="alan-etiket">Senin payın <span class="ap-not">komisyon %10</span></span>
                 <div class="alan-hesaplanan" id="hfPay">—</div>
-                <span class="alan-yardim"><i class="fa-solid fa-lock"></i><span> Komisyon oranını değiştiremezsin; tüm antrenörlerde aynıdır ve yönetim panelinden okunur.</span></span></div>
+                <span class="alan-yardim"><i class="fa-solid fa-lock"></i><span> Komisyon oranı tüm antrenörlerde aynıdır.</span></span></div>
             </div>
           </div>
           <div class="form-eylem kart-alt">
@@ -143,7 +144,7 @@
           </div>
           <div class="kart panel">
             <div class="kart-bas"><h2 class="kart-baslik">Durum</h2></div>
-            <div class="kart-govde"><div class="ap-serit" id="hfDurum"><span class="rozet pasif">Yeni · kaydedilmedi</span></div>
+            <div class="kart-govde"><div class="ap-serit" id="hfDurum"><span class="rozet pasif">Yeni paket</span></div>
               <p class="ap-not" style="margin-top:10px">Onay süreci: Taslak → Onay bekliyor → Yayında. Reddedilirse gerekçesi burada görünür.</p></div>
           </div>
           <div class="kart panel" id="hfTehlike" hidden>
@@ -164,6 +165,7 @@
 <script src="../../kanon/admin-kit.js"></script>
 <script src="../assets/js/fit-tarih-secici.js"></script>
 <script src="_ortak/panel.js"></script>
+<script src="_ortak/liste.js"></script>
 <script src="../admin/_ortak/panel-haber.js"></script>
 <script>
 (function () {
@@ -171,7 +173,7 @@
   var f = function (x) { return document.getElementById(x); };
   if (id && !h) { AP_TOAST('Bu adreste paket yok; yeni paket formu açıldı.', 'hata'); }
   if (h) {
-    f('hfBaslik').textContent = h.ad; document.querySelector('[data-kirinti-son]').textContent = h.ad;
+    f('hfBaslik').textContent = h.ad;
     f('hfAd').value = h.ad; f('hfTip').value = h.tip; f('hfAciklama').value = h.aciklama; f('hfSeans').value = h.seans;
     f('hfSure').value = parseInt(h.sure, 10) || 50; f('hfGecer').value = h.gecerlilik; f('hfFiyat').value = h.fiyat === null ? '' : h.fiyat;
     var D = { yayinda: '<span class="rozet ikonlu olumlu"><i class="fa-solid fa-circle-check"></i> Yayında</span>', 'onay-bekliyor': '<span class="rozet ikonlu bekleme"><i class="fa-solid fa-hourglass-half"></i> Onay bekliyor</span>', taslak: '<span class="rozet pasif">Taslak</span>' };
@@ -197,9 +199,9 @@
   }
   f('hfForm').addEventListener('submit', function (ev) { ev.preventDefault(); if (!dogrula()) return;
     f('hfDurum').innerHTML = '<span class="rozet ikonlu bekleme"><i class="fa-solid fa-hourglass-half"></i> Onay bekliyor</span>';
-    AP_TOAST('Paket onaya gönderildi (maket)'); setTimeout(function () { location.href = 'hizmetler.html'; }, 1200); });
-  f('hfTaslak').addEventListener('click', function () { if (!f('hfAd').value.trim()) { f('hfAd').closest('.alan').classList.add('hatali'); f('hfAd').focus(); AP_TOAST('Taslak için en az paket adı gerekli.', 'hata'); return; } AP_TOAST('Taslak kaydedildi (maket)'); });
-  f('hfArsiv').addEventListener('click', function () { AP_ONAY('Paket arşivlensin mi?', 'Profilden kalkar; satın almış danışanların hakları korunur.', 'Arşivle', function (ok) { if (ok) { AP_TOAST('Paket arşivlendi (maket)'); setTimeout(function () { location.href = 'hizmetler.html'; }, 1000); } }); });
+    AP_TOAST('Paket onaya gönderildi'); setTimeout(function () { location.href = 'hizmetler.html'; }, 1200); });
+  f('hfTaslak').addEventListener('click', function () { if (!f('hfAd').value.trim()) { f('hfAd').closest('.alan').classList.add('hatali'); f('hfAd').focus(); AP_TOAST('Taslak için en az paket adı gerekli.', 'hata'); return; } AP_TOAST('Taslak kaydedildi'); });
+  f('hfArsiv').addEventListener('click', function () { AP_ONAY('Paket arşivlensin mi?', 'Profilden kalkar; satın almış danışanların hakları korunur.', 'Arşivle', function (ok) { if (ok) { AP_TOAST('Paket arşivlendi'); setTimeout(function () { location.href = 'hizmetler.html'; }, 1000); } }); });
 })();
 </script>
 </body></html>

@@ -2,6 +2,7 @@
 <html lang="tr">
 <head>
 <meta charset="utf-8" />
+<script src="assets/js/fit-tohum-surum.js"></script>
   <meta name="robots" content="noindex, nofollow" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <title>DadaFit Egzersizleri — DadaFit</title>
@@ -803,7 +804,7 @@
   <div class="wrap">
     <div class="sec-head"><div>
         <span class="eyebrow"><i class="fa-solid fa-dumbbell" aria-hidden="true"></i> Kart durumları</span>
-        <h2>Döngü videolu kart ve kilit</h2><p class="lead">Kartta döngü video önizleme; Pro hareket kilit rozetiyle.</p>
+        <h2>Döngü videolu kart ve kilit</h2><p class="lead">Her hareketi kısa videosuyla incele; Pro hareketler kilit rozetiyle işaretli.</p>
       </div></div>
     <div class="durum-serit" role="group" aria-label="Tasarım durumu"><span><i class="fa-solid fa-layer-group" aria-hidden="true"></i> Durum</span><div class="fit-tabs" role="tablist"><button class="fit-tab" type="button" role="tab" data-durum="kilit" aria-selected="true">Pro kilitli hareket</button><button class="fit-tab" type="button" role="tab" data-durum="yukleniyor" aria-selected="false">Yükleniyor</button></div></div><div data-d="kilit"><div class="hub-grid"><a class="hub-card kart-kilitli" href="pro-v1.html" data-pro-gate data-pro-title="Bu hareket Pro'da" data-pro-desc="Kettlebell Swing ve diğer ileri hareketler DadaFit Pro ile açılır."><div class="hub-media video"><span class="hub-cat fit">Tüm vücut</span><span class="hub-pro"><i class="fa-solid fa-lock" aria-hidden="true"></i> Pro'da açılır</span><span class="vd-sure"><i class="fa-solid fa-rotate" aria-hidden="true"></i> 7 sn</span><span class="vd-yer"><i class="fa-solid fa-circle-play" aria-hidden="true"></i>Döngü video</span><div class="hub-tags"><span class="hub-tag"><i class="fa-solid fa-signal" aria-hidden="true"></i> İleri</span><span class="hub-tag"><i class="fa-solid fa-weight-hanging" aria-hidden="true"></i> Kettlebell</span></div></div><div class="hub-body"><h4>Kettlebell Swing</h4><p>Kalça itişiyle güç ve dayanıklılık.</p><div class="hub-foot"><span><i class="fa-solid fa-lock" aria-hidden="true"></i> Pro</span><span class="go">Kilidi Gör <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></span></div></div></a><a class="hub-card kart-kilitli" href="pro-v1.html" data-pro-gate data-pro-title="Bu hareket Pro'da" data-pro-desc="Bulgar Split Squat ve diğer ileri hareketler DadaFit Pro ile açılır."><div class="hub-media video"><span class="hub-cat fit">Bacak</span><span class="hub-pro"><i class="fa-solid fa-lock" aria-hidden="true"></i> Pro'da açılır</span><span class="vd-sure"><i class="fa-solid fa-rotate" aria-hidden="true"></i> 8 sn</span><span class="vd-yer"><i class="fa-solid fa-circle-play" aria-hidden="true"></i>Döngü video</span><div class="hub-tags"><span class="hub-tag"><i class="fa-solid fa-signal" aria-hidden="true"></i> İleri</span><span class="hub-tag"><i class="fa-solid fa-person" aria-hidden="true"></i> Ekipmansız</span></div></div><div class="hub-body"><h4>Bulgar Split Squat</h4><p>Arka ayağı yükseltilmiş tek bacak squat'ı.</p><div class="hub-foot"><span><i class="fa-solid fa-lock" aria-hidden="true"></i> Pro</span><span class="go">Kilidi Gör <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></span></div></div></a></div><p class="kucuk" style="margin-top:var(--bosluk-12)">Kilitli hareket gizlenmez; kartın üstünde tek tip kilit rozetiyle görünür. Veride karşılığı olmayan filtre seçeneği gösterilmez.</p></div><div data-d="yukleniyor"><div class="hub-grid"><div class="iskelet" role="status" aria-label="Yükleniyor"></div><div class="iskelet" aria-hidden="true"></div><div class="iskelet" aria-hidden="true"></div><div class="iskelet" aria-hidden="true"></div></div></div>
   </div>
@@ -819,6 +820,7 @@
 <script src="assets/js/fit-ortak.js"></script>
 <script src="assets/js/fit-mesaj.js"></script>
 <script src="assets/js/fit-kayit.js"></script>
+<script src="assets/js/fit-sayfalama-bagla.js"></script>
 <script>
 /* ===== SAYFA JS — EGZERSİZ KÜTÜPHANESİ ===== */
 (function(){
@@ -944,7 +946,8 @@
  /* R11/M6 · "daha fazla yükle" KALDIRILDI. Eski kod gerçek sayfa çekmiyor,
     mevcut kartların ilk 8'ini KLONLAYIP listeye ekliyordu — yani aynı
     hareket listede iki kez görünüyordu. Yerine gerçek sayfalama geldi. */
-  window.FIT_LIB_PAGI = FIT_PAGI({
+  /* 2026-12-11 · adres bağı: ?sayfa= + geri tuşu (fit-sayfalama-bagla.js; motor yine FIT_PAGI) */
+  window.FIT_LIB_PAGI = FIT_SAYFALAMA_BAGLA({
     kap: document.getElementById('libPagi'),
     ust: document.getElementById('libGrid'),
     sayfaBoy: 12,

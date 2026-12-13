@@ -2,6 +2,7 @@
 <html lang="tr">
 <head>
 <meta charset="utf-8" />
+<script src="assets/js/fit-tohum-surum.js"></script>
   <meta name="robots" content="noindex, nofollow" />
 <meta name="description" content="DadaFit kullanıcı profili: paylaşılan hareketler, form ipuçları, kaydedilenler, tamamlanan antrenmanlar ve rutin koleksiyonları." />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -2015,7 +2016,7 @@ body[data-roles~="antrenor"] .pf-actions > .pf-panel{
     <!-- K16 · kapak/fotoğraf değiştirme dürüstlük şeridi — yalnız dosya
          seçildikten sonra görünür, yalnız own görümde ("Kaydedildi" YAZMAZ,
          bu turda sunucuya yükleme yok). -->
-    <p class="pf-photo-note pf-edit-aff" id="pfPhotoNote" hidden><i class="fa-solid fa-circle-info" aria-hidden="true"></i> Önizleme — bu ekran maket, seçtiğin görsel sunucuya yüklenmiyor; sayfayı yenileyince eski görsele döner.</p>
+    <p class="pf-photo-note pf-edit-aff" id="pfPhotoNote" hidden><i class="fa-solid fa-circle-info" aria-hidden="true"></i> Önizleme — kaydettiğinde profilinde görünür.</p>
 
     <!-- sayaç şeridi (TD künye kartı dili) — diyetisyen profesyonel şerit (rol-koşullu) -->
     <div class="pf-stats pf-rl-dyt">
@@ -2046,7 +2047,8 @@ body[data-roles~="antrenor"] .pf-actions > .pf-panel{
 </section>
 
 <!-- ================= DEFTER SEKMELERİ ================= -->
-<section class="sec" id="defter" style="background:var(--bg-white);padding-top:var(--sec-pad)">
+<!-- üst dolgu 0: sekme rayı şeridin 24 px (≤640: 34) altında — Gastro .pf-tabbar; ölçü fit-hizalama.css PROFİL BAŞLIĞI · ORTAK -->
+<section class="sec" id="defter" style="background:var(--bg-white);padding-top:0">
   <div class="wrap">
     <div class="pf-tabbar">
       <div class="pf-tabs" role="tablist" aria-label="Hareket defteri bölümleri">
@@ -2077,7 +2079,7 @@ body[data-roles~="antrenor"] .pf-actions > .pf-panel{
       <!-- diyetisyen: Pro içerik teaser (rol-koşullu; canonical .pro-gate ile kilitli) -->
       <div class="pf-pro-band pf-rl-dyt" data-pro-gate
            data-pro-title="Elif'in Pro koleksiyonu Pro üyelere özel"
-           data-pro-desc="Uzm. Dyt. Elif Şahin'in makro hesaplı haftalık planları ve danışanlarına özel pro koleksiyonuna erişmek için DadaFit Pro'ya yükselt.">
+           data-pro-desc="Uzm. Dyt. Defne Aral'ın makro hesaplı haftalık planları ve danışanlarına özel pro koleksiyonuna erişmek için DadaFit Pro'ya yükselt.">
         <span class="pf-pro-ico"><i class="fa-solid fa-crown"></i></span>
         <div class="pf-pro-tt">
           <b>Elif'in Pro koleksiyonu <span class="pf-pro-tag"><i class="fa-solid fa-crown"></i> Pro</span></b>
@@ -3056,7 +3058,7 @@ body[data-roles~="antrenor"] .pf-actions > .pf-panel{
             <div class="rev-who"><b>Merve K. <span class="rev-badge"><i class="fa-solid fa-circle-check"></i> Doğrulanmış danışan</span></b><span>Online danışan · 4 ay</span></div>
             <div class="rev-rate"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i></div>
           </div>
-          <p class="rev-text">Elif Hanım'la 4 aydır çalışıyorum. Açlık çekmeden, kendi evimdeki malzemelerle 9 kilo verdim. Her hafta planı hayatıma göre güncelliyor, sorularıma birkaç saat içinde dönüyor.</p>
+          <p class="rev-text">Defne Hanım'la 4 aydır çalışıyorum. Açlık çekmeden, kendi evimdeki malzemelerle 9 kilo verdim. Her hafta planı hayatıma göre güncelliyor, sorularıma birkaç saat içinde dönüyor.</p>
           <div class="rev-tags"><span class="rev-tag">Kilo Yönetimi</span><span class="rev-tag">Online</span></div>
           <div class="rev-reply"><b><i class="fa-solid fa-reply"></i> Uzmanın yanıtı</b>Bu yorumu paylaştığınız için teşekkürler Merve! Sürdürülebilir ilerlemeniz harika 👏</div>
           <div class="rev-foot">
@@ -3367,7 +3369,7 @@ body[data-roles~="antrenor"] .pf-actions > .pf-panel{
       <div class="apt-av" style="background-image:url('https://images.unsplash.com/photo-1559839734-2b71ea197ec2?w=300&q=80&auto=format&fit=crop&exp=7&gam=6&sat=-9&high=8&vib=5')"></div>
       <div>
         <h3>Randevu Al</h3>
-        <p><i class="fa-solid fa-circle-check"></i> Uzm. Dyt. Elif Şahin</p>
+        <p><i class="fa-solid fa-circle-check"></i> Uzm. Dyt. Defne Aral</p>
       </div>
       <button class="apt-close" id="aptClose" type="button" aria-label="Kapat"><i class="fa-solid fa-xmark"></i></button>
     </div>
@@ -3416,7 +3418,7 @@ body[data-roles~="antrenor"] .pf-actions > .pf-panel{
       <div class="apt-success">
         <span class="ok"><i class="fa-solid fa-check"></i></span>
         <h4>Randevu talebin alındı</h4>
-        <p id="aptSuccessText">Uzm. Dyt. Elif Şahin onayladığında e-posta ve SMS ile bilgilendirileceksin. Ödemeyi onay sonrası güvenli şekilde tamamlayabilirsin.</p>
+        <p id="aptSuccessText">Uzm. Dyt. Defne Aral onayladığında e-posta ve SMS ile bilgilendirileceksin. Ödemeyi onay sonrası güvenli şekilde tamamlayabilirsin.</p>
       </div>
     </div>
   </div>
@@ -3432,7 +3434,7 @@ body[data-roles~="antrenor"] .pf-actions > .pf-panel{
     <div class="apt-body" id="msgForm">
       <div class="apt-block">
         <div class="apt-lbl"><i class="fa-solid fa-pen"></i> Mesajın</div>
-        <div class="fb-field"><textarea placeholder="Hangi konuda destek istiyorsun? Hedefini kısaca anlat — Elif Hanım uygunsa randevu önerecektir." required></textarea></div>
+        <div class="fb-field"><textarea placeholder="Hangi konuda destek istiyorsun? Hedefini kısaca anlat — Defne Hanım uygunsa randevu önerecektir." required></textarea></div>
         <div class="fb-field"><input type="email" placeholder="E-posta adresin (yanıt için) *" required /></div>
       </div>
       <div class="apt-foot">
@@ -3444,7 +3446,7 @@ body[data-roles~="antrenor"] .pf-actions > .pf-panel{
       <div class="apt-success">
         <span class="ok"><i class="fa-solid fa-check"></i></span>
         <h4>Mesajın iletildi</h4>
-        <p>Uzm. Dyt. Elif Şahin yanıtladığında e-posta ile haberdar olacaksın.</p>
+        <p>Uzm. Dyt. Defne Aral yanıtladığında e-posta ile haberdar olacaksın.</p>
       </div>
     </div>
   </div>
@@ -3456,7 +3458,7 @@ body[data-roles~="antrenor"] .pf-actions > .pf-panel{
       <div class="apt-av" style="background-image:url('https://images.unsplash.com/photo-1544005313-94ddf0286df2?w=300&q=80&auto=format&fit=crop&exp=7&gam=6&sat=-9&high=8&vib=5')"></div>
       <div>
         <h3>Randevu Al</h3>
-        <p><i class="fa-solid fa-shield-halved"></i> Antrenör Elif Şahin</p>
+        <p><i class="fa-solid fa-shield-halved"></i> Antrenör Melis Karaca</p>
       </div>
       <button class="apt-close" id="atAptClose" type="button" aria-label="Kapat"><i class="fa-solid fa-xmark"></i></button>
     </div>
@@ -3503,7 +3505,7 @@ body[data-roles~="antrenor"] .pf-actions > .pf-panel{
       <div class="apt-success">
         <span class="ok"><i class="fa-solid fa-check"></i></span>
         <h4>Randevu talebin alındı</h4>
-        <p id="atAptSuccessText">Antrenör Elif Şahin onayladığında e-posta ve SMS ile bilgilendirileceksin.</p>
+        <p id="atAptSuccessText">Antrenör Melis Karaca onayladığında e-posta ve SMS ile bilgilendirileceksin.</p>
       </div>
     </div>
   </div>
@@ -3531,7 +3533,7 @@ body[data-roles~="antrenor"] .pf-actions > .pf-panel{
       <div class="apt-success">
         <span class="ok"><i class="fa-solid fa-check"></i></span>
         <h4>Mesajın iletildi</h4>
-        <p>Antrenör Elif Şahin yanıtladığında e-posta ile haberdar olacaksın.</p>
+        <p>Antrenör Melis Karaca yanıtladığında e-posta ile haberdar olacaksın.</p>
       </div>
     </div>
   </div>
@@ -3632,9 +3634,30 @@ body[data-roles~="antrenor"] .pf-actions > .pf-panel{
   // üye (yalnız kullanici) → "Hareket Defterim" KORUNUR.
   var _roles=(document.body.getAttribute('data-roles')||'').split(/\s+/);
   var isOperator=_roles.indexOf('diyetisyen')>-1||_roles.indexOf('antrenor')>-1||_roles.indexOf('isletme')>-1;
+  /* ROL KİMLİĞİ: üye "Elif Şahin" yalnız üye olarak görünür. Antrenör ve
+     diyetisyen katmanı ayrı kişilerdir (antrenör kataloğuyla aynı ad:
+     antrenorler-v1 · slug melis-karaca). Yalnız profil gövdesi ve
+     modallar değişir; kabuktaki hesap adı (FIT_USER) dokunulmaz. */
+  var _kimlik = _roles.indexOf('antrenor')>-1 ? {ad:'Melis Karaca', ilk:'Melis', ek:'’nın', ilkEk:'’in', handle:'@meliskaraca'}
+              : _roles.indexOf('diyetisyen')>-1 ? {ad:'Defne Aral', ilk:'Defne', ek:'’ın', ilkEk:'’nin', handle:'@defnearal'}
+              : null;
+  if(_kimlik){
+    var _kok=[], _el=document.getElementById('pageMain');
+    while(_el && _el.id!=='fitShellBottom'){ if(_el.nodeType===1 && _el.tagName!=='SCRIPT') _kok.push(_el); _el=_el.nextElementSibling; }
+    _kok.forEach(function(k){
+      var w=document.createTreeWalker(k, NodeFilter.SHOW_TEXT, null), n, liste=[];
+      while((n=w.nextNode())) liste.push(n);
+      liste.forEach(function(t){
+        var v=t.nodeValue, y=v.replace(/Elif Şahin/g,_kimlik.ad).replace(/Elif[’']in/g,_kimlik.ilk+_kimlik.ilkEk).replace(/@elifsahin/g,_kimlik.handle);
+        var o=t.previousSibling;
+        if(o && o.nodeType===1 && o.textContent===_kimlik.ad) y=y.replace(/^[’']in\b/, _kimlik.ek);
+        if(y!==v) t.nodeValue=y;
+      });
+    });
+  }
   if(isPublic){
     document.body.classList.add('pf-public');
-    document.title=isOperator?'Elif Şahin — Profil · DadaFit':'Elif’in Hareket Defteri — Kullanıcı Profili · DadaFit';
+    document.title=isOperator?(_kimlik?_kimlik.ad:'Elif Şahin')+' — Profil · DadaFit':'Elif’in Hareket Defteri — Kullanıcı Profili · DadaFit';
   }else{
     document.title=isOperator?'Profilim — DadaFit':'Hareket Defterim — DadaFit';
   }
@@ -3706,7 +3729,7 @@ body[data-roles~="antrenor"] .pf-actions > .pf-panel{
     b.addEventListener('click',function(){ location.href='fit-antrenorum.html'; });
   });
   document.querySelectorAll('[data-hz-client]').forEach(function(b){
-    b.addEventListener('click',function(){ location.href='antrenor-detay-v1.html?slug=elifsahin'; });
+    b.addEventListener('click',function(){ location.href='antrenor-detay-v1.html?slug=melis-karaca'; });
   });
 
   // ---- own yönetim — ÇOK PAKETLİ EDİTÖR (F-A1) ----
@@ -4284,7 +4307,7 @@ window.__bottomStrips=window.__bottomStrips||[];
 (function(){
   var q = new URLSearchParams(location.search);
   if(q.get('role') === 'antrenor' && q.get('view') === 'public'){
-    var slug = q.get('slug') || 'selin-aksoy';
+    var slug = q.get('slug') || 'melis-karaca';
     location.replace('antrenor-detay-v1.html?slug=' + slug);
   }
 })();

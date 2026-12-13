@@ -38,23 +38,22 @@
   </div>
   <button type="button" class="panel-katla" aria-pressed="false" aria-label="Menüyü daralt"><i class="fa-solid fa-chevron-left" aria-hidden="true"></i></button>
   <div class="panel-menu-govde">
-    <div class="panel-menu-bolum">01 Genel</div>
     <a class="panel-menu-link" href="genel-bakis.html"><i class="fa-solid fa-gauge-high"></i>Genel Bakış</a>
-    <div class="panel-menu-bolum">02 Danışanlarım</div>
+    <div class="panel-menu-bolum">Danışanlarım</div>
     <a class="panel-menu-link" href="danisanlar.html"><i class="fa-solid fa-users"></i>Danışanlar</a>
     <a class="panel-menu-link" href="programlar.html"><i class="fa-solid fa-clipboard-list"></i>Programlar</a>
     <a class="panel-menu-link" href="randevular.html"><i class="fa-solid fa-calendar-days"></i>Randevular<span class="sayac" data-sayac="randevu" hidden></span></a>
     <a class="panel-menu-link aktif" aria-current="page" href="mesajlar.html"><i class="fa-solid fa-comments"></i>Mesajlar<span class="sayac" data-sayac="mesaj" hidden></span></a>
-    <div class="panel-menu-bolum">03 İşim</div>
+    <div class="panel-menu-bolum">İşim</div>
     <a class="panel-menu-link" href="hizmetler.html"><i class="fa-solid fa-box-open"></i>Hizmetlerim</a>
     <a class="panel-menu-link" href="kazanclar.html"><i class="fa-solid fa-wallet"></i>Kazançlar ve Ödemeler</a>
     <a class="panel-menu-link" href="degerlendirmeler.html"><i class="fa-solid fa-star"></i>Değerlendirmeler</a>
-    <div class="panel-menu-bolum">04 Hesabım</div>
+    <div class="panel-menu-bolum">Hesabım</div>
     <a class="panel-menu-link" href="profilim.html"><i class="fa-solid fa-id-card"></i>Profilim</a>
     <a class="panel-menu-link" href="ayarlar.html"><i class="fa-solid fa-sliders"></i>Ayarlar</a>
   </div>
   <div class="panel-menu-alt">
-    <a class="panel-menu-link" href="../antrenor-detay-v1.html" target="_blank" rel="noopener"><i class="fa-solid fa-arrow-up-right-from-square"></i>Profilimi sitede gör</a>
+    <a class="panel-menu-link" href="../fit-giris.html"><i class="fa-solid fa-right-from-bracket" aria-hidden="true"></i>Çıkış</a>
   </div>
 </nav>
 
@@ -87,7 +86,6 @@
 
 <main class="panel-govde">
   <div class="panel-sayfa ap-sohbet-sayfa">
-    <nav class="ap-kirinti" aria-label="Konum"><a href="genel-bakis.html"><i class="fa-solid fa-house" aria-hidden="true"></i><span>Antrenör Paneli</span></a><i class="fa-solid fa-chevron-right ayrac" aria-hidden="true"></i><span aria-current="page" data-kirinti-son>Mesajlar</span></nav>
     <div class="panel-bas">
       <div>
         <h1>Mesajlar</h1>
@@ -145,7 +143,6 @@
             <textarea class="alan-metin" id="msMetin" rows="1" placeholder="Mesajını yaz…"></textarea>
             <button class="dugme birincil" type="submit" aria-label="Gönder"><i class="fa-solid fa-paper-plane" aria-hidden="true"></i></button>
           </form>
-          <p class="ap-maket" id="msMaket"><i class="fa-solid fa-flask" aria-hidden="true"></i> Maket: yanıtın bu tarayıcıda ayrı bir kayıtta tutulur, danışana iletilmez. Dosyanın yalnız adı ve boyutu kaydedilir, kendisi yüklenmez.</p>
         </div>
       </div>
     </section>
@@ -184,6 +181,7 @@
 <script src="../../kanon/admin-kit.js"></script>
 <script src="../assets/js/fit-tarih-secici.js"></script>
 <script src="_ortak/panel.js"></script>
+<script src="_ortak/liste.js"></script>
 <script src="../admin/_ortak/panel-haber.js"></script>
 <script>
 (function () {
@@ -242,13 +240,13 @@
     document.getElementById('msAlt').textContent = A.kademeAd(A.kademe(d)) + ' · ' + d.paket + ' · ' + d.seans.kalan + ' seans kaldı';
     document.getElementById('msProfil').href = 'danisan-detay.html?d=' + d.id;
     document.getElementById('msRandevu').href = 'danisan-detay.html?d=' + d.id + '#randevular';
-    var h = d.id === M.UYE_DANISAN ? '<div class="bilgi-notu" style="margin:0 0 4px"><i class="fa-solid fa-database" aria-hidden="true"></i><p>Bu konuşma üye tarafındaki kayıttan (<code>' + M.UYE_ANAHTAR + '</code>) <b>salt okunur</b> gelir: Elif\'in Mesajlarım ekranında gördüğü mesajların aynısı. "Örnek" rozetli balonlar üye ekranının sabit açılış demosudur.</p></div>' : '';
+    var h = '';
     if (!l.length) h += '<div class="ap-sohbet-bos"><div class="bos-durum kart-ici"><span class="bos-ikon"><i class="fa-solid fa-comments"></i></span><h3>Henüz mesaj yok</h3><p>İlk mesajı sen yaz; hazır yanıtlardan birini seçebilirsin.</p></div></div>';
     h += l.map(function (m) {
       var g = gun(m.tarih), ay = '';
       if (g !== son) { ay = '<div class="ap-gun">' + e(g) + '</div>'; son = g; }
       return ay + '<div class="ap-balon' + (m.yon === 'antrenor' ? ' ben' : '') + '">' + (m.metin ? '<p>' + e(m.metin) + '</p>' : '') + ekHtml(m) +
-        '<span class="ap-mk">' + (m.demo ? '<span class="rozet pasif">Örnek</span>' : '') + (m.kaynak === 'antrenor-deposu' ? '<span title="Antrenör kaydı · danışana iletilmedi"><i class="fa-solid fa-flask"></i></span>' : '') + e(saat(m.tarih)) + '</span></div>';
+        '<span class="ap-mk">' + e(saat(m.tarih)) + '</span></div>';
     }).join('');
     var ak = document.getElementById('msAkis'); ak.innerHTML = h; ak.scrollTop = ak.scrollHeight;
   }
@@ -304,11 +302,11 @@
     metin.value = (metin.value ? metin.value + '\n' : '') + h.metin; metin.dispatchEvent(new Event('input')); metin.focus();
   });
   document.getElementById('hyListe').addEventListener('click', function (ev) { var b = ev.target.closest('[data-hy-sil]'); if (!b) return;
-    hazir = hazir.filter(function (h) { return h.id !== b.getAttribute('data-hy-sil'); }); hazirCiz(); AP_TOAST('Hazır yanıt silindi (maket)'); });
+    hazir = hazir.filter(function (h) { return h.id !== b.getAttribute('data-hy-sil'); }); hazirCiz(); AP_TOAST('Hazır yanıt silindi'); });
   document.getElementById('hyEkle').addEventListener('click', function () {
     var b = document.getElementById('hyBaslik'), m = document.getElementById('hyMetin');
     if (!b.value.trim() || !m.value.trim()) { (b.value.trim() ? m : b).focus(); AP_TOAST('Başlık ve metin gerekli.', 'hata'); return; }
-    hazir.push({ id: 'hy-' + Date.now(), baslik: b.value.trim(), metin: m.value.trim() }); b.value = ''; m.value = ''; hazirCiz(); AP_TOAST('Hazır yanıt eklendi (maket)');
+    hazir.push({ id: 'hy-' + Date.now(), baslik: b.value.trim(), metin: m.value.trim() }); b.value = ''; m.value = ''; hazirCiz(); AP_TOAST('Hazır yanıt eklendi');
   });
 
   /* program / antrenman kartı */
@@ -325,7 +323,7 @@
     if (v[0] === 'p') { var p = A.bul(A.programlar, v[1]); ek = { ad: p.ad, boyut: 0, tur: 'dadafit/program', ref: p.id }; }
     else { var g = A.gunler[+v[1]]; ek = { ad: g.ad, boyut: 0, tur: 'dadafit/antrenman', ozet: g.dk + ' dk · ' + g.hareketler.map(function (h) { return h.ad; }).slice(0, 3).join(', ') }; }
     M.gonder(secili, document.getElementById('kpNot').value, ek);
-    document.getElementById('kpNot').value = ''; AP_MODAL_KAPAT(); listeCiz(); akisCiz(); AP_TOAST('Kart sohbete eklendi (maket)');
+    document.getElementById('kpNot').value = ''; AP_MODAL_KAPAT(); listeCiz(); akisCiz(); AP_TOAST('Kart sohbete eklendi');
   });
 
   window.addEventListener('storage', function (ev) { if (ev.key === M.UYE_ANAHTAR || ev.key === M.ANAHTAR) { listeCiz(); if (secili) akisCiz(); } });

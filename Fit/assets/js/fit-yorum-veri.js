@@ -580,7 +580,7 @@
       }
       h += '</span><span class="fy-hint" data-yorum-ipucu>Puan zorunlu</span></div>';
       h += '<textarea class="fy-text" maxlength="' + API.SINIR.metin + '" aria-label="Yorum metni" placeholder="Deneyimini yaz — neyi denedin, sana ne iyi geldi?"></textarea>';
-      h += '<div class="fy-foot"><p class="fy-disc"><i class="fa-solid fa-circle-info" aria-hidden="true"></i> Yorumlar denetim sonrası yayınlanır. Sunucu yok — yazdığın bu tarayıcıda saklanır ve yenilemede durur.</p>';
+      h += '<div class="fy-foot"><p class="fy-disc"><i class="fa-solid fa-circle-info" aria-hidden="true"></i> Yorumlar denetim sonrası yayınlanır.</p>';
       h += '<button class="btn btn-primary" type="submit"><i class="fa-solid fa-paper-plane" aria-hidden="true"></i> Yorumu Paylaş</button></div>';
       h += '<div class="fy-ok" data-yorum-basari hidden role="status"><i class="fa-solid fa-circle-check" aria-hidden="true"></i> Yorumun alındı — denetim sonrası yayınlanacak. Teşekkürler!</div>';
       h += '</div></form>';

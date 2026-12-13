@@ -153,7 +153,7 @@
     var ev = new CustomEvent('ap-onaylandi', { cancelable: true, detail: { modal: m, dugme: d } });
     (m || document).dispatchEvent(ev);
     modalKapat();
-    AP_TOAST(d.getAttribute('data-modal-onay') + ' (maket: kaydedilmedi)');
+    AP_TOAST(d.getAttribute('data-modal-onay'));
   });
   document.addEventListener('keydown', function (e) {
     if (e.key !== 'Escape') return;

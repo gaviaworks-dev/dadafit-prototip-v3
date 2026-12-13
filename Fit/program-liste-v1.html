@@ -2,6 +2,7 @@
 <html lang="tr">
 <head>
 <meta charset="utf-8" />
+<script src="assets/js/fit-tohum-surum.js"></script>
   <meta name="robots" content="noindex, nofollow" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <title>Programlar — DadaFit</title>
@@ -190,16 +191,7 @@
 .pr-foot .go i{transition:transform .2s var(--ease)}
 .pr-card:hover .pr-foot .go i{transform:translateX(3px)}
 
-/* ---- DAHA FAZLA YÜKLE ---- */
-.lib-more{display:flex;flex-direction:column;align-items:center;gap:14px;margin-top:40px}
-.lib-more .btn-more{
-  display:inline-flex;align-items:center;gap:10px;font-family:inherit;font-size:14.5px;font-weight:700;
-  color:var(--slate);background:var(--paper);border:1px solid var(--line);border-radius:var(--radius-md);
-  padding:14px 30px;cursor:pointer;transition:.22s var(--ease);
-}
-.lib-more .btn-more:hover{border-color:var(--fit);color:var(--fit-deep);transform:translateY(-2px)}
-.lib-more .btn-more i{color:var(--fit)}
-.lib-more .more-note{font-size:12.5px;font-weight:500;color:var(--muted)}
+/* ---- SAYFALAMA ---- biçim kabukta (fit-shell.css "SAYFALAMA" · `nav.pagi > button.pg`); "daha fazla yükle" 2026-12-11'de kaldırıldı */
 
 /* boş durum (filtre eşleşmezse) */
 .lib-empty{display:none;flex-direction:column;align-items:center;text-align:center;padding:54px 20px}
@@ -424,20 +416,20 @@
      yazıyor. Kitle/performans rakamı YOK (medya kitindeki sayılar temsilî,
      buraya taşınmadı). Kaynak: docs/reklam-envanteri-fit.json → FIT-LB.
      ============================================================ -->
-    <div class="spons-slot" aria-label="Sponsorlu içerik alanı">
+    <div class="spons-slot" aria-label="Sponsorlu içerik">
       <span class="eyebrow"><i class="fa-solid fa-bullhorn"></i> Sponsorlu</span>
       <div class="spons-slot-fig"><i class="fa-solid fa-shirt"></i></div>
       <div class="spons-slot-body">
         <h3>Spor Giyim Kategorisi</h3>
-        <p>Bu alan bir marka partnerine ayrılabilir — program listesinin hemen üstünde, ayrı ve etiketli.</p>
+        <p>Yeni sezon antrenman giyiminde %20 indirim</p>
       </div>
-      <span class="spons-slot-tag">MAKET · gerçek reklam değil</span>
+      <button class="btn btn-ghost" type="button">İncele <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></button>
     </div>
 
     <!-- PROGRAM GRID -->
     <div class="lib-grid" id="libGrid"><!-- R2:kartlar -->
       <div class="pr-card" data-kime="50 yeni" data-hedef="mobilite" data-sure="6" data-seviye="1" data-ekipman="vucut" data-pop="60" data-name="50 yaş üstü: güç ve denge">
-        <div class="pr-media" style="background:var(--koyu-zemin)">
+        <div class="pr-media" style="background-image:url('https://images.unsplash.com/photo-1487956382158-bb926046304a?w=700&q=80&auto=format&fit=crop&exp=7&gam=6&sat=-12')">
           <span class="pr-goal">50 yaş üstü</span>
           <span class="pr-level lv1"><span class="pr-pips"><i></i><i></i><i></i></span>Başlangıç</span>
           <div class="pr-tags"><span class="pr-tag"><i class="fa-regular fa-calendar"></i> 6 hafta</span><span class="pr-tag"><i class="fa-solid fa-person"></i> Ekipmansız</span></div>
@@ -447,12 +439,12 @@
           <p>Günlük hareketi kolaylaştıran güç ve denge çalışmaları.</p>
           <div class="pr-spine" aria-hidden="true"><span class="pr-week"></span><span class="pr-week"></span><span class="pr-week"></span><span class="pr-week"></span><span class="pr-week"></span><span class="pr-week"></span></div>
           <div class="pr-plan"><i class="fa-solid fa-calendar-week"></i> 6 hafta · haftada 3 gün</div>
-          <div class="pr-foot"><span class="meta"><i class="fa-solid fa-flask"></i> Örnek veri</span><span class="go">Programı Aç <i class="fa-solid fa-arrow-right"></i></span></div>
+          <div class="pr-foot"><span class="go" style="margin-left:auto">Programı Aç <i class="fa-solid fa-arrow-right"></i></span></div>
         </div>
       </div>
 
       <div class="pr-card" data-kime="ara yeni" data-hedef="guc" data-sure="4" data-seviye="1" data-ekipman="vucut" data-pop="60" data-name="Uzun aradan sonra: 4 haftada geri dön">
-        <div class="pr-media" style="background:var(--koyu-zemin)">
+        <div class="pr-media" style="background-image:url('https://images.unsplash.com/photo-1476480862126-209bfaa8edc8?w=700&q=80&auto=format&fit=crop&exp=7&gam=6&sat=-12')">
           <span class="pr-goal">Geri dönüş</span>
           <span class="pr-level lv1"><span class="pr-pips"><i></i><i></i><i></i></span>Başlangıç</span>
           <div class="pr-tags"><span class="pr-tag"><i class="fa-regular fa-calendar"></i> 4 hafta</span><span class="pr-tag"><i class="fa-solid fa-person"></i> Ekipmansız</span></div>
@@ -462,12 +454,12 @@
           <p>Bugünkü halinden başlar; yük hafta hafta artar.</p>
           <div class="pr-spine" aria-hidden="true"><span class="pr-week"></span><span class="pr-week"></span><span class="pr-week"></span><span class="pr-week"></span></div>
           <div class="pr-plan"><i class="fa-solid fa-calendar-week"></i> 4 hafta · haftada 3 gün</div>
-          <div class="pr-foot"><span class="meta"><i class="fa-solid fa-flask"></i> Örnek veri</span><span class="go">Programı Aç <i class="fa-solid fa-arrow-right"></i></span></div>
+          <div class="pr-foot"><span class="go" style="margin-left:auto">Programı Aç <i class="fa-solid fa-arrow-right"></i></span></div>
         </div>
       </div>
 
       <div class="pr-card" data-kime="durus yeni" data-hedef="mobilite" data-sure="4" data-seviye="1" data-ekipman="vucut" data-pop="60" data-name="Duruş ve bel sağlığı">
-        <div class="pr-media" style="background:var(--koyu-zemin)">
+        <div class="pr-media" style="background-image:url('https://images.unsplash.com/photo-1599901860904-17e6ed7083a0?w=700&q=80&auto=format&fit=crop&exp=7&gam=6&sat=-12')">
           <span class="pr-goal">Duruş ve bel</span>
           <span class="pr-level lv1"><span class="pr-pips"><i></i><i></i><i></i></span>Başlangıç</span>
           <div class="pr-tags"><span class="pr-tag"><i class="fa-regular fa-calendar"></i> 4 hafta</span><span class="pr-tag"><i class="fa-solid fa-person"></i> Ekipmansız</span></div>
@@ -477,12 +469,12 @@
           <p>Masa başında geçen günler için kısa, yumuşak hareketler.</p>
           <div class="pr-spine" aria-hidden="true"><span class="pr-week"></span><span class="pr-week"></span><span class="pr-week"></span><span class="pr-week"></span></div>
           <div class="pr-plan"><i class="fa-solid fa-calendar-week"></i> 4 hafta · haftada 4 gün</div>
-          <div class="pr-foot"><span class="meta"><i class="fa-solid fa-flask"></i> Örnek veri</span><span class="go">Programı Aç <i class="fa-solid fa-arrow-right"></i></span></div>
+          <div class="pr-foot"><span class="go" style="margin-left:auto">Programı Aç <i class="fa-solid fa-arrow-right"></i></span></div>
         </div>
       </div>
 
       <div class="pr-card" data-kime="kadin" data-hedef="mobilite" data-sure="12" data-seviye="1" data-ekipman="vucut" data-pop="60" data-name="Hamilelik: trimester programları">
-        <div class="pr-media" style="background:var(--koyu-zemin)">
+        <div class="pr-media" style="background-image:url('https://images.unsplash.com/photo-1506126613408-eca07ce68773?w=700&q=80&auto=format&fit=crop&exp=7&gam=6&sat=-12')">
           <span class="pr-goal">Kadın sağlığı</span>
           <span class="pr-level lv1"><span class="pr-pips"><i></i><i></i><i></i></span>Başlangıç</span>
           <div class="pr-tags"><span class="pr-tag"><i class="fa-regular fa-calendar"></i> 12 hafta</span><span class="pr-tag"><i class="fa-solid fa-person"></i> Ekipmansız</span></div>
@@ -497,7 +489,7 @@
       </div>
 
       <div class="pr-card" data-kime="kadin" data-hedef="guc" data-sure="8" data-seviye="1" data-ekipman="vucut" data-pop="60" data-name="Doğum sonrası dönüş">
-        <div class="pr-media" style="background:var(--koyu-zemin)">
+        <div class="pr-media" style="background-image:url('https://images.unsplash.com/photo-1552196563-55cd4e45efb3?w=700&q=80&auto=format&fit=crop&exp=7&gam=6&sat=-12')">
           <span class="pr-goal">Kadın sağlığı</span>
           <span class="pr-level lv1"><span class="pr-pips"><i></i><i></i><i></i></span>Başlangıç</span>
           <div class="pr-tags"><span class="pr-tag"><i class="fa-regular fa-calendar"></i> 8 hafta</span><span class="pr-tag"><i class="fa-solid fa-person"></i> Ekipmansız</span></div>
@@ -512,7 +504,7 @@
       </div>
 
       <div class="pr-card" data-kime="kadin" data-hedef="guc" data-sure="8" data-seviye="1" data-ekipman="vucut" data-pop="60" data-name="Menopoz döneminde güç">
-        <div class="pr-media" style="background:var(--koyu-zemin)">
+        <div class="pr-media" style="background-image:url('https://images.unsplash.com/photo-1594381898411-846e7d193883?w=700&q=80&auto=format&fit=crop&exp=7&gam=6&sat=-12')">
           <span class="pr-goal">Kadın sağlığı</span>
           <span class="pr-level lv1"><span class="pr-pips"><i></i><i></i><i></i></span>Başlangıç</span>
           <div class="pr-tags"><span class="pr-tag"><i class="fa-regular fa-calendar"></i> 8 hafta</span><span class="pr-tag"><i class="fa-solid fa-person"></i> Ekipmansız</span></div>
@@ -683,11 +675,8 @@
       <button class="btn btn-fit" type="button" id="emptyReset"><i class="fa-solid fa-rotate-left"></i> Filtreyi sıfırla</button>
     </div>
 
-    <!-- DAHA FAZLA YÜKLE -->
-    <div class="lib-more" id="libMore">
-      <button class="btn-more" type="button" id="loadMore"><i class="fa-solid fa-circle-down"></i> Daha fazla program yükle</button>
-      <span class="more-note"><b id="moreSeen">9</b> / 40+ program gösteriliyor</span>
-    </div>
+    <!-- SAYFALAMA — kabuk motoru FIT_PAGI (egzersiz-kutuphane / antrenorler ile aynı) -->
+    <nav class="pagi" id="libPagi" aria-label="Sayfalama"></nav>
 
   </div>
 </section>
@@ -702,6 +691,7 @@
 <script src="assets/js/fit-ortak.js"></script>
 <script src="assets/js/fit-mesaj.js"></script>
 <script src="assets/js/fit-kayit.js"></script>
+<script src="assets/js/fit-sayfalama-bagla.js"></script>
 <script>
 /* ===== SAYFA JS — PROGRAMLAR (kütüphane filtre/sıralama motoru, program facet'leriyle) ===== */
 (function(){
@@ -710,9 +700,31 @@
   var cards=Array.prototype.slice.call(grid.querySelectorAll('.pr-card'));
   var filters=document.getElementById('libFilters');
   var countEl=document.getElementById('libCount');
-  var moreSeen=document.getElementById('moreSeen');
   var emptyEl=document.getElementById('libEmpty');
-  var moreWrap=document.getElementById('libMore');
+
+  /* SAYFALAMA (2026-12-11, kullanıcı onayı) — "Daha fazla yükle" ve kart
+     KLONLAYAN mockup kodu kaldırıldı (aynı program listede iki kez çıkıyordu).
+     Yerine kabuğun ortak motoru FIT_PAGI + adres bağı fit-sayfalama-bagla.js:
+     sayfa başına 12, ?sayfa= adreste, geri tuşu çalışır; süzgeç / sıralama /
+     arama değişince 1. sayfa. */
+  var SAYFA_BOY = 12;
+  var eslesen = cards.slice();
+  function domSirasi(){ return Array.prototype.slice.call(grid.querySelectorAll('.pr-card')); }
+  var pagi = FIT_SAYFALAMA_BAGLA({
+    kap: document.getElementById('libPagi'), ust: grid, sayfaBoy: SAYFA_BOY, birim: 'program',
+    liste: function(){ return eslesen; },
+    ciz: function(goster){
+      domSirasi().forEach(function(c){ c.style.display='none'; });
+      goster.forEach(function(c){ c.style.display=''; });
+    }
+  });
+  /* süzgeç sonucu ekrana motor üzerinden basılır */
+  function sayfala(liste){
+    eslesen=liste;
+    countEl.textContent=liste.length;
+    emptyEl.classList.toggle('show',liste.length===0);
+    pagi.yenile();
+  }
  // aktif seçim: her grup için Set (all = filtre yok)
   var sel={kime:new Set(),hedef:new Set(),sure:new Set(),seviye:new Set(),ekipman:new Set()};
 
@@ -748,16 +760,7 @@
   }
 
   function apply(){
-    var shown=0;
-    cards.forEach(function(card){
-      var ok=matches(card);
-      card.style.display=ok?'':'none';
-      if(ok)shown++;
-    });
-    countEl.textContent=shown;
-    if(moreSeen)moreSeen.textContent=shown;
-    emptyEl.classList.toggle('show',shown===0);
-    if(moreWrap)moreWrap.style.display=shown===0?'none':'';
+    sayfala(domSirasi().filter(matches));
   }
 
   filters.querySelectorAll('.fgroup').forEach(function(g){
@@ -795,6 +798,8 @@
         else if(mode==='yeni')arr.reverse();
         else if(mode==='sure')arr.sort(function(a,c){return (+a.getAttribute('data-sure'))-(+c.getAttribute('data-sure'));});
         arr.forEach(function(card){grid.appendChild(card);});
+        /* aynı süzgeç sonucu, yeni sırayla, 1. sayfadan */
+        sayfala(domSirasi().filter(function(c){ return eslesen.indexOf(c)>-1; }));
       });
     });
   }
@@ -804,34 +809,9 @@
   if(searchInput){
     searchInput.addEventListener('input',function(){
       var q=searchInput.value.trim().toLocaleLowerCase('tr');
-      var shown=0;
-      cards.forEach(function(card){
-        var nameOk=!q || card.getAttribute('data-name').toLocaleLowerCase('tr').indexOf(q)>-1;
-        var ok=matches(card)&&nameOk;
-        card.style.display=ok?'':'none';
-        if(ok)shown++;
-      });
-      countEl.textContent=shown;
-      if(moreSeen)moreSeen.textContent=shown;
-      emptyEl.classList.toggle('show',shown===0);
-      if(moreWrap)moreWrap.style.display=shown===0?'none':'';
-    });
-  }
-
- // "daha fazla yükle" — mockup: aynı kartları klonlayıp ekler (gerçekte API sayfası)
-  var loadMore=document.getElementById('loadMore');
-  if(loadMore){
-    var loaded=false;
-    loadMore.addEventListener('click',function(){
-      if(loaded){loadMore.parentElement.style.display='none';return;}
-      cards.slice(0,6).forEach(function(card){
-        var clone=card.cloneNode(true);
-        grid.appendChild(clone);
-        cards.push(clone);
-      });
-      loaded=true;
-      apply();
-      loadMore.innerHTML='<i class="fa-solid fa-check"></i> Tüm programlar yüklendi';
+      sayfala(domSirasi().filter(function(card){
+        return matches(card) && (!q || card.getAttribute('data-name').toLocaleLowerCase('tr').indexOf(q)>-1);
+      }));
     });
   }
 

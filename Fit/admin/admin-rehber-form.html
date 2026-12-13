@@ -1,0 +1,1007 @@
+<!doctype html>
+<html lang="tr"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Rehber sayfası · DadaFit Yönetim</title>
+<link rel="stylesheet" href="../../kanon/tokenlar.css">
+<link rel="stylesheet" href="../../kanon/markalar/fit.css">
+<link rel="stylesheet" href="../../kanon/bilesenler.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+<!-- ADMIN-KIT:CSS:BAS -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/flatpickr/4.6.13/flatpickr.min.css">
+<link rel="stylesheet" href="../../kanon/admin.css">
+<!-- ADMIN-KIT:CSS:SON -->
+<link rel="stylesheet" href="_ortak/panel-haber.css">
+</head>
+<body class="yetkili" data-marka="fit">
+<!-- ═══════════════════════════════════════════════════════════════════
+     FIT ADMIN · KANONİK KABUK — lead üretti, agent DEĞİŞTİRMEZ
+     ───────────────────────────────────────────────────────────────────
+     Her ekran bu kabuğu BİREBİR taşır. Ekrandan ekrana değişen TEK şey:
+       · aktif menü kaleminde `aktif` sınıfı ve `aria-current="page"`
+       · <title> ve <h1>
+     Kabuk dört markada AYNI; yalnız markalar/<marka>.css değişir.
+
+     🔴 İKONLAR DONÖRDEN ÖLÇÜLDÜ (fit-admin.js MENU dizisi) — ikon seçimi
+        kanon kararı değildir, kaynaktan gelir. 23 modülün ikonu ölçüldü;
+        donörde karşılığı olmayan 19 modülün (13 "(Yeni)" + 6 marka alt
+        modülü) ikonu lead seçimidir ve raporda ayrıca bildirilmiştir.
+
+     🔴 KABUK DEĞİŞTİRME. Bir eksik görürsen lead'e bildir.
+     ═══════════════════════════════════════════════════════════════════ -->
+
+<!-- ── SOL EKOSİSTEM RAYI ─────────────────────────────────────────── -->
+<aside class="panel-ray" aria-label="Marka rayı">
+  <a class="panel-ray-ikon" href="#" data-eko="fit" title="DadaFit" aria-label="DadaFit"><i class="fa-solid fa-dumbbell"></i></a>
+  <a class="panel-ray-ikon" href="#" data-eko="gastro" title="DadaGastro" aria-label="DadaGastro"><i class="fa-solid fa-utensils"></i></a>
+  <a class="panel-ray-ikon" href="#" data-eko="diet" title="DadaDiet" aria-label="DadaDiet"><i class="fa-solid fa-heart-pulse"></i></a>
+  <a class="panel-ray-ikon" href="#" data-eko="gourmet" title="DadaGourmet" aria-label="DadaGourmet"><i class="fa-solid fa-map-location-dot"></i></a>
+  <a class="panel-ray-ikon" href="#" data-eko="campus" title="DadaCampus" aria-label="DadaCampus"><i class="fa-solid fa-graduation-cap"></i></a>
+  <span class="panel-ray-ikon kilitli" data-eko="store" title="DadaStore — erişimin yok" aria-label="DadaStore, erişim yok"><i class="fa-solid fa-bag-shopping"></i></span>
+  <div class="panel-ray-alt">
+<!-- ADMIN-KIT:IMZA:BAS -->
+    <a class="panel-ray-imza" href="https://gaviaworks.com" target="_blank" rel="noopener"
+       title="Gaviaworks" aria-label="Gaviaworks — gaviaworks.com">
+      <span class="yalniz-okuyucu">Gaviaworks</span>
+    </a>
+<!-- ADMIN-KIT:IMZA:SON -->
+  </div>
+</aside>
+
+<!-- ── MODÜL MENÜSÜ · DÖRT KATEGORİ ───────────────────────────────── -->
+<nav class="panel-menu" id="panelMenu" aria-label="Modüller">
+<!-- ADMIN-KIT:KABUK:BAS -->
+  <div class="panel-menu-bas">
+    <a class="panel-marka" href="admin-genel-bakis.html" aria-label="DadaFit yönetim paneli">
+      <span class="yalniz-okuyucu">DadaFit · Yönetim paneli</span>
+    </a>
+  </div>
+  <button type="button" class="panel-katla" aria-pressed="false"
+          aria-label="Menüyü daralt"><i class="fa-solid fa-chevron-left" aria-hidden="true"></i></button>
+<!-- ADMIN-KIT:KABUK:SON -->
+  <div class="panel-menu-govde">
+
+    <div class="panel-menu-bolum">01 Genel</div>
+    <a class="panel-menu-link" href="admin-genel-bakis.html"><i class="fa-solid fa-gauge-high"></i>Genel Bakış</a>
+    <a class="panel-menu-link" href="admin-sayfalar.html"><i class="fa-solid fa-file-lines"></i>Sayfalar &amp; SEO</a>
+    <a class="panel-menu-link" href="admin-taksonomi.html"><i class="fa-solid fa-tags"></i>Taksonomi</a>
+    <a class="panel-menu-link" href="admin-medya.html"><i class="fa-solid fa-photo-film"></i>Medya Kütüphanesi</a>
+    <a class="panel-menu-link" href="admin-arama-yonetimi.html"><i class="fa-solid fa-magnifying-glass"></i>Arama Yönetimi</a>
+    <a class="panel-menu-link" href="admin-yonlendirmeler.html"><i class="fa-solid fa-shuffle"></i>Yönlendirmeler</a>
+
+    <!-- ADMIN-KIT:MENU:BAS -->
+    <div class="panel-menu-bolum">Marka modülleri</div>
+    <a class="panel-menu-link" href="admin-hareketler.html"><i class="fa-solid fa-dumbbell"></i>DadaFit Egzersizleri</a>
+    <a class="panel-menu-link aktif" aria-current="page" href="admin-rehber.html"><i class="fa-solid fa-compass"></i>Hareket Rehberi</a>
+    <a class="panel-menu-link" href="admin-sozluk.html"><i class="fa-solid fa-book"></i>Spor Sözlüğü</a>
+    <a class="panel-menu-link" href="admin-sozluk-kategori.html"><i class="fa-solid fa-book-bookmark"></i>Sözlük Kategorileri</a>
+    <a class="panel-menu-link" href="admin-anatomi.html"><i class="fa-solid fa-person"></i>Anatomi Haritası</a>
+    <a class="panel-menu-link" href="admin-olusturucu.html"><i class="fa-solid fa-wand-magic-sparkles"></i>Antrenman Oluşturucu</a>
+    <a class="panel-menu-link" data-grup-bas href="admin-programlar.html"><i class="fa-solid fa-clipboard-list"></i>Programlar</a>
+    <a class="panel-menu-link" href="admin-programini-bul.html"><i class="fa-solid fa-signs-post"></i>Programını Bul</a>
+    <a class="panel-menu-link" href="admin-testler.html"><i class="fa-solid fa-clipboard-check"></i>Fit Testleri</a>
+    <a class="panel-menu-link" data-grup-bas href="admin-challenge.html"><i class="fa-solid fa-trophy"></i>Challenge'lar</a>
+    <a class="panel-menu-link" href="admin-antrenorler.html"><i class="fa-solid fa-user-check"></i>Antrenörler<span class="sayac">3</span></a>
+    <a class="panel-menu-link" data-grup-bas href="admin-hizmetler.html"><i class="fa-solid fa-basket-shopping"></i>Hizmetler ve Satışlar</a>
+    <!-- ADMIN-KIT:MENU:SON -->
+<div class="panel-menu-bolum">02 Operasyon</div>
+    <a class="panel-menu-link" href="admin-uyeler.html"><i class="fa-solid fa-users"></i>Üyeler &amp; Yetkiler</a>
+    <a class="panel-menu-link" href="admin-paket-alimlari.html"><i class="fa-solid fa-credit-card"></i>Paket Alımları</a>
+    <a class="panel-menu-link" href="admin-odemeler.html"><i class="fa-solid fa-money-bill-wave"></i>Ödemeler</a>
+    <a class="panel-menu-link" href="admin-faturalar.html"><i class="fa-solid fa-file-invoice"></i>Faturalar<span class="sayac">7</span></a>
+    <a class="panel-menu-link" href="admin-destek.html"><i class="fa-solid fa-life-ring"></i>Destek Talepleri<span class="sayac">12</span></a>
+    <a class="panel-menu-link" href="admin-sss.html"><i class="fa-solid fa-circle-question"></i>Sıkça Sorulan Sorular</a>
+    <a class="panel-menu-link" href="admin-moderasyon.html"><i class="fa-solid fa-shield-halved"></i>Moderasyon<span class="sayac">5</span></a>
+    <a class="panel-menu-link" href="admin-rozetler.html"><i class="fa-solid fa-medal"></i>Rozetler &amp; Kademeler</a>
+    <a class="panel-menu-link" href="admin-log.html"><i class="fa-solid fa-list-check"></i>Log Kayıtları</a>
+    <a class="panel-menu-link" href="admin-formlar.html"><i class="fa-solid fa-rectangle-list"></i>Formlar &amp; Başvurular</a>
+    <a class="panel-menu-link" href="admin-icerik-onaylari.html"><i class="fa-solid fa-circle-check"></i>İçerik Onayları<span class="sayac">4</span></a>
+    <a class="panel-menu-link" href="admin-duyurular.html"><i class="fa-solid fa-tower-broadcast"></i>Duyurular</a>
+    <a class="panel-menu-link" href="admin-iletisim-kayitlari.html"><i class="fa-solid fa-envelope"></i>E-posta &amp; İletişim Kayıtları</a>
+
+    <div class="panel-menu-bolum">03 Yapılandırma</div>
+    <a class="panel-menu-link" href="admin-menu.html"><i class="fa-solid fa-bars"></i>Menü &amp; Navigasyon</a>
+    <a class="panel-menu-link" href="admin-paketler.html"><i class="fa-solid fa-layer-group"></i>Paketler &amp; Özellikler</a>
+    <a class="panel-menu-link" href="admin-kuponlar.html"><i class="fa-solid fa-ticket"></i>Kuponlar</a>
+    <a class="panel-menu-link" href="admin-bildirim.html"><i class="fa-solid fa-bell"></i>Bildirim Şablonları</a>
+    <a class="panel-menu-link" href="admin-reklam.html"><i class="fa-solid fa-bullhorn"></i>Reklam &amp; Sponsorluk</a>
+    <a class="panel-menu-link" href="admin-raporlar.html"><i class="fa-solid fa-chart-line"></i>Raporlar</a>
+    <a class="panel-menu-link" href="admin-yasal.html"><i class="fa-solid fa-scale-balanced"></i>Yasal Metinler</a>
+    <a class="panel-menu-link" href="admin-ayarlar.html"><i class="fa-solid fa-sliders"></i>Ayarlar</a>
+    <a class="panel-menu-link" href="admin-dil-ceviri.html"><i class="fa-solid fa-language"></i>Dil &amp; Çeviri Yönetimi</a>
+    <a class="panel-menu-link" href="admin-entegrasyonlar.html"><i class="fa-solid fa-plug"></i>Entegrasyonlar</a>
+    <a class="panel-menu-link" href="admin-ice-disa-aktarim.html"><i class="fa-solid fa-file-import"></i>İçe / Dışa Aktarım</a>
+    <a class="panel-menu-link" href="admin-sistem-bildirimleri.html"><i class="fa-solid fa-triangle-exclamation"></i>Sistem Bildirimleri<span class="sayac">2</span></a>
+    <a class="panel-menu-link" href="admin-gorevler.html"><i class="fa-solid fa-clock"></i>Görevler &amp; Zamanlanmış İşlemler</a>
+    <a class="panel-menu-link" href="admin-sistem-durumu.html"><i class="fa-solid fa-heart-pulse"></i>Sistem Durumu</a>
+
+  </div>
+  <div class="panel-menu-alt">
+    <a class="panel-menu-link" href="#"><i class="fa-solid fa-arrow-up-right-from-square"></i>Siteyi gör</a>
+  </div>
+</nav>
+
+<!-- ── ÜST ÇUBUK ──────────────────────────────────────────────────── -->
+<header class="panel-ust">
+  <!-- 🔴 Menünün dar ekrandaki TEK kapısı. ≤1100px'te görünür, geniş
+       ekranda basılmaz (menü zaten orada). -->
+  <button class="panel-ust-dugme panel-ac" type="button"
+          aria-expanded="false" aria-controls="panelMenu" aria-label="Modül menüsünü aç">
+    <i class="fa-solid fa-bars" aria-hidden="true"></i>
+  </button>
+  <div class="panel-arama">
+    <i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i>
+    <input type="search" class="panel-arama-girdi" placeholder="Ekran, kayıt ya da kişi ara"
+           role="combobox" autocomplete="off" aria-label="Yönetimde ara"
+           aria-expanded="false" aria-controls="ustAramaAcilir">
+    <div class="acilir-yuzey" id="ustAramaAcilir" role="listbox" aria-label="Arama sonuçları" hidden>
+      <div class="acilir-bas">Sonuçlar</div>
+      <a class="acilir-kalem" href="admin-uyeler.html" role="option"><i class="fa-solid fa-users"></i>Üyeler &amp; Yetkiler<span class="yan">Modül</span></a>
+      <a class="acilir-kalem" href="admin-odemeler.html" role="option"><i class="fa-solid fa-credit-card"></i>Ödemeler<span class="yan">Modül</span></a>
+    </div>
+  </div>
+  <div class="panel-ust-sag">
+    <a class="panel-ust-dugme" href="admin-sistem-bildirimleri.html" aria-label="Bildirimler, 2 okunmamış">
+      <i class="fa-solid fa-bell"></i><span class="benek" aria-hidden="true"></span>
+    </a>
+    <a class="panel-ust-dugme" href="#" aria-label="Yardım"><i class="fa-solid fa-circle-question"></i></a>
+    <div class="acilir-kap">
+      <button class="panel-ust-ben" type="button" aria-expanded="false" aria-controls="hesapAcilir">
+        <span class="kisi-avatar" aria-hidden="true">BG</span>
+        <span><span class="ad">Beyar Güneş</span><span class="rol">Sistem yöneticisi</span></span>
+        <i class="fa-solid fa-chevron-down" aria-hidden="true"></i>
+      </button>
+      <!-- 🔴 BU YÜZEY EKSİKTİ. Düğme `aria-controls="hesapAcilir"` bildiriyordu
+           ama öyle bir eleman yoktu: ekran okuyucuya var olmayan bir açılır
+           vaat ediliyordu. Davranış sınaması yakaladı. -->
+      <div class="acilir-yuzey saga" id="hesapAcilir" role="menu" aria-label="Hesap" hidden>
+        <div class="acilir-bas">Beyar Güneş</div>
+        <a class="acilir-kalem" href="#" role="menuitem"><i class="fa-solid fa-user"></i>Profilim</a>
+        <a class="acilir-kalem" href="#" role="menuitem"><i class="fa-solid fa-sliders"></i>Panel tercihleri</a>
+        <a class="acilir-kalem" href="#" role="menuitem"><i class="fa-solid fa-right-from-bracket"></i>Çıkış yap</a>
+      </div>
+    </div>
+  </div>
+</header>
+<main class="panel-govde">
+  <div class="panel-sayfa">
+
+    <div class="panel-bas">
+      <div>
+        <h1 id="rfBaslikH">Yeni rehber sayfası</h1>
+        <p>Künye, giriş metni ve akordiyon bölümleri tek formda.
+          Bölüm sırası public tarafta aynen görünür.</p>
+      </div>
+      <div class="eylem-satiri">
+        <a class="dugme hayalet geri-bag" href="admin-rehber.html"><i class="fa-solid fa-arrow-left" aria-hidden="true"></i> Hareket Rehberi</a>
+        <a class="dugme hayalet" id="rfOnizle" href="../hareket-rehberi-v1.html" target="_blank" rel="noopener">
+          <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i> Üye yüzünü gör</a>
+      </div>
+    </div>
+
+    
+
+    <form id="rfForm" novalidate="">
+      <div class="form-duzen">
+
+        <!-- ================= SOL KOLON ================= -->
+        <div class="kart panel"><div class="form-bolum" hidden="" aria-busy="true"><span class="iskelet baslik"></span><span class="iskelet tam"></span><span class="iskelet orta"></span><span class="iskelet tam"></span><span class="iskelet kisa"></span></div><div class="form-bolum"><div class="alan-ozet goster"><i class="fa-solid fa-circle-exclamation" aria-hidden="true"></i><div><b>2 alan düzeltilmeli</b><br>Zorunlu alanları doldur ve yeniden kaydet.</div></div></div>
+          <div class="kart-govde dipsiz">
+            <div class="sekmeler" role="tablist" aria-label="Form bölümleri">
+              <button class="sekme aktif" type="button" role="tab" aria-selected="true" data-panel="kunye" id="sekme-0-0" aria-controls="pano-0-0">Künye</button>
+              <button class="sekme" type="button" role="tab" aria-selected="false" data-panel="bolumler" tabindex="-1" id="sekme-0-1" aria-controls="pano-0-1">Bölümler</button>
+              <button class="sekme" type="button" role="tab" aria-selected="false" data-panel="seo" tabindex="-1" id="sekme-0-2" aria-controls="pano-0-2">SEO</button>
+            </div>
+          </div>
+
+          <!-- ---- KÜNYE ---- -->
+          <div data-form-panel="kunye" id="pano-0-0" role="tabpanel" aria-labelledby="sekme-0-0">
+            <div class="form-bolum gorsel">
+              <h3 class="form-bolum-bas"><i class="fa-solid fa-image" aria-hidden="true"></i> Kapak görseli</h3>
+              <div class="form-gorsel gorsel" id="rfKapak" data-oran="16:9"><div class="birak-alani" tabindex="0" role="button" aria-label="Görsel seç ya da sürükle"><span><i class="fa-solid fa-cloud-arrow-up" aria-hidden="true"></i></span><b>Görseli sürükle ya da seçmek için tıkla</b><small>Tek kapak görseli. Kütüphaneden seç ya da sürükle.</small><span class="dugme hayalet" style="pointer-events:none">Kütüphaneden seç</span></div>
+  <div class="gorsel-onizleme">
+    <div class="kirpma-sahne"><img alt=""><div class="kirpma-cerceve"></div></div>
+    <div class="kirpma-arac">
+      <div class="oran-grubu">
+        <button class="cip" type="button" data-oran="1:1">1:1</button>
+        <button class="cip" type="button" data-oran="16:9">16:9</button>
+        <button class="cip" type="button" data-oran="serbest">Serbest</button>
+      </div>
+      <div class="sag">
+        <button class="dugme hayalet" type="button" data-gorsel="vazgec">Vazgeç</button>
+        <button class="dugme birincil" type="button" data-gorsel="uygula">Kırpmayı uygula</button>
+      </div>
+    </div>
+  </div><input type="file" class="yalniz-okuyucu" accept="image/*" aria-label="Görsel seç"><div class="cipler"></div></div>
+              <div class="alan-yardim"><span>Bugün rehber sayfalarının hiçbirinde
+                kapak görseli yok — banner metinle çiziliyor. Alan, görsel eklenmek istendiğinde
+                sayfanın markup'ını değiştirmek gerekmesin diye kuruldu.</span></div>
+            </div>
+
+            <div class="form-bolum icerik">
+              <h3 class="form-bolum-bas"><i class="fa-solid fa-id-card" aria-hidden="true"></i> Künye</h3>
+              <div class="form-icerik icerik">
+                <div class="alan">
+                  <label for="rfBaslik" class="alan-etiket">Sayfa başlığı <span class="zorunlu">*</span><span class="alan-sayac" data-say-for="rfBaslik">0 / 90</span></label>
+                  <input class="alan-girdi hatali" id="rfBaslik" name="baslik" type="text" required="" maxlength="90" placeholder="Örn. Doğru form: güvenle ve bilinçle hareket">
+                  
+                  <div class="alan-yardim"><span>Banner'ın ana başlığı. Menüde görünen kısa ad
+                    üst etiketten okunur.</span></div>
+                <span class="alan-hata goster"><i class="fa-solid fa-circle-exclamation" aria-hidden="true"></i> Sayfa başlığı zorunlu.</span></div>
+                <div class="alan">
+                  <label for="rfSlug" class="alan-etiket">Adres <span class="zorunlu">*</span></label>
+                  <div class="slug-alani">
+                    <span class="slug-onek">dadafit.com/</span>
+                    <input data-girdi="slug" class="alan-girdi" id="rfSlug" name="slug" type="text" required="" maxlength="60" pattern="[a-z0-9]+(-[a-z0-9]+)*" placeholder="hareket-dogru-form-v1">
+                  </div>
+                  <div class="alan-yardim"><span>Yalnız küçük harf, rakam ve tire. Rehber sayfalarının adresi
+                    <b>destek sayfasından, hub'dan ve kardeş rehberlerden</b> bağlanıyor; bir kez
+                    yayımlandıktan sonra değiştirilirse o bağlantılar kırılır.</span></div>
+                </div>
+                <div class="alan kart-izgara c2">
+                  <div class="alan">
+                    <label for="rfUst" class="alan-etiket">Üst etiket <span class="istege-bagli">— banner'daki eyebrow satırı</span></label>
+                    <input class="alan-girdi" id="rfUst" name="ust" type="text" maxlength="60" placeholder="Hareket Rehberi · Doğru Form">
+                  </div>
+                  <div class="alan">
+                    <label for="rfIkon" class="alan-etiket">Sayfa ikonu</label>
+                    <div>
+                      <i id="rfIkonOn" class="fa-solid fa-book-open" aria-hidden="true"></i>
+                      <select class="alan-secim" id="rfIkon" name="ikon" data-ikon><option value="fa-solid fa-arrow-trend-up">arrow-trend-up</option><option value="fa-solid fa-arrows-rotate">arrows-rotate</option><option value="fa-solid fa-arrows-to-circle">arrows-to-circle</option><option value="fa-solid fa-bed">bed</option><option value="fa-solid fa-bell">bell</option><option value="fa-solid fa-bolt">bolt</option><option value="fa-solid fa-book">book</option><option value="fa-solid fa-book-open" selected="">book-open</option><option value="fa-solid fa-bullseye">bullseye</option><option value="fa-solid fa-calendar-week">calendar-week</option><option value="fa-solid fa-chair">chair</option><option value="fa-solid fa-child-reaching">child-reaching</option><option value="fa-solid fa-circle-question">circle-question</option><option value="fa-solid fa-clock">clock</option><option value="fa-solid fa-clock-rotate-left">clock-rotate-left</option><option value="fa-solid fa-compass">compass</option><option value="fa-solid fa-dumbbell">dumbbell</option><option value="fa-solid fa-eye">eye</option><option value="fa-solid fa-fire">fire</option><option value="fa-solid fa-hand">hand</option><option value="fa-solid fa-hand-fist">hand-fist</option><option value="fa-solid fa-heart">heart</option><option value="fa-solid fa-heart-pulse">heart-pulse</option><option value="fa-solid fa-hourglass-half">hourglass-half</option><option value="fa-solid fa-house">house</option><option value="fa-solid fa-list-ol">list-ol</option><option value="fa-solid fa-moon">moon</option><option value="fa-solid fa-person-running">person-running</option><option value="fa-solid fa-person-walking">person-walking</option><option value="fa-solid fa-seedling">seedling</option><option value="fa-solid fa-shield">shield</option><option value="fa-solid fa-shield-heart">shield-heart</option><option value="fa-solid fa-shuffle">shuffle</option><option value="fa-solid fa-stopwatch">stopwatch</option><option value="fa-solid fa-sun">sun</option><option value="fa-solid fa-triangle-exclamation">triangle-exclamation</option><option value="fa-solid fa-user">user</option><option value="fa-solid fa-user-check">user-check</option><option value="fa-solid fa-video">video</option><option value="fa-solid fa-wind">wind</option></select>
+                    </div>
+                    <div class="alan-yardim"><span>Kütüphaneden bir ikon seç — bu markada <b id="rfIkonSay">40</b> ikon kullanılıyor.</span></div>
+                  </div>
+                </div>
+                <div class="alan">
+                  <label for="rfOzet" class="alan-etiket">Kısa özet <span class="zorunlu">*</span>
+                    <span class="acilir-kalem">— banner altındaki tek paragraf</span><span class="alan-sayac" data-say-for="rfOzet">0 / 320</span></label>
+                  <textarea class="alan-metin" id="rfOzet" data-editor="ozet" name="ozet" required="" maxlength="320" placeholder="Sayfanın ne anlattığını iki cümleyle söyle."></textarea>
+                  
+                </div>
+                <div class="alan">
+                  <label for="rfGiris" class="alan-etiket">Giriş metni <span class="istege-bagli">— akordiyondan önceki prose bloğu</span></label>
+                  <textarea class="alan-metin" id="rfGiris" data-editor="icerik" name="giris"></textarea><div class="metin-duzenleyici"><div class="duzenleyici-cubuk" role="toolbar" aria-label="Metin biçimlendirme"><button type="button" class="ikon-dugme" data-k="undo" title="Geri al" aria-label="Geri al"><i class="fa-solid fa-rotate-left" aria-hidden="true"></i></button><button type="button" class="ikon-dugme" data-k="redo" title="İleri al" aria-label="İleri al"><i class="fa-solid fa-rotate-right" aria-hidden="true"></i></button><span class="duzenleyici-ayrac" aria-hidden="true"></span><select class="alan-secim" aria-label="Blok biçimi"><option value="p" selected="">Paragraf</option><option value="h2">Başlık 2</option><option value="blockquote">Alıntı</option></select><span class="duzenleyici-ayrac" aria-hidden="true"></span><button type="button" class="ikon-dugme" data-k="bold" title="Kalın" aria-label="Kalın"><i class="fa-solid fa-bold" aria-hidden="true"></i></button><button type="button" class="ikon-dugme" data-k="italic" title="İtalik" aria-label="İtalik"><i class="fa-solid fa-italic" aria-hidden="true"></i></button><span class="duzenleyici-ayrac" aria-hidden="true"></span><button type="button" class="ikon-dugme" data-k="insertUnorderedList" title="Madde listesi" aria-label="Madde listesi"><i class="fa-solid fa-list-ul" aria-hidden="true"></i></button><button type="button" class="ikon-dugme" data-k="insertOrderedList" title="Numaralı liste" aria-label="Numaralı liste"><i class="fa-solid fa-list-ol" aria-hidden="true"></i></button><span class="duzenleyici-ayrac" aria-hidden="true"></span><button type="button" class="ikon-dugme" data-k="blockquote" title="Alıntı" aria-label="Alıntı"><i class="fa-solid fa-quote-left" aria-hidden="true"></i></button><button type="button" class="ikon-dugme" data-k="link" title="Bağlantı" aria-label="Bağlantı"><i class="fa-solid fa-link" aria-hidden="true"></i></button><span class="duzenleyici-ayrac" aria-hidden="true"></span><button type="button" class="ikon-dugme" data-k="removeFormat" title="Biçimi temizle" aria-label="Biçimi temizle"><i class="fa-solid fa-eraser" aria-hidden="true"></i></button><button type="button" class="ikon-dugme" data-k="code" title="Kaynağı gör" aria-label="Kaynağı gör"><i class="fa-solid fa-code" aria-hidden="true"></i></button></div><div class="duzenleyici-yuzey" contenteditable="true" role="textbox" aria-multiline="true" aria-label="İçerik" data-bos="Yazmaya başla…"></div><div class="duzenleyici-ayak"><span><b>0</b> kelime</span><span><b>0</b> karakter</span></div></div>
+                </div>
+              </div>
+            </div>
+
+            <div class="form-bolum">
+              <h3 class="form-bolum-bas"><i class="fa-solid fa-link" aria-hidden="true"></i> İlişkili hareketler</h3>
+              <div>
+                <div class="alan">
+                  <label class="alan-etiket">Bu rehberin işaret ettiği hareketler</label>
+                  <div id="rfHareket" class="coklu-secim"><div class="coklu-kutu"><input class="acilir-arama" type="text" placeholder="Hareket ara…" aria-label="Hareket ara…" autocomplete="off" role="combobox" aria-expanded="false"></div><div class="acilir-yuzey" role="listbox" hidden=""></div></div>
+                  <div class="alan-yardim"><span>Katalogda <b id="rfHarSay">25</b> hareket var. Seçilen hareketler rehber sayfasına ilgili hareket olarak bağlanır.</span></div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- ---- BÖLÜMLER ---- -->
+          <div data-form-panel="bolumler" hidden="" id="pano-0-1" role="tabpanel" aria-labelledby="sekme-0-1">
+            <div class="form-bolum">
+              <h3 class="form-bolum-bas">
+                <i class="fa-solid fa-layer-group" aria-hidden="true"></i> Akordiyon bölümleri
+                <span class="alan-sayac" id="rfBolumSay">1 bölüm</span>
+              </h3>
+              <div class="adim-liste" id="rfBolumler"><div class="adim-karti">
+    <span class="adim-no">1</span>
+    <div class="adim-govde">
+      <span class="tur-rozeti"><i class="fa-solid fa-layer-group" aria-hidden="true"></i> Bölüm</span>
+      <div class="form-icerik icerik">
+        <div class="alan kart-izgara c2">
+          <div class="alan">
+            <label class="alan-etiket">Bölüm başlığı</label>
+            <input class="alan-girdi" type="text" data-field="baslik" name="bolum_baslik[]" placeholder="Örn. Doğru form neden önemli?">
+          </div>
+          <div class="alan">
+            <label class="alan-etiket">Bölüm ikonu</label>
+            <div>
+              <i class="fa-solid fa-circle-question" data-ico-on="" aria-hidden="true"></i>
+              <select class="alan-secim" data-ikon data-field="ico" name="bolum_ikon[]"><option value="fa-solid fa-arrow-trend-up">arrow-trend-up</option><option value="fa-solid fa-arrows-rotate">arrows-rotate</option><option value="fa-solid fa-arrows-to-circle">arrows-to-circle</option><option value="fa-solid fa-bed">bed</option><option value="fa-solid fa-bell">bell</option><option value="fa-solid fa-bolt">bolt</option><option value="fa-solid fa-book">book</option><option value="fa-solid fa-book-open">book-open</option><option value="fa-solid fa-bullseye">bullseye</option><option value="fa-solid fa-calendar-week">calendar-week</option><option value="fa-solid fa-chair">chair</option><option value="fa-solid fa-child-reaching">child-reaching</option><option value="fa-solid fa-circle-question" selected="">circle-question</option><option value="fa-solid fa-clock">clock</option><option value="fa-solid fa-clock-rotate-left">clock-rotate-left</option><option value="fa-solid fa-compass">compass</option><option value="fa-solid fa-dumbbell">dumbbell</option><option value="fa-solid fa-eye">eye</option><option value="fa-solid fa-fire">fire</option><option value="fa-solid fa-hand">hand</option><option value="fa-solid fa-hand-fist">hand-fist</option><option value="fa-solid fa-heart">heart</option><option value="fa-solid fa-heart-pulse">heart-pulse</option><option value="fa-solid fa-hourglass-half">hourglass-half</option><option value="fa-solid fa-house">house</option><option value="fa-solid fa-list-ol">list-ol</option><option value="fa-solid fa-moon">moon</option><option value="fa-solid fa-person-running">person-running</option><option value="fa-solid fa-person-walking">person-walking</option><option value="fa-solid fa-seedling">seedling</option><option value="fa-solid fa-shield">shield</option><option value="fa-solid fa-shield-heart">shield-heart</option><option value="fa-solid fa-shuffle">shuffle</option><option value="fa-solid fa-stopwatch">stopwatch</option><option value="fa-solid fa-sun">sun</option><option value="fa-solid fa-triangle-exclamation">triangle-exclamation</option><option value="fa-solid fa-user">user</option><option value="fa-solid fa-user-check">user-check</option><option value="fa-solid fa-video">video</option><option value="fa-solid fa-wind">wind</option></select>
+            </div>
+          </div>
+        </div>
+        <div class="alan">
+          <label class="alan-etiket">Gövde</label>
+          <textarea class="alan-metin" data-field="govde" name="bolum_govde[]" placeholder="Bölümün paragrafları."></textarea><div class="metin-duzenleyici"><div class="duzenleyici-cubuk" role="toolbar" aria-label="Metin biçimlendirme"><button type="button" class="ikon-dugme" data-k="undo" title="Geri al" aria-label="Geri al"><i class="fa-solid fa-rotate-left" aria-hidden="true"></i></button><button type="button" class="ikon-dugme" data-k="redo" title="İleri al" aria-label="İleri al"><i class="fa-solid fa-rotate-right" aria-hidden="true"></i></button><span class="duzenleyici-ayrac" aria-hidden="true"></span><select class="alan-secim" aria-label="Blok biçimi"><option value="p" selected="">Paragraf</option><option value="h2">Başlık 2</option><option value="blockquote">Alıntı</option></select><span class="duzenleyici-ayrac" aria-hidden="true"></span><button type="button" class="ikon-dugme" data-k="bold" title="Kalın" aria-label="Kalın"><i class="fa-solid fa-bold" aria-hidden="true"></i></button><button type="button" class="ikon-dugme" data-k="italic" title="İtalik" aria-label="İtalik"><i class="fa-solid fa-italic" aria-hidden="true"></i></button><span class="duzenleyici-ayrac" aria-hidden="true"></span><button type="button" class="ikon-dugme" data-k="insertUnorderedList" title="Madde listesi" aria-label="Madde listesi"><i class="fa-solid fa-list-ul" aria-hidden="true"></i></button><button type="button" class="ikon-dugme" data-k="insertOrderedList" title="Numaralı liste" aria-label="Numaralı liste"><i class="fa-solid fa-list-ol" aria-hidden="true"></i></button><span class="duzenleyici-ayrac" aria-hidden="true"></span><button type="button" class="ikon-dugme" data-k="blockquote" title="Alıntı" aria-label="Alıntı"><i class="fa-solid fa-quote-left" aria-hidden="true"></i></button><button type="button" class="ikon-dugme" data-k="link" title="Bağlantı" aria-label="Bağlantı"><i class="fa-solid fa-link" aria-hidden="true"></i></button><span class="duzenleyici-ayrac" aria-hidden="true"></span><button type="button" class="ikon-dugme" data-k="removeFormat" title="Biçimi temizle" aria-label="Biçimi temizle"><i class="fa-solid fa-eraser" aria-hidden="true"></i></button><button type="button" class="ikon-dugme" data-k="code" title="Kaynağı gör" aria-label="Kaynağı gör"><i class="fa-solid fa-code" aria-hidden="true"></i></button></div><div class="duzenleyici-yuzey" contenteditable="true" role="textbox" aria-multiline="true" aria-label="Bölümün paragrafları." data-bos="Bölümün paragrafları."></div><div class="duzenleyici-ayak"><span><b>0</b> kelime</span><span><b>0</b> karakter</span></div></div>
+        </div>
+      </div>
+      <input type="hidden" data-field="position" value="0">
+    </div>
+    <div class="adim-yan">
+      <button data-eylem="sirala" class="ikon-dugme tutamak" type="button" title="Sürükleyerek ya da ↑/↓ ile sırala" aria-label="Bölümü sırala — yukarı ok ve aşağı ok tuşlarıyla taşınır">
+        <i class="fa-solid fa-grip-vertical" aria-hidden="true"></i></button>
+      <button class="ikon-dugme yikici" type="button" title="Bölümü sil" aria-label="Bölümü sil" data-islem="sil" data-ad="Bölümü sil">
+        <i class="fa-solid fa-trash-can" aria-hidden="true"></i></button>
+    </div>
+  </div></div>
+              <button class="satir-ekle" type="button" id="rfBolumEkle" data-eylem="satir-ekle" data-hedef="#rfBolumler">
+                <i class="fa-solid fa-plus" aria-hidden="true"></i> Bölüm ekle</button>
+              <div class="alan-yardim"><span>Her bölüm public tarafta bir akordiyon
+                kartıdır: başlık, ikon ve gövde. Maddeler gövde editörünün liste
+                düğmesiyle yazılır (public karşılığı <code>ul.qa-ul</code>). Sıra public tarafta
+                aynen görünür — tutamağı sürükle ya da odaktayken ↑ / ↓ ile taşı.</span></div>
+            </div>
+
+          <!-- ---- ÇAPRAZ MARKA CTA BLOĞU ----
+               Donör: `deneme/hareket-yeni-baslayanlar-v1.html` sayfa sonu
+               `.sec-head` (eyebrow + h2 + p.lead) + `.reh-bridge` içinde
+               ÜÇ `.brg-card`. Kart sayısı ölçüldü: sekiz rehber sayfasının
+               sekizinde de 3 (matris "iki kart" diyordu; donör 3 diyor).
+               Marka listesi kanondaki `.brand-tag bt-*` sınıflarından alındı;
+               "store" kanonda YOK, uydurulmadı. -->
+          <div class="form-bolum">
+            <h3 class="form-bolum-bas">
+              <i class="fa-solid fa-share-nodes" aria-hidden="true"></i> Çapraz marka bloğu
+              <span class="alan-sayac" id="rfCtaSay">3 kart</span>
+            </h3>
+            <div class="alan kart-izgara c2">
+              <div class="alan">
+                <label for="rfCtaEtiket" class="alan-etiket">Blok üst etiketi</label>
+                <input class="alan-girdi" id="rfCtaEtiket" name="cta_etiket" type="text" maxlength="40" value="Sırada" placeholder="Örn. Sırada">
+              </div>
+              <div class="alan">
+                <label for="rfCtaBaslik" class="alan-etiket">Blok başlığı</label>
+                <input class="alan-girdi" id="rfCtaBaslik" name="cta_baslik" type="text" maxlength="80" value="Hazırsan, bir sonraki adım" placeholder="Örn. Hazırsan, bir sonraki adım">
+              </div>
+            </div>
+            <div class="alan">
+              <label for="rfCtaAciklama" class="alan-etiket">Blok açıklaması <span class="istege-bagli">— kartların üstündeki cümle</span></label>
+              <textarea class="alan-metin" id="rfCtaAciklama" data-editor="aciklama" name="cta_aciklama" placeholder="Bloğun ne önerdiğini bir cümlede söyler.">Harekete başlarken beslenme de yanında olsun — Dada Gastro ve Dada Diet tarafından sana uygun başlangıçlar.</textarea>
+            </div>
+            <div class="adim-liste" id="rfCtaKartlar"><div class="adim-karti"><span class="adim-no">1</span><div class="adim-govde"><span class="tur-rozeti"><i class="fa-solid fa-share-nodes" aria-hidden="true"></i> Kart</span><div class="alan kart-izgara c2"><div class="alan"><label class="alan-etiket">Marka <i class="fa-solid fa-utensils" data-ico-on="" aria-hidden="true"></i></label><select class="alan-secim" data-field="marka" name="cta_kart_marka[]"><option value="fit">DadaFit</option><option value="gastro" selected="">DadaGastro</option><option value="diet">DadaDiet</option><option value="gourmet">DadaGourmet</option><option value="campus">DadaCampus</option></select></div><div class="alan"><label class="alan-etiket">Düğme metni</label><input class="alan-girdi" type="text" name="cta_kart_dugme[]" maxlength="40" value="Tarifleri Gör" placeholder="Örn. Tarifleri Gör"></div></div><div class="alan"><label class="alan-etiket">Kart başlığı</label><input class="alan-girdi" type="text" data-field="baslik" name="cta_kart_baslik[]" maxlength="60" value="Başlangıç için hafif tarifler" placeholder="Örn. İlk programını seç"></div><div class="alan"><label class="alan-etiket">Kart açıklaması</label><textarea class="alan-metin" name="cta_kart_aciklama[]" maxlength="180" placeholder="Bir cümlede: kart nereye götürüyor?">Harekete yeni başlarken bedenini yormayan, dengeli ve pratik tarifler.</textarea></div><div class="alan"><label class="alan-etiket">Bağlantı</label><input class="alan-girdi" type="text" name="cta_kart_bag[]" value="https://by4r.github.io/dadamutfak-view/v7-6cu356/tarif-liste-v1.html?filtre=hafif" placeholder="program-liste-v1.html ya da tam adres"><div class="alan-yardim"><span>Aynı markanın sayfası için göreli adres, başka markaya gidiyorsa tam adres yazılır.</span></div></div><input type="hidden" data-field="position" value="0"></div><div class="adim-yan"><button data-eylem="sirala" class="ikon-dugme tutamak" type="button" title="Sürükleyerek ya da ↑/↓ ile sırala" aria-label="Kartı sırala — yukarı ok ve aşağı ok tuşlarıyla taşınır"><i class="fa-solid fa-grip-vertical" aria-hidden="true"></i></button><button class="ikon-dugme yikici" type="button" title="Kartı sil" aria-label="Kartı sil" data-islem="sil" data-ad="Kartı sil"><i class="fa-solid fa-trash-can" aria-hidden="true"></i></button></div></div><div class="adim-karti"><span class="adim-no">2</span><div class="adim-govde"><span class="tur-rozeti"><i class="fa-solid fa-share-nodes" aria-hidden="true"></i> Kart</span><div class="alan kart-izgara c2"><div class="alan"><label class="alan-etiket">Marka <i class="fa-solid fa-dumbbell" data-ico-on="" aria-hidden="true"></i></label><select class="alan-secim" data-field="marka" name="cta_kart_marka[]"><option value="fit" selected="">DadaFit</option><option value="gastro">DadaGastro</option><option value="diet">DadaDiet</option><option value="gourmet">DadaGourmet</option><option value="campus">DadaCampus</option></select></div><div class="alan"><label class="alan-etiket">Düğme metni</label><input class="alan-girdi" type="text" name="cta_kart_dugme[]" maxlength="40" value="Programlara Bak" placeholder="Örn. Tarifleri Gör"></div></div><div class="alan"><label class="alan-etiket">Kart başlığı</label><input class="alan-girdi" type="text" data-field="baslik" name="cta_kart_baslik[]" maxlength="60" value="İlk programını seç" placeholder="Örn. İlk programını seç"></div><div class="alan"><label class="alan-etiket">Kart açıklaması</label><textarea class="alan-metin" name="cta_kart_aciklama[]" maxlength="180" placeholder="Bir cümlede: kart nereye götürüyor?">Yeni başlayan seviyesinde, adım adım ilerleyen hazır hareket programları.</textarea></div><div class="alan"><label class="alan-etiket">Bağlantı</label><input class="alan-girdi" type="text" name="cta_kart_bag[]" value="program-liste-v1.html" placeholder="program-liste-v1.html ya da tam adres"><div class="alan-yardim"><span>Aynı markanın sayfası için göreli adres, başka markaya gidiyorsa tam adres yazılır.</span></div></div><input type="hidden" data-field="position" value="1"></div><div class="adim-yan"><button data-eylem="sirala" class="ikon-dugme tutamak" type="button" title="Sürükleyerek ya da ↑/↓ ile sırala" aria-label="Kartı sırala — yukarı ok ve aşağı ok tuşlarıyla taşınır"><i class="fa-solid fa-grip-vertical" aria-hidden="true"></i></button><button class="ikon-dugme yikici" type="button" title="Kartı sil" aria-label="Kartı sil" data-islem="sil" data-ad="Kartı sil"><i class="fa-solid fa-trash-can" aria-hidden="true"></i></button></div></div><div class="adim-karti"><span class="adim-no">3</span><div class="adim-govde"><span class="tur-rozeti"><i class="fa-solid fa-share-nodes" aria-hidden="true"></i> Kart</span><div class="alan kart-izgara c2"><div class="alan"><label class="alan-etiket">Marka <i class="fa-solid fa-dumbbell" data-ico-on="" aria-hidden="true"></i></label><select class="alan-secim" data-field="marka" name="cta_kart_marka[]"><option value="fit" selected="">DadaFit</option><option value="gastro">DadaGastro</option><option value="diet">DadaDiet</option><option value="gourmet">DadaGourmet</option><option value="campus">DadaCampus</option></select></div><div class="alan"><label class="alan-etiket">Düğme metni</label><input class="alan-girdi" type="text" name="cta_kart_dugme[]" maxlength="40" value="Defteri Aç" placeholder="Örn. Tarifleri Gör"></div></div><div class="alan"><label class="alan-etiket">Kart başlığı</label><input class="alan-girdi" type="text" data-field="baslik" name="cta_kart_baslik[]" maxlength="60" value="Günlük Enerji Defteri" placeholder="Örn. İlk programını seç"></div><div class="alan"><label class="alan-etiket">Kart açıklaması</label><textarea class="alan-metin" name="cta_kart_aciklama[]" maxlength="180" placeholder="Bir cümlede: kart nereye götürüyor?">Attığın küçük adımları görünür kıl — yürüyüşünü, suyunu, dengeni tek ekranda takip et.</textarea></div><div class="alan"><label class="alan-etiket">Bağlantı</label><input class="alan-girdi" type="text" name="cta_kart_bag[]" value="fit-enerji-defterim.html" placeholder="program-liste-v1.html ya da tam adres"><div class="alan-yardim"><span>Aynı markanın sayfası için göreli adres, başka markaya gidiyorsa tam adres yazılır.</span></div></div><input type="hidden" data-field="position" value="2"></div><div class="adim-yan"><button data-eylem="sirala" class="ikon-dugme tutamak" type="button" title="Sürükleyerek ya da ↑/↓ ile sırala" aria-label="Kartı sırala — yukarı ok ve aşağı ok tuşlarıyla taşınır"><i class="fa-solid fa-grip-vertical" aria-hidden="true"></i></button><button class="ikon-dugme yikici" type="button" title="Kartı sil" aria-label="Kartı sil" data-islem="sil" data-ad="Kartı sil"><i class="fa-solid fa-trash-can" aria-hidden="true"></i></button></div></div></div>
+            <button class="satir-ekle" type="button" id="rfCtaEkle" data-eylem="panel-ac">
+              <i class="fa-solid fa-plus" aria-hidden="true"></i> Kart ekle</button>
+            <div class="alan-yardim"><span>Blok rehber sayfasının <b>en altında</b> basılır.
+              Her kart bir markanın etiketini, başlığını, açıklamasını, düğme metnini ve
+              bağlantısını taşır; sıra public tarafta aynen görünür.</span></div>
+          </div>
+          </div>
+
+          <!-- ---- SEO ---- -->
+          <div data-form-panel="seo" hidden="" id="pano-0-2" role="tabpanel" aria-labelledby="sekme-0-2">
+            <div class="form-bolum">
+              <h3 class="form-bolum-bas"><i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i> Arama motoru</h3>
+              <div>
+                <div class="alan">
+                  <label for="rfMetaT" class="alan-etiket">Meta başlık<span class="alan-sayac" data-say-for="rfMetaT">0 / 60 önerilen</span></label>
+                  <input class="alan-girdi" id="rfMetaT" name="meta_title" type="text" maxlength="180" placeholder="Boş bırakılırsa sayfa başlığı kullanılır">
+                  
+                </div>
+                <div class="alan">
+                  <label for="rfMetaD" class="alan-etiket">Meta açıklama<span class="alan-sayac" data-say-for="rfMetaD">0 / 160 önerilen</span></label>
+                  <textarea class="alan-metin" id="rfMetaD" name="meta_desc" maxlength="320" placeholder="Arama sonucunda görünen iki cümle."></textarea>
+                  
+                </div>
+                <div class="alan">
+                  <label for="rfCanon" class="alan-etiket">Canonical adres</label>
+                  <input data-girdi="url" class="alan-girdi" id="rfCanon" name="canonical" type="url" placeholder="https://dadafit.com/hareket-rehberi/…">
+                  <div class="alan-yardim"><span>Bugün <b>54 sayfanın 54'ünde</b> canonical boş; aynı eksik
+                    Sayfalar ve SEO ekranında da görünüyor.</span></div>
+                </div>
+                <div class="alan">
+                  <label for="rfOdak" class="alan-etiket">Odak anahtar sözcük</label>
+                  <input class="alan-girdi" id="rfOdak" name="focus" type="text" placeholder="doğru form">
+                </div>
+                <div class="alan">
+                  <label class="alan-etiket">Paylaşım görseli</label>
+                  <div class="form-gorsel gorsel" id="rfOg" data-oran="16:9"><div class="birak-alani" tabindex="0" role="button" aria-label="Görsel seç ya da sürükle"><span><i class="fa-solid fa-cloud-arrow-up" aria-hidden="true"></i></span><b>Görseli sürükle ya da seçmek için tıkla</b><small>Paylaşım görseli — 1200×630 önerilir.</small><span class="dugme hayalet" style="pointer-events:none">Kütüphaneden seç</span></div>
+  <div class="gorsel-onizleme">
+    <div class="kirpma-sahne"><img alt=""><div class="kirpma-cerceve"></div></div>
+    <div class="kirpma-arac">
+      <div class="oran-grubu">
+        <button class="cip" type="button" data-oran="1:1">1:1</button>
+        <button class="cip" type="button" data-oran="16:9">16:9</button>
+        <button class="cip" type="button" data-oran="serbest">Serbest</button>
+      </div>
+      <div class="sag">
+        <button class="dugme hayalet" type="button" data-gorsel="vazgec">Vazgeç</button>
+        <button class="dugme birincil" type="button" data-gorsel="uygula">Kırpmayı uygula</button>
+      </div>
+    </div>
+  </div><input type="file" class="yalniz-okuyucu" accept="image/*" aria-label="Görsel seç"><div class="cipler"></div></div>
+                  <input type="hidden" name="og_image" id="rfOgAlan" value="">
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="form-eylem kart-alt">
+            <a class="dugme hayalet iptal" href="admin-rehber.html">İptal</a>
+            <button class="dugme hayalet" type="button" id="rfTaslak" data-eylem="taslak">Taslak kaydet</button>
+            <button class="dugme birincil" type="button" id="rfKaydet" data-eylem="kaydet">Rehber sayfasını kaydet</button>
+          </div>
+        <div class="bos-durum kart-ici" hidden=""><span class="bos-ikon"><i class="fa-solid fa-file-circle-question" aria-hidden="true"></i></span><h3>Bu adreste rehber sayfası yok</h3><p>Adresteki slug rehberde karşılık bulmuyor. Listeye dön ve bir sayfa seç.</p><a class="dugme birincil" href="admin-rehber.html">Rehbere dön</a></div><div class="bos-durum kart-ici yetkisiz" data-durum="yetkisiz" hidden=""><span class="bos-ikon"><i class="fa-solid fa-lock" aria-hidden="true"></i></span><h3>Bu kaydı düzenleyemezsin</h3><p>Erişim istemek için yöneticinle görüş.</p></div><div class="bos-durum kart-ici servis-hatasi" data-durum="servis" hidden=""><span class="bos-ikon"><i class="fa-solid fa-plug-circle-xmark" aria-hidden="true"></i></span><h3>Kayıt yüklenemedi</h3><p>Bağlantı kurulamadı. Yeniden dene.</p><button class="dugme birincil" type="button" data-eylem="calistir" data-ad="Yeniden dene"><i class="fa-solid fa-rotate-right" aria-hidden="true"></i> Yeniden dene</button><div class="hata-izi">Referans kodu <code>FIT-ADM-5210</code></div></div></div>
+
+        <!-- ================= SAĞ KOLON ================= -->
+        <aside class="form-yan">
+          <div class="kart panel">
+            <div class="kart-bas"><h2 class="kart-baslik">Yayın</h2></div>
+            <div class="kart-govde">
+              <div>
+                <div class="alan">
+                  <label for="rfDurum" class="alan-etiket">Durum</label>
+                  <select class="alan-secim" id="rfDurum" name="durum">
+                    <option value="taslak">Taslak</option>
+                    <option value="yayin" selected="">Yayında</option>
+                    <option value="arsiv">Arşiv</option>
+                  </select>
+                </div>
+                <div class="alan">
+                  <label for="rfTarih" class="alan-etiket">Yayın tarihi</label>
+                  <input class="alan-girdi" id="rfTarih" name="yayin_tarihi" type="text" data-tarih="tarih" value="">
+                </div>
+                <div class="alan">
+                  <span>Rehber merkezinde kart olarak göster</span>
+                  <label class="anahtar"><input type="checkbox" name="merkezde" checked="">
+                    <span class="anahtar-ray"></span><span></span></label>
+                </div>
+                <div class="alan">
+                  <span>Öne çıkar</span>
+                  <label class="anahtar"><input type="checkbox" name="one_cikar">
+                    <span class="anahtar-ray"></span><span></span></label>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="kart panel">
+            <div class="kart-bas"><h2 class="kart-baslik">SEO skoru</h2></div>
+            <div class="kart-govde" id="rfSeo"><div class="seo-skor"><div class="skor-halka" style="--oran:0"><b>0</b></div><div><b>0 / 6 ölçüt geçti</b><span>Alanları doldurdukça yükselir</span></div></div><div class="seo-denetim"><div class="seo-kalem kaldi"><i class="fa-solid fa-circle" aria-hidden="true"></i>Meta başlık 30–60 karakter</div><div class="seo-kalem kaldi"><i class="fa-solid fa-circle" aria-hidden="true"></i>Meta açıklama 70–160 karakter</div><div class="seo-kalem kaldi"><i class="fa-solid fa-circle" aria-hidden="true"></i>Slug yazılmış ve kısa</div><div class="seo-kalem kaldi"><i class="fa-solid fa-circle" aria-hidden="true"></i>Canonical adres verilmiş</div><div class="seo-kalem kaldi"><i class="fa-solid fa-circle" aria-hidden="true"></i>Paylaşım görseli seçilmiş</div><div class="seo-kalem kaldi"><i class="fa-solid fa-circle" aria-hidden="true"></i>Odak anahtar başlıkta geçiyor</div></div></div>
+          </div>
+
+          <div class="kart panel" hidden="">
+            <div class="kart-bas"><h2 class="kart-baslik">Tehlikeli bölge</h2></div>
+            <div class="kart-govde">
+              <div class="alan-yardim" style="margin-bottom:12px"><span>Silinen rehber sayfası, ona bağlanan
+                <b id="rfBaglanti">0</b> kardeş sayfadan da düşer; kırık bağlantı bırakmamak için
+                önce o bağlantılar temizlenmeli.</span></div>
+              <button class="dugme hayalet tehlike tam-en" type="button" id="rfSil" data-yikici="Rehber sayfası" data-fiil="sil" data-eylem="sil" data-ad="Sayfayı sil">
+                <i class="fa-solid fa-trash-can" aria-hidden="true"></i> Sayfayı sil</button>
+            </div>
+          </div>
+        </aside>
+
+      </div>
+    </form>
+
+  </div>
+</main>
+<script src="_ortak/panel.js" defer></script>
+<script src="_ortak/panel-haber.js" defer></script>
+<!-- ADMIN-KIT:JS:BAS -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/tinymce/7.3.0/tinymce.min.js" referrerpolicy="no-referrer"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/flatpickr/4.6.13/flatpickr.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/flatpickr/4.6.13/l10n/tr.js"></script>
+<script src="../../kanon/admin-editor-tr.js"></script>
+<script src="../../kanon/admin-ikon-kutuphane.js" defer></script>
+<script src="../../kanon/admin-veri.js" defer></script>
+<script src="../../kanon/admin-kit.js" defer></script>
+<script src="../../kanon/admin-editor.js" defer></script>
+<script src="../../kanon/admin-tarih.js" defer></script>
+<!-- ADMIN-KIT:JS:SON -->
+
+<!-- KAYIT KAYNAGI - form kendi kayitlarini BILDIRIR (kit 5b).
+     Veri DOKUZ PUBLIC REHBER SAYFASINDAN cikarildi, admin tablosundan degil:
+     baslik <- h1 / ust + ikon <- .eyebrow / ozet <- .lib-sub / meta_title <- title.
+     Akordiyon bolumleri ve CTA kartlari da BILDIRILDI (kit dizi destegi: bd9e9b8):
+       bolum_ikon[]/bolum_baslik[]/bolum_govde[] <- sayfanin .qa-list > .qa
+       cta_kart_marka[]/baslik[]/aciklama[]/dugme[]/bag[] <- .reh-bridge > a.brg-card
+       cta_etiket/cta_baslik/cta_aciklama <- blogun .sec-head'i
+     Merkez sayfada (hareket-rehberi-v1) ikisi de YOK -- o bir hub, uydurulmadi. -->
+<script type="application/json" data-kayitlar>
+{
+ "hareket-rehberi-v1": {
+  "slug": "hareket-rehberi-v1",
+  "baslik": "Doğru hareket, güvenli başlangıç, günlük aktivite",
+  "ust": "Hareket Rehberi",
+  "ikon": "fa-solid fa-book-open",
+  "ozet": "Yeni başlayanlardan düzenli spor yapanlara kadar herkes için — nasıl, neden ve hangi seviyede hareket edeceğini adım adım öğreten rehber.",
+  "meta_title": "Hareket Rehberi — DadaFit · Doğru Hareket & Günlük Aktivite",
+  "merkezde": true,
+  "durum": "yayin"
+ },
+ "hareket-yeni-baslayanlar-v1": {
+  "slug": "hareket-yeni-baslayanlar-v1",
+  "baslik": "Harekete başlamak için hiç geç değil",
+  "ust": "Hareket Rehberi · Yeni Başlayanlar",
+  "ikon": "fa-solid fa-seedling",
+  "ozet": "Ne kadar süredir hareket etmediğin önemli değil. Bugün, olduğun yerden, küçük bir adımla başlanır. Bu rehber seni yarıştırmaz — yanında yürür.",
+  "meta_title": "Yeni Başlayanlar İçin Hareket — Hareket Rehberi · DadaFit",
+  "merkezde": true,
+  "durum": "yayin",
+  "bolum_ikon": [
+   "fa-solid fa-clock-rotate-left",
+   "fa-solid fa-house",
+   "fa-solid fa-calendar-week",
+   "fa-solid fa-person-walking",
+   "fa-solid fa-hourglass-half",
+   "fa-solid fa-heart"
+  ],
+  "bolum_baslik": [
+   "Spora başlamak için geç mi kaldım?",
+   "Evde, ekipmansız başlayabilir miyim?",
+   "İlk 7 günde ne yapmalıyım?",
+   "Hareketsiz bir hayattan nasıl aktif olurum?",
+   "Günde 10 dakika hareket yeter mi?",
+   "Bir gün kaçırırsam ya da motivasyonum düşerse?"
+  ],
+  "bolum_govde": [
+   "<p>Hayır. Beden, hangi yaşta ve hangi noktada olursan ol, düzenli harekete uyum sağlar. “Geç kaldım” hissi çoğu zaman gerçeği değil, cesareti erteler. Önemli olan başlama tarihin değil, bugünden sonra ne yaptığın.</p> <p class=\"qa-sub\">Kendine hatırlat:</p> <ul class=\"qa-ul\"> <li>Kimseyle yarışmıyorsun — kıyas ölçüsü dünkü sen.</li> <li>İlk hafta “az” gibi görünen şey, aslında en zor adım: başlamak.</li> <li>Küçük ama sürekli, büyük ama bir kerelikten iyidir.</li> </ul>",
+   "<p>Kesinlikle. Başlangıç için ne spor salonuna ne de ekipmana ihtiyacın var. Yürüyüş, hafif esneme ve gün içindeki hareketi artırmak, ilk haftalar için fazlasıyla yeterli.</p> <ul class=\"qa-ul\"> <li>Kısa bir yürüyüşle başla — mahalle turu bile sayılır.</li> <li>Rahat kıyafet ve düz bir zemin, başlamak için yeter.</li> <li>Zorlanırsan yavaşla; amaç kendini kanıtlamak değil, alışmak.</li> </ul>",
+   "<p>İlk hafta bir “antrenman planı” değil, bir <strong>alışma haftası</strong> olsun. Aşağıdaki akış bir zorunluluk değil, nazik bir öneri — kendi tempona göre kaydır.</p> <ul class=\"qa-ul\"> <li><strong>1–2. gün:</strong> 10 dakikalık rahat yürüyüş.</li> <li><strong>3. gün:</strong> Dinlenme — dinlenmek de plana dahildir.</li> <li><strong>4–5. gün:</strong> Yürüyüşe birkaç dakika ekle, sonunda hafif esne.</li> <li><strong>6. gün:</strong> Gün içinde daha çok ayakta kal, asansör yerine merdiven.</li> <li><strong>7. gün:</strong> Haftanı gözden geçir — neyi sevdin, neyi tekrarlarsın?</li> </ul>",
+   "<p>Büyük bir değişimi tek seferde yapmaya çalışmak yerine, yeni hareketi zaten var olan bir alışkanlığa ekle. Bu “ekleme” yöntemi devam etmeyi çok kolaylaştırır.</p> <ul class=\"qa-ul\"> <li>Sabah kahveni beklerken birkaç dakika esne.</li> <li>Telefon görüşmelerini ayakta ya da yürüyerek yap.</li> <li>Her akşam kısa bir tur — aynı saatte olması alışkanlığı pekiştirir.</li> </ul>",
+   "<p>Başlangıç için evet — hatta ideal. Günde 10 dakika, “hiç”ten kıyaslanmayacak kadar iyidir ve en önemlisi, sürdürülebilir. Süreyi zamanla, kendini hazır hissettikçe artırırsın.</p> <p class=\"qa-sub\">Neden işe yarar:</p> <ul class=\"qa-ul\"> <li>Küçük hedef = daha az erteleme, daha çok tamamlama.</li> <li>Süreklilik, tek seferlik uzun antrenmandan daha kalıcıdır.</li> <li>10 dakika çoğu gün 15’e, sonra 20’ye kendiliğinden döner.</li> </ul>",
+   "<p>Bir günü kaçırmak, hiçbir şeyi bozmaz. Süreç bir gün atlamayla değil, “nasılsa bozuldu” deyip tamamen bırakmakla kesintiye uğrar. Kaçırdığın günü telafi etmeye çalışma — sadece ertesi gün kaldığın yerden devam et.</p> <ul class=\"qa-ul\"> <li>Mükemmel değil, devam eden ol.</li> <li>Kendine kızmak yerine, en küçük adımı at: 2 dakikalık yürüyüş bile sayılır.</li> <li>Motivasyon her gün gelmez; alışkanlık onun yokluğunda taşır.</li> </ul>"
+  ],
+  "cta_kart_marka": [
+   "gastro",
+   "fit",
+   "fit"
+  ],
+  "cta_kart_baslik": [
+   "Başlangıç için hafif tarifler",
+   "İlk programını seç",
+   "Günlük Enerji Defteri"
+  ],
+  "cta_kart_aciklama": [
+   "Harekete yeni başlarken bedenini yormayan, dengeli ve pratik tarifler.",
+   "Yeni başlayan seviyesinde, adım adım ilerleyen hazır hareket programları.",
+   "Attığın küçük adımları görünür kıl — yürüyüşünü, suyunu, dengeni tek ekranda takip et."
+  ],
+  "cta_kart_dugme": [
+   "Tarifleri Gör",
+   "Programlara Bak",
+   "Defteri Aç"
+  ],
+  "cta_kart_bag": [
+   "https://by4r.github.io/dadamutfak-view/v7-6cu356/tarif-liste-v1.html?filtre=hafif",
+   "program-liste-v1.html",
+   "fit-enerji-defterim.html"
+  ],
+  "cta_etiket": "Sırada",
+  "cta_baslik": "Hazırsan, bir sonraki adım",
+  "cta_aciklama": "Harekete başlarken beslenme de yanında olsun — Dada Gastro ve Dada Diet tarafından sana uygun başlangıçlar."
+ },
+ "hareket-dogru-form-v1": {
+  "slug": "hareket-dogru-form-v1",
+  "baslik": "Doğru form: güvenle ve bilinçle hareket",
+  "ust": "Hareket Rehberi · Doğru Form",
+  "ikon": "fa-solid fa-shield-heart",
+  "ozet": "Doğru form, hareketten en çok verimi almanın ve kendini sakatlamadan sürdürmenin yolu. Bu sayfa sana adım adım açı talimatı vermez — hareket ederken nelere dikkat edeceğine dair bir bilinç kazandırır.",
+  "meta_title": "Doğru Form Rehberi — Hareket Rehberi",
+  "merkezde": true,
+  "durum": "yayin",
+  "bolum_ikon": [
+   "fa-solid fa-shield-heart",
+   "fa-solid fa-video",
+   "fa-solid fa-triangle-exclamation",
+   "fa-solid fa-hand",
+   "fa-solid fa-dumbbell",
+   "fa-solid fa-user-check"
+  ],
+  "bolum_baslik": [
+   "Doğru form neden önemli?",
+   "Formumu nasıl kontrol ederim?",
+   "Yeni başlayanların en sık yaptığı hatalar neler?",
+   "Ağrı ya da rahatsızlık hissedersem?",
+   "Ağırlık ya da ekipmanı ne zaman artırmalıyım?",
+   "Tek başıma mı yoksa antrenörle mi çalışmalıyım?"
+  ],
+  "bolum_govde": [
+   "<p>Doğru form iki şeyi aynı anda korur: hareketin <strong>verimini</strong> ve senin <strong>güvenliğini</strong>. Kontrollü yapılan bir hareket, çalıştırmayı hedeflediğin bölgeye ulaşır; savrularak yapılan aynı hareket ise hem etkisini kaybeder hem de bedeni gereksiz yere zorlar.</p> <p class=\"qa-sub\">Kısaca doğru form:</p> <ul class=\"qa-ul\"> <li>Emeğinin karşılığını almanı sağlar — boşa yorulmazsın.</li> <li>Sakatlanma riskini belirgin şekilde azaltır.</li> <li>Uzun vadede devam edebilmeni, yani sürekliliği mümkün kılar.</li> </ul>",
+   "<p>Formunu kontrol etmenin en güvenli yolu, hareketi doğru yapan birini izleyip kendi hareketini onunla kıyaslamaktır. Aşağıdakiler kavramsal yöntemlerdir — hangisi sana uygunsa onunla başla.</p> <ul class=\"qa-ul\"> <li>Hareketin nasıl yapıldığını gösteren bir <strong>videoyu</strong> dikkatle izle.</li> <li>Mümkünse bir <strong>aynanın</strong> karşısında çalışarak kendini gözle.</li> <li>Telefonunla kendini <strong>çek</strong> ve sonra izleyerek fark et.</li> <li>Emin olamadığında bir <strong>antrenöre</strong> danış — en net geri bildirim odur.</li> </ul>",
+   "<p>Yeni başlarken yapılan hataların çoğu, hareketin kendisiyle değil <strong>yaklaşımla</strong> ilgilidir. Aşağıdakiler en yaygın olanları — bunların farkında olmak, çoğunu baştan önler.</p> <ul class=\"qa-ul\"> <li><strong>Acele etmek:</strong> hareketi savurmak yerine kontrollü ve yavaş yapmak daha güvenlidir.</li> <li><strong>Nefesi tutmak:</strong> hareket boyunca düzenli nefes almak önemlidir.</li> <li><strong>Isınmadan başlamak:</strong> beden hazır değilken zorlanmak riski artırır.</li> <li><strong>Ağrıyı görmezden gelmek:</strong> ağrı bir uyarıdır, kahramanlık değil.</li> <li><strong>Aşırı ağırlık:</strong> taşıyamayacağın yükle başlamak formu bozar.</li> </ul>",
+   "<p>Basit kural: keskin ya da alışılmadık bir ağrı hissedersen <strong>dur</strong>. Kasların çalıştığını gösteren hafif yorgunluk normaldir; ama batma, zonklama veya bir yeri “yanlış” hissettiren rahatsızlık bir uyarıdır — zorlayarak geçirmeye çalışma.</p> <p class=\"qa-sub\">Ağrı hissettiğinde:</p> <ul class=\"qa-ul\"> <li>Hareketi bırak, kendini zorlamayı ısrarla sürdürme.</li> <li>Kısa bir dinlenme ver; geçici bir yorgunluk mu, gerçek bir ağrı mı ayırt et.</li> <li>Ağrı geçmiyor ya da tekrar ediyorsa bir uzmana danış.</li> </ul>",
+   "<p>Ağırlığı ya da zorluğu artırmanın tek doğru zamanı, formun <strong>oturduğu</strong> andır. Hareketi rahatça, kontrolü kaybetmeden ve doğru şekilde yapabiliyorsan, o zaman kademeli bir artış düşünülebilir.</p> <ul class=\"qa-ul\"> <li>Önce hareketi doğru yap; ağırlık, formdan sonra gelir.</li> <li>Artışı <strong>kademeli</strong> tut — büyük sıçramalar formu bozar.</li> <li>Yeni ağırlıkta form bozuluyorsa, bir önceki seviyeye geri dön.</li> </ul>",
+   "<p>Tek başına çalışmak mümkündür, ama özellikle <strong>başlangıçta</strong> bir antrenörle çalışmanın değeri büyüktür. Sen kendini dışarıdan göremezsin; bir antrenör formundaki küçük ayrıntıları anında fark eder ve seni güvenli yolda tutar.</p> <ul class=\"qa-ul\"> <li>Antrenör, formunu sen fark etmeden düzeltir — sakatlığı önler.</li> <li>Sana ve hedefine uygun, güvenli bir başlangıç kurgular.</li> <li>İlerledikçe kendi başına daha bilinçli çalışabilir hale gelirsin.</li> </ul>"
+  ],
+  "cta_kart_marka": [
+   "gastro",
+   "fit",
+   "fit"
+  ],
+  "cta_kart_baslik": [
+   "Bedenini destekleyen hafif tarifler",
+   "Hareketleri video ile izle",
+   "Bir antrenörle çalış"
+  ],
+  "cta_kart_aciklama": [
+   "Düzenli harekete eşlik eden, seni yormayan dengeli ve pratik tarifler.",
+   "Formu doğru kavramanın en iyi yolu görmek — her hareketi videolu olarak izleyip öğren.",
+   "Formunu sen fark etmeden düzelten, sana özel güvenli bir başlangıç kuran antrenörlerle tanış."
+  ],
+  "cta_kart_dugme": [
+   "Tarifleri Gör",
+   "DadaFit Egzersizleri'ne Git",
+   "Antrenörleri Gör"
+  ],
+  "cta_kart_bag": [
+   "https://by4r.github.io/dadamutfak-view/v7-6cu356/tarif-liste-v1.html?filtre=hafif",
+   "egzersiz-kutuphane-v1.html",
+   "antrenorler-v1.html"
+  ],
+  "cta_etiket": "Sırada",
+  "cta_baslik": "Formu görerek ve destek alarak öğren",
+  "cta_aciklama": "Doğru formu yazıdan çok görerek ve deneyimli biriyle çalışarak kavrarsın — işte bir sonraki adımların."
+ },
+ "hareket-sureye-gore-v1": {
+  "slug": "hareket-sureye-gore-v1",
+  "baslik": "Vaktin ne kadarsa, ona göre hareket",
+  "ust": "Hareket Rehberi · Süreye Göre",
+  "ikon": "fa-solid fa-stopwatch",
+  "ozet": "“Vaktim yok” hepimizin en sık bahanesi. Oysa hareket için ille de boş bir saat gerekmiyor — elindeki 5 dakika bile değerli. Bu rehber, o küçük aralıkları nasıl kullanacağını gösterir.",
+  "meta_title": "Süreye Göre Hareketler — Hareket Rehberi",
+  "merkezde": true,
+  "durum": "yayin",
+  "bolum_ikon": [
+   "fa-solid fa-bolt",
+   "fa-solid fa-stopwatch",
+   "fa-solid fa-clock",
+   "fa-solid fa-hourglass-half",
+   "fa-solid fa-shuffle",
+   "fa-solid fa-arrow-trend-up"
+  ],
+  "bolum_baslik": [
+   "Sadece 5 dakikam var",
+   "10 dakikada ne yapılır?",
+   "15–20 dakikalık akış",
+   "30 dakika ve üzeri",
+   "Vaktim çok düzensiz, nasıl?",
+   "Süreyi zamanla nasıl artırırım?"
+  ],
+  "bolum_govde": [
+   "<p>5 dakika “boşa geçer” gibi görünse de, hareketsiz bir güne kıyasla çok şey ifade eder. Amaç bu sürede antrenman yapmak değil; bedeni kımıldatmak ve “bugün de hareket ettim” hissini korumak.</p> <p class=\"qa-sub\">Bu kısacık aralıkta:</p> <ul class=\"qa-ul\"> <li>Ayağa kalk, birkaç dakika evin içinde ya da kapı önünde yürü.</li> <li>Omuz, boyun ve bacaklarını rahatça esnet.</li> <li>Küçük tut — 5 dakikayı zorlamadan bitirmek, 20 dakikayı erteleyip hiç yapmamaktan iyidir.</li> </ul>",
+   "<p>10 dakika, bir “mini hareket seansı” için fazlasıyla yeterli. Bu sürede kendini yormadan ısınıp biraz aktif olabilir, günün geri kalanına daha canlı devam edebilirsin.</p> <ul class=\"qa-ul\"> <li>İlk birkaç dakikayı hafif ısınmaya ayır — acele etme.</li> <li>Tempolu bir yürüyüş ya da hoşuna giden basit hareketlerle devam et.</li> <li>Sonunda birkaç dakika esneyerek yavaşça bitir.</li> </ul>",
+   "<p>15–20 dakika, hem ısınıp hem biraz daha oturaklı hareket etmen için rahat bir aralık. Bu sürede bir “başı–ortası–sonu” olan küçük bir akış kurabilirsin.</p> <p class=\"qa-sub\">Genel bir düzen:</p> <ul class=\"qa-ul\"> <li>Isınma ile başla — bedeni yavaşça uyandır.</li> <li>Ortada asıl hareketine zaman ayır; keyif aldığın bir şey seç.</li> <li>Nefesine ve bedenine kulak ver; zorlanırsan tempoyu düşür.</li> <li>Birkaç dakikalık esneme ile kapat.</li> </ul>",
+   "<p>Yarım saat ve üzeri vaktin olduğu günler bir “bonus”. Ama daha uzun süre, otomatik olarak daha iyi demek değil — önemli olan bu zamanı keyifle ve kendini fazla zorlamadan geçirmek.</p> <ul class=\"qa-ul\"> <li>Uzun süreyi tek bloka sıkıştırmak zorunda değilsin; araya kısa molalar koyabilirsin.</li> <li>Sevdiğin bir aktiviteyle birleştir — yürüyüşe müzik ya da sohbet eşlik edebilir.</li> <li>Bugün uzun yaptıysan, yarın kısa yapman gayet doğal; her gün aynı olmak zorunda değil.</li> </ul>",
+   "<p>Her günü aynı saatte planlayamıyorsan, sorun sende değil, katı planda. Düzensiz bir hayatta işe yarayan yöntem, sabit bir saat değil, ortaya çıkan boşlukları değerlendirmektir.</p> <ul class=\"qa-ul\"> <li>Günün belli bir saatini değil, “ilk fırsat”ı hedef al.</li> <li>Hareketi zaten yaptığın bir işe iliştir: bekleme, mola, telefon görüşmesi.</li> <li>Bazı günler 5 dakika, bazı günler yarım saat olması tamamen normal — esneklik burada güç.</li> </ul>",
+   "<p>Süreyi artırmanın en sağlam yolu, ani sıçramalar değil, küçük ve fark edilmeyecek eklemelerdir. Beden alıştıkça, kısa süreler kendiliğinden uzamaya başlar.</p> <p class=\"qa-sub\">Nazikçe ilerlemek için:</p> <ul class=\"qa-ul\"> <li>Rahatça yapabildiğin süreye her seferinde küçük bir ekleme yeter.</li> <li>Yeni süre birkaç gün rahat gelmeye başladığında bir adım daha at.</li> <li>Zorlandığın gün geri çekilmek başarısızlık değil; süreklilik hep hızdan önemlidir.</li> </ul>"
+  ],
+  "cta_kart_marka": [
+   "gastro",
+   "fit",
+   "fit"
+  ],
+  "cta_kart_baslik": [
+   "Az vakitte hafif tarifler",
+   "Sana uygun bir program",
+   "Günlük Enerji Defteri"
+  ],
+  "cta_kart_aciklama": [
+   "Kısa sürede hazırlanan, bedeni yormayan pratik ve dengeli tarifler.",
+   "Farklı süre ve seviyelere göre hazır programlar — vaktine uyanı seç, adım adım ilerle.",
+   "Kısa da olsa attığın adımları görünür kıl — hareketini ve gününü tek ekranda takip et."
+  ],
+  "cta_kart_dugme": [
+   "Tarifleri Gör",
+   "Programlara Bak",
+   "Defteri Aç"
+  ],
+  "cta_kart_bag": [
+   "https://by4r.github.io/dadamutfak-view/v7-6cu356/tarif-liste-v1.html?filtre=hafif",
+   "program-liste-v1.html",
+   "fit-enerji-defterim.html"
+  ],
+  "cta_etiket": "Sırada",
+  "cta_baslik": "Vaktini değerlendirmeye devam et",
+  "cta_aciklama": "Elindeki süreyi hareketle doldururken, Dada Gastro ve Dada Diet tarafından sana yardımcı olacak adımlar."
+ },
+ "hareket-hedefe-gore-v1": {
+  "slug": "hareket-hedefe-gore-v1",
+  "baslik": "Hedefini seç, sana uygun hareketi bul",
+  "ust": "Hareket Rehberi · Hedefe Göre",
+  "ikon": "fa-solid fa-bullseye",
+  "ozet": "Herkesin hareketten beklediği farklı. Daha aktif olmak, güçlenmek ya da sadece iyi hissetmek — hepsi geçerli birer başlangıç noktası.",
+  "meta_title": "Hedefe Göre Hareket — Hareket Rehberi",
+  "merkezde": true,
+  "durum": "yayin",
+  "bolum_ikon": [
+   "fa-solid fa-person-walking",
+   "fa-solid fa-dumbbell",
+   "fa-solid fa-child-reaching",
+   "fa-solid fa-heart-pulse",
+   "fa-solid fa-sun",
+   "fa-solid fa-compass"
+  ],
+  "bolum_baslik": [
+   "Daha aktif olmak",
+   "Güçlenmek",
+   "Esneklik & mobilite",
+   "Kondisyon & dayanıklılık",
+   "Günlük enerji & iyi hissetmek",
+   "Hedefimi nasıl seçerim?"
+  ],
+  "bolum_govde": [
+   "<p>Amacın performans değil, gün içinde daha çok hareket etmekse en kolay başlangıç noktasındasın. Buradaki hedef karmaşık bir plan değil, oturma süreni azaltıp bedeni düzenli olarak harekete alıştırmak.</p> <p class=\"qa-sub\">Genel olarak işe yarayan</p> <ul class=\"qa-ul\"> <li>Kısa ama sık hareket: gün içine dağılmış yürüyüşler, ayağa kalkmalar</li> <li>Zorlamadan, keyif aldığın bir tempoyla başlamak</li> <li>Süreyi zamanla azar azar uzatmak</li> </ul>",
+   "<p>Kaslarını daha güçlü hissetmek, günlük işleri (çanta taşımak, merdiven çıkmak) daha kolay yapmak istiyorsan hedefin kuvvet. Bu, ille ağır ağırlıklar demek değil; kontrollü direnç çalışması demek.</p> <p class=\"qa-sub\">Genel olarak işe yarayan</p> <ul class=\"qa-ul\"> <li>Büyük kas gruplarını çalıştıran temel hareketler</li> <li>Kendi vücut ağırlığından başlayıp kademeli zorlaştırmak</li> <li>Kaslara toparlanması için dinlenme günü tanımak</li> </ul>",
+   "<p>Sabahları tutuk hissediyor, eğilip bir şey almakta zorlanıyorsan hedefin esneklik ve hareket açıklığı olabilir. Bu, eklemlerin rahat hareket etmesi ve günlük tutulmaların azalması ile ilgili.</p> <p class=\"qa-sub\">Genel olarak işe yarayan</p> <ul class=\"qa-ul\"> <li>Nazik, zorlamadan yapılan esneme ve mobilite akışları</li> <li>Düzenlilik: kısa ama sık tekrar, uzun ve seyrekten daha etkili</li> <li>Nefesi tutmadan, rahat bir aralıkta kalmak</li> </ul>",
+   "<p>Çabuk yorulmak yerine daha uzun süre dinç kalmak, nefesini daha iyi toplamak istiyorsan hedefin kalp-akciğer dayanıklılığı. Yürüyüş, bisiklet, yüzme gibi ritmik hareketler bu alanı genel olarak destekler.</p> <p class=\"qa-sub\">Genel olarak işe yarayan</p> <ul class=\"qa-ul\"> <li>Konuşabildiğin, rahat bir tempoda süreyi kademeli artırmak</li> <li>Sevdiğin bir hareket türü seçmek — sürdürülebilirlik önemli</li> <li>Yorgunluk sinyalini dinleyip toparlanmaya alan bırakmak</li> </ul>",
+   "<p>Bazen hedef bir rakam değil, sadece kendini daha iyi ve enerjik hissetmektir. Hareket, ruh halini ve gün içindeki dinçliği desteklemenin en erişilebilir yollarından biri olarak yaygın kabul görür.</p> <p class=\"qa-sub\">Genel olarak işe yarayan</p> <ul class=\"qa-ul\"> <li>Zevk aldığın, yük gibi gelmeyen bir hareket seçmek</li> <li>Küçük ama düzenli seanslar — mükemmel olmasına gerek yok</li> <li>Nasıl hissettirdiğini takip edip buna göre ayar yapmak</li> </ul>",
+   "<p>Birden fazla hedef arasında kaldıysan endişelenme; hepsi birbirini besler. Güçlenirken kondisyonun da artar, aktifleştikçe genellikle daha iyi hissedersin. Önemli olan bir yerden başlamak ve zamanla ne istediğini keşfetmek.</p> <p class=\"qa-sub\">Karar verirken</p> <ul class=\"qa-ul\"> <li>\"Şu an hayatımda neyi kolaylaştırmak isterim?\" diye sor</li> <li>Şu an sürdürebileceğin en küçük adımı seç — hız sonra gelir</li> <li>Kararsızsan bir antrenörle konuşmak yönünü netleştirir</li> </ul>"
+  ],
+  "cta_kart_marka": [
+   "fit",
+   "fit",
+   "fit"
+  ],
+  "cta_kart_baslik": [
+   "Programlara göz at",
+   "Bir antrenörle konuş",
+   "Enerji defterini tut"
+  ],
+  "cta_kart_aciklama": [
+   "Farklı hedeflere ve seviyelere göre hazırlanmış hareket programlarını incele, sana uyanı seç.",
+   "Hedefinden emin değilsen ya da kişiye özel yönlendirme istiyorsan bir antrenörle iletişime geç.",
+   "Hareketini ve gün içindeki enerjini not ederek ilerlemeni görünür kıl, motivasyonunu diri tut."
+  ],
+  "cta_kart_dugme": [
+   "Programları gör",
+   "Antrenörleri gör",
+   "Deftere bak"
+  ],
+  "cta_kart_bag": [
+   "program-liste-v1.html",
+   "antrenorler-v1.html",
+   "fit-enerji-defterim.html"
+  ],
+  "cta_etiket": "Sırada",
+  "cta_baslik": "Hedefini seçtin, peki şimdi?",
+  "cta_aciklama": "Hedefine yakın bir başlangıç için buradan devam edebilirsin."
+ },
+ "hareket-bolgeye-gore-v1": {
+  "slug": "hareket-bolgeye-gore-v1",
+  "baslik": "Çalışmak istediğin bölgeye göre hareket",
+  "ust": "Hareket Rehberi · Bölgeye Göre",
+  "ikon": "fa-solid fa-child-reaching",
+  "ozet": "Karın, bacak, sırt ya da kol… Belirli bir bölgeye odaklanmak isteyebilirsin. Bunun ne anlama geldiğini sade bir dille anlatalım; ama unutma, beden bir bütün.",
+  "meta_title": "Bölgeye Göre Egzersizler — Hareket Rehberi",
+  "merkezde": true,
+  "durum": "yayin",
+  "bolum_ikon": [
+   "fa-solid fa-shield",
+   "fa-solid fa-person-running",
+   "fa-solid fa-user",
+   "fa-solid fa-hand-fist",
+   "fa-solid fa-arrows-to-circle",
+   "fa-solid fa-circle-question"
+  ],
+  "bolum_baslik": [
+   "Karın & core",
+   "Bacak & kalça",
+   "Sırt & bel",
+   "Kol & omuz",
+   "Tüm vücut / kombine",
+   "Bölge çalışmak oradan yağ yakar mı?"
+  ],
+  "bolum_govde": [
+   "<p>Core, gövdenin merkezi demek: karın kasları, yan bölgeler ve sırtın alt kısmı birlikte çalışır. Sanıldığının aksine sadece \"karın kası\" değildir; bedeni dik tutan, dengeni sağlayan bütün bir bölgedir.</p> <p class=\"qa-sub\">Genel olarak neye yarar</p> <ul class=\"qa-ul\"><li>Duruşu ve dengeyi destekler</li><li>Günlük hareketlerde belini korumaya yardımcı olur</li><li>Neredeyse tüm hareketlerin temelini oluşturur</li></ul>",
+   "<p>Bacak ve kalça, bedenin en büyük kas gruplarını barındırır. Yürümek, merdiven çıkmak, oturup kalkmak gibi günlük her hareket bu bölgeyle iç içedir.</p> <p class=\"qa-sub\">Genel olarak neye yarar</p> <ul class=\"qa-ul\"><li>Günlük hareketliliği ve dayanıklılığı destekler</li><li>Alt beden gücünü kavramsal olarak geliştirir</li><li>Büyük kas grupları olduğu için genel enerji dengesine katkı sağlar</li></ul>",
+   "<p>Sırt ve bel bölgesi, gün boyu farkında olmadan en çok yorulan yerlerden biridir; özellikle masa başında çok vakit geçiriyorsan. Bu bölgeyi tanımak, duruşunu daha bilinçli değerlendirmeni sağlar.</p> <p class=\"qa-sub\">Genel olarak neye yarar</p> <ul class=\"qa-ul\"><li>Dik ve rahat bir duruşa katkıda bulunur</li><li>Core ile birlikte gövdeyi dengeler</li><li>Uzun süre oturmanın verdiği yorgunluğu dengelemeye yardımcı olur</li></ul>",
+   "<p>Kol ve omuz bölgesi, taşımak, itmek, çekmek gibi üst beden hareketlerinin merkezidir. Görece küçük kas grupları olsalar da günlük hayatta sık kullanılırlar.</p> <p class=\"qa-sub\">Genel olarak neye yarar</p> <ul class=\"qa-ul\"><li>Üst beden hareketlerini destekler</li><li>Omuz bölgesinin rahat ve hareketli kalmasına katkı sağlar</li><li>Günlük taşıma-tutma işlerini kolaylaştırır</li></ul>",
+   "<p>Bölgeleri tek tek düşünmek yerine, birçok kas grubunu aynı anda harekete katan bir yaklaşım da vardır. Kombine çalışmak, bedeni bir bütün olarak ele alır ve genellikle yeni başlayanlar için de dengeli bir başlangıçtır.</p> <p class=\"qa-sub\">Genel olarak neye yarar</p> <ul class=\"qa-ul\"><li>Bedeni dengeli bir şekilde çalıştırır</li><li>Zamanı verimli kullanmayı sağlar</li><li>Tek bir bölgeyi ihmal etme riskini azaltır</li></ul>",
+   "<p>Bu, çok yaygın bir sorudur: \"Karın çalışırsam karnım incelir mi?\" Egzersiz biliminde genel olarak kabul edilen yaklaşım, belirli bir bölgeyi çalışarak <strong>sadece oradan yağ yakmanın</strong> mümkün olmadığı yönündedir. Buna çoğu zaman \"nokta yağ yakımı miti\" denir.</p> <p>Beden, yağı bölgesel bir komutla değil, genel bir denge içinde kullanır. Yani bir bölgeyi çalışmak o bölgenin kaslarını güçlendirebilir, ama yağ kullanımı bütünsel bir süreçtir; uyku, hareket alışkanlıkları ve genel yaşam düzeniyle ilişkilidir.</p> <p class=\"qa-sub\">Aklında kalsın</p> <ul class=\"qa-ul\"><li>Tek bölge çalışmak o bölgeden seçici yağ yakmaz</li><li>Bölgesel güçlenme ile yağ kullanımı farklı şeylerdir</li><li>Dengeli hareket ve genel yaşam düzeni bütününe odaklanmak daha gerçekçidir</li></ul>"
+  ],
+  "cta_kart_marka": [
+   "fit",
+   "fit",
+   "fit"
+  ],
+  "cta_kart_baslik": [
+   "DadaFit Egzersizleri",
+   "Hazır programlar",
+   "DadaFit ana sayfa"
+  ],
+  "cta_kart_aciklama": [
+   "Bölgelere göre filtreleyip hareketleri tek tek keşfet. Her hareketin ne işe yaradığını gör.",
+   "Bölgeleri dengeli biçimde bir araya getiren, adım adım ilerleyen program akışlarına bak.",
+   "Hareket, program ve rehberlerin tümünü bir arada gör; nereden başlayacağına birlikte karar verelim."
+  ],
+  "cta_kart_dugme": [
+   "DadaFit Egzersizleri'ne git",
+   "Programları gör",
+   "DadaFit'e dön"
+  ],
+  "cta_kart_bag": [
+   "egzersiz-kutuphane-v1.html",
+   "program-liste-v1.html",
+   "dadafit-hub-v1.html"
+  ],
+  "cta_etiket": "Sırada",
+  "cta_baslik": "Bir sonraki adım",
+  "cta_aciklama": "Bölgeleri tanıdın; şimdi bunları gerçek hareketlere ve dengeli bir programa bağlamanın zamanı."
+ },
+ "hareket-masa-basi-v1": {
+  "slug": "hareket-masa-basi-v1",
+  "baslik": "Masa başında gün boyu hareketli kal",
+  "ust": "Hareket Rehberi · Masa Başı",
+  "ikon": "fa-solid fa-chair",
+  "ozet": "Uzun oturmayı kısa molalarla bölmek, günün geri kalanını daha rahat ve enerjik geçirmenin en pratik yollarından biri. Ne spor kıyafeti ne de ekstra vakit gerekir — sadece küçük duraklar.",
+  "meta_title": "Masa Başı Hareketleri — Hareket Rehberi",
+  "merkezde": true,
+  "durum": "yayin",
+  "bolum_ikon": [
+   "fa-solid fa-clock",
+   "fa-solid fa-user",
+   "fa-solid fa-chair",
+   "fa-solid fa-eye",
+   "fa-solid fa-arrows-rotate",
+   "fa-solid fa-bell"
+  ],
+  "bolum_baslik": [
+   "Neden mola & mikro-hareket?",
+   "Boyun & omuz rahatlatma",
+   "Bel & sırt için oturuş molası",
+   "Göz & duruş molası",
+   "Ne sıklıkla kalkmalıyım?",
+   "Kendime hatırlatıcı nasıl kurarım?"
+  ],
+  "bolum_govde": [
+   "<p>Beden hareket için tasarlandı; uzun süre sabit kalmak yerine düzenli olarak yer değiştirmek genel olarak kendini daha iyi hissetmeni sağlar. Kısa molalar dolaşımı canlı tutar, zihni tazeler ve odaklanmayı korumaya yardımcı olur.</p> <p class=\"qa-sub\">Mikro-hareket ne demek?</p> <ul class=\"qa-ul\"> <li>Sandalyeden kalkıp birkaç adım atmak</li> <li>Kolları ve omuzları yavaşça gerinmek</li> <li>Ayakta bir telefon görüşmesi yapmak veya su içmek</li> </ul>",
+   "<p>Uzun süre ekrana bakınca boyun ve omuz çevresinde gerginlik hissetmek yaygın. Amaç bu bölgeyi nazikçe gevşetmek — zorlamadan, rahat hissettiğin kadar.</p> <p class=\"qa-sub\">Yumuşak bir mola için</p> <ul class=\"qa-ul\"> <li>Omuzlarını yavaşça kaldırıp bırak, birkaç kez tekrarla</li> <li>Başını sağa-sola nazikçe çevir, rahat hissettiğin sınırda kal</li> <li>Derin bir nefes al, omuzların doğal olarak aşağı insin</li> </ul>",
+   "<p>Aynı pozisyonda uzun süre oturmak sırt ve bel çevresini yorabilir. Arada bir ayağa kalkmak ve duruşunu değiştirmek, bu bölgeye ufak bir nefes aldırmanın en kolay yolu.</p> <p class=\"qa-sub\">Gün içinde deneyebileceklerin</p> <ul class=\"qa-ul\"> <li>Saatte bir kez kalkıp kısa bir tur at</li> <li>Sırtını koltuğa yaslayıp rahat bir duruş bul</li> <li>Ayaktayken nazikçe gerinip yeniden otur</li> </ul>",
+   "<p>Sadece beden değil, gözler de ekran başında yorulur. Arada bakışını uzağa çevirmek ve duruşunu tazelemek, hem gözlere hem odaklanmaya iyi gelir.</p> <p class=\"qa-sub\">Basit bir tazeleme molası</p> <ul class=\"qa-ul\"> <li>Bakışını birkaç saniye pencereden uzağa çevir</li> <li>Birkaç kez yavaşça göz kırp</li> <li>Oturuşunu düzeltip omuzlarını geriye aç</li> </ul>",
+   "<p>Kesin bir kural yok; önemli olan hareketsizliği düzenli olarak bölmek. Genel bir yaklaşım olarak, çalışma temponu bozmayacak sıklıkta kısa molalar vermek işe yarar. Sana uygun ritmi zamanla kendin bulursun.</p> <p class=\"qa-sub\">Ritim tutturmak için</p> <ul class=\"qa-ul\"> <li>Bir görevi bitirince kalkmayı alışkanlık yap</li> <li>Su bardağını bilerek uzağa koy, dolduracakken kalk</li> <li>Molayı bir yük değil, kısa bir tazelenme olarak gör</li> </ul>",
+   "<p>Yoğun bir günde molayı hatırlamak zor olabilir; küçük bir hatırlatıcı bu yükü senden alır. Amaç kendini zorlamak değil, alışkanlık oturana kadar nazik bir dürtme almak.</p> <p class=\"qa-sub\">Denemeye değer yöntemler</p> <ul class=\"qa-ul\"> <li>Telefonda saatlik hafif bir hatırlatıcı kur</li> <li>Molayı mevcut bir alışkanlığa bağla (ör. her kahveden sonra)</li> <li>Masana küçük bir not bırak, göz köşende dursun</li> </ul>"
+  ],
+  "cta_kart_marka": [
+   "fit",
+   "fit",
+   "fit"
+  ],
+  "cta_kart_baslik": [
+   "Enerji Defteri",
+   "DadaFit Egzersizleri",
+   "Hareket Rehberi"
+  ],
+  "cta_kart_aciklama": [
+   "Gün içindeki hareketini ve enerjini sade bir şekilde takip et, küçük molaların birikimini gör.",
+   "Masa başında yapabileceğin hafif hareketlerden fazlasına hazır olduğunda, seviyene uygun egzersizleri keşfet.",
+   "Farklı ihtiyaçlara göre hazırlanmış tüm hareket başlıklarına buradan ulaş, kendine uygun olanı seç."
+  ],
+  "cta_kart_dugme": [
+   "Defteri aç",
+   "DadaFit Egzersizleri'ne git",
+   "Rehbere dön"
+  ],
+  "cta_kart_bag": [
+   "fit-enerji-defterim.html",
+   "egzersiz-kutuphane-v1.html",
+   "hareket-rehberi-v1.html"
+  ],
+  "cta_etiket": "Sırada",
+  "cta_baslik": "Hareketi güne yaymaya devam et",
+  "cta_aciklama": "Masa başı molalarını tamamlayan, aynı sadelikte diğer DadaFit adımları."
+ },
+ "hareket-isinma-soguma-v1": {
+  "slug": "hareket-isinma-soguma-v1",
+  "baslik": "Isın, soğu, esne — bilinçli hareketin çerçevesi",
+  "ust": "Hareket Rehberi · Isınma & Soğuma",
+  "ikon": "fa-solid fa-fire",
+  "ozet": "Bedenini harekete hazırlamak ve sonrasında yatıştırmak, antrenmanın görünmez ama en değerli iki ucu. İşte neden atlanmaması gerektiği.",
+  "meta_title": "Isınma, Soğuma ve Esneme — Hareket Rehberi",
+  "merkezde": true,
+  "durum": "yayin",
+  "bolum_ikon": [
+   "fa-solid fa-fire",
+   "fa-solid fa-wind",
+   "fa-solid fa-sun",
+   "fa-solid fa-moon",
+   "fa-solid fa-seedling",
+   "fa-solid fa-clock"
+  ],
+  "bolum_baslik": [
+   "Isınma neden gerekli?",
+   "Soğuma & toparlanma neden önemli?",
+   "Sabah esnemesi",
+   "Akşam rahatlama esnemesi",
+   "Yeni başlayan esneme yaklaşımı",
+   "Ne kadar süre ısınmalı/soğumalı?"
+  ],
+  "bolum_govde": [
+   "<p>Isınma, bedeni durgun halden hareketli hale yumuşak bir geçişle taşır. Kaslar ısındıkça daha esnek çalışır, eklemler kayganlaşır, nabız kademeli yükselir. Böylece asıl harekete girdiğinde beden hazırdır — ani bir sürprizle karşılaşmaz.</p> <p class=\"qa-sub\">İyi bir ısınma genelde şunları yapar</p> <ul class=\"qa-ul\"> <li>Dolaşımı ve nabzı yavaşça artırır, bedeni uyandırır.</li> <li>Eklemleri geniş ama nazik hareketlerle açar.</li> <li>Zihni de harekete odaklar — o ana gelmeni sağlar.</li> </ul>",
+   "<p>Soğuma, hareketten günün akışına dönüşün köprüsüdür. Nabzını ve nefesini birden kesmek yerine kademeli indirmek, bedenin daha rahat toparlanmasına yardımcı olur. Bittiğinde acele etmeden birkaç dakika ayırmak, çoğu zaman kendini nasıl hissettiğinde fark yaratır.</p> <p class=\"qa-sub\">Soğuma tipik olarak şöyle görünür</p> <ul class=\"qa-ul\"> <li>Tempoyu yavaşça düşüren hafif hareket.</li> <li>Çalışan kaslara yönelik nazik, zorlamadan esnemeler.</li> <li>Sakin nefesle bedeni yatıştırmaya zaman tanımak.</li> </ul>",
+   "<p>Sabahları beden uzun bir dinlenmeden çıkar; hareketler ilk anda biraz tutuk gelebilir. Nazik bir sabah esnemesi bedeni güne hazırlar, dolaşımı canlandırır ve zihinsel olarak da yumuşak bir başlangıç sunar. Amaç performans değil, uyanış.</p> <p class=\"qa-sub\">Sabah için nazik bir yaklaşım</p> <ul class=\"qa-ul\"> <li>Yavaş başla — beden henüz tam açılmamış olabilir.</li> <li>Geniş, akıcı hareketleri zorlamadan dene.</li> <li>Nasıl hissettiğini dinle, güne taze bir tonla gir.</li> </ul>",
+   "<p>Günün sonunda yapılan sakin bir esneme, biriken gerginliği bırakmak için güzel bir andır. Burada hedef ısınmak değil, yavaşlamak. Sakin nefes ve nazik hareketler bedeni yatıştırır, günü kapatmana yardımcı olur.</p> <p class=\"qa-sub\">Akşam için sakin bir çerçeve</p> <ul class=\"qa-ul\"> <li>Yavaş tempoyu ve sakin nefesi öne al.</li> <li>Rahat hissettiren, zorlamayan hareketleri tercih et.</li> <li>Aceleye getirme — bu an dinginlik için.</li> </ul>",
+   "<p>Esnemeye yeni başlıyorsan en önemli ilke basit: nazikçe ve zorlamadan. Esneme bir yarış değil; bedenin rahatça izin verdiği yere kadar gitmek yeterli. Zamanla, düzenli ve sakin bir pratikle beden kendi ritminde açılır.</p> <p class=\"qa-sub\">Başlarken akılda tutmak güzel</p> <ul class=\"qa-ul\"> <li>Keskin ağrı hissedersen dur — bu bir işaret, hedef değil.</li> <li>Nefesini tutma; sakin nefes hareketi kolaylaştırır.</li> <li>Süreklilik, tek seferde çok şey yapmaktan daha değerli.</li> </ul>",
+   "<p>Kesin bir rakam vermek yerine şunu söylemek daha doğru: ısınma, kendini harekete hazır hissedene kadar; soğuma ise nabzın ve nefesin sakinleşene kadar sürer. Yoğun bir hareket öncesi genelde biraz daha uzun bir ısınma iyi gelir. Herkesin bedeni farklı, o yüzden en iyi ölçü kendi hissin.</p> <p class=\"qa-sub\">Süreyi kendine göre ayarlarken</p> <ul class=\"qa-ul\"> <li>Bedenin ısındığını hissetmeden asıl harekete geçme.</li> <li>Soğumada acele etme; nabzın yerine oturmasına izin ver.</li> <li>Yoğun günlerde ısınmaya biraz daha zaman ayır.</li> </ul>"
+  ],
+  "cta_kart_marka": [
+   "fit",
+   "fit",
+   "fit"
+  ],
+  "cta_kart_baslik": [
+   "Programlar",
+   "DadaFit Egzersizleri",
+   "Antrenörler"
+  ],
+  "cta_kart_aciklama": [
+   "Isınma ve soğumayı içine yerleştirebileceğin, adım adım ilerleyen hareket programlarını keşfet.",
+   "Tek tek hareketleri incele; ısınma, esneme ve soğuma için nazik seçenekler bul.",
+   "Sana ve hedefine uygun bir ısınma-soğuma rutini için bir antrenörle çalışmayı düşün."
+  ],
+  "cta_kart_dugme": [
+   "Programlara göz at",
+   "DadaFit Egzersizleri'ni aç",
+   "Antrenörleri gör"
+  ],
+  "cta_kart_bag": [
+   "program-liste-v1.html",
+   "egzersiz-kutuphane-v1.html",
+   "antrenorler-v1.html"
+  ],
+  "cta_etiket": "Sırada",
+  "cta_baslik": "Hareketine bir çerçeve kur",
+  "cta_aciklama": "Isınma ve soğumayı yerine oturttuktan sonra, hareketini planlamak için iyi başlangıçlar."
+ },
+ "hareket-sozluk-v1": {
+  "slug": "hareket-sozluk-v1",
+  "baslik": "Hareket sözlüğü: sık geçen terimler",
+  "ust": "Hareket Rehberi · Hareket Sözlüğü",
+  "ikon": "fa-solid fa-book",
+  "ozet": "Programlarda ve antrenman anlatımlarında karşına çıkan kelimeleri sade bir dille topladık. Terime tıkla, kısa tanımını oku.",
+  "meta_title": "Hareket Sözlüğü — Hareket Rehberi",
+  "merkezde": true,
+  "durum": "yayin",
+  "bolum_ikon": [
+   "fa-solid fa-bolt",
+   "fa-solid fa-list-ol",
+   "fa-solid fa-shield",
+   "fa-solid fa-child-reaching",
+   "fa-solid fa-heart-pulse",
+   "fa-solid fa-dumbbell",
+   "fa-solid fa-bed"
+  ],
+  "bolum_baslik": [
+   "HIIT nedir?",
+   "Set ve tekrar ne demek?",
+   "Core nedir?",
+   "Mobilite nedir?",
+   "Kardiyo nedir?",
+   "Fonksiyonel antrenman nedir?",
+   "Toparlanma (recovery) nedir?"
+  ],
+  "bolum_govde": [
+   "<p>HIIT, \"Yüksek Yoğunluklu Aralıklı Antrenman\"ın İngilizce baş harflerinden gelir. Kısa süreli yoğun efor ile dinlenme ya da hafif tempo dönemlerini sırayla tekrarlamaya dayanır.</p> <p class=\"qa-sub\">Temel mantığı</p> <ul class=\"qa-ul\"> <li>Kısa ama tempolu efor blokları, aralarında toparlanma molaları.</li> <li>Genellikle kısa sürede yoğun bir çalışma hissi verir.</li> <li>Yoğunluğu yüksek olduğu için kendi tempona ve sınırına saygı göstermek önemli.</li> </ul>",
+   "<p>Tekrar, bir hareketi baştan sona bir kez yapmandır. Set ise arka arkaya yaptığın tekrar grubudur; setler arasında genellikle kısa bir dinlenme olur.</p> <p class=\"qa-sub\">Nasıl okunur</p> <ul class=\"qa-ul\"> <li>\"3 set\" ifadesi, aynı hareketi üç ayrı grup halinde yapmak demektir.</li> <li>Her setin içinde belirli sayıda tekrar bulunur.</li> <li>Programlarda çoğunlukla \"set x tekrar\" biçiminde birlikte yazılır.</li> </ul>",
+   "<p>Core, gövdenin merkezini oluşturan kas bölgesi için kullanılan bir terimdir. Karın, bel ve gövdeyi çevreleyen kaslar bu tanımın içine girer.</p> <p class=\"qa-sub\">Neden sık duyulur</p> <ul class=\"qa-ul\"> <li>Duruş ve dengeyle yakından ilişkili olduğu için çok konuşulur.</li> <li>Birçok hareket sırasında gövdeyi sabit tutmaya yardımcı olur.</li> <li>\"Core çalışması\" denince genelde bu bölgeyi hedefleyen egzersizler kastedilir.</li> </ul>",
+   "<p>Mobilite, eklemlerin rahat ve kontrollü biçimde hareket edebilme kapasitesini anlatır. Sadece esneklik değil, hareketi yönetebilme becerisini de kapsar.</p> <p class=\"qa-sub\">Esneklikten farkı</p> <ul class=\"qa-ul\"> <li>Esneklik daha çok bir kasın uzayabilme ölçüsüyle ilgilidir.</li> <li>Mobilite ise eklemin o hareket alanını aktif olarak kullanabilmesidir.</li> <li>Isınma ve günlük hareket rahatlığı bağlamında sık gündeme gelir.</li> </ul>",
+   "<p>Kardiyo, kalp ve solunumu bir süre boyunca temposunu koruyacak şekilde çalıştıran hareketler için kullanılan genel bir terimdir. Yürüyüş, koşu, bisiklet gibi süreklilik içeren aktiviteler bu başlığa girer.</p> <p class=\"qa-sub\">Genel özellikleri</p> <ul class=\"qa-ul\"> <li>Belli bir süre boyunca ritmi koruyan, tekrar eden hareketlerden oluşur.</li> <li>Nefes ve nabzın bir miktar yükselmesi beklenen bir çalışma biçimidir.</li> <li>Tempo kişiye göre değişir; kendi rahat aralığında ilerlemek esastır.</li> </ul>",
+   "<p>Fonksiyonel antrenman, günlük hayatta kullandığın hareket kalıplarına benzer çalışmaları öne çıkaran bir yaklaşımdır. Eğilme, itme, çekme, taşıma gibi doğal hareketler bu mantığın merkezindedir.</p> <p class=\"qa-sub\">Odak noktası</p> <ul class=\"qa-ul\"> <li>Tek bir kastan çok, birlikte çalışan hareket bütününe bakar.</li> <li>Günlük yaşamdaki hareketleri rahatlatmayı hedefler.</li> <li>Denge ve gövde kontrolü çoğu zaman bu çalışmaların içine yedirilir.</li> </ul>",
+   "<p>Toparlanma, antrenmandan sonra bedenin dinlenip kendini yenilediği süreçtir. İngilizce \"recovery\" kelimesiyle de sık kullanılır ve programın görünmeyen ama önemli bir parçasıdır.</p> <p class=\"qa-sub\">Neleri kapsar</p> <ul class=\"qa-ul\"> <li>Uyku ve dinlenme, toparlanmanın en temel bileşenlerindendir.</li> <li>Hafif hareket ya da tam dinlenme günleri bu sürece dahil olabilir.</li> <li>Bedenin verdiği yorgunluk sinyallerini dinlemek bu kavramın kalbindedir.</li> </ul>"
+  ],
+  "cta_kart_marka": [
+   "fit",
+   "fit",
+   "fit"
+  ],
+  "cta_kart_baslik": [
+   "DadaFit Egzersizleri",
+   "Programlar",
+   "Hareket rehberi"
+  ],
+  "cta_kart_aciklama": [
+   "Terimlerin karşılığı olan hareketleri tek tek görmek istersen DadaFit Egzersizleri'ne göz at.",
+   "Set, tekrar ve toparlanma gibi kavramların bir arada nasıl kurulduğunu programlarda gör.",
+   "Başlangıç, form ve rutin gibi diğer rehber konularına dönmek için ana sayfaya git."
+  ],
+  "cta_kart_dugme": [
+   "Hareketlere bak",
+   "Programları keşfet",
+   "Rehbere dön"
+  ],
+  "cta_kart_bag": [
+   "egzersiz-kutuphane-v1.html",
+   "program-liste-v1.html",
+   "hareket-rehberi-v1.html"
+  ],
+  "cta_etiket": "Sırada",
+  "cta_baslik": "Terimleri öğrendin, şimdi uygula",
+  "cta_aciklama": "Kelimeler yerine oturunca hareketleri ve programları takip etmek çok daha kolay. Buradan devam edebilirsin."
+ }
+}
+</script>
+</body></html>

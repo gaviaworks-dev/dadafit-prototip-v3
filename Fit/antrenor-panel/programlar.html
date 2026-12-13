@@ -38,23 +38,22 @@
   </div>
   <button type="button" class="panel-katla" aria-pressed="false" aria-label="Menüyü daralt"><i class="fa-solid fa-chevron-left" aria-hidden="true"></i></button>
   <div class="panel-menu-govde">
-    <div class="panel-menu-bolum">01 Genel</div>
     <a class="panel-menu-link" href="genel-bakis.html"><i class="fa-solid fa-gauge-high"></i>Genel Bakış</a>
-    <div class="panel-menu-bolum">02 Danışanlarım</div>
+    <div class="panel-menu-bolum">Danışanlarım</div>
     <a class="panel-menu-link" href="danisanlar.html"><i class="fa-solid fa-users"></i>Danışanlar</a>
     <a class="panel-menu-link aktif" aria-current="page" href="programlar.html"><i class="fa-solid fa-clipboard-list"></i>Programlar</a>
     <a class="panel-menu-link" href="randevular.html"><i class="fa-solid fa-calendar-days"></i>Randevular<span class="sayac" data-sayac="randevu" hidden></span></a>
     <a class="panel-menu-link" href="mesajlar.html"><i class="fa-solid fa-comments"></i>Mesajlar<span class="sayac" data-sayac="mesaj" hidden></span></a>
-    <div class="panel-menu-bolum">03 İşim</div>
+    <div class="panel-menu-bolum">İşim</div>
     <a class="panel-menu-link" href="hizmetler.html"><i class="fa-solid fa-box-open"></i>Hizmetlerim</a>
     <a class="panel-menu-link" href="kazanclar.html"><i class="fa-solid fa-wallet"></i>Kazançlar ve Ödemeler</a>
     <a class="panel-menu-link" href="degerlendirmeler.html"><i class="fa-solid fa-star"></i>Değerlendirmeler</a>
-    <div class="panel-menu-bolum">04 Hesabım</div>
+    <div class="panel-menu-bolum">Hesabım</div>
     <a class="panel-menu-link" href="profilim.html"><i class="fa-solid fa-id-card"></i>Profilim</a>
     <a class="panel-menu-link" href="ayarlar.html"><i class="fa-solid fa-sliders"></i>Ayarlar</a>
   </div>
   <div class="panel-menu-alt">
-    <a class="panel-menu-link" href="../antrenor-detay-v1.html" target="_blank" rel="noopener"><i class="fa-solid fa-arrow-up-right-from-square"></i>Profilimi sitede gör</a>
+    <a class="panel-menu-link" href="../fit-giris.html"><i class="fa-solid fa-right-from-bracket" aria-hidden="true"></i>Çıkış</a>
   </div>
 </nav>
 
@@ -87,7 +86,6 @@
 
 <main class="panel-govde">
   <div class="panel-sayfa">
-    <nav class="ap-kirinti" aria-label="Konum"><a href="genel-bakis.html"><i class="fa-solid fa-house" aria-hidden="true"></i><span>Antrenör Paneli</span></a><i class="fa-solid fa-chevron-right ayrac" aria-hidden="true"></i><span aria-current="page" data-kirinti-son>Programlar</span></nav>
     <div class="panel-bas">
       <div>
         <h1>Programlar</h1>
@@ -106,33 +104,26 @@
         </nav>
       </div>
       <div id="p-at" role="tabpanel" aria-labelledby="t-at">
-        <div class="suzgec-cubuk">
-          <div class="ap-serit" role="group" aria-label="Durum süzgeci" id="prDurum">
-            <button class="cip suzgec aktif" type="button" aria-pressed="true" data-d="">Tümü</button>
-            <button class="cip suzgec" type="button" aria-pressed="false" data-d="devam">Devam ediyor</button>
-            <button class="cip suzgec" type="button" aria-pressed="false" data-d="duraklatildi">Duraklatıldı</button>
-            <button class="cip suzgec" type="button" aria-pressed="false" data-d="tamamlandi">Tamamlandı</button>
-          </div>
-          <div class="sag"><span class="suzgec-sayac"><b id="prSay">0</b> atama</span></div>
-        </div>
+        <div data-liste-arac></div>
         <div class="kart-govde bosluksuz">
           <div class="tablo-kap gomulu">
             <table class="tablo panel" aria-label="Program atamaları">
-              <thead><tr><th class="sirali"><button type="button">Danışan</button></th><th class="sirali"><button type="button">Program</button></th><th>İlerleme</th><th>Durum</th><th class="eylem">İşlem</th></tr></thead>
-              <tbody id="prGovde"></tbody>
+              <thead><tr><th class="sirali" aria-sort="ascending"><button type="button">Danışan</button></th><th class="sirali dh-gizle-m"><button type="button">Program</button></th><th class="dh-gizle-t">İlerleme</th><th>Durum</th><th class="eylem"><span class="yalniz-okuyucu">İşlem</span></th></tr></thead>
+              <tbody data-liste-govde></tbody>
             </table>
           </div>
-          <div class="bos-durum kart-ici" id="prBos" hidden>
+          <div class="bos-durum kart-ici" data-liste-bos hidden>
             <span class="bos-ikon"><i class="fa-solid fa-clipboard-list" aria-hidden="true"></i></span>
-            <h3>Bu durumda atama yok</h3><p>Süzgeci değiştir ya da yeni bir program ata.</p>
-            <a class="dugme birincil" href="program-ata.html">Program ata</a>
+            <h3>Bu süzgeçle atama yok</h3><p>Aramayı ya da süzgeci değiştir, ya da yeni bir program ata.</p>
+            <div class="eylem-satiri"><button class="dugme hayalet" type="button" data-liste-temizle>Süzgeçleri temizle</button><a class="dugme birincil" href="program-ata.html">Program ata</a></div>
           </div>
         </div>
+        <div data-liste-sayfa></div>
       </div>
       <div id="p-kat" role="tabpanel" aria-labelledby="t-kat" class="kart-govde" hidden>
         <div class="ap-iki-sutun" id="prKatalog"></div>
         <div class="bilgi-notu" style="margin-top:16px"><i class="fa-solid fa-circle-info" aria-hidden="true"></i>
-          <p>Katalog, profilindeki "Sunduğu programlar & seanslar" bölümünü besler. Kataloğa yeni program ekleme DadaFit içerik ekibinin onayından geçer (yönetimde: admin › Programlar) <span class="ap-varsayim">varsayım</span>. Danışana özel uyarlamayı atama sırasında yaparsın.</p></div>
+          <p>Katalog, profilindeki "Sunduğu programlar & seanslar" bölümünü besler. Kataloğa yeni program ekleme DadaFit içerik ekibinin onayından geçer. Danışana özel uyarlamayı atama sırasında yaparsın.</p></div>
       </div>
     </div>
   </div>
@@ -145,32 +136,51 @@
 <script src="../../kanon/admin-kit.js"></script>
 <script src="../assets/js/fit-tarih-secici.js"></script>
 <script src="_ortak/panel.js"></script>
+<script src="_ortak/liste.js"></script>
 <script src="../admin/_ortak/panel-haber.js"></script>
 <script>
 (function () {
-  var A = AP, e = A.esc, dur = '';
+  var A = AP, e = A.esc;
   var durumAd = { devam: ['Devam ediyor', 'olumlu', 'fa-play'], tamamlandi: ['Tamamlandı', 'olumlu', 'fa-flag-checkered'], duraklatildi: ['Duraklatıldı', 'bekleme', 'fa-pause'] };
-  document.getElementById('prAtSay').textContent = A.atamalar.length;
-  document.getElementById('prKatSay').textContent = A.programlar.length;
-  function ciz() {
-    var l = A.atamalar.filter(function (a) { return !dur || a.durum === dur; });
-    document.getElementById('prSay').textContent = l.length;
-    document.getElementById('prBos').hidden = l.length > 0;
-    document.getElementById('prGovde').innerHTML = l.map(function (a) {
-      var d = A.bul(A.danisanlar, a.danisan), p = A.bul(A.programlar, a.program), o = Math.round(a.hafta / p.hafta * 100), da = durumAd[a.durum];
+  function dn(a) { return A.bul(A.danisanlar, a.danisan); }
+  function pr(a) { return A.bul(A.programlar, a.program); }
+  function sayilar() {
+    document.getElementById('prAtSay').textContent = A.atamalar.length;
+    document.getElementById('prKatSay').textContent = A.programlar.length;
+  }
+  var L = A.liste({
+    kok: '#p-at', ad: 'atama', veri: function () { return A.atamalar; },
+    cip: { ad: 'Duruma göre', anahtar: function (a) { return a.durum; },
+      secenek: [['', 'Tümü'], ['devam', 'Devam ediyor'], ['duraklatildi', 'Duraklatıldı'], ['tamamlandi', 'Tamamlandı']] },
+    secimler: [{ ad: 'program', etiket: 'Program', anahtar: function (a) { return a.program; },
+      secenek: A.programlar.map(function (p) { return [p.id, p.ad]; }) }],
+    ara: function (a) { var d = dn(a), p = pr(a); return d.ad + ' ' + d.kisa + ' ' + p.ad + ' ' + d.paket; },
+    ipucu: 'Danışan ya da program ara', aramaAd: 'Atamalarda ara',
+    sira: { 0: function (a) { return dn(a).kisa; }, 1: function (a) { return pr(a).ad; } },
+    satir: function (a) {
+      var d = dn(a), p = pr(a), o = Math.round(a.hafta / p.hafta * 100), da = durumAd[a.durum];
       return '<tr><td><a href="danisan-detay.html?d=' + d.id + '#program">' + e(d.kisa) + '</a><small class="ap-alt">' + e(d.paket) + '</small></td>' +
         '<td>' + e(p.ad) + '<small class="ap-alt">' + p.seviye + ' · ' + p.hafta + ' hafta · ' + a.gunler.join(', ') + '</small></td>' +
         '<td><div class="ap-seans"><span class="ap-cubuk"><span style="width:' + o + '%"></span></span><small>' + a.hafta + ' / ' + p.hafta + ' hafta · uyum %' + a.uyum + '</small></div></td>' +
         '<td><span class="rozet ikonlu ' + da[1] + '"><i class="fa-solid ' + da[2] + '"></i> ' + da[0] + '</span></td>' +
-        '<td class="eylem"><div class="satir-eylem"><a class="ikon-dugme" href="program-ata.html?atama=' + a.id + '" aria-label="Atamayı düzenle" title="Düzenle"><i class="fa-solid fa-pen"></i></a>' +
-        '<a class="ikon-dugme" href="mesajlar.html?d=' + d.id + '&paylas=' + p.id + '" aria-label="Programı mesajla paylaş" title="Mesajla paylaş"><i class="fa-solid fa-share"></i></a></div></td></tr>';
-    }).join('');
-  }
-  document.getElementById('prDurum').addEventListener('click', function (ev) {
-    var c = ev.target.closest('.cip'); if (!c) return; dur = c.getAttribute('data-d');
-    this.querySelectorAll('.cip').forEach(function (x) { x.classList.toggle('aktif', x === c); x.setAttribute('aria-pressed', String(x === c)); }); ciz();
+        A.satirEylem({
+          gor: { href: 'danisan-detay.html?d=' + d.id + '#program', etiket: d.kisa + ' programını görüntüle' },
+          duzenle: { href: 'program-ata.html?atama=' + a.id, etiket: 'Atamayı düzenle' },
+          sil: { 'data-at-sil': a.id, etiket: 'Atamayı kaldır' },
+          diger: [{ ikon: 'fa-share', metin: 'Mesajla paylaş', href: 'mesajlar.html?d=' + d.id + '&paylas=' + p.id },
+                  { ikon: 'fa-user', metin: 'Danışan detayı', href: 'danisan-detay.html?d=' + d.id }]
+        }) + '</tr>';
+    }
   });
-  ciz();
+  document.getElementById('p-at').addEventListener('click', function (ev) {
+    var b = ev.target.closest('[data-at-sil]'); if (!b) return;
+    var a = A.bul(A.atamalar, b.getAttribute('data-at-sil')), d = dn(a), p = pr(a);
+    AP_ONAY('Atama kaldırılsın mı?', d.kisa + ' · ' + p.ad + '. Program danışanın listesinden kalkar; geçmiş antrenman kayıtları silinmez.', 'Kaldır', function (ok) {
+      if (!ok) return;
+      A.atamalar.splice(A.atamalar.indexOf(a), 1); sayilar(); L.ciz(false); AP_TOAST('Atama kaldırıldı');
+    });
+  });
+  sayilar();
   document.getElementById('prKatalog').innerHTML = A.programlar.map(function (p) {
     var n = A.atamalar.filter(function (a) { return a.program === p.id && a.durum !== 'tamamlandi'; }).length;
     return '<div class="kart" style="padding:16px 18px"><div class="ap-serit" style="margin-bottom:8px"><span class="rozet pasif">' + p.seviye + '</span><span class="rozet pasif">' + p.hafta + ' hafta</span><span class="rozet pasif">Haftada ' + p.gun + ' gün</span>' +

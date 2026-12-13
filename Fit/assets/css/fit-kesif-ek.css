@@ -29,7 +29,9 @@ body[data-salon="kesif"] #ksDetay{padding-bottom:74px}
 .ks-ulke-ad.secili .ft,.ks-sehir.secili .ft{color:var(--tomato);font-weight:800}
 .ks-ulke.fazla,.ks-sehir.fazla{display:none}#ksKonumListe.hepsi .ks-ulke.fazla,.ks-sehirler.hepsi .ks-sehir.fazla{display:flex}#ksKonumListe.hepsi .ks-ulke.fazla{display:block}
 .ks-daha{display:inline-flex;align-items:center;min-height:36px;font-size:12.5px;font-weight:700;color:var(--tomato);text-decoration:none}
-.pagi .pg[disabled]{opacity:.4;cursor:default}.pagi .pg-gap{color:var(--muted);padding:0 2px}.pagi .pagi-note{flex-basis:100%;text-align:center;font-size:13px;color:var(--muted);margin-top:6px}
+.pagi .pg[disabled]{opacity:.4;cursor:default}.pagi .pg-gap{color:var(--muted);padding:0 2px}.pagi .pagi-note{flex-basis:100%;text-align:center;font-size:12.5px;color:var(--muted);margin-top:6px}
+/* sayfalama — kabuk motoru FIT_PAGI ile aynı ölçü (fit-shell.css "SAYFALAMA"; 2026-12-11): not 12.5px, ≤640 rayın üstü 32px, düğme 40×40 / iç boşluk 10px (fit-kesif.css ≤1024 44px kuralı 641–1024 aralığında motorla zaten aynı; ≤640'ta 44px « » ile 390'da rayı iki satıra kırıyordu) */
+@media(max-width:640px){.pagi{margin-top:32px}.pg{padding:0 10px}.pagi .pg{min-width:40px;min-height:40px;height:40px}}
 .ks-detay-top{min-height:0 !important;padding-bottom:54px}
 .ks-detay-top .rd-crumb{color:rgba(255,255,255,.72);padding-top:6px}.ks-detay-top .rd-crumb a{color:rgba(255,255,255,.86)}.ks-detay-top .rd-crumb b,.ks-detay-top .rd-crumb span{color:#fff;font-weight:600}
 .ks-detay-bas .disc-badges{position:static;margin:14px 0 14px;flex-wrap:wrap}

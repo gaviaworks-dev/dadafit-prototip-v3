@@ -9,9 +9,17 @@
      window.FIT_ETKINLIK     → etkinlikler (fit-etkinlik-veri.js)
      window.FIT_ROTA         → rotalar (fit-rota-veri.js)
 
-   DURUM URL'DEN OKUNUR: ?q=sorgu&tab=tür. Arama formu GET ile gönderilir
-   (her arama ayrı geçmiş kaydı → geri tuşu önceki aramaya döner); sekme
-   değişimi pushState ile yazılır, popstate ile geri okunur.
+   DURUM URL'DEN OKUNUR: ?q=sorgu&tab=tür&sayfa=N. Arama formu GET ile
+   gönderilir (her arama ayrı geçmiş kaydı → geri tuşu önceki aramaya
+   döner); sekme ve sayfa değişimi pushState ile yazılır, popstate ile
+   geri okunur.
+
+   SAYFALAMA (kural: kart gösteren her sayfada): tür sekmesinde 24'lük
+   sayfa — Gourmet /gourmet-ara `nav.pagi` (24 kart/sayfa). Bileşen ortak:
+   `nav.pagi > button.pg`, motor FIT_SAYFALAMA_BAGLA (fit-sayfalama-bagla.js,
+   *-v1'de FIT_PAGI'ye bağlanır). Adresi bu betik yazar (param:false), çünkü
+   sayfa numarası sekmeyle birlikte tek durumdur. "Tümü" görünümü grup
+   özetidir (grup başına 8 + "Tamamını Gör"), sayfalanmaz — Gastro/Gourmet.
 
    EŞLEŞTİRME: Türkçe harfler ve büyük/küçük harf yok sayılır
    (İ/I/ı → i · ş → s · ğ → g · ü → u · ö → o · ç → c · â/î/û → a/i/u).
@@ -64,9 +72,9 @@
     { k: 'salon', ad: 'Salonlar', tekil: 'Salon', ik: 'fa-location-dot' },
     { k: 'etkinlik', ad: 'Etkinlikler', tekil: 'Etkinlik', ik: 'fa-calendar-days', filtre: 'etkinlikler-v1.html', filtreAd: 'Etkinlikleri filtrele' },
     { k: 'rota', ad: 'Rotalar', tekil: 'Rota', ik: 'fa-route', filtre: 'rotalar-v1.html', filtreAd: 'Rotaları filtrele' },
-    { k: 'rehber', ad: 'Hareket Rehberi', tekil: 'Rehber', ik: 'fa-book-open' },
-    { k: 'test', ad: 'Fit Testleri', tekil: 'Fit testi', ik: 'fa-clipboard-check' },
-    { k: 'sozluk', ad: 'Spor Sözlüğü', tekil: 'Sözlük', ik: 'fa-spell-check', filtre: 'sozluk-v1.html', filtreAd: 'Sözlükte filtrele' }
+    { k: 'rehber', ad: 'Hareket Rehberi', sek: 'Rehberler', tekil: 'Rehber', ik: 'fa-book-open' },
+    { k: 'test', ad: 'Fit Testleri', sek: 'Testler', tekil: 'Fit testi', ik: 'fa-clipboard-check' },
+    { k: 'sozluk', ad: 'Spor Sözlüğü', sek: 'Sözlük', tekil: 'Sözlük', ik: 'fa-book', filtre: 'sozluk-v1.html', filtreAd: 'Sözlükte filtrele' }
   ];
   var TUR = {}; TURLER.forEach(function (t) { TUR[t.k] = t; });
 
@@ -150,9 +158,18 @@
   }
 
   /* ---- 5 · ÇİZİM ---------------------------------------------------- */
-  var GRUP_KART = 8, SAYFA = 48;
+  var GRUP_KART = 8, SAYFA = 24;
+  function bas(ad) { var m = /[A-Za-zÇĞİÖŞÜçğıöşü]/.exec(ad || ''); return m ? m[0].toLocaleUpperCase('tr') : '•'; }
   function kart(r, q) {
     var t = TUR[r.tur];
+    /* antrenör → kişi kartı (Gastro "Şefler"): yuvarlak avatar, ad, uzmanlık */
+    if (r.tur === 'antrenor') {
+      var av = r.gorsel
+        ? '<span class="arm-avatar" style="background-image:url(\'' + kacis(r.gorsel) + '\')" aria-hidden="true"></span>'
+        : '<span class="arm-avatar" aria-hidden="true">' + kacis(bas(r.ad)) + '</span>';
+      return '<a class="arm-kart kisi" href="' + kacis(r.href) + '">' + av +
+        '<div class="arm-govde"><h3>' + vurgula(r.ad, q) + '</h3>' + (r.alt ? '<p>' + kacis(r.alt) + '</p>' : '') + '</div></a>';
+    }
     var rozet = '<span class="arm-rozet"><i class="fa-solid ' + t.ik + '" aria-hidden="true"></i> ' + kacis(t.tekil) + '</span>';
     var kapak = r.gorsel
       ? '<div class="arm-kapak" style="background-image:url(\'' + kacis(r.gorsel) + '\')">' + rozet + '</div>'
@@ -162,21 +179,27 @@
       '<div class="arm-govde"><h3>' + vurgula(r.ad, q) + '</h3>' + (alt ? '<p>' + kacis(alt) + '</p>' : '') +
       '<span class="arm-git">İncele <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></span></div></a>';
   }
-  function adres(q, tab) {
+  function adres(q, tab, sayfa) {
     var p = new URLSearchParams(); p.set('q', q); if (tab && tab !== 'tumu') p.set('tab', tab);
+    if (tab && tab !== 'tumu' && sayfa > 1) p.set('sayfa', String(sayfa));
     return 'fit-ara-v1.html?' + p.toString();
   }
 
   var girdi = $('armGirdi'), temizle = $('armTemizle');
-  var durum = { q: '', tab: 'tumu', sonuc: [], grup: null, goster: SAYFA };
+  var durum = { q: '', tab: 'tumu', sonuc: [], grup: null, sayfa: 1 };
 
   function sekmeleriCiz() {
     var h = '<button class="arm-sekme" type="button" role="tab" id="armSekmeTumu" data-tab="tumu" aria-selected="' + (durum.tab === 'tumu') + '">Tümü <span class="n">' + durum.sonuc.length + '</span></button>';
     TURLER.forEach(function (t) {
-      var n = durum.grup[t.k].length; if (!n) return;
-      h += '<button class="arm-sekme" type="button" role="tab" data-tab="' + t.k + '" aria-selected="' + (durum.tab === t.k) + '">' + kacis(t.ad) + ' <span class="n">' + n + '</span></button>';
+      /* Gastro gibi: sonucu 0 olan tür de görünür (sayı 0, pasif tonda), tıklanabilir.
+         11 sekme 1440'ta tek satıra sığsın diye uzun adların sekmede kısası (sek) yazılır. */
+      var n = durum.grup[t.k].length;
+      h += '<button class="arm-sekme' + (n ? '' : ' sifir') + '" type="button" role="tab" data-tab="' + t.k + '" aria-selected="' + (durum.tab === t.k) + '"' + (t.sek ? ' aria-label="' + kacis(t.ad) + ', ' + n + ' sonuç"' : '') + '>' + kacis(t.sek || t.ad) + ' <span class="n">' + n + '</span></button>';
     });
-    $('armSekmeler').innerHTML = h;
+    var kap = $('armSekmeler'); kap.innerHTML = h;
+    /* dar ekranda ray yatay kayar — seçili sekme görünür alana çekilir */
+    var sec = kap.querySelector('[aria-selected="true"]');
+    if (sec && kap.scrollWidth > kap.clientWidth) kap.scrollLeft = Math.max(0, sec.offsetLeft - (kap.clientWidth - sec.offsetWidth) / 2);
   }
   function panoCiz() {
     var q = durum.q, pano = $('armPano'), h = '';
@@ -192,14 +215,44 @@
       var t = TUR[durum.tab], l = durum.grup[durum.tab];
       h = '<section class="arm-grup" aria-label="' + kacis(t.ad) + '">' +
         '<h2 class="arm-grup-bas"><b>' + kacis(t.ad) + '</b> · ' + l.length + ' sonuç</h2>' +
-        '<div class="arm-izgara">' + l.slice(0, durum.goster).map(function (r) { return kart(r, q); }).join('') + '</div></section>';
-      if (l.length > durum.goster) {
-        h += '<button type="button" class="arm-gor arm-daha" id="armDaha">Daha fazla göster (' + (l.length - durum.goster) + ') <i class="fa-solid fa-chevron-down" aria-hidden="true"></i></button>';
-      }
+        (l.length
+          ? '<div class="arm-izgara" id="armIzgara"></div><nav class="pagi" id="armPagi" aria-label="Sonuç sayfaları"></nav>'
+          : '<p class="arm-tur-bos">Bu türde eşleşme yok.</p>') + '</section>';
     }
     pano.innerHTML = h;
+    if (durum.tab !== 'tumu' && durum.grup[durum.tab].length) sayfalaKur(durum.grup[durum.tab], q);
     var aktif = d.querySelector('.arm-sekme[aria-selected="true"]');
     pano.setAttribute('aria-labelledby', aktif && aktif.id ? aktif.id : 'armSekmeTumu');
+  }
+  /* tür sekmesinin kart listesi + ortak sayfalama */
+  function sayfalaKur(l, q) {
+    var kap = $('armPagi'), iz = $('armIzgara');
+    function ciz(g) { iz.innerHTML = g.map(function (r) { return kart(r, q); }).join(''); }
+    if (typeof w.FIT_SAYFALAMA_BAGLA !== 'function') { ciz(l); kap.hidden = true; return; }
+    var son = Math.max(1, Math.ceil(l.length / SAYFA));
+    durum.sayfa = Math.min(Math.max(1, durum.sayfa || 1), son);
+    /* adresteki geçersiz sayfa (?sayfa=9 / 0 / yazı) → geçerli olanla değiştir */
+    var ad = oku();
+    if (ad.tab === durum.tab && ad.sayfa !== durum.sayfa) history.replaceState(history.state, '', adres(durum.q, durum.tab, durum.sayfa));
+    var p = w.FIT_SAYFALAMA_BAGLA({ kap: kap, ust: null, sayfaBoy: SAYFA, birim: 'sonuç', param: false,
+      liste: function () { return l; }, ciz: ciz });
+    p.yenile(); if (durum.sayfa > 1) p.git(durum.sayfa);
+    kap.addEventListener('click', function (e) {
+      if (!e.target.closest('button')) return;
+      var a = kap.querySelector('[aria-current="page"]'), n = a ? (parseInt(a.textContent, 10) || 1) : 1;
+      if (n === durum.sayfa) return;
+      durum.sayfa = n;
+      history.pushState({ arm: 1 }, '', adres(durum.q, durum.tab, n));
+      listeBasinaDon(true);
+    });
+  }
+  /* ray yapışmışsa (kullanıcı aşağıdaysa) listenin başına dön:
+     rayın akıştaki yeri = panelin üstü + üst dolgu − ray dolgusu */
+  function listeBasinaDon() {
+    var pan = $('armSonuc'), cs = getComputedStyle(pan), ray = $('armRay');
+    var bas = w.scrollY + pan.getBoundingClientRect().top + parseFloat(cs.paddingTop) + parseFloat(getComputedStyle(ray).marginTop);
+    var ust = parseFloat(getComputedStyle(ray).top) || 0;
+    if (w.scrollY + ust > bas) w.scrollTo({ top: bas - ust, behavior: 'smooth' });
   }
   function notCiz() {
     var q = durum.q, f = TURLER.filter(function (t) { return t.filtre && durum.grup[t.k].length; });
@@ -213,11 +266,11 @@
     var p = new URLSearchParams(location.search);
     var q = (p.get('q') || '').replace(/\s+/g, ' ').trim().slice(0, 80);
     var tab = p.get('tab') || 'tumu';
-    return { q: q, tab: tab };
+    return { q: q, tab: tab, sayfa: parseInt(p.get('sayfa'), 10) || 1 };
   }
   function kur(ilk) {
     var u = oku();
-    durum.q = u.q; durum.goster = SAYFA;
+    durum.q = u.q; durum.sayfa = u.sayfa;
     girdi.value = u.q; temizle.hidden = !u.q;
     var baslik = $('armBaslik'), giris = $('armGiris'), ozet = $('armOzet');
     if (!u.q) {
@@ -226,19 +279,19 @@
       return;
     }
     durum.sonuc = ara(u.q); durum.grup = grupla(durum.sonuc);
-    durum.tab = (u.tab !== 'tumu' && durum.grup[u.tab] && durum.grup[u.tab].length) ? u.tab : 'tumu';
+    durum.tab = (u.tab !== 'tumu' && durum.grup[u.tab]) ? u.tab : 'tumu';
     giris.hidden = true;
     if (durum.sonuc.length) {
       baslik.innerHTML = '“<span class="sorgu"></span>” için sonuçlar';
       ozet.innerHTML = '<b>' + durum.sonuc.length + ' sonuç</b> bulundu · <span class="sorgu"></span> için.';
-      $('armRay').hidden = false; $('armSonuc').hidden = false; $('armNot').hidden = false;
+      $('armRay').hidden = false; $('armSonuc').hidden = false; $('armNot').hidden = false; $('armPano').hidden = false;
       $('armBos').hidden = true; $('armPop').hidden = true;
       sekmeleriCiz(); notCiz(); panoCiz();
     } else {
       baslik.innerHTML = '“<span class="sorgu"></span>” için sonuç yok';
       ozet.innerHTML = '<b>0 sonuç</b> — yazımı kontrol et ya da önerilere göz at.';
       $('armRay').hidden = true; $('armSonuc').hidden = false; $('armNot').hidden = true;
-      $('armPano').innerHTML = ''; $('armBos').hidden = false; $('armBosQ').textContent = u.q; $('armPop').hidden = false;
+      $('armPano').innerHTML = ''; $('armPano').hidden = true; $('armBos').hidden = false; $('armBosQ').textContent = u.q; $('armPop').hidden = false;
     }
     baslik.querySelector('.sorgu').textContent = u.q;
     ozet.querySelector('.sorgu') && (ozet.querySelector('.sorgu').textContent = u.q);
@@ -249,10 +302,9 @@
   /* ---- 6 · SEKME / GERİ TUŞU --------------------------------------- */
   function sekmeyeGec(tab, odak) {
     history.pushState({ arm: 1 }, '', adres(durum.q, tab));
-    durum.tab = tab; durum.goster = SAYFA;
+    durum.tab = tab; durum.sayfa = 1;
     sekmeleriCiz(); panoCiz();
-    var ray = $('armRay');
-    if (ray.getBoundingClientRect().top < 0 || w.scrollY > ray.offsetTop) w.scrollTo({ top: ray.offsetTop - 0, behavior: 'smooth' });
+    listeBasinaDon();
     if (odak) { var b = d.querySelector('.arm-sekme[data-tab="' + tab + '"]'); if (b) b.focus(); }
   }
   $('armSekmeler').addEventListener('click', function (e) {
@@ -269,12 +321,12 @@
   $('armPano').addEventListener('click', function (e) {
     var a = e.target.closest('.arm-gor[data-tab]');
     if (a && !e.metaKey && !e.ctrlKey && !e.shiftKey) { e.preventDefault(); sekmeyeGec(a.getAttribute('data-tab'), false); return; }
-    if (e.target.closest('#armDaha')) { durum.goster += SAYFA; panoCiz(); }
   });
   w.addEventListener('popstate', function () {
     var u = oku();
     if (u.q !== durum.q) { kur(false); return; }
-    durum.tab = (u.tab !== 'tumu' && durum.grup && durum.grup[u.tab] && durum.grup[u.tab].length) ? u.tab : 'tumu';
+    durum.tab = (u.tab !== 'tumu' && durum.grup && durum.grup[u.tab]) ? u.tab : 'tumu';
+    durum.sayfa = u.sayfa;
     if (durum.grup) { sekmeleriCiz(); panoCiz(); }
   });
 

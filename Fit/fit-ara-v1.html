@@ -2,6 +2,7 @@
 <html lang="tr">
 <head>
 <meta charset="utf-8" />
+<script src="assets/js/fit-tohum-surum.js"></script>
 <meta name="robots" content="noindex, nofollow" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <title>DadaFit — Arama</title>
@@ -72,15 +73,15 @@
   </div>
 </section>
 
-<!-- ===== 2 · SEKME RAYI (yalnız sonuç varken) ===== -->
-<div class="arm-ray" id="armRay" hidden>
-  <div class="wrap">
-    <div class="arm-sekmeler" id="armSekmeler" role="tablist" aria-label="İçerik türü"></div>
-  </div>
-</div>
-
-<!-- ===== 3 · SONUÇLAR / BOŞ DURUM ===== -->
+<!-- ===== 2 · SONUÇLAR / BOŞ DURUM — hero'ya binen beyaz panel =====
+     Sekme rayı panelin İÇİNDE, panelin üst dolgusundan sonra başlar
+     (hiçbir kutu bölüm sınırına değmez); kaydırınca header'ın altına yapışır. -->
 <section class="arm-sonuc" id="armSonuc" hidden>
+  <div class="arm-ray" id="armRay" hidden>
+    <div class="wrap">
+      <div class="arm-sekmeler" id="armSekmeler" role="tablist" aria-label="İçerik türü"></div>
+    </div>
+  </div>
   <div class="wrap">
     <div class="arm-not" id="armNot" hidden></div>
     <div class="arm-pano" id="armPano" role="tabpanel" aria-labelledby="armSekmeTumu"></div>
@@ -92,8 +93,8 @@
   </div>
 </section>
 
-<!-- ===== 4 · ARAMA ÖNERİLERİ + SON ARAMALARIN ===== -->
-<section class="arm-pop" id="armPop">
+<!-- ===== 3 · ARAMA ÖNERİLERİ + SON ARAMALARIN ===== -->
+<section class="arm-pop" id="armPop" data-zebra="devam">
   <div class="wrap">
     <div class="arm-pop-izgara">
       <div>
@@ -123,6 +124,7 @@
 <script src="assets/js/sozluk-veri.js"></script>
 <script src="assets/js/fit-etkinlik-veri.js"></script>
 <script src="assets/js/fit-rota-veri.js"></script>
+<script src="assets/js/fit-sayfalama-bagla.js"></script>
 <script src="assets/js/fit-sayfa-arama.js"></script>
 <!-- DadaFit ortak kabuk JS (tek kaynak): markup + davranis -->
 <script src="assets/js/fit-shell.js"></script>

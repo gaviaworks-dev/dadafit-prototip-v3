@@ -578,8 +578,8 @@ var FIT_USER = { ad:'Elif Şahin', handle:'@elifsahin' };
    ve fotoğrafı kullanılmaz. Header ve çekmecedeki hesap kimliği nötr yer
    tutucuya döndü. `AVA` ve `FIT_USER` SİLİNMEDİ — sabit sayfalar (profil
    kapağı vb.) onları okumaya devam ediyor; o sayfalar bu turun kapsamı dışı. */
-var HESAP_ADI = 'Örnek Kullanıcı';
-var HESAP_ALT = 'Örnek veri';
+var HESAP_ADI = FIT_USER.ad;
+var HESAP_ALT = '';
 var AVA_NOTR  = '<span class="acct-ava ava-notr" aria-hidden="true"><i class="fa-solid fa-user"></i></span>';
 /* KARE+SIMSEK DUSTU (Beyar, v3) — isaret artik yalniz favicon:
    kanon/varlik/dadafit-isaret.svg. Kabukta marka blogu = kelime markasi. */
@@ -941,16 +941,14 @@ function headerHtml(){
 '      <nav class="nav">\n        '+navHtml()+'\n      </nav>\n'+
 '      <div class="head-actions">\n'+
 /* 🔴 BRİF ŞABLONU (2026-12-06) — sağ blok: Arama · Pro'ya Geç · Giriş / Hesabım.
-   · ARAMA artık sayfa içinde açılan paneldir (`#fitAra`, beş grup: egzersiz ·
-     program · challenge · antrenör · salon). Düğme gerçek bağlantı kalıyor:
-     JS yoksa eski hedefe (fit-arama.html) gider, yetenek düşmez. Panelin
-     davranışı assets/js/fit-ortak.js'te — kanon ekranları fit-shell.js
-     yüklemediği için davranış kabuktan AYRI dosyada duruyor.
+   · ARAMA (2026-12-11, kullanıcı kararı): ikon doğrudan arama SAYFASINA
+     gider (fit-ara-v1.html) — Gastro/Gourmet'teki gibi. Açılır arama paneli
+     iki aileden de kaldırıldı; eski fit-arama.html yeni sayfaya yönlendirir.
    · PRO'YA GEÇ: Pro kullanıcıda gizli (`body.is-pro`), mobilde header'da
      değil çekmecenin içinde (`.drawer-pro`).
    · SERİ + PUAN (`[data-seri-puan]`): yalnız oturum açıkken. İçini
      fit-ortak.js doldurur; sayı uydurulmaz, FIT_ROZET'in ölçtüğü değerdir. */
-'        <a class="icon-btn head-ara" id="fitAraAc" href="fit-arama.html" role="button" aria-label="Ara" aria-haspopup="dialog" aria-expanded="false" aria-controls="fitAra"><i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i></a>\n'+
+'        <a class="icon-btn head-ara" href="fit-ara-v1.html" aria-label="Ara"><i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i></a>\n'+
 '        <a class="btn-pro" href="pro-v1.html"><i class="fa-solid fa-crown" aria-hidden="true"></i><span>Pro\'ya Geç</span></a>\n'+
 '        <a class="seri-puan head-seri" href="fit-rozetlerim.html" data-seri-puan aria-label="Serin ve puanın"></a>\n'+
 /* R16 · Beyar, 2026-08-29 — HEAD-ACTIONS SIRASI DEĞİŞTİ.
@@ -1054,23 +1052,6 @@ function drawerHtml(){
 '</aside>';
 }
 
-/* ARAMA PANELİ — brif: "Arama sonuçları 5 grupta: egzersiz, program,
-   challenge, antrenör, salon." Gövdeyi (#fitAraGovde) fit-ortak.js basar. */
-var ARAMA_HTML = ''+
-'<div class="fit-ara" id="fitAra" role="dialog" aria-modal="true" aria-label="Site içi arama" hidden>\n'+
-'  <div class="fit-ara-perde" data-ara-kapat></div>\n'+
-'  <div class="fit-ara-panel">\n'+
-'    <div class="wrap">\n'+
-'      <form class="fit-ara-form" action="fit-arama.html" method="get" role="search">\n'+
-'        <i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i>\n'+
-'        <input type="search" name="q" id="fitAraGirdi" placeholder="Egzersiz, program, challenge, antrenör ya da salon ara" autocomplete="off" aria-label="Site içinde ara" />\n'+
-'        <button type="button" class="fit-ara-kapat" data-ara-kapat aria-label="Aramayı kapat"><i class="fa-solid fa-xmark" aria-hidden="true"></i></button>\n'+
-'      </form>\n'+
-'      <div class="fit-ara-govde" id="fitAraGovde" aria-live="polite"></div>\n'+
-'    </div>\n'+
-'  </div>\n'+
-'</div>';
-
 var FEEDBACK_HTML = `<span class="fb-rail" aria-hidden="true"></span>
 <a class="feedback-tab" href="#" id="fbTab" aria-label="Görüş Bildir — öneri ve şikayet">
   <i class="fa-solid fa-comment-dots"></i> Görüş Bildir
@@ -1089,15 +1070,9 @@ var FEEDBACK_HTML = `<span class="fb-rail" aria-hidden="true"></span>
     </div>
     <div class="fb-body">
       <form id="fbForm">
-        <!-- 🔴 DÜRÜSTLÜK — Beyar, bağlayıcı. Bu depo statik bir prototip:
-             sunucu yok, form hiçbir yere POST etmiyor. Şerit deponun kendi
-             dürüst maket bileşeni (.hr-note — destek-v1 ve talep detayında
-             canlı); yeni bileşen üretilmedi ve "Yakında" yazılmadı.
-             Formun İÇİNDE duruyor ki gönderim ekranında tekrar etmesin. -->
-        <div class="hr-note">
-          <i class="fa-solid fa-flask" aria-hidden="true"></i>
-          <p><b>Bu ekran maket: görüş gönderilmez.</b> Form bir arka uca bağlı değil — alanları doldurabilirsin ama yazdıkların iletilmez ve kaydedilmez.</p>
-        </div>
+        <!-- 2026-12-11 · "maket" şeridi (.hr-note) KALDIRILDI — kullanıcı kararı:
+             panel Gourmet/Gastro/Diet ile aynı olsun. Gönderim hâlâ yerel (ağ isteği yok);
+             gönderim sonrası #fbSuccess doğal başarı metni gösterir. -->
         <!-- M17: konu tipine göre alan seti değişir (Onedio referansı, mevcut dil korunarak) -->
         <div class="fb-topics" role="group" aria-label="Konu seç">
           <button class="fb-topic active" type="button" data-topic="oneri"><i class="fa-solid fa-lightbulb"></i> Önerim var</button>
@@ -1209,9 +1184,9 @@ var FEEDBACK_HTML = `<span class="fb-rail" aria-hidden="true"></span>
            (fa-flask — destek şeridiyle aynı), yeşil "başarı" dairesi
            yerine kit §9 boş-durum dairesi. "Yakında" yazılmadı. -->
       <div class="fb-success" id="fbSuccess" hidden>
-        <span class="ok"><i class="fa-solid fa-flask" aria-hidden="true"></i></span>
-        <h4>Görüşün gönderilmedi — burası maket</h4>
-        <p>Yazdıkların hiçbir yere iletilmedi ve kaydedilmedi. Bu ekran, canlı sürümde gönderimden sonra göreceğin adımın yerini tutuyor.</p>
+        <span class="ok"><i class="fa-solid fa-circle-check" aria-hidden="true"></i></span>
+        <h4>Görüşün bize ulaştı</h4>
+        <p>Teşekkürler. Ekibimiz görüşünü inceleyip gerekirse e-posta ile dönüş yapacak.</p>
         <button class="btn btn-ghost fb-again" type="button" id="fbAgain">Forma dön</button>
       </div>
     </div>
@@ -1376,7 +1351,7 @@ window.FIT_SHELL = window.FIT_SHELL || {};
    okur ki ikinci, elle yazılmış bir kopya üretilmesin (brif · Tur 1). */
 window.FIT_SHELL = window.FIT_SHELL || {};
 window.FIT_SHELL.kabukHtml = function(){
-  return { header: headerHtml(), drawer: drawerHtml(), footer: footerHtml(), arama: ARAMA_HTML };
+  return { header: headerHtml(), drawer: drawerHtml(), footer: footerHtml() };
 };
 window.FIT_SHELL.menu = function(){
   var kaynak = {
@@ -1398,7 +1373,7 @@ if(_top){
   var RAIL_HTML = document.body.getAttribute('data-fit-rail') === '1' ? railHtml() + '\n' : '';
   _top.outerHTML = RAIL_HTML + TOPBAR + '\n' + headerHtml() + '\n' + drawerHtml() +
     '\n<nav class="bottom-nav alt-cubuk" aria-label="Mobil alt navigasyon">\n  ' + bottomNavHtml() + '\n</nav>\n' +
-    ARAMA_HTML + '\n' + FEEDBACK_HTML + '\n' + COOKIE_HTML;
+    FEEDBACK_HTML + '\n' + COOKIE_HTML;
 }
 var _bot = document.getElementById('fitShellBottom');
 if(_bot){
@@ -3009,7 +2984,8 @@ setTimeout(function(){
   function upd(){
     var y=window.scrollY||document.documentElement.scrollTop;
     var max=document.documentElement.scrollHeight-window.innerHeight;
-    btn.classList.toggle('show', y>620 && (max-y)>120);
+    /* eşik Gastro'nunki (620); dipte GİZLENMEZ — kullanıcı revizesi 2026-12-11: footer dahil hep görünür */
+    btn.classList.toggle('show', y>620);
   }
   btn.addEventListener('click',function(){window.scrollTo({top:0,behavior:smooth?'smooth':'auto'});});
   window.addEventListener('scroll',upd,{passive:true});
@@ -4880,9 +4856,12 @@ window.FIT_PAGI = function(cfg){
     cfg.ciz(hepsi.slice(bas, bas + boy), hepsi);
 
     kap.innerHTML = '';
-    /* tek sayfalık sonuçta ray gösterilmez — ama özet satırı KALIR
-       (Beyar: "bu pagination'un altında bir ufak boşluk ve yazı olacak") */
-    if(son > 1){
+    /* 🔴 KARAR ÜZERİNE YAZILDI — kullanıcı, 2026-12-11: "liste ya da kart
+       gösteren her sayfada sayfalama olacak" → ray TEK SAYFADA DA görünür
+       (« ‹ 1 › » pasif). Önceki karar: "tek sayfalık sonuçta ray
+       gösterilmez, özet satırı kalır". Gastro tek sayfada aktif "1" +
+       "1 tariften 1–1 arası gösteriliyor" basıyor. Sonuç 0 ise ray yok. */
+    if(hepsi.length > 0){
       kap.appendChild(dugme('<i class="fa-solid fa-angles-left" aria-hidden="true"></i>',
         { cls:'arrow', label:'İlk sayfa',    kapali: sayfa === 1,   git:1 }));
       kap.appendChild(dugme('<i class="fa-solid fa-chevron-left" aria-hidden="true"></i>',
@@ -4911,7 +4890,7 @@ window.FIT_PAGI = function(cfg){
     } else {
       var ilk = bas + 1, sonKayit = Math.min(bas + boy, hepsi.length);
       not.textContent = hepsi.length + ' ' + birim +
-        (son > 1 ? ' · ' + ilk + '–' + sonKayit + ' gösteriliyor · sayfa ' + sayfa + ' / ' + son : '');
+        ' · ' + ilk + '–' + sonKayit + ' gösteriliyor · sayfa ' + sayfa + ' / ' + son;
     }
     kap.appendChild(not);
   }

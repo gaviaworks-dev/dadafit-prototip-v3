@@ -159,9 +159,11 @@ html[lang="tr"] p, html[lang="tr"] li, html[lang="tr"] dd, html[lang="tr"] block
   }
 }
 
-/* son satır sola yaslı kalsın (varsayılan davranış; bazı sayfalarda
- text-align-last miras alınıyordu, açıkça sıfırlanır) */
-p, li, dd, blockquote, .lead, .lib-sub{ text-align-last:start; }
+/* son satır: yaslı metinde başa, ortalı metinde ortaya (auto). Bazı
+ sayfalarda text-align-last miras alınıyordu; açıkça sıfırlanır.
+ 2026-12-11: "start" ortalı paragrafların son satırını sola atıyordu
+ (pro-odeme .suc-lead, hub, fit-giris, rozetler…) → "auto". */
+p, li, dd, blockquote, .lead, .lib-sub{ text-align-last:auto; }
 
 /* ---------------------------------------------------------------------
  3 · İSTİSNALAR — yaslanmayacak alanlar

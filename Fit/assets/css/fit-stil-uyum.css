@@ -23,6 +23,21 @@
 html body .pg,
 html body .sayfa-dugme{ border-radius:var(--yuvarlak-lg, 16px); }
 
+/* 1b · KART AYAĞINDAKİ SAYFALAMA — listeden uzaklık ui-kit §7 ile aynı
+   (kullanıcı kararı 2026-12-11, sayfalama agent'ı): listenin altından 40px,
+   ≤640px'te 32px. Önce kart ayağında (`.kart-alt`) iki farklı değer vardı:
+   fit-programlarim/egzersizlerim/odemelerim 17px (ayak dolgusu 16 + çizgi;
+   §S11 marjı sıfırlıyordu), fit-cozum-merkezi 55px (dolgu 14 + çizgi + 40).
+   Ayağın üst dolgusu kaldırılır, mesafeyi sayfalamanın marjı taşır
+   (38px + ayak çizgisi 1px + tablo alt çizgisi 1px = 40; ölçüldü). Alt dolgu (nefes) aynen kalır. */
+html body .kart-alt.kart-alt:has(> .sayfalama, > nav.pagi){ padding-top:0; }   /* .kart-alt×2: `.kart.panel>.kart-alt` (0,3,0) dolgusunu yener */
+html body .kart-alt > .sayfalama,
+html body .kart-alt > nav.pagi{ margin-top:38px; }
+@media (max-width:640px){
+  html body .kart-alt > .sayfalama,
+  html body .kart-alt > nav.pagi{ margin-top:30px; }
+}
+
 /* ---- 2 · SALON SAYFALARI — referanstan kalan kanon dışı ölçüler ---------
    salonlar-v1 / salon-detay-v1 (+ fit-salon-liste.css) Dada Gurme ekran
    görüntülerinden 9/14/18/20/22/28px taşıyordu; kanon merdivenine çekildi. */
@@ -42,15 +57,8 @@ html body .sd-yan .sd-ik{ border-radius:var(--yuvarlak-sm, 8px); }
 /* ---- 3 · ANATOMİ — segment düğmesi 9px → --yuvarlak-sm ------------------ */
 html body .an-seg button{ border-radius:var(--yuvarlak-sm, 8px); }
 
-/* ---- 4 · BANT PANELİNE DÜŞEN AVANTAJ ŞERİDİ (fit-antrenor-ol) -----------
-   `.fit-band-panel>*` (fit-shell.css) çocuğu koyu panele çeviriyor ama
-   `.ol-bene`nin kendi köşesi/dolgusu yok → 0px köşeli, çipleri kenara
-   yapışık koyu şerit. Diğer bant panelleri (.chl-time vb.) gibi 16px köşe
-   ve iç dolgu verildi. Koyu zemin kabuk kararı — dokunulmadı. */
-html body .fit-band-panel > .ol-bene{
-  border-radius:var(--yuvarlak-lg, 16px);
-  padding:var(--bosluk-16, 16px);
-}
+/* ---- 4 · (kaldırıldı 2026-12-11) — fit-antrenor-ol avantaj şeridi artık
+   bant panelinde değil, hero'nun içinde; bkz. §5e. */
 
 /* =====================================================================
    5 · HERO → GÖVDE GEÇİŞİ — hero'ya binen, üstten yuvarlak gövde paneli
@@ -140,4 +148,38 @@ html body .lib-top + .pf-tabbar.ap-rail + .ap-body.fit-seam{
   border-top:0;
   border-top-left-radius:0;
   border-top-right-radius:0;
+}
+
+/* 5d · Liste hero'sunun ALT nefesi — Gourmet /etkinlikler ile aynı.
+   Ölçüm (headless, kırılımlar 1440…390):
+     section.ke-top  padding-bottom 48px (her genişlikte)
+     .ke-hero        padding-bottom 42px (>1024) · 32px (641–1024) · 26px (≤640)
+     → son hero öğesinden panelin üst kenarına GÖRÜNEN boşluk 68 / 58 / 52px.
+   Fit'te önce: .ke-hero 62px + .ke-top 0 → görünen 40px (her genişlikte).
+   Kapsam: yalnız Gourmet yapısındaki liste hero'ları (etkinlikler, rotalar,
+   salonlar). Sihirbaz giriş hero'ları (`data-salon="bul"`) ve detay üst
+   bandı (rota-detay) bu kalıpta değil, dokunulmadı. Hero İÇ düzeni
+   fit-hero.css'te (hero agent'ı). */
+html body:is([data-kesif$="-liste"], [data-salon="liste"]) .ke-top{ padding-bottom:48px; }
+html body:is([data-kesif$="-liste"], [data-salon="liste"]) .ke-top .ke-hero{ padding-bottom:42px; }
+@media (max-width:1024px){
+  html body:is([data-kesif$="-liste"], [data-salon="liste"]) .ke-top .ke-hero{ padding-bottom:32px; }
+}
+@media (max-width:640px){
+  html body:is([data-kesif$="-liste"], [data-salon="liste"]) .ke-top .ke-hero{ padding-bottom:26px; }
+}
+
+/* 5e · fit-antrenor-ol — avantaj şeridi hero'nun İÇİNDE (kullanıcı kararı
+   2026-12-11). Banner kutusu sabit yükseklikliydi (`.ol-top{height:
+   var(--banner-h-liste)}`, 1440'ta 544px) ve şerit içeri sığmıyordu —
+   şerit tam da bu yüzden banner'ın altına alınmıştı. Yükseklik artık
+   içeriğe göre büyür; standart banner yüksekliği alt sınır olarak kalır.
+   Alt dolgu 48px = Gourmet `section.ke-top` alt dolgusu: panel 22px
+   bindiği için son öğe ile panel arasında görünen 26px kalır.
+   Kabuğun `.ol-top` dolgu kuralları `!important` taşıdığı için burada da
+   `!important` zorunlu. */
+html body[data-fit-page="antrenor-ol-v1"] .ol-top{
+  height:auto !important;
+  min-height:var(--banner-h-liste, 544px) !important;
+  padding-bottom:48px !important;
 }

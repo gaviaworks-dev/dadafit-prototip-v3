@@ -82,7 +82,7 @@
       etiket: 'Alışkanlık',
       ikon: 'fa-solid fa-seedling',
       aciklama: 'Her gün işaretle, seriyi koru.',
-      kanit: 'Günü işaretlemen yeterli — beyan burada geçerli kanıttır.'
+      kanit: 'Günü işaretlemen yeterli; fotoğraf ya da kayıt eklemen gerekmez.'
     }
   };
 

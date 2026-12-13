@@ -2,6 +2,7 @@
 <html lang="tr">
 <head>
 <meta charset="utf-8" />
+<script src="assets/js/fit-tohum-surum.js"></script>
 <meta name="robots" content="noindex, nofollow" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <title>Destek Talebi Detayı — Yazışma ve Talep Durumu | DadaFit</title>
@@ -322,11 +323,6 @@
          kutusu) makettir. İfade tek yerde yaşıyor: kartların içine dağılmış
          "prototipteki talepler örnektir" satırı buraya toplandı, düğme
          başına rozet serpilmedi. Kit kalemi `.hr-note` (fit-shell.css). -->
-    <div class="hr-note mk-serit">
-      <i class="fa-solid fa-flask" aria-hidden="true"></i>
-      <p><b>Bu ekran maket: yanıt gönderilmez, kimse dönmez.</b>
-      Aşağıdaki yazışma, talep numarası ve durum örnektir. Yazdığın yanıt yalnız bu sekmede görünür; sayfayı yenilersen kaybolur.</p>
-    </div>
 
     <div class="tk-layout">
 
@@ -708,7 +704,7 @@
             <p class="fk-help" id="tkEkHelp"><i class="fa-solid fa-circle-info" aria-hidden="true"></i><span>Ekran görüntüsü ya da belge: JPG, PNG, WebP veya PDF · en çok 5 MB · mesaj başına tek dosya.</span></p>
 
             <div class="tk-reply-foot">
-              <span class="note">Gerçeğinde yanıtlar <b>1 iş günü</b> içinde dönüyor; bu maket ekranda yanıt gelmez.</span>
+              <span class="note">Yanıtlar genellikle <b>1 iş günü</b> içinde dönüyor.</span>
               <button class="btn btn-fit" type="submit" id="tkSend"><i class="fa-solid fa-paper-plane" aria-hidden="true"></i> Yanıtı Gönder</button>
             </div>
             </div>
@@ -723,7 +719,7 @@
             <i class="fa-solid fa-lock" aria-hidden="true"></i>
             <div>
               <b>Bu talep kapatıldı</b>
-              <p>Kapatılan bir talebe yanıt yazılamaz. Bu bir <b>durum kuralıdır, yetki kuralı değil</b>: talep senin, yazışman kayıtta duruyor ve okunmaya devam ediyor. Aynı konu tekrar ederse talebi yeniden aç — geçmiş yazışma korunur ve sıra tekrar destek ekibine geçer.</p>
+              <p>Kapatılan bir talebe yanıt yazılamaz. Talep yine senin; yazışman kayıtta duruyor ve okunmaya devam ediyor. Aynı konu tekrar ederse talebi yeniden aç — geçmiş yazışma korunur ve sıra tekrar destek ekibine geçer.</p>
               <div class="row">
                 <button class="btn btn-fit" type="button" id="tkReopenInline"><i class="fa-solid fa-rotate-left" aria-hidden="true"></i> Talebi Yeniden Aç</button>
                 <a class="btn btn-ghost" href="fit-cozum-merkezi.html#yeni"><i class="fa-solid fa-plus" aria-hidden="true"></i> Yeni Talep Aç</a>
@@ -1106,7 +1102,7 @@
       div.innerHTML =
         '<div class="bub-list">' +
           '<div class="bub is-sys">' +
-            '<p><i class="fa-solid fa-laptop" aria-hidden="true"></i> Bu talep yalnız bu tarayıcıda duruyor, sunucuya gitmedi — makette örnek bir hesap değil.</p>' +
+            '<p><i class="fa-solid fa-laptop" aria-hidden="true"></i> Talebin destek ekibine iletildi.</p>' +
           '</div>' +
           '<div class="bub out">' +
             '<div class="bt"><b>Sen</b> <time datetime="' + escYerel(s.datetime) + '">' + escYerel(s.txt) + '</time></div>' +
@@ -1367,8 +1363,8 @@
     sync();
     /* MAKET DİLİ: yazışmaya eklendi DOĞRU (balon ekranda), "sıra destek
        ekibine geçti" DEĞİL — kimseye gitmedi. Cümle olanla sınırlandı. */
-    if(live) live.textContent = 'Yanıtın bu sekmedeki yazışmaya eklendi; gönderilmedi. Talepte artık ' + msgCount(current) + ' mesaj var.' +
-      (oncekiDurum !== current.dataset.status ? ' Makette talebin durumu "Açık talep" oldu.' : '');
+    if(live) live.textContent = 'Yanıtın yazışmaya eklendi. Talepte artık ' + msgCount(current) + ' mesaj var.' +
+      (oncekiDurum !== current.dataset.status ? ' Talebin durumu "Açık talep" oldu.' : '');
     li.scrollIntoView({ block:'nearest', behavior:'smooth' });
   });
 

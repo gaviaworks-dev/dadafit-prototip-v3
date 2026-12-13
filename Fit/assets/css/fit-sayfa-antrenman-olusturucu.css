@@ -1,0 +1,23 @@
+/* =====================================================================
+   ANTRENMAN OLUŞTURUCU · sayfaya özel  (revize, 2026-12-11)
+   Sonuç ekranı hizası — "Planın hazır" + "Başlamadan önce":
+   · iki kart yan yana, AYNI üst/alt kenar (grid stretch + kart flex:1)
+   · kolonlar eşit (.iki-kolon.esit): sağ kartta iki düğme TEK SATIRA
+     ancak böyle sığıyor ("Programlarıma Ekle ve Başla" 261 px ölçüldü;
+     1.7fr/1fr düzeninde sağ kartın iç genişliği 385 px → 2×187 sığmaz)
+   · düğmeler eşit genişlik, aynı satır, aynı yükseklik; ≤640 alt alta tam en
+   ≤1024'te .iki-kolon tek sütuna iner (fit-ortak.css) — kartlar alt alta,
+   düğmeler yine yan yana (kart artık tam genişlik).
+   ===================================================================== */
+.ao-sonuc{align-items:stretch}
+.ao-sonuc>.yigin{display:flex;flex-direction:column}
+.ao-sonuc>.yigin>.kutu:last-child{flex:1 1 auto;display:flex;flex-direction:column}
+.ao-sonuc .ao-eylem{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:auto;padding-top:var(--bosluk-16,16px)}
+.ao-sonuc .ao-eylem>.btn{width:100%;min-width:0;height:50px;min-height:50px;padding:0 14px;justify-content:center;white-space:nowrap;box-sizing:border-box}
+@media (max-width:640px){
+  .ao-sonuc .ao-eylem{grid-template-columns:minmax(0,1fr)}
+}
+
+/* Sabit üst menünün altında başlık kesilmesin: sayfa içi kaydırma ve çapa
+   atlamaları başlık yüksekliği kadar pay bırakır (--fit-header-h 113 / 63). */
+.wg-wrap,#wgResult,.brif-eki,.brif-eki .sec-head{scroll-margin-top:calc(var(--fit-header-h,113px) + 16px)}

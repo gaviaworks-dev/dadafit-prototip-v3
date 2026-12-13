@@ -2,12 +2,13 @@
 <html lang="tr">
 <head>
 <meta charset="utf-8">
+<script src="assets/js/fit-tohum-surum.js"></script>
 <meta name="robots" content="noindex, nofollow">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="icon" type="image/svg+xml" href="../kanon/varlik/dadafit-isaret.svg">
 <link rel="icon" type="image/png" sizes="32x32" href="../kanon/varlik/dadafit-isaret-32.png">
 <link rel="apple-touch-icon" sizes="180x180" href="../kanon/varlik/dadafit-isaret-180.png">
-<title>Programlarım — DadaFit</title>
+<title>İlerlemem — DadaFit</title>
 <style>
 /* ════════════════════════════════════════════════════════════════════
    1 · İKON YÜZÜ — FontAwesome 6.5.2, FIT'in KENDİ sürümü.
@@ -6941,7 +6942,7 @@ html[lang="tr"] p, html[lang="tr"] li, html[lang="tr"] dd, html[lang="tr"] block
 
 /* son satır sola yaslı kalsın (varsayılan davranış; bazı sayfalarda
  text-align-last miras alınıyordu, açıkça sıfırlanır) */
-p, li, dd, blockquote, .lead, .lib-sub{ text-align-last:start; }
+p, li, dd, blockquote, .lead, .lib-sub{ text-align-last:auto; } /* 2026-12-11: start→auto (ortalı metnin son satırı ortada; fit-type.css ile aynı) */
 
 /* ---------------------------------------------------------------------
  3 · İSTİSNALAR — yaslanmayacak alanlar
@@ -18740,7 +18741,7 @@ body{ background:var(--zemin); font-family:var(--yuz); }
         <div class="nav-item"><a href="salonlar-v1.html">Spor Salonları</a></div>
       </nav>
       <div class="head-actions">
-        <a class="icon-btn ikon-dugme head-ara" id="fitAraAc" href="fit-arama.html" role="button" aria-label="Ara" aria-haspopup="dialog" aria-expanded="false" aria-controls="fitAra"><i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i></a>
+        <a class="icon-btn ikon-dugme head-ara" href="fit-ara-v1.html" aria-label="Ara"><i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i></a>
         <a class="btn-pro" href="pro-v1.html"><i class="fa-solid fa-crown" aria-hidden="true"></i><span>Pro'ya Geç</span></a>
         <a class="seri-puan head-seri" href="fit-rozetlerim.html" data-seri-puan aria-label="Serin ve puanın"></a>
         <a class="icon-btn ikon-dugme head-bell" href="fit-bildirimler.html" aria-label="Bildirimler"><i class="fa-solid fa-bell"></i><span class="hb-badge">3</span></a>
@@ -18753,7 +18754,7 @@ body{ background:var(--zemin); font-family:var(--yuz); }
           <div class="acct-menu">
             <a class="acct-id acct-id-link" href="hesabim-ozet-v1.html" aria-label="Hesabım — özet">
               <span class="acct-ava ava-notr" aria-hidden="true"><i class="fa-solid fa-user"></i></span>
-              <span class="acct-id-txt"><b>Örnek Kullanıcı</b><small>Hesabım · özet</small></span>
+              <span class="acct-id-txt"><b>Elif Şahin</b><small>Hesabım · özet</small></span>
             </a>
             <div class="acct-div"></div>
             
@@ -18843,7 +18844,7 @@ body{ background:var(--zemin); font-family:var(--yuz); }
     <div class="drawer-acct">
       <span class="da-ava ava-notr" aria-hidden="true"><i class="fa-solid fa-user"></i></span>
       <div class="da-info">
-        <b>Örnek Kullanıcı</b>
+        <b>Elif Şahin</b>
         <a class="seri-puan da-seri" href="fit-rozetlerim.html" data-seri-puan aria-label="Serin ve puanın"></a>
         <div class="da-links">
           <a href="fit-bildirimler.html">Bildirimler</a>
@@ -18867,19 +18868,6 @@ body{ background:var(--zemin); font-family:var(--yuz); }
     </div>
       </div>
 </aside>
-<div class="fit-ara" id="fitAra" role="dialog" aria-modal="true" aria-label="Site içi arama" hidden>
-  <div class="fit-ara-perde" data-ara-kapat></div>
-  <div class="fit-ara-panel">
-    <div class="wrap">
-      <form class="fit-ara-form" action="fit-arama.html" method="get" role="search">
-        <i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i>
-        <input type="search" name="q" id="fitAraGirdi" placeholder="Egzersiz, program, challenge, antrenör ya da salon ara" autocomplete="off" aria-label="Site içinde ara" />
-        <button type="button" class="fit-ara-kapat" data-ara-kapat aria-label="Aramayı kapat"><i class="fa-solid fa-xmark" aria-hidden="true"></i></button>
-      </form>
-      <div class="fit-ara-govde" id="fitAraGovde" aria-live="polite"></div>
-    </div>
-  </div>
-</div>
 <nav class="bottom-nav alt-cubuk" aria-label="Mobil alt navigasyon">
   <a href="dadafit-hub-v1.html" class="bn-item ac-kalem"><i class="fa-solid fa-house" aria-hidden="true"></i><span>Ana Sayfa</span></a>
   <a href="egzersiz-kutuphane-v1.html" class="bn-item ac-kalem"><i class="fa-solid fa-person-running" aria-hidden="true"></i><span>Hareketler</span></a>
@@ -18910,10 +18898,6 @@ body{ background:var(--zemin); font-family:var(--yuz); }
              dürüst maket bileşeni (.hr-note — destek-v1 ve talep detayında
              canlı); yeni bileşen üretilmedi ve "Yakında" yazılmadı.
              Formun İÇİNDE duruyor ki gönderim ekranında tekrar etmesin. -->
-        <div class="hr-note">
-          <i class="fa-solid fa-flask" aria-hidden="true"></i>
-          <p><b>Bu ekran maket: görüş gönderilmez.</b> Form bir arka uca bağlı değil — alanları doldurabilirsin ama yazdıkların iletilmez ve kaydedilmez.</p>
-        </div>
         <!-- M17: konu tipine göre alan seti değişir (Onedio referansı, mevcut dil korunarak) -->
         <div class="fb-topics" role="group" aria-label="Konu seç">
           <button class="fb-topic active" type="button" data-topic="oneri"><i class="fa-solid fa-lightbulb"></i> Önerim var</button>
@@ -19025,9 +19009,9 @@ body{ background:var(--zemin); font-family:var(--yuz); }
            (fa-flask — destek şeridiyle aynı), yeşil "başarı" dairesi
            yerine kit §9 boş-durum dairesi. "Yakında" yazılmadı. -->
       <div class="fb-success" id="fbSuccess" hidden="">
-        <span class="ok"><i class="fa-solid fa-flask" aria-hidden="true"></i></span>
-        <h4>Görüşün gönderilmedi — burası maket</h4>
-        <p>Yazdıkların hiçbir yere iletilmedi ve kaydedilmedi. Bu ekran, canlı sürümde gönderimden sonra göreceğin adımın yerini tutuyor.</p>
+        <span class="ok"><i class="fa-solid fa-circle-check" aria-hidden="true"></i></span>
+        <h4>Görüşün bize ulaştı</h4>
+        <p>Teşekkürler. Ekibimiz görüşünü inceleyip gerekirse e-posta ile dönüş yapacak.</p>
         <button class="btn btn-ghost fb-again" type="button" id="fbAgain">Forma dön</button>
       </div>
     </div>
@@ -19699,7 +19683,7 @@ body{ background:var(--zemin); font-family:var(--yuz); }
           <button type="button" data-donem="ay" aria-pressed="false">Aylık rapor</button>
         </div>
 
-        <div class="fpx-rapor" id="fpxRapor" aria-live="polite"><div class="fpx-rapor-bas"><b>Haftalık rapor</b><span>1 haftalık dilim · 15 kayıt</span></div><div class="fpx-rapor-izgara"><div class="fpx-rapor-hucre is-fit"><b>52<small>dk</small></b><span>bu hafta hareket</span></div><div class="fpx-rapor-hucre"><b>128<small>dk</small></b><span>geçen hafta</span></div><div class="fpx-rapor-hucre"><b>-76<small>dk</small></b><span>geçen haftaya göre</span></div><div class="fpx-rapor-hucre"><b>15</b><span>defterindeki antrenman kaydı</span></div><div class="fpx-rapor-hucre is-fit"><b>%100</b><span>kronometreyle ölçülmüş kayıt oranı</span></div><div class="fpx-rapor-hucre"><b>%50</b><span>Ev · 3 gün · Başlangıç tamamlama</span></div></div><div class="fpx-kanit-legend"><span><span class="fpx-kanit is-olculdu"><i class="fa-solid fa-stopwatch" aria-hidden="true"></i>kronometreyle ölçüldü</span><b style="font-variant-numeric:tabular-nums">15 kayıt</b></span><span><span class="fpx-kanit is-video"><i class="fa-solid fa-circle-play" aria-hidden="true"></i>video izlendi</span><b style="font-variant-numeric:tabular-nums">0 kayıt</b></span><span><span class="fpx-kanit is-cihaz"><i class="fa-solid fa-mobile-screen" aria-hidden="true"></i>cihazdan geldi</span><b style="font-variant-numeric:tabular-nums">0 kayıt</b></span><span><span class="fpx-kanit is-beyan"><i class="fa-solid fa-pen" aria-hidden="true"></i>senin beyanın</span><b style="font-variant-numeric:tabular-nums">0 kayıt</b></span></div><p class="fpx-note">Süre rakamları haftalık defterden gelir ve döneme göre daralır. Kayıt sayısı ve kanıt kırılımı <b>defterinin tamamını</b> kapsar: kayıtlar bugün serbest metin tarih taşıyor, döneme bölmek için gereken kesin tarih yok — bölünmüş gibi göstermek uydurma olurdu.</p></div>
+        <div class="fpx-rapor" id="fpxRapor" aria-live="polite"><div class="fpx-rapor-bas"><b>Haftalık rapor</b><span>1 haftalık dilim · 15 kayıt</span></div><div class="fpx-rapor-izgara"><div class="fpx-rapor-hucre is-fit"><b>52<small>dk</small></b><span>bu hafta hareket</span></div><div class="fpx-rapor-hucre"><b>128<small>dk</small></b><span>geçen hafta</span></div><div class="fpx-rapor-hucre"><b>-76<small>dk</small></b><span>geçen haftaya göre</span></div><div class="fpx-rapor-hucre"><b>15</b><span>defterindeki antrenman kaydı</span></div><div class="fpx-rapor-hucre is-fit"><b>%100</b><span>kronometreyle ölçülmüş kayıt oranı</span></div><div class="fpx-rapor-hucre"><b>%50</b><span>Ev · 3 gün · Başlangıç tamamlama</span></div></div><div class="fpx-kanit-legend"><span><span class="fpx-kanit is-olculdu"><i class="fa-solid fa-stopwatch" aria-hidden="true"></i>kronometreyle ölçüldü</span><b style="font-variant-numeric:tabular-nums">15 kayıt</b></span><span><span class="fpx-kanit is-video"><i class="fa-solid fa-circle-play" aria-hidden="true"></i>video izlendi</span><b style="font-variant-numeric:tabular-nums">0 kayıt</b></span><span><span class="fpx-kanit is-cihaz"><i class="fa-solid fa-mobile-screen" aria-hidden="true"></i>cihazdan geldi</span><b style="font-variant-numeric:tabular-nums">0 kayıt</b></span><span><span class="fpx-kanit is-beyan"><i class="fa-solid fa-pen" aria-hidden="true"></i>senin beyanın</span><b style="font-variant-numeric:tabular-nums">0 kayıt</b></span></div><p class="fpx-note">Süre rakamları haftalık defterden gelir ve döneme göre daralır. Kayıt sayısı ve kanıt kırılımı <b>defterinin tamamını</b> kapsar.</p></div>
 
         <div class="fpx-btns">
           <button class="dugme btn-fit" type="button" id="fpxRaporIndir"><i class="fa-solid fa-file-csv"></i> Raporu indir (.csv)</button>
@@ -19709,7 +19693,7 @@ body{ background:var(--zemin); font-family:var(--yuz); }
 
         <p class="fpx-durum" id="fpxRaporDurum" hidden=""></p>
 
-        <p class="fpx-note-sm">Bu prototipte <b>PDF üretilmez</b> — sana gerçekten inen dosya bir CSV'dir; tablo programında açılır ve içinde ekranda gördüğün satırların aynısı vardır. Kayıtların tamamının ham kopyası için <a href="fit-planim-veri-izin-v1.html">Veri ve İzinlerim</a>'i kullan.</p>
+        <p class="fpx-note-sm">Rapor CSV dosyası olarak iner; tablo programında açılır ve içinde ekranda gördüğün satırların aynısı vardır. Kayıtların tamamının ham kopyası için <a href="fit-planim-veri-izin-v1.html">Veri ve İzinlerim</a>'i kullan.</p>
       </div>
     </div></div>
 </div>
@@ -19969,20 +19953,20 @@ body{ background:var(--zemin); font-family:var(--yuz); }
     <div class="sec-head"><div>
         <span class="eyebrow"><i class="fa-solid fa-chart-line" aria-hidden="true"></i> İlerlemem</span>
         <h2>Haftan, rekorların ve yılın</h2><p class="lead">Karşılaştırma yalnız kendi önceki halinle. Kilo ve ölçü hiçbir paylaşım kartında yer almaz.</p>
-      </div></div><!-- R2:r9 --><div class="not-satir" id="r9" data-d="veri" style="margin:0 0 var(--bosluk-20)"><i class="fa-solid fa-mug-hot" aria-hidden="true"></i><span>Bu hafta 11/15 hareket molası verdin.</span><span class="ornek-veri"><i class="fa-solid fa-flask" aria-hidden="true"></i> Örnek veri</span></div><!-- /R2:r9 -->
+      </div></div><!-- R2:r9 --><div class="not-satir" id="r9" data-d="veri" style="margin:0 0 var(--bosluk-20)"><i class="fa-solid fa-mug-hot" aria-hidden="true"></i><span>Bu hafta 11/15 hareket molası verdin.</span></div><!-- /R2:r9 -->
     <div class="durum-serit" role="group" aria-label="Tasarım durumu"><span><i class="fa-solid fa-layer-group" aria-hidden="true"></i> Durum</span><div class="fit-tabs" role="tablist"><button class="fit-tab" type="button" role="tab" data-durum="veri" aria-selected="true">Veri var</button><button class="fit-tab" type="button" role="tab" data-durum="yeni" aria-selected="false">Yeni kullanıcı</button><button class="fit-tab" type="button" role="tab" data-durum="sinir" aria-selected="false">Ücretsiz sınırı</button><button class="fit-tab" type="button" role="tab" data-durum="ay" aria-selected="false">Ay özeti hazır</button></div></div>
 <div data-d="veri sinir ay"><div class="iki-kolon"><div class="yigin">
-  <div class="kutu " ><div class="kutu-bas"><h3>Bu haftanın özeti</h3><span class="ornek-veri"><i class="fa-solid fa-flask" aria-hidden="true"></i> Örnek veri</span></div><div class="sayilar "><div class="sayi-karo"><b>4</b><span>Antrenman</span></div><div class="sayi-karo"><b>96 dk</b><span>Toplam süre</span></div><div class="sayi-karo"><b>12 gün</b><span>Seri</span></div><div class="sayi-karo"><b>2</b><span>Rekor</span></div></div></div>
-  <div class="kutu " ><div class="kutu-bas"><h3>Kişisel rekorlar</h3><span class="ornek-veri"><i class="fa-solid fa-flask" aria-hidden="true"></i> Örnek veri</span></div><ul class="satirlar"><li class="satir "><i class="fa-solid fa-medal" aria-hidden="true"></i><div><b>Goblet Squat</b><span>16 kg × 10 · 3 Aralık</span></div></li><li class="satir "><i class="fa-solid fa-medal" aria-hidden="true"></i><div><b>Plank</b><span>70 sn · 1 Aralık</span></div></li><li class="satir "><i class="fa-solid fa-medal" aria-hidden="true"></i><div><b>Şınav</b><span>14 tekrar · 24 Kasım</span></div></li></ul></div>
-  <div class="kutu" data-d="veri ay"><div class="kutu-bas"><h3>Antrenman geçmişi</h3><span class="ornek-veri"><i class="fa-solid fa-flask" aria-hidden="true"></i> Örnek veri</span></div><ul class="satirlar"><li class="satir "><i class="fa-solid fa-dumbbell" aria-hidden="true"></i><div><b>Evde HIIT</b><span>3 Aralık · 24 dk</span></div></li><li class="satir "><i class="fa-solid fa-dumbbell" aria-hidden="true"></i><div><b>Tüm Vücut</b><span>1 Aralık · 30 dk</span></div></li><li class="satir "><i class="fa-solid fa-dumbbell" aria-hidden="true"></i><div><b>Mobilite</b><span>28 Kasım · 15 dk</span></div></li></ul></div>
+  <div class="kutu " ><div class="kutu-bas"><h3>Bu haftanın özeti</h3></div><div class="sayilar "><div class="sayi-karo"><b>4</b><span>Antrenman</span></div><div class="sayi-karo"><b>96 dk</b><span>Toplam süre</span></div><div class="sayi-karo"><b>12 gün</b><span>Seri</span></div><div class="sayi-karo"><b>2</b><span>Rekor</span></div></div></div>
+  <div class="kutu " ><div class="kutu-bas"><h3>Kişisel rekorlar</h3></div><ul class="satirlar"><li class="satir "><i class="fa-solid fa-medal" aria-hidden="true"></i><div><b>Goblet Squat</b><span>16 kg × 10 · 3 Aralık</span></div></li><li class="satir "><i class="fa-solid fa-medal" aria-hidden="true"></i><div><b>Plank</b><span>70 sn · 1 Aralık</span></div></li><li class="satir "><i class="fa-solid fa-medal" aria-hidden="true"></i><div><b>Şınav</b><span>14 tekrar · 24 Kasım</span></div></li></ul></div>
+  <div class="kutu" data-d="veri ay"><div class="kutu-bas"><h3>Antrenman geçmişi</h3></div><ul class="satirlar"><li class="satir "><i class="fa-solid fa-dumbbell" aria-hidden="true"></i><div><b>Evde HIIT</b><span>3 Aralık · 24 dk</span></div></li><li class="satir "><i class="fa-solid fa-dumbbell" aria-hidden="true"></i><div><b>Tüm Vücut</b><span>1 Aralık · 30 dk</span></div></li><li class="satir "><i class="fa-solid fa-dumbbell" aria-hidden="true"></i><div><b>Mobilite</b><span>28 Kasım · 15 dk</span></div></li></ul></div>
   <div class="kutu" data-d="sinir"><div class="kutu-bas"><h3>Antrenman geçmişi</h3><span class="hub-pro" style="position:static"><i class="fa-solid fa-lock" aria-hidden="true"></i> Pro'da açılır</span></div><ul class="satirlar"><li class="satir "><i class="fa-solid fa-dumbbell" aria-hidden="true"></i><div><b>Evde HIIT</b><span>3 Aralık · 24 dk</span></div></li><li class="satir "><i class="fa-solid fa-lock" aria-hidden="true"></i><div><b>7 günden eski kayıtlar</b><span>Ücretsiz planda son 7 gün görünür; Pro'da geçmiş sınırsız</span></div><span class="son"><a class="btn btn-fit" href="pro-v1.html" ><i class="fa-solid fa-crown" aria-hidden="true"></i> Pro'ya Geç</a></span></li></ul></div>
-  <div class="kutu " ><div class="kutu-bas"><h3>Fit Test geçmişi</h3><span class="ornek-veri"><i class="fa-solid fa-flask" aria-hidden="true"></i> Örnek veri</span></div><div class="tablo-kap"><table class="tablo"><thead><tr><th scope="col">Test</th><th scope="col">Önce</th><th scope="col">Sonra</th></tr></thead><tbody><tr><th scope="row">Plank</th><td>45 sn</td><td><span class="var">70 sn</span></td></tr><tr><th scope="row">Squat tekrarı</th><td>12</td><td><span class="var">18</span></td></tr></tbody></table></div></div>
+  <div class="kutu " ><div class="kutu-bas"><h3>Fit Test geçmişi</h3></div><div class="tablo-kap"><table class="tablo"><thead><tr><th scope="col">Test</th><th scope="col">Önce</th><th scope="col">Sonra</th></tr></thead><tbody><tr><th scope="row">Plank</th><td>45 sn</td><td><span class="var">70 sn</span></td></tr><tr><th scope="row">Squat tekrarı</th><td>12</td><td><span class="var">18</span></td></tr></tbody></table></div></div>
 </div><div class="yigin">
-  <div class="kutu" data-durum-kap><div class="kutu-bas"><h3>Kas haritası</h3><span class="ornek-veri"><i class="fa-solid fa-flask" aria-hidden="true"></i> Örnek veri</span></div><div class="durum-serit" role="group" aria-label="Tasarım durumu"><span><i class="fa-solid fa-layer-group" aria-hidden="true"></i> Dönem</span><div class="fit-tabs" role="tablist"><button class="fit-tab" type="button" role="tab" data-durum="g7" aria-selected="true">Son 7 gün</button><button class="fit-tab" type="button" role="tab" data-durum="g30" aria-selected="false">Son 30 gün</button></div></div><div data-d="g7"><div><div class="kas-harita" data-kas-harita data-model="kadin" data-kaslar="quadriceps:3,gluteus-maximus:2,karin-duz:1"></div><ul class="kas-lejant"><li class="y1">Az</li><li class="y2">Orta</li><li class="y3">Çok</li></ul></div></div><div data-d="g30"><div><div class="kas-harita" data-kas-harita data-model="kadin" data-kaslar="quadriceps:3,gluteus-maximus:3,hamstring:2,karin-duz:2,gogus:2,latissimus:1,deltoid-on:1"></div><ul class="kas-lejant"><li class="y1">Az</li><li class="y2">Orta</li><li class="y3">Çok</li></ul></div></div></div>
+  <div class="kutu" data-durum-kap><div class="kutu-bas"><h3>Kas haritası</h3></div><div class="durum-serit" role="group" aria-label="Tasarım durumu"><span><i class="fa-solid fa-layer-group" aria-hidden="true"></i> Dönem</span><div class="fit-tabs" role="tablist"><button class="fit-tab" type="button" role="tab" data-durum="g7" aria-selected="true">Son 7 gün</button><button class="fit-tab" type="button" role="tab" data-durum="g30" aria-selected="false">Son 30 gün</button></div></div><div data-d="g7"><div><div class="kas-harita" data-kas-harita data-model="kadin" data-kaslar="quadriceps:3,gluteus-maximus:2,karin-duz:1"></div><ul class="kas-lejant"><li class="y1">Az</li><li class="y2">Orta</li><li class="y3">Çok</li></ul></div></div><div data-d="g30"><div><div class="kas-harita" data-kas-harita data-model="kadin" data-kaslar="quadriceps:3,gluteus-maximus:3,hamstring:2,karin-duz:2,gogus:2,latissimus:1,deltoid-on:1"></div><ul class="kas-lejant"><li class="y1">Az</li><li class="y2">Orta</li><li class="y3">Çok</li></ul></div></div></div>
   <div class="seri-sayac"><span class="seri-halka" role="img" aria-label="Hareket 12 gün, beslenme 4 gün"><svg viewBox="0 0 44 44" aria-hidden="true"><circle class="sh-iz" cx="22" cy="22" r="19"/><circle class="sh-dolu sh-hareket" cx="22" cy="22" r="19" pathLength="100" style="--o:71"/><circle class="sh-iz" cx="22" cy="22" r="12.5"/><circle class="sh-dolu sh-beslenme" cx="22" cy="22" r="12.5" pathLength="100" style="--o:57"/></svg></span><div class="ss-govde"><div class="ss-sayi">12<small>gün seri</small></div><ul class="ss-ayrim"><li>Hareket · 12 gün</li><li class="beslenme">Beslenme · 4 gün</li></ul><span class="ss-telafi"><i class="fa-solid fa-rotate-left" aria-hidden="true"></i> Bu ay 1 telafi hakkın var</span></div></div>
 </div></div></div>
 <div data-d="yeni"><div class="lib-empty show"><div class="ico"><i class="fa-solid fa-chart-line" aria-hidden="true"></i></div><h3>İlerlemen burada birikecek</h3><p>İlk antrenmanından sonra haftalık özet, rekorlar ve kas haritası dolmaya başlar.</p><a class="btn btn-fit" href="egzersiz-kutuphane-v1.html" ><i class="fa-solid fa-arrow-right" aria-hidden="true"></i> İlk Antrenmanı Seç</a></div></div>
-<div data-d="ay" style="margin-top:var(--bosluk-24)"><div class="kutu"><div class="kutu-bas"><h3>Dada Yılın hazır</h3><span class="sira"><span class="ornek-veri"><i class="fa-solid fa-flask" aria-hidden="true"></i> Örnek veri</span><button class="btn btn-fit" type="button" ><i class="fa-solid fa-share-nodes" aria-hidden="true"></i> Hikâye Olarak Paylaş</button></span></div><p>Toplam antrenman, en uzun seri, rekorlar, tamamlanan challenge'lar ve en çok yapılan tarifler; kaydırılan hikâye kartları. Ücretsizde ay özeti, Pro'da ay ve yıl.</p><div style="height:var(--bosluk-14)"></div><div class="ortak-izgara"><div style="max-width:240px"><article class="paylasim" aria-label="Dada Yılın paylaşım kartı, örnek veri"><div class="pk-ust"><span class="pk-logo" role="img" aria-label="DadaFit" data-kelime-marka></span><span class="pk-tur">Dada Yılın</span></div><div class="pk-govde"><p class="pk-alt">2026</p><div class="pk-buyuk">148<small>antrenman</small></div></div><div class="pk-dip"><b>dadafit.com.tr</b><span>Örnek veri</span></div></article></div><div style="max-width:240px"><article class="paylasim" aria-label="Dada Yılın paylaşım kartı, örnek veri"><div class="pk-ust"><span class="pk-logo" role="img" aria-label="DadaFit" data-kelime-marka></span><span class="pk-tur">Dada Yılın</span></div><div class="pk-govde"><p class="pk-baslik">En uzun serin</p><div class="pk-buyuk">23<small>gün</small></div></div><div class="pk-dip"><b>dadafit.com.tr</b><span>Örnek veri</span></div></article></div><div style="max-width:240px"><article class="paylasim" aria-label="Dada Yılın paylaşım kartı, örnek veri"><div class="pk-ust"><span class="pk-logo" role="img" aria-label="DadaFit" data-kelime-marka></span><span class="pk-tur">Dada Yılın</span></div><div class="pk-govde"><p class="pk-baslik">Rekorların</p><div class="pk-sayilar iki"><div class="pk-sayi"><b>9</b><span>Rekor</span></div><div class="pk-sayi"><b>3</b><span>Challenge</span></div></div></div><div class="pk-dip"><b>dadafit.com.tr</b><span>Örnek veri</span></div></article></div><div style="max-width:240px"><article class="paylasim" aria-label="Dada Yılın paylaşım kartı, örnek veri"><div class="pk-ust"><span class="pk-logo" role="img" aria-label="DadaFit" data-kelime-marka></span><span class="pk-tur">Dada Yılın</span></div><div class="pk-govde"><p class="pk-baslik">En çok yaptığın tarif</p><p class="pk-alt">Köz Domatesli Ev Çorbası · 7 kez</p></div><div class="pk-dip"><b>dadafit.com.tr</b><span>Örnek veri</span></div></article></div></div></div></div>
+<div data-d="ay" style="margin-top:var(--bosluk-24)"><div class="kutu"><div class="kutu-bas"><h3>Dada Yılın hazır</h3><span class="sira"><button class="btn btn-fit" type="button" ><i class="fa-solid fa-share-nodes" aria-hidden="true"></i> Hikâye Olarak Paylaş</button></span></div><p>Toplam antrenman, en uzun seri, rekorlar, tamamlanan challenge'lar ve en çok yapılan tarifler; kaydırılan hikâye kartları. Ücretsizde ay özeti, Pro'da ay ve yıl.</p><div style="height:var(--bosluk-14)"></div><div class="ortak-izgara"><div style="max-width:240px"><article class="paylasim" aria-label="Dada Yılın paylaşım kartı"><div class="pk-ust"><span class="pk-logo" role="img" aria-label="DadaFit" data-kelime-marka></span><span class="pk-tur">Dada Yılın</span></div><div class="pk-govde"><p class="pk-alt">2026</p><div class="pk-buyuk">148<small>antrenman</small></div></div><div class="pk-dip"><b>dadafit.com.tr</b></div></article></div><div style="max-width:240px"><article class="paylasim" aria-label="Dada Yılın paylaşım kartı"><div class="pk-ust"><span class="pk-logo" role="img" aria-label="DadaFit" data-kelime-marka></span><span class="pk-tur">Dada Yılın</span></div><div class="pk-govde"><p class="pk-baslik">En uzun serin</p><div class="pk-buyuk">23<small>gün</small></div></div><div class="pk-dip"><b>dadafit.com.tr</b></div></article></div><div style="max-width:240px"><article class="paylasim" aria-label="Dada Yılın paylaşım kartı"><div class="pk-ust"><span class="pk-logo" role="img" aria-label="DadaFit" data-kelime-marka></span><span class="pk-tur">Dada Yılın</span></div><div class="pk-govde"><p class="pk-baslik">Rekorların</p><div class="pk-sayilar iki"><div class="pk-sayi"><b>9</b><span>Rekor</span></div><div class="pk-sayi"><b>3</b><span>Challenge</span></div></div></div><div class="pk-dip"><b>dadafit.com.tr</b></div></article></div><div style="max-width:240px"><article class="paylasim" aria-label="Dada Yılın paylaşım kartı"><div class="pk-ust"><span class="pk-logo" role="img" aria-label="DadaFit" data-kelime-marka></span><span class="pk-tur">Dada Yılın</span></div><div class="pk-govde"><p class="pk-baslik">En çok yaptığın tarif</p><p class="pk-alt">Köz Domatesli Ev Çorbası · 7 kez</p></div><div class="pk-dip"><b>dadafit.com.tr</b></div></article></div></div></div></div>
   </div>
 </section>
 <!-- BRİF EKİ · SON -->
@@ -20148,7 +20132,7 @@ body{ background:var(--zemin); font-family:var(--yuz); }
 
 
 
-<a id="msjFab" class="msj-fab is-bos" href="antrenorler-v1.html"><i class="fa-solid fa-user-tie" aria-hidden="true"></i><span>Henüz antrenörün yok — antrenörlere göz at</span></a><div class="msj-ortu" id="msjOrtu"></div><aside class="msj-panel" id="msjPanel" role="dialog" aria-modal="true" aria-label="Antrenör sohbeti"><div class="msj-bas"><span class="msj-mono buyuk" id="msjBasAva" aria-hidden="true" hidden=""></span><div class="msj-bas-id"><h2 id="msjBasAd">Antrenör sohbeti</h2><p class="msj-bas-alt" id="msjBasAlt">Randevu aldığın antrenör yok.</p></div><a class="msj-tumu" href="fit-antrenorum.html#ant-mesaj" id="msjTumu" aria-label="Tüm mesajları aç" title="Tümünü gör"><i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i></a><button class="msj-kapat" type="button" id="msjKapat" aria-label="Sohbeti kapat"><i class="fa-solid fa-xmark" aria-hidden="true"></i></button></div><div class="msj-kisiler" id="msjKisiler" role="group" aria-label="Antrenörlerin" hidden=""></div><div class="hr-note"><i class="fa-solid fa-flask" aria-hidden="true"></i><p><b>Bu ekran maket: mesajın kaydedilir ama antrenöre iletilmez.</b> Yazdığın tarayıcında durur; karşı taraftan yanıt gelmez, örnek yazışma açılış içeriğidir.</p></div><div class="msj-akis" id="msjAkis" tabindex="0" aria-live="polite" aria-label="Mesaj akışı"></div><div class="msj-yaz"><div class="msj-secilen" id="msjPEk" hidden=""><i class="fa-solid fa-paperclip" aria-hidden="true"></i><b></b><small></small><button type="button" data-ek-sil="" aria-label="Eki kaldır"><i class="fa-solid fa-xmark"></i></button></div><form novalidate=""><input type="file" id="msjPDosya" tabindex="-1" aria-hidden="true"><button class="msj-btn ek" type="button" data-ek-ac="" aria-label="Dosya ekle" title="Dosya ekle"><i class="fa-solid fa-paperclip" aria-hidden="true"></i></button><label class="sr-only" for="msjPMetin">Mesajın</label><textarea id="msjPMetin" rows="1" placeholder="Mesajını yaz…"></textarea><button class="msj-btn gonder" type="submit" aria-label="Mesajı kaydet" title="Mesajı kaydet"><i class="fa-solid fa-paper-plane" aria-hidden="true"></i></button></form><p class="msj-uyari" id="msjPUyari" hidden=""></p><p class="msj-ipucu">Dosya eki maket: adı ve boyutu kaydedilir, dosyanın kendisi yüklenmez.</p></div></aside></body></html>
+<a id="msjFab" class="msj-fab is-bos" href="antrenorler-v1.html"><i class="fa-solid fa-user-tie" aria-hidden="true"></i><span>Henüz antrenörün yok — antrenörlere göz at</span></a><div class="msj-ortu" id="msjOrtu"></div><aside class="msj-panel" id="msjPanel" role="dialog" aria-modal="true" aria-label="Antrenör sohbeti"><div class="msj-bas"><span class="msj-mono buyuk" id="msjBasAva" aria-hidden="true" hidden=""></span><div class="msj-bas-id"><h2 id="msjBasAd">Antrenör sohbeti</h2><p class="msj-bas-alt" id="msjBasAlt">Randevu aldığın antrenör yok.</p></div><a class="msj-tumu" href="fit-antrenorum.html#ant-mesaj" id="msjTumu" aria-label="Tüm mesajları aç" title="Tümünü gör"><i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i></a><button class="msj-kapat" type="button" id="msjKapat" aria-label="Sohbeti kapat"><i class="fa-solid fa-xmark" aria-hidden="true"></i></button></div><div class="msj-kisiler" id="msjKisiler" role="group" aria-label="Antrenörlerin" hidden=""></div><div class="msj-akis" id="msjAkis" tabindex="0" aria-live="polite" aria-label="Mesaj akışı"></div><div class="msj-yaz"><div class="msj-secilen" id="msjPEk" hidden=""><i class="fa-solid fa-paperclip" aria-hidden="true"></i><b></b><small></small><button type="button" data-ek-sil="" aria-label="Eki kaldır"><i class="fa-solid fa-xmark"></i></button></div><form novalidate=""><input type="file" id="msjPDosya" tabindex="-1" aria-hidden="true"><button class="msj-btn ek" type="button" data-ek-ac="" aria-label="Dosya ekle" title="Dosya ekle"><i class="fa-solid fa-paperclip" aria-hidden="true"></i></button><label class="sr-only" for="msjPMetin">Mesajın</label><textarea id="msjPMetin" rows="1" placeholder="Mesajını yaz…"></textarea><button class="msj-btn gonder" type="submit" aria-label="Mesajı kaydet" title="Mesajı kaydet"><i class="fa-solid fa-paper-plane" aria-hidden="true"></i></button></form><p class="msj-uyari" id="msjPUyari" hidden=""></p><p class="msj-ipucu">Dosya eki en fazla 20 MB olabilir.</p></div></aside></body></html>
 <!-- KABUK_DURUM: acik -->
 
 <!-- TOHUM: kaynagin-kendi-verisi -->
@@ -20219,7 +20203,7 @@ body{ background:var(--zemin); font-family:var(--yuz); }
            görünsün (ok · wait · ok · wait). */
       { antrenor: 'Selin Aksoy', slug: 'selin-aksoy', hizmet: 'Online Koçluk',
         fiyat: 1200, tarih: '2026-09-10', saat: '18:00', durum: 'onaylandi' },
-      { antrenor: 'Elif Şahin', slug: 'elif-sahin', hizmet: 'Mobilite & Pilates · Esneklik',
+      { antrenor: 'Melis Karaca', slug: 'melis-karaca', hizmet: 'Mobilite & Pilates · Esneklik',
         fiyat: 900, tarih: '2026-09-12', saat: '10:30', durum: 'onay-bekliyor' },
       { antrenor: 'Burak Demir', slug: 'burak-demir', hizmet: 'Güç & Kondisyon · Dayanıklılık',
         fiyat: 1500, tarih: '2026-08-28', saat: '19:00', durum: 'tamamlandi' },
@@ -20261,7 +20245,7 @@ body{ background:var(--zemin); font-family:var(--yuz); }
         msj('t-s9', 'antrenor', '2026-09-03T06:05:00.000Z', 'Güzel. Bu tempoyu iki hafta koru, sonra tekrar bakarız.')
       ] },
       /* 🔴 OKUNMAMIŞ OLAN BU — son mesaj antrenörden ve `okundu`dan yeni. */
-      'elif-sahin': { slug: 'elif-sahin', antrenor: 'Elif Şahin',
+      'melis-karaca': { slug: 'melis-karaca', antrenor: 'Melis Karaca',
         okundu: '2026-09-02T12:00:00.000Z', mesajlar: [
         msj('t-e1', 'uye',      '2026-09-02T09:10:00.000Z', 'Mobilite seansı için randevu isteği gönderdim, uygun musunuz?'),
         msj('t-e2', 'antrenor', '2026-09-03T07:45:00.000Z', 'Perşembe 10:30 bende uygun. Onaylamadan önce bir sorum var: masa başı çalışıyorsun değil mi?')
@@ -20561,9 +20545,9 @@ body{ background:var(--zemin); font-family:var(--yuz); }
     tepe(); addEventListener('scroll',tepe,{passive:true});
   } else if(hd){ hd.classList.remove('at-top','tepede'); }
 
-  /* başa dön — eşik kaynağın kendi değeri: 600px */
+  /* başa dön — eşik Gastro'nunki: 620px · footer dahil hep görünür (2026-12-11) */
   var tt=d.getElementById('toTop');
-  if(tt){ function bak(){ tt.classList.toggle('show',scrollY>600); tt.classList.toggle('gorunur',scrollY>600); }
+  if(tt){ function bak(){ tt.classList.toggle('show',scrollY>620); tt.classList.toggle('gorunur',scrollY>620); }
     bak(); addEventListener('scroll',bak,{passive:true});
     tt.addEventListener('click',function(){ scrollTo({top:0,behavior:'smooth'}); }); }
 
@@ -21910,7 +21894,7 @@ window.FIT_SHELL = window.FIT_SHELL || {};
           '<div class="msj-balon ' + kim + '">' +
             '<p>' + esc(m.metin) + '</p>' + ek +
             '<span class="msj-kunye">' +
-              (m.demo ? '<span class="fp-badge off">Örnek</span>' : '') +
+              
               esc(saatMetni(m.tarih)) +
             '</span>' +
           '</div>';
@@ -21936,7 +21920,7 @@ window.FIT_SHELL = window.FIT_SHELL || {};
               '<i class="fa-solid fa-paper-plane" aria-hidden="true"></i></button>' +
           '</form>' +
           '<p class="msj-uyari" id="' + idOnek + 'Uyari" hidden></p>' +
-          '<p class="msj-ipucu">Dosya eki maket: adı ve boyutu kaydedilir, dosyanın kendisi yüklenmez.</p>' +
+          '<p class="msj-ipucu">Dosya eki en fazla 20 MB olabilir.</p>' +
         '</div>';
     },
 
@@ -21985,7 +21969,7 @@ window.FIT_SHELL = window.FIT_SHELL || {};
         if (f.size > EK_SINIR) {
           /* Sınır künyeye değil dürüstlüğe ait: 20 MB'lık bir dosyanın
              "eklendi" görünmesi, hiçbir yere gitmediği için yanıltıcı olur. */
-          uyar('Bu dosya 20 MB üstünde. Maket ekranda yalnız dosya künyesi tutuluyor; bu boyutta bir eki künye olarak göstermek yanıltıcı olur.');
+          uyar('Bu dosya 20 MB üstünde. En fazla 20 MB boyutunda dosya ekleyebilirsin.');
           dosya.value = ''; bekleyen = null; ekBas(); return;
         }
         uyar('');
@@ -22103,7 +22087,7 @@ window.FIT_SHELL = window.FIT_SHELL || {};
         : '<div class="fp-card fpx-bos">' +
             '<span class="pe-ico"><i class="fa-solid fa-comment-dots" aria-hidden="true"></i></span>' +
             '<h4>' + esc(kayit ? kayit.antrenor : 'Antrenörün') + ' ile ilk mesaj sende</h4>' +
-            '<p>Randevundan önce sormak istediğini buraya yaz. Maket ekranda mesajın kaydedilir, karşı tarafa iletilmez.</p>' +
+            '<p>Randevundan önce sormak istediğini buraya yaz.</p>' +
           '</div>';
       akisEl.scrollTop = akisEl.scrollHeight;
     }
@@ -22229,7 +22213,7 @@ window.FIT_SHELL = window.FIT_SHELL || {};
         : '<div class="fp-card fpx-bos">' +
             '<span class="pe-ico"><i class="fa-solid fa-comment-dots" aria-hidden="true"></i></span>' +
             '<h4>' + esc(a.antrenor) + ' ile ilk mesaj sende</h4>' +
-            '<p>Randevundan önce sormak istediğini buraya yaz. Maket ekranda mesajın kaydedilir, karşı tarafa iletilmez.</p>' +
+            '<p>Randevundan önce sormak istediğini buraya yaz.</p>' +
           '</div>';
       el.scrollTop = el.scrollHeight;
     }

@@ -2,6 +2,7 @@
 <html lang="tr">
 <head>
 <meta charset="utf-8" />
+<script src="assets/js/fit-tohum-surum.js"></script>
   <meta name="robots" content="noindex, nofollow" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <title>Masa Başı Hareketleri — Hareket Rehberi</title>
@@ -215,7 +216,7 @@
       <label class="anahtar" style="margin-top:var(--bosluk-12)"><input type="checkbox"> Yalnızca oturarak yapılabilenler</label>
       <div class="not-satir" role="status"><i class="fa-solid fa-bell" aria-hidden="true"></i><span data-mola-onizleme>Hafta içi 10:30, 13:30 ve 16:00'da hatırlatacağız.</span></div>
       <div class="sira ust"><button class="btn btn-fit" type="button" data-durum-git="r9-kurulu"><i class="fa-solid fa-check" aria-hidden="true"></i> Kaydet</button><button class="btn btn-ghost" type="button" data-durum-git="r9-yok">Vazgeç</button></div></div></div>
-<div class="kutu" data-d="r9-kurulu"><div class="kutu-bas"><h3>Hareket molası hatırlatıcın açık</h3><span class="sira"><span class="fp-badge ok"><i class="fa-solid fa-bell" aria-hidden="true"></i> Sonraki mola 13:30</span><span class="ornek-veri"><i class="fa-solid fa-flask" aria-hidden="true"></i> Örnek veri</span></span></div><p>Hafta içi 10:30, 13:30 ve 16:00 · 3 dakika · bugün 1/3 mola.</p><div class="sira ust"><a class="btn btn-fit" href="antrenman-ekrani-v1.html?durum=r9-mola#r9" ><i class="fa-solid fa-play" aria-hidden="true"></i> Şimdi Bir Mola Ver</a><button class="btn btn-ghost" type="button" data-durum-git="r9-kurulum"><i class="fa-solid fa-pen" aria-hidden="true"></i> Düzenle</button><button class="btn btn-ghost" type="button" data-durum-git="r9-duraklat"><i class="fa-solid fa-pause" aria-hidden="true"></i> Bugünlük Duraklat</button></div></div>
+<div class="kutu" data-d="r9-kurulu"><div class="kutu-bas"><h3>Hareket molası hatırlatıcın açık</h3><span class="sira"><span class="fp-badge ok"><i class="fa-solid fa-bell" aria-hidden="true"></i> Sonraki mola 13:30</span></span></div><p>Hafta içi 10:30, 13:30 ve 16:00 · 3 dakika · bugün 1/3 mola.</p><div class="sira ust"><a class="btn btn-fit" href="antrenman-ekrani-v1.html?durum=r9-mola#r9" ><i class="fa-solid fa-play" aria-hidden="true"></i> Şimdi Bir Mola Ver</a><button class="btn btn-ghost" type="button" data-durum-git="r9-kurulum"><i class="fa-solid fa-pen" aria-hidden="true"></i> Düzenle</button><button class="btn btn-ghost" type="button" data-durum-git="r9-duraklat"><i class="fa-solid fa-pause" aria-hidden="true"></i> Bugünlük Duraklat</button></div></div>
 <div class="kutu" data-d="r9-duraklat"><div class="kutu-bas"><h3>Bugünlük duraklatıldı</h3><span class="fp-badge wait"><i class="fa-solid fa-pause" aria-hidden="true"></i> Yarın 10:30'da devam eder</span></div><p>Bugün başka mola bildirimi gelmeyecek.</p><div class="sira ust"><button class="btn btn-ghost" type="button" data-durum-git="r9-kurulu"><i class="fa-solid fa-play" aria-hidden="true"></i> Yeniden Aç</button></div></div></div></div></section>
 <!-- /R2:r9 -->
 
@@ -431,9 +432,7 @@
   var cards=Array.prototype.slice.call(grid.querySelectorAll('.ex-card'));
   var filters=document.getElementById('libFilters');
   var countEl=document.getElementById('libCount');
-  var moreSeen=document.getElementById('moreSeen');
   var emptyEl=document.getElementById('libEmpty');
-  var moreWrap=document.getElementById('libMore');
  // aktif seçim: her grup için Set (all = filtre yok)
   var sel={kas:new Set(),ekipman:new Set(),seviye:new Set()};
 
@@ -472,9 +471,7 @@
       if(ok)shown++;
     });
     countEl.textContent=shown;
-    if(moreSeen)moreSeen.textContent=shown;
     emptyEl.classList.toggle('show',shown===0);
-    if(moreWrap)moreWrap.style.display=shown===0?'none':'';
   }
 
   filters.querySelectorAll('.fgroup').forEach(function(g){
@@ -526,26 +523,7 @@
         if(ok)shown++;
       });
       countEl.textContent=shown;
-      if(moreSeen)moreSeen.textContent=shown;
       emptyEl.classList.toggle('show',shown===0);
-      if(moreWrap)moreWrap.style.display=shown===0?'none':'';
-    });
-  }
-
- // "daha fazla yükle" — mockup: aynı kartları klonlayıp ekler (gerçekte API sayfası)
-  var loadMore=document.getElementById('loadMore');
-  if(loadMore){
-    var loaded=false;
-    loadMore.addEventListener('click',function(){
-      if(loaded){loadMore.parentElement.style.display='none';return;}
-      cards.slice(0,8).forEach(function(card){
-        var clone=card.cloneNode(true);
-        grid.appendChild(clone);
-        cards.push(clone);
-      });
-      loaded=true;
-      apply();
-      loadMore.innerHTML='<i class="fa-solid fa-check"></i> Tüm hareketler yüklendi';
     });
   }
 

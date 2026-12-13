@@ -2,6 +2,7 @@
 <html lang="tr">
 <head>
 <meta charset="utf-8">
+<script src="assets/js/fit-tohum-surum.js"></script>
 <meta name="robots" content="noindex, nofollow">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="icon" type="image/svg+xml" href="../kanon/varlik/dadafit-isaret.svg">
@@ -6941,7 +6942,7 @@ html[lang="tr"] p, html[lang="tr"] li, html[lang="tr"] dd, html[lang="tr"] block
 
 /* son satır sola yaslı kalsın (varsayılan davranış; bazı sayfalarda
  text-align-last miras alınıyordu, açıkça sıfırlanır) */
-p, li, dd, blockquote, .lead, .lib-sub{ text-align-last:start; }
+p, li, dd, blockquote, .lead, .lib-sub{ text-align-last:auto; } /* 2026-12-11: start→auto (ortalı metnin son satırı ortada; fit-type.css ile aynı) */
 
 /* ---------------------------------------------------------------------
  3 · İSTİSNALAR — yaslanmayacak alanlar
@@ -18685,6 +18686,7 @@ body{ background:var(--zemin); font-family:var(--yuz); }
 <!-- Ortak bileşenler + şablon ekleri (brif · Tur 1) -->
 <link rel="stylesheet" href="assets/css/fit-ortak.css">
 <link rel="stylesheet" href="assets/css/fit-tarih-secici.css">
+<link rel="stylesheet" href="assets/css/fit-sayfa-programlarim.css">
 </head>
 <body data-brand="fit" data-fit-page="programlarim-v1" data-fit-hero-kind="liste" class="is-auth" data-roles="kullanici">
 <a id="fitSkip" class="skip-link atlama-baglantisi" href="#pageMain">İçeriğe atla</a>
@@ -18754,7 +18756,7 @@ body{ background:var(--zemin); font-family:var(--yuz); }
         <div class="nav-item"><a href="salonlar-v1.html">Spor Salonları</a></div>
       </nav>
       <div class="head-actions">
-        <a class="icon-btn ikon-dugme head-ara" id="fitAraAc" href="fit-arama.html" role="button" aria-label="Ara" aria-haspopup="dialog" aria-expanded="false" aria-controls="fitAra"><i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i></a>
+        <a class="icon-btn ikon-dugme head-ara" href="fit-ara-v1.html" aria-label="Ara"><i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i></a>
         <a class="btn-pro" href="pro-v1.html"><i class="fa-solid fa-crown" aria-hidden="true"></i><span>Pro'ya Geç</span></a>
         <a class="seri-puan head-seri" href="fit-rozetlerim.html" data-seri-puan aria-label="Serin ve puanın"></a>
         <a class="icon-btn ikon-dugme head-bell" href="fit-bildirimler.html" aria-label="Bildirimler"><i class="fa-solid fa-bell"></i><span class="hb-badge">3</span></a>
@@ -18767,7 +18769,7 @@ body{ background:var(--zemin); font-family:var(--yuz); }
           <div class="acct-menu">
             <a class="acct-id acct-id-link" href="hesabim-ozet-v1.html" aria-label="Hesabım — özet">
               <span class="acct-ava ava-notr" aria-hidden="true"><i class="fa-solid fa-user"></i></span>
-              <span class="acct-id-txt"><b>Örnek Kullanıcı</b><small>Hesabım · özet</small></span>
+              <span class="acct-id-txt"><b>Elif Şahin</b><small>Hesabım · özet</small></span>
             </a>
             <div class="acct-div"></div>
             
@@ -18857,7 +18859,7 @@ body{ background:var(--zemin); font-family:var(--yuz); }
     <div class="drawer-acct">
       <span class="da-ava ava-notr" aria-hidden="true"><i class="fa-solid fa-user"></i></span>
       <div class="da-info">
-        <b>Örnek Kullanıcı</b>
+        <b>Elif Şahin</b>
         <a class="seri-puan da-seri" href="fit-rozetlerim.html" data-seri-puan aria-label="Serin ve puanın"></a>
         <div class="da-links">
           <a href="fit-bildirimler.html">Bildirimler</a>
@@ -18881,19 +18883,6 @@ body{ background:var(--zemin); font-family:var(--yuz); }
     </div>
       </div>
 </aside>
-<div class="fit-ara" id="fitAra" role="dialog" aria-modal="true" aria-label="Site içi arama" hidden>
-  <div class="fit-ara-perde" data-ara-kapat></div>
-  <div class="fit-ara-panel">
-    <div class="wrap">
-      <form class="fit-ara-form" action="fit-arama.html" method="get" role="search">
-        <i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i>
-        <input type="search" name="q" id="fitAraGirdi" placeholder="Egzersiz, program, challenge, antrenör ya da salon ara" autocomplete="off" aria-label="Site içinde ara" />
-        <button type="button" class="fit-ara-kapat" data-ara-kapat aria-label="Aramayı kapat"><i class="fa-solid fa-xmark" aria-hidden="true"></i></button>
-      </form>
-      <div class="fit-ara-govde" id="fitAraGovde" aria-live="polite"></div>
-    </div>
-  </div>
-</div>
 <nav class="bottom-nav alt-cubuk" aria-label="Mobil alt navigasyon">
   <a href="dadafit-hub-v1.html" class="bn-item ac-kalem"><i class="fa-solid fa-house" aria-hidden="true"></i><span>Ana Sayfa</span></a>
   <a href="egzersiz-kutuphane-v1.html" class="bn-item ac-kalem"><i class="fa-solid fa-person-running" aria-hidden="true"></i><span>Hareketler</span></a>
@@ -18924,10 +18913,6 @@ body{ background:var(--zemin); font-family:var(--yuz); }
              dürüst maket bileşeni (.hr-note — destek-v1 ve talep detayında
              canlı); yeni bileşen üretilmedi ve "Yakında" yazılmadı.
              Formun İÇİNDE duruyor ki gönderim ekranında tekrar etmesin. -->
-        <div class="hr-note">
-          <i class="fa-solid fa-flask" aria-hidden="true"></i>
-          <p><b>Bu ekran maket: görüş gönderilmez.</b> Form bir arka uca bağlı değil — alanları doldurabilirsin ama yazdıkların iletilmez ve kaydedilmez.</p>
-        </div>
         <!-- M17: konu tipine göre alan seti değişir (Onedio referansı, mevcut dil korunarak) -->
         <div class="fb-topics" role="group" aria-label="Konu seç">
           <button class="fb-topic active" type="button" data-topic="oneri"><i class="fa-solid fa-lightbulb"></i> Önerim var</button>
@@ -19039,9 +19024,9 @@ body{ background:var(--zemin); font-family:var(--yuz); }
            (fa-flask — destek şeridiyle aynı), yeşil "başarı" dairesi
            yerine kit §9 boş-durum dairesi. "Yakında" yazılmadı. -->
       <div class="fb-success" id="fbSuccess" hidden="">
-        <span class="ok"><i class="fa-solid fa-flask" aria-hidden="true"></i></span>
-        <h4>Görüşün gönderilmedi — burası maket</h4>
-        <p>Yazdıkların hiçbir yere iletilmedi ve kaydedilmedi. Bu ekran, canlı sürümde gönderimden sonra göreceğin adımın yerini tutuyor.</p>
+        <span class="ok"><i class="fa-solid fa-circle-check" aria-hidden="true"></i></span>
+        <h4>Görüşün bize ulaştı</h4>
+        <p>Teşekkürler. Ekibimiz görüşünü inceleyip gerekirse e-posta ile dönüş yapacak.</p>
         <button class="btn btn-ghost fb-again" type="button" id="fbAgain">Forma dön</button>
       </div>
     </div>
@@ -19754,11 +19739,11 @@ body{ background:var(--zemin); font-family:var(--yuz); }
 
     <div id="prgAntrenorListe">
 
-      <div class="kart" data-prg-atanan="elif-sahin-guc-8" data-antrenor="elif-sahin">
+      <div class="kart" data-prg-atanan="melis-karaca-guc-8" data-antrenor="melis-karaca">
         <div class="kart-bas">
           <div>
             <h3 class="kart-baslik"><i class="fa-solid fa-clipboard-list" aria-hidden="true"></i> Güç Temeli · 8 Hafta</h3>
-            <p>Elif Şahin kurdu · 12 Ağustos 2026</p>
+            <p>Melis Karaca kurdu · 12 Ağustos 2026</p>
           </div>
           <span class="rozet olumlu"><i class="fa-solid fa-circle-play" aria-hidden="true"></i> Devam ediyor</span>
         </div>
@@ -19768,14 +19753,14 @@ body{ background:var(--zemin); font-family:var(--yuz); }
             <span><b>7 / 24</b> antrenman</span>
             <span><b>Hafta 3</b> / 8</span>
             <span><b>Pzt · Çrş · Cum</b> 19:00</span>
-            <span><b>Elif Şahin</b> antrenör</span>
+            <span><b>Melis Karaca</b> antrenör</span>
           </div>
           <div class="olcer hap" role="img" aria-label="Tamamlanma yüzde 29"><span style="width:29%"></span></div>
 
         </div>
         <div class="kart-alt">
           <a class="dugme hayalet" href="fit-antrenorum.html#ant-mesaj"><i class="fa-solid fa-comment" aria-hidden="true"></i> Antrenörüne sor</a>
-          <a class="dugme hayalet" href="antrenor-detay-v1.html?antrenor=elif-sahin">Antrenör profili</a>
+          <a class="dugme hayalet" href="antrenor-detay-v1.html?slug=melis-karaca">Antrenör profili</a>
         </div>
       </div>
 
@@ -19790,7 +19775,7 @@ body{ background:var(--zemin); font-family:var(--yuz); }
         <div class="kart-bas">
           <div>
             <h3 class="kart-baslik"><i class="fa-solid fa-calendar-week" aria-hidden="true"></i> Bu haftanın antrenmanları</h3>
-            <p>Hafta 3 · Elif Şahin'in dizdiği günler</p>
+            <p>Hafta 3 · Melis Karaca'nın dizdiği günler</p>
           </div>
           <span class="rozet bekleme">1 / 3 yapıldı</span>
         </div>
@@ -19985,12 +19970,17 @@ body{ background:var(--zemin); font-family:var(--yuz); }
            (§S11 `.kart-alt>.sayfalama{margin-top:0}` ve §S15
            `{flex:1 1 100%}` bu yuva için zaten yazılmış). -->
       <div class="kart-alt">
+        <!-- 2026-12-11 · sayfalama tutarlılığı: kalemler kabuk motoru FIT_PAGI
+             ile aynı (« ‹ 1 › »), not motordaki gibi rayın İÇİNDE (8+6px),
+             metin motorun biçimi. Ayak boşluğu (§S11) korunur. -->
         <nav class="sayfalama" aria-label="Program geçmişi sayfaları">
+          <button class="sayfa-dugme ok" type="button" disabled aria-label="İlk sayfa"><i class="fa-solid fa-angles-left" aria-hidden="true"></i></button>
           <button class="sayfa-dugme ok" type="button" disabled aria-label="Önceki sayfa"><i class="fa-solid fa-chevron-left" aria-hidden="true"></i></button>
           <button class="sayfa-dugme aktif" type="button" aria-current="page">1</button>
           <button class="sayfa-dugme ok" type="button" disabled aria-label="Sonraki sayfa"><i class="fa-solid fa-chevron-right" aria-hidden="true"></i></button>
+          <button class="sayfa-dugme ok" type="button" disabled aria-label="Son sayfa"><i class="fa-solid fa-angles-right" aria-hidden="true"></i></button>
+          <p class="sayfalama-not">4 program · 1–4 gösteriliyor · sayfa 1 / 1</p>
         </nav>
-        <p class="sayfalama-not">4 kaydın 4'ü gösteriliyor.</p>
       </div>
     </div>
 
@@ -20031,12 +20021,12 @@ body{ background:var(--zemin); font-family:var(--yuz); }
   <div class="wrap">
     <div class="sec-head"><div>
         <span class="eyebrow"><i class="fa-solid fa-dumbbell" aria-hidden="true"></i> Programlarım</span>
-        <h2>Üç tür plan, tek liste</h2><p class="lead">Her birinde ilerleme, “Devam Et”, duraklat ve bırak.</p>
+        <h2>Üç tür plan, tek liste</h2><p class="lead">Hazır programların, oluşturucuda kurduğun planlar ve antrenörünün yazdığı planlar bir arada.</p>
       </div></div>
     <div class="durum-serit" role="group" aria-label="Tasarım durumu"><span><i class="fa-solid fa-layer-group" aria-hidden="true"></i> Durum</span><div class="fit-tabs" role="tablist"><button class="fit-tab" type="button" role="tab" data-durum="dolu" aria-selected="true">Dolu</button><button class="fit-tab" type="button" role="tab" data-durum="bos" aria-selected="false">Boş</button><button class="fit-tab" type="button" role="tab" data-durum="arsiv" aria-selected="false">Tamamlananlar arşivi</button></div></div>
-<div data-d="dolu"><div class="hub-grid cols-3"><a class="hub-card" href="program-detay-v1.html?slug=12-hafta-guc-temeli"><div class="hub-media notr"><i class="fa-solid fa-seedling" aria-hidden="true"></i><span class="hub-cat fit">Hazır program</span><div class="hub-tags"><span class="hub-tag"><i class="fa-regular fa-calendar" aria-hidden="true"></i> 4 hafta</span><span class="hub-tag"><i class="fa-solid fa-signal" aria-hidden="true"></i> Başlangıç</span></div></div><div class="hub-body"><h4>Yeni Başlayan 4 Hafta</h4><p>Hazır program.</p><div class="kart-ilerleme"><div class="ki-ust"><span>Seans 5/12</span><b>%42</b></div><div class="olcer " role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="42" aria-label="Program ilerlemesi" style="--o:42"><i></i></div></div><div class="hub-foot"><span><i class="fa-solid fa-calendar-week" aria-hidden="true"></i> Haftada 3 gün</span><span class="go">Devam Et <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></span></div></div></a><a class="hub-card" href="program-detay-v1.html?slug=12-hafta-guc-temeli"><div class="hub-media notr"><i class="fa-solid fa-wand-magic-sparkles" aria-hidden="true"></i><span class="hub-cat fit">Oluşturucu planı</span><div class="hub-tags"><span class="hub-tag"><i class="fa-regular fa-calendar" aria-hidden="true"></i> Süresiz</span><span class="hub-tag"><i class="fa-solid fa-signal" aria-hidden="true"></i> Orta</span></div></div><div class="hub-body"><h4>3 Gün · Tüm Vücut</h4><p>Antrenman Oluşturucu ile kurduğun plan.</p><div class="kart-ilerleme"><div class="ki-ust"><span>Hafta 2</span><b>%18</b></div><div class="olcer " role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="18" aria-label="Program ilerlemesi" style="--o:18"><i></i></div></div><div class="hub-foot"><span><i class="fa-solid fa-calendar-week" aria-hidden="true"></i> Haftada 3 gün</span><span class="go">Devam Et <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></span></div></div></a><a class="hub-card" href="program-detay-v1.html?slug=12-hafta-guc-temeli"><div class="hub-media notr"><i class="fa-solid fa-user-tie" aria-hidden="true"></i><span class="hub-cat fit">Antrenör planı</span><div class="hub-tags"><span class="hub-tag"><i class="fa-regular fa-calendar" aria-hidden="true"></i> 8 hafta</span><span class="hub-tag"><i class="fa-solid fa-signal" aria-hidden="true"></i> Orta</span></div></div><div class="hub-body"><h4>Antrenörünün Yazdığı Plan</h4><p>Birebir koçluk paketinin planı.</p><div class="kart-ilerleme"><div class="ki-ust"><span>Hafta 5/8</span><b>%60</b></div><div class="olcer " role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="60" aria-label="Program ilerlemesi" style="--o:60"><i></i></div></div><div class="hub-foot"><span><i class="fa-solid fa-calendar-week" aria-hidden="true"></i> Haftada 4 gün</span><span class="go">Devam Et <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></span></div></div></a></div><div class="sira ust"><button class="btn btn-ghost" type="button" ><i class="fa-solid fa-pause" aria-hidden="true"></i> Duraklat</button><button class="btn btn-ghost" type="button" ><i class="fa-solid fa-xmark" aria-hidden="true"></i> Bırak</button><span class="ornek-veri"><i class="fa-solid fa-flask" aria-hidden="true"></i> Örnek veri</span></div><p class="kucuk">Plan türü etiketle ayrılır: hazır program · oluşturucu planı · antrenör planı.</p></div>
+<div data-d="dolu"><div class="hub-grid cols-3"><div class="pk-kart" data-pk="4-hafta-ev-antrenmani"><a class="hub-card" href="program-detay-v1.html?slug=4-hafta-ev-antrenmani"><div class="hub-media" style="background-image:url('https://images.unsplash.com/photo-1518310383802-640c2de311b2?w=700&amp;q=80&amp;auto=format&amp;fit=crop&amp;exp=7&amp;gam=6&amp;sat=-12')"><span class="hub-cat fit">Hazır program</span><div class="hub-tags"><span class="hub-tag"><i class="fa-regular fa-calendar" aria-hidden="true"></i> 4 hafta</span><span class="hub-tag"><i class="fa-solid fa-signal" aria-hidden="true"></i> Başlangıç</span></div></div><div class="hub-body"><span class="fp-badge pk-durum" hidden></span><h4>4 Hafta Ev Antrenmanı</h4><p>Sıfırdan başlayanlar için ekipmansız, haftada 3 gün tüm vücut.</p><div class="kart-ilerleme"><div class="ki-ust"><span>Hafta 2/4</span><b>%39</b></div><div class="olcer " role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="39" aria-label="Program ilerlemesi" style="--o:39"><i></i></div></div><div class="hub-foot"><span><i class="fa-solid fa-calendar-week" aria-hidden="true"></i> Haftada 3 gün</span><span class="go"><span class="pk-go-t">Devam Et</span> <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></span></div></div></a><div class="pk-menu"><button class="pk-menu-btn" type="button" aria-haspopup="menu" aria-expanded="false" aria-controls="pkMenu-4-hafta-ev-antrenmani" aria-label="4 Hafta Ev Antrenmanı için seçenekler"><i class="fa-solid fa-ellipsis" aria-hidden="true"></i></button><div class="pk-menu-liste" id="pkMenu-4-hafta-ev-antrenmani" role="menu" hidden><button type="button" role="menuitem" data-pk-eylem="durakla" data-lg-gate="" data-lg-title="Program durumunu değiştirmek için giriş yap" data-lg-desc="Programı duraklatmak, sürdürmek ya da bırakmak için hesabına giriş yapman gerekiyor."><i class="fa-solid fa-pause" aria-hidden="true"></i> Duraklat</button><button type="button" role="menuitem" data-pk-eylem="surdur" hidden data-lg-gate="" data-lg-title="Program durumunu değiştirmek için giriş yap" data-lg-desc="Programı duraklatmak, sürdürmek ya da bırakmak için hesabına giriş yapman gerekiyor."><i class="fa-solid fa-play" aria-hidden="true"></i> Sürdür</button><button type="button" role="menuitem" data-pk-eylem="birak" data-lg-gate="" data-lg-title="Program durumunu değiştirmek için giriş yap" data-lg-desc="Programı duraklatmak, sürdürmek ya da bırakmak için hesabına giriş yapman gerekiyor."><i class="fa-solid fa-xmark" aria-hidden="true"></i> Bırak</button><button type="button" role="menuitem" data-pk-eylem="geri" hidden data-lg-gate="" data-lg-title="Program durumunu değiştirmek için giriş yap" data-lg-desc="Programı duraklatmak, sürdürmek ya da bırakmak için hesabına giriş yapman gerekiyor."><i class="fa-solid fa-rotate-left" aria-hidden="true"></i> Geri al</button></div></div><div class="pk-onay" role="group" aria-labelledby="pkOnay-4-hafta-ev-antrenmani" hidden><b id="pkOnay-4-hafta-ev-antrenmani">Bu programı bırakmak istediğine emin misin?</b><p>Bıraktığın program Program Geçmişim'de kalır; istediğinde geri alabilirsin.</p><div class="pk-onay-btn"><button class="btn btn-fit" type="button" data-pk-onay="evet"><i class="fa-solid fa-check" aria-hidden="true"></i> Evet, bırak</button><button class="btn btn-ghost" type="button" data-pk-onay="hayir">Vazgeç</button></div></div></div><div class="pk-kart" data-pk="olusturucu-3-gun-tum-vucut"><a class="hub-card" href="antrenman-olusturucu-v1.html?plan=kadin-kas-orta-dambil-3-0-yok"><div class="hub-media notr"><i class="fa-solid fa-wand-magic-sparkles" aria-hidden="true"></i><span class="hub-cat fit">Oluşturucu planı</span><div class="hub-tags"><span class="hub-tag"><i class="fa-regular fa-calendar" aria-hidden="true"></i> Süresiz</span><span class="hub-tag"><i class="fa-solid fa-signal" aria-hidden="true"></i> Orta</span></div></div><div class="hub-body"><span class="fp-badge pk-durum" hidden></span><h4>3 Gün · Tüm Vücut</h4><p>Kas kazanma · Orta seviye · Dambıl ile haftada 3 gün tüm vücut.</p><div class="kart-ilerleme"><div class="ki-ust"><span>Hafta 2</span><b>%18</b></div><div class="olcer " role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="18" aria-label="Program ilerlemesi" style="--o:18"><i></i></div></div><div class="hub-foot"><span><i class="fa-solid fa-calendar-week" aria-hidden="true"></i> Haftada 3 gün</span><span class="go"><span class="pk-go-t">Devam Et</span> <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></span></div></div></a><div class="pk-menu"><button class="pk-menu-btn" type="button" aria-haspopup="menu" aria-expanded="false" aria-controls="pkMenu-olusturucu-3-gun-tum-vucut" aria-label="3 Gün · Tüm Vücut için seçenekler"><i class="fa-solid fa-ellipsis" aria-hidden="true"></i></button><div class="pk-menu-liste" id="pkMenu-olusturucu-3-gun-tum-vucut" role="menu" hidden><button type="button" role="menuitem" data-pk-eylem="durakla" data-lg-gate="" data-lg-title="Program durumunu değiştirmek için giriş yap" data-lg-desc="Programı duraklatmak, sürdürmek ya da bırakmak için hesabına giriş yapman gerekiyor."><i class="fa-solid fa-pause" aria-hidden="true"></i> Duraklat</button><button type="button" role="menuitem" data-pk-eylem="surdur" hidden data-lg-gate="" data-lg-title="Program durumunu değiştirmek için giriş yap" data-lg-desc="Programı duraklatmak, sürdürmek ya da bırakmak için hesabına giriş yapman gerekiyor."><i class="fa-solid fa-play" aria-hidden="true"></i> Sürdür</button><button type="button" role="menuitem" data-pk-eylem="birak" data-lg-gate="" data-lg-title="Program durumunu değiştirmek için giriş yap" data-lg-desc="Programı duraklatmak, sürdürmek ya da bırakmak için hesabına giriş yapman gerekiyor."><i class="fa-solid fa-xmark" aria-hidden="true"></i> Bırak</button><button type="button" role="menuitem" data-pk-eylem="geri" hidden data-lg-gate="" data-lg-title="Program durumunu değiştirmek için giriş yap" data-lg-desc="Programı duraklatmak, sürdürmek ya da bırakmak için hesabına giriş yapman gerekiyor."><i class="fa-solid fa-rotate-left" aria-hidden="true"></i> Geri al</button></div></div><div class="pk-onay" role="group" aria-labelledby="pkOnay-olusturucu-3-gun-tum-vucut" hidden><b id="pkOnay-olusturucu-3-gun-tum-vucut">Bu programı bırakmak istediğine emin misin?</b><p>Bıraktığın program Program Geçmişim'de kalır; istediğinde geri alabilirsin.</p><div class="pk-onay-btn"><button class="btn btn-fit" type="button" data-pk-onay="evet"><i class="fa-solid fa-check" aria-hidden="true"></i> Evet, bırak</button><button class="btn btn-ghost" type="button" data-pk-onay="hayir">Vazgeç</button></div></div></div><div class="pk-kart" data-pk="antrenor-plani"><a class="hub-card" href="fit-antrenorum.html#ant-program"><div class="hub-media notr"><i class="fa-solid fa-user-tie" aria-hidden="true"></i><span class="hub-cat fit">Antrenör planı</span><div class="hub-tags"><span class="hub-tag"><i class="fa-regular fa-calendar" aria-hidden="true"></i> 6 hafta</span><span class="hub-tag"><i class="fa-solid fa-signal" aria-hidden="true"></i> Başlangıç</span></div></div><div class="hub-body"><span class="fp-badge pk-durum" hidden></span><h4>Evde İlk Adım: Ekipmansız Güç</h4><p>Selin Aksoy'un sana özel hazırladığı ekipmansız güç programı.</p><div class="kart-ilerleme"><div class="ki-ust"><span>Hafta 4/6</span><b>%58</b></div><div class="olcer " role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="58" aria-label="Program ilerlemesi" style="--o:58"><i></i></div></div><div class="hub-foot"><span><i class="fa-solid fa-calendar-week" aria-hidden="true"></i> Haftada 3 gün</span><span class="go"><span class="pk-go-t">Devam Et</span> <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></span></div></div></a><div class="pk-menu"><button class="pk-menu-btn" type="button" aria-haspopup="menu" aria-expanded="false" aria-controls="pkMenu-antrenor-plani" aria-label="Evde İlk Adım: Ekipmansız Güç için seçenekler"><i class="fa-solid fa-ellipsis" aria-hidden="true"></i></button><div class="pk-menu-liste" id="pkMenu-antrenor-plani" role="menu" hidden><button type="button" role="menuitem" data-pk-eylem="durakla" data-lg-gate="" data-lg-title="Program durumunu değiştirmek için giriş yap" data-lg-desc="Programı duraklatmak, sürdürmek ya da bırakmak için hesabına giriş yapman gerekiyor."><i class="fa-solid fa-pause" aria-hidden="true"></i> Duraklat</button><button type="button" role="menuitem" data-pk-eylem="surdur" hidden data-lg-gate="" data-lg-title="Program durumunu değiştirmek için giriş yap" data-lg-desc="Programı duraklatmak, sürdürmek ya da bırakmak için hesabına giriş yapman gerekiyor."><i class="fa-solid fa-play" aria-hidden="true"></i> Sürdür</button><button type="button" role="menuitem" data-pk-eylem="birak" data-lg-gate="" data-lg-title="Program durumunu değiştirmek için giriş yap" data-lg-desc="Programı duraklatmak, sürdürmek ya da bırakmak için hesabına giriş yapman gerekiyor."><i class="fa-solid fa-xmark" aria-hidden="true"></i> Bırak</button><button type="button" role="menuitem" data-pk-eylem="geri" hidden data-lg-gate="" data-lg-title="Program durumunu değiştirmek için giriş yap" data-lg-desc="Programı duraklatmak, sürdürmek ya da bırakmak için hesabına giriş yapman gerekiyor."><i class="fa-solid fa-rotate-left" aria-hidden="true"></i> Geri al</button></div></div><div class="pk-onay" role="group" aria-labelledby="pkOnay-antrenor-plani" hidden><b id="pkOnay-antrenor-plani">Bu programı bırakmak istediğine emin misin?</b><p>Bıraktığın program Program Geçmişim'de kalır; istediğinde geri alabilirsin.</p><div class="pk-onay-btn"><button class="btn btn-fit" type="button" data-pk-onay="evet"><i class="fa-solid fa-check" aria-hidden="true"></i> Evet, bırak</button><button class="btn btn-ghost" type="button" data-pk-onay="hayir">Vazgeç</button></div></div></div></div></div>
 <div data-d="bos"><div class="lib-empty show"><div class="ico"><i class="fa-solid fa-clipboard-list" aria-hidden="true"></i></div><h3>Henüz bir programın yok</h3><p>Hazır bir program seç ya da planını kendin kur.</p><a class="btn btn-fit" href="programini-bul-v1.html" ><i class="fa-solid fa-wand-magic-sparkles" aria-hidden="true"></i> Programımı Bul</a></div></div>
-<div data-d="arsiv"><div class="hub-grid cols-3"><a class="hub-card" href="program-detay-v1.html?slug=12-hafta-guc-temeli"><div class="hub-media notr"><i class="fa-solid fa-spa" aria-hidden="true"></i><span class="hub-cat fit">Hazır program</span><div class="hub-tags"><span class="hub-tag"><i class="fa-regular fa-calendar" aria-hidden="true"></i> 4 hafta</span><span class="hub-tag"><i class="fa-solid fa-signal" aria-hidden="true"></i> Başlangıç</span></div></div><div class="hub-body"><h4>Mobilite &amp; Esneklik</h4><p>Tamamlandı.</p><div class="kart-ilerleme"><div class="ki-ust"><span>Tamamlandı</span><b>%100</b></div><div class="olcer " role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="100" aria-label="Program ilerlemesi" style="--o:100"><i></i></div></div><div class="hub-foot"><span><i class="fa-solid fa-calendar-week" aria-hidden="true"></i> Her gün 10 dk</span><span class="go">Özeti Gör <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></span></div></div></a></div><p class="kucuk" style="margin-top:var(--bosluk-12)"><span class="ornek-veri"><i class="fa-solid fa-flask" aria-hidden="true"></i> Örnek veri</span></p></div>
+<div data-d="arsiv"><div class="hub-grid cols-3"><a class="hub-card" href="program-detay-v1.html?slug=8-hafta-mobilite"><div class="hub-media" style="background-image:url('https://images.unsplash.com/photo-1545205597-3d9d02c29597?w=700&amp;q=80&amp;auto=format&amp;fit=crop&amp;exp=7&amp;gam=6&amp;sat=-12')"><span class="hub-cat fit">Hazır program</span><div class="hub-tags"><span class="hub-tag"><i class="fa-regular fa-calendar" aria-hidden="true"></i> 8 hafta</span><span class="hub-tag"><i class="fa-solid fa-signal" aria-hidden="true"></i> Başlangıç</span></div></div><div class="hub-body"><h4>8 Hafta Mobilite Planı</h4><p>Eklem sağlığı ve günlük rahatlık için kısa mobilite akışları.</p><div class="kart-ilerleme"><div class="ki-ust"><span>Tamamlandı</span><b>%100</b></div><div class="olcer " role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="100" aria-label="Program ilerlemesi" style="--o:100"><i></i></div></div><div class="hub-foot"><span><i class="fa-solid fa-calendar-week" aria-hidden="true"></i> Her gün 10 dk</span><span class="go">Özeti Gör <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></span></div></div></a></div></div>
   </div>
 </section>
 <!-- BRİF EKİ · SON -->
@@ -20202,7 +20192,7 @@ body{ background:var(--zemin); font-family:var(--yuz); }
 
 
 
-<a id="msjFab" class="msj-fab is-bos" href="antrenorler-v1.html"><i class="fa-solid fa-user-tie" aria-hidden="true"></i><span>Henüz antrenörün yok — antrenörlere göz at</span></a><div class="msj-ortu" id="msjOrtu"></div><aside class="msj-panel" id="msjPanel" role="dialog" aria-modal="true" aria-label="Antrenör sohbeti"><div class="msj-bas"><span class="msj-mono buyuk" id="msjBasAva" aria-hidden="true" hidden=""></span><div class="msj-bas-id"><h2 id="msjBasAd">Antrenör sohbeti</h2><p class="msj-bas-alt" id="msjBasAlt">Randevu aldığın antrenör yok.</p></div><a class="msj-tumu" href="fit-antrenorum.html#ant-mesaj" id="msjTumu" aria-label="Tüm mesajları aç" title="Tümünü gör"><i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i></a><button class="msj-kapat" type="button" id="msjKapat" aria-label="Sohbeti kapat"><i class="fa-solid fa-xmark" aria-hidden="true"></i></button></div><div class="msj-kisiler" id="msjKisiler" role="group" aria-label="Antrenörlerin" hidden=""></div><div class="hr-note"><i class="fa-solid fa-flask" aria-hidden="true"></i><p><b>Bu ekran maket: mesajın kaydedilir ama antrenöre iletilmez.</b> Yazdığın tarayıcında durur; karşı taraftan yanıt gelmez, örnek yazışma açılış içeriğidir.</p></div><div class="msj-akis" id="msjAkis" tabindex="0" aria-live="polite" aria-label="Mesaj akışı"></div><div class="msj-yaz"><div class="msj-secilen" id="msjPEk" hidden=""><i class="fa-solid fa-paperclip" aria-hidden="true"></i><b></b><small></small><button type="button" data-ek-sil="" aria-label="Eki kaldır"><i class="fa-solid fa-xmark"></i></button></div><form novalidate=""><input type="file" id="msjPDosya" tabindex="-1" aria-hidden="true"><button class="msj-btn ek" type="button" data-ek-ac="" aria-label="Dosya ekle" title="Dosya ekle"><i class="fa-solid fa-paperclip" aria-hidden="true"></i></button><label class="sr-only" for="msjPMetin">Mesajın</label><textarea id="msjPMetin" rows="1" placeholder="Mesajını yaz…"></textarea><button class="msj-btn gonder" type="submit" aria-label="Mesajı kaydet" title="Mesajı kaydet"><i class="fa-solid fa-paper-plane" aria-hidden="true"></i></button></form><p class="msj-uyari" id="msjPUyari" hidden=""></p><p class="msj-ipucu">Dosya eki maket: adı ve boyutu kaydedilir, dosyanın kendisi yüklenmez.</p></div></aside></body></html>
+<a id="msjFab" class="msj-fab is-bos" href="antrenorler-v1.html"><i class="fa-solid fa-user-tie" aria-hidden="true"></i><span>Henüz antrenörün yok — antrenörlere göz at</span></a><div class="msj-ortu" id="msjOrtu"></div><aside class="msj-panel" id="msjPanel" role="dialog" aria-modal="true" aria-label="Antrenör sohbeti"><div class="msj-bas"><span class="msj-mono buyuk" id="msjBasAva" aria-hidden="true" hidden=""></span><div class="msj-bas-id"><h2 id="msjBasAd">Antrenör sohbeti</h2><p class="msj-bas-alt" id="msjBasAlt">Randevu aldığın antrenör yok.</p></div><a class="msj-tumu" href="fit-antrenorum.html#ant-mesaj" id="msjTumu" aria-label="Tüm mesajları aç" title="Tümünü gör"><i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i></a><button class="msj-kapat" type="button" id="msjKapat" aria-label="Sohbeti kapat"><i class="fa-solid fa-xmark" aria-hidden="true"></i></button></div><div class="msj-kisiler" id="msjKisiler" role="group" aria-label="Antrenörlerin" hidden=""></div><div class="msj-akis" id="msjAkis" tabindex="0" aria-live="polite" aria-label="Mesaj akışı"></div><div class="msj-yaz"><div class="msj-secilen" id="msjPEk" hidden=""><i class="fa-solid fa-paperclip" aria-hidden="true"></i><b></b><small></small><button type="button" data-ek-sil="" aria-label="Eki kaldır"><i class="fa-solid fa-xmark"></i></button></div><form novalidate=""><input type="file" id="msjPDosya" tabindex="-1" aria-hidden="true"><button class="msj-btn ek" type="button" data-ek-ac="" aria-label="Dosya ekle" title="Dosya ekle"><i class="fa-solid fa-paperclip" aria-hidden="true"></i></button><label class="sr-only" for="msjPMetin">Mesajın</label><textarea id="msjPMetin" rows="1" placeholder="Mesajını yaz…"></textarea><button class="msj-btn gonder" type="submit" aria-label="Mesajı kaydet" title="Mesajı kaydet"><i class="fa-solid fa-paper-plane" aria-hidden="true"></i></button></form><p class="msj-uyari" id="msjPUyari" hidden=""></p><p class="msj-ipucu">Dosya eki en fazla 20 MB olabilir.</p></div></aside></body></html>
 <!-- KABUK_DURUM: acik -->
 
 <!-- TOHUM: kaynagin-kendi-verisi -->
@@ -20273,7 +20263,7 @@ body{ background:var(--zemin); font-family:var(--yuz); }
            görünsün (ok · wait · ok · wait). */
       { antrenor: 'Selin Aksoy', slug: 'selin-aksoy', hizmet: 'Online Koçluk',
         fiyat: 1200, tarih: '2026-09-10', saat: '18:00', durum: 'onaylandi' },
-      { antrenor: 'Elif Şahin', slug: 'elif-sahin', hizmet: 'Mobilite & Pilates · Esneklik',
+      { antrenor: 'Melis Karaca', slug: 'melis-karaca', hizmet: 'Mobilite & Pilates · Esneklik',
         fiyat: 900, tarih: '2026-09-12', saat: '10:30', durum: 'onay-bekliyor' },
       { antrenor: 'Burak Demir', slug: 'burak-demir', hizmet: 'Güç & Kondisyon · Dayanıklılık',
         fiyat: 1500, tarih: '2026-08-28', saat: '19:00', durum: 'tamamlandi' },
@@ -20315,7 +20305,7 @@ body{ background:var(--zemin); font-family:var(--yuz); }
         msj('t-s9', 'antrenor', '2026-09-03T06:05:00.000Z', 'Güzel. Bu tempoyu iki hafta koru, sonra tekrar bakarız.')
       ] },
       /* 🔴 OKUNMAMIŞ OLAN BU — son mesaj antrenörden ve `okundu`dan yeni. */
-      'elif-sahin': { slug: 'elif-sahin', antrenor: 'Elif Şahin',
+      'melis-karaca': { slug: 'melis-karaca', antrenor: 'Melis Karaca',
         okundu: '2026-09-02T12:00:00.000Z', mesajlar: [
         msj('t-e1', 'uye',      '2026-09-02T09:10:00.000Z', 'Mobilite seansı için randevu isteği gönderdim, uygun musunuz?'),
         msj('t-e2', 'antrenor', '2026-09-03T07:45:00.000Z', 'Perşembe 10:30 bende uygun. Onaylamadan önce bir sorum var: masa başı çalışıyorsun değil mi?')
@@ -20615,9 +20605,9 @@ body{ background:var(--zemin); font-family:var(--yuz); }
     tepe(); addEventListener('scroll',tepe,{passive:true});
   } else if(hd){ hd.classList.remove('at-top','tepede'); }
 
-  /* başa dön — eşik kaynağın kendi değeri: 600px */
+  /* başa dön — eşik Gastro'nunki: 620px · footer dahil hep görünür (2026-12-11) */
   var tt=d.getElementById('toTop');
-  if(tt){ function bak(){ tt.classList.toggle('show',scrollY>600); tt.classList.toggle('gorunur',scrollY>600); }
+  if(tt){ function bak(){ tt.classList.toggle('show',scrollY>620); tt.classList.toggle('gorunur',scrollY>620); }
     bak(); addEventListener('scroll',bak,{passive:true});
     tt.addEventListener('click',function(){ scrollTo({top:0,behavior:'smooth'}); }); }
 
@@ -21964,7 +21954,7 @@ window.FIT_SHELL = window.FIT_SHELL || {};
           '<div class="msj-balon ' + kim + '">' +
             '<p>' + esc(m.metin) + '</p>' + ek +
             '<span class="msj-kunye">' +
-              (m.demo ? '<span class="fp-badge off">Örnek</span>' : '') +
+              
               esc(saatMetni(m.tarih)) +
             '</span>' +
           '</div>';
@@ -21990,7 +21980,7 @@ window.FIT_SHELL = window.FIT_SHELL || {};
               '<i class="fa-solid fa-paper-plane" aria-hidden="true"></i></button>' +
           '</form>' +
           '<p class="msj-uyari" id="' + idOnek + 'Uyari" hidden></p>' +
-          '<p class="msj-ipucu">Dosya eki maket: adı ve boyutu kaydedilir, dosyanın kendisi yüklenmez.</p>' +
+          '<p class="msj-ipucu">Dosya eki en fazla 20 MB olabilir.</p>' +
         '</div>';
     },
 
@@ -22039,7 +22029,7 @@ window.FIT_SHELL = window.FIT_SHELL || {};
         if (f.size > EK_SINIR) {
           /* Sınır künyeye değil dürüstlüğe ait: 20 MB'lık bir dosyanın
              "eklendi" görünmesi, hiçbir yere gitmediği için yanıltıcı olur. */
-          uyar('Bu dosya 20 MB üstünde. Maket ekranda yalnız dosya künyesi tutuluyor; bu boyutta bir eki künye olarak göstermek yanıltıcı olur.');
+          uyar('Bu dosya 20 MB üstünde. En fazla 20 MB boyutunda dosya ekleyebilirsin.');
           dosya.value = ''; bekleyen = null; ekBas(); return;
         }
         uyar('');
@@ -22157,7 +22147,7 @@ window.FIT_SHELL = window.FIT_SHELL || {};
         : '<div class="fp-card fpx-bos">' +
             '<span class="pe-ico"><i class="fa-solid fa-comment-dots" aria-hidden="true"></i></span>' +
             '<h4>' + esc(kayit ? kayit.antrenor : 'Antrenörün') + ' ile ilk mesaj sende</h4>' +
-            '<p>Randevundan önce sormak istediğini buraya yaz. Maket ekranda mesajın kaydedilir, karşı tarafa iletilmez.</p>' +
+            '<p>Randevundan önce sormak istediğini buraya yaz.</p>' +
           '</div>';
       akisEl.scrollTop = akisEl.scrollHeight;
     }
@@ -22283,7 +22273,7 @@ window.FIT_SHELL = window.FIT_SHELL || {};
         : '<div class="fp-card fpx-bos">' +
             '<span class="pe-ico"><i class="fa-solid fa-comment-dots" aria-hidden="true"></i></span>' +
             '<h4>' + esc(a.antrenor) + ' ile ilk mesaj sende</h4>' +
-            '<p>Randevundan önce sormak istediğini buraya yaz. Maket ekranda mesajın kaydedilir, karşı tarafa iletilmez.</p>' +
+            '<p>Randevundan önce sormak istediğini buraya yaz.</p>' +
           '</div>';
       el.scrollTop = el.scrollHeight;
     }
@@ -23112,7 +23102,7 @@ window.FIT_SHELL = window.FIT_SHELL || {};
       }
       L.push(katla('SUMMARY:'+kacir((p.ad||'Antrenman')+' — Gün '+x.no)));
       L.push(katla('DESCRIPTION:'+kacir('DadaFit programı · '+x.no+'/'+(p.toplam||s.length)+
-             ' · Bu bir prototip kaydıdır, kişiye özel antrenman reçetesi değildir.')));
+             ' · Kişiye özel antrenman reçetesi değildir.')));
       if(saat){
         L.push('BEGIN:VALARM','TRIGGER:-PT30M','ACTION:DISPLAY',
                katla('DESCRIPTION:'+kacir((p.ad||'Antrenman')+' 30 dakika sonra')),'END:VALARM');
@@ -23683,5 +23673,6 @@ window.FIT_SHELL = window.FIT_SHELL || {};
 </script>
 <script src="assets/js/fit-ortak.js"></script>
 <script src="assets/js/fit-tarih-secici.js"></script>
+<script src="assets/js/fit-sayfa-programlarim.js"></script>
 </body>
 </html>

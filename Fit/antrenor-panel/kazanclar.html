@@ -38,23 +38,22 @@
   </div>
   <button type="button" class="panel-katla" aria-pressed="false" aria-label="Menüyü daralt"><i class="fa-solid fa-chevron-left" aria-hidden="true"></i></button>
   <div class="panel-menu-govde">
-    <div class="panel-menu-bolum">01 Genel</div>
     <a class="panel-menu-link" href="genel-bakis.html"><i class="fa-solid fa-gauge-high"></i>Genel Bakış</a>
-    <div class="panel-menu-bolum">02 Danışanlarım</div>
+    <div class="panel-menu-bolum">Danışanlarım</div>
     <a class="panel-menu-link" href="danisanlar.html"><i class="fa-solid fa-users"></i>Danışanlar</a>
     <a class="panel-menu-link" href="programlar.html"><i class="fa-solid fa-clipboard-list"></i>Programlar</a>
     <a class="panel-menu-link" href="randevular.html"><i class="fa-solid fa-calendar-days"></i>Randevular<span class="sayac" data-sayac="randevu" hidden></span></a>
     <a class="panel-menu-link" href="mesajlar.html"><i class="fa-solid fa-comments"></i>Mesajlar<span class="sayac" data-sayac="mesaj" hidden></span></a>
-    <div class="panel-menu-bolum">03 İşim</div>
+    <div class="panel-menu-bolum">İşim</div>
     <a class="panel-menu-link" href="hizmetler.html"><i class="fa-solid fa-box-open"></i>Hizmetlerim</a>
     <a class="panel-menu-link aktif" aria-current="page" href="kazanclar.html"><i class="fa-solid fa-wallet"></i>Kazançlar ve Ödemeler</a>
     <a class="panel-menu-link" href="degerlendirmeler.html"><i class="fa-solid fa-star"></i>Değerlendirmeler</a>
-    <div class="panel-menu-bolum">04 Hesabım</div>
+    <div class="panel-menu-bolum">Hesabım</div>
     <a class="panel-menu-link" href="profilim.html"><i class="fa-solid fa-id-card"></i>Profilim</a>
     <a class="panel-menu-link" href="ayarlar.html"><i class="fa-solid fa-sliders"></i>Ayarlar</a>
   </div>
   <div class="panel-menu-alt">
-    <a class="panel-menu-link" href="../antrenor-detay-v1.html" target="_blank" rel="noopener"><i class="fa-solid fa-arrow-up-right-from-square"></i>Profilimi sitede gör</a>
+    <a class="panel-menu-link" href="../fit-giris.html"><i class="fa-solid fa-right-from-bracket" aria-hidden="true"></i>Çıkış</a>
   </div>
 </nav>
 
@@ -87,7 +86,6 @@
 
 <main class="panel-govde">
   <div class="panel-sayfa">
-    <nav class="ap-kirinti" aria-label="Konum"><a href="genel-bakis.html"><i class="fa-solid fa-house" aria-hidden="true"></i><span>Antrenör Paneli</span></a><i class="fa-solid fa-chevron-right ayrac" aria-hidden="true"></i><span aria-current="page" data-kirinti-son>Kazançlar ve Ödemeler</span></nav>
     <div class="panel-bas">
       <div>
         <h1>Kazançlar ve Ödemeler</h1>
@@ -99,7 +97,6 @@
       </div>
     </div>
 
-    <div class="uyari-kutu" style="margin-bottom:20px"><p style="margin:0;font-size:13.5px"><i class="fa-solid fa-flask" aria-hidden="true"></i> <b>Varsayım:</b> komisyon %10, ödeme alt sınırı 1.000 ₺, fatura eşiği 10.000 ₺ — <code>admin/admin-hizmetler.html</code> "Para parametreleri" örneğinden. Mevcut antrenör paneli (antrenor-panelim-v1) bu değerleri boş bırakıyor; gerçek değerler yönetim panelinden okunacak. Fiyatı onaylanmamış paket satışları toplama katılmadı.</p></div>
 
     <div class="kart-izgara c4" id="kzKpi"></div>
 
@@ -112,15 +109,33 @@
         </nav>
       </div>
       <div id="p-def" role="tabpanel" aria-labelledby="t-def">
-        <div class="tablo-kap gomulu"><table class="tablo panel" aria-label="Hakediş defteri">
-          <thead><tr><th>Dönem</th><th class="num">Brüt · komisyon</th><th class="num">Net</th><th>Durum</th></tr></thead>
-          <tbody id="kzDefter"></tbody></table></div>
-        <div class="kart-govde"><p class="ap-not" style="margin:0"><b>Eylül satırı neden ödenmedi:</b> o dönemin neti ödeme alt sınırının altında kaldı; bakiye silinmedi, bir sonraki döneme eklendi.</p></div>
+        <div data-liste-arac></div>
+        <div class="kart-govde bosluksuz">
+          <div class="tablo-kap gomulu"><table class="tablo panel" aria-label="Hakediş defteri">
+            <thead><tr><th>Dönem</th><th class="num dh-gizle-m">Brüt · komisyon</th><th class="num">Net</th><th>Durum</th><th class="eylem"><span class="yalniz-okuyucu">İşlem</span></th></tr></thead>
+            <tbody data-liste-govde></tbody></table></div>
+          <div class="bos-durum kart-ici" data-liste-bos hidden>
+            <span class="bos-ikon"><i class="fa-solid fa-filter-circle-xmark" aria-hidden="true"></i></span>
+            <h3>Bu süzgeçle dönem yok</h3><p>Durumu ya da yılı değiştir.</p>
+            <button class="dugme hayalet" type="button" data-liste-temizle>Süzgeçleri temizle</button>
+          </div>
+          <p class="ap-not ap-liste-not"><b>Eylül satırı neden ödenmedi:</b> o dönemin neti ödeme alt sınırının altında kaldı; bakiye silinmedi, bir sonraki döneme eklendi.</p>
+        </div>
+        <div data-liste-sayfa></div>
       </div>
       <div id="p-sat" role="tabpanel" aria-labelledby="t-sat" hidden>
-        <div class="tablo-kap gomulu"><table class="tablo panel" aria-label="Satışlar">
-          <thead><tr><th class="sirali" aria-sort="descending"><button type="button">Tarih</button></th><th>Danışan ve hizmet</th><th class="num">Tutar · payın</th><th>Durum</th></tr></thead>
-          <tbody id="kzSatis"></tbody></table></div>
+        <div data-liste-arac></div>
+        <div class="kart-govde bosluksuz">
+          <div class="tablo-kap gomulu"><table class="tablo panel" aria-label="Satışlar">
+            <thead><tr><th class="sirali" aria-sort="descending"><button type="button">Tarih</button></th><th class="sirali"><button type="button">Danışan ve hizmet</button></th><th class="num sirali"><button type="button">Tutar · payın</button></th><th class="dh-gizle-m">Durum</th><th class="eylem"><span class="yalniz-okuyucu">İşlem</span></th></tr></thead>
+            <tbody data-liste-govde></tbody></table></div>
+          <div class="bos-durum kart-ici" data-liste-bos hidden>
+            <span class="bos-ikon"><i class="fa-solid fa-filter-circle-xmark" aria-hidden="true"></i></span>
+            <h3>Bu süzgeçle satış yok</h3><p>Aramayı, dönemi ya da hizmeti değiştir.</p>
+            <button class="dugme hayalet" type="button" data-liste-temizle>Süzgeçleri temizle</button>
+          </div>
+        </div>
+        <div data-liste-sayfa></div>
       </div>
       <div id="p-bel" role="tabpanel" aria-labelledby="t-bel" hidden>
         <div class="bos-durum kart-ici">
@@ -149,8 +164,16 @@
       <button class="ikon-dugme" type="button" data-modal-kapat aria-label="Kapat"><i class="fa-solid fa-xmark"></i></button></div>
     <dl class="ap-ozellik"><dt>Kayıtlı hesap</dt><dd id="ibMevcut"></dd><dt>Hesap sahibi</dt><dd id="ibAd"></dd></dl>
     <div class="alan"><label class="alan-etiket" for="ibYeni">Yeni IBAN</label><input class="alan-girdi" id="ibYeni" placeholder="TR00 0000 0000 0000 0000 0000 00" autocomplete="off" required>
-      <span class="alan-yardim"><i class="fa-solid fa-shield-halved"></i><span> Değişiklik e-posta onayından sonra bir sonraki dönemde geçerli olur <span class="ap-varsayim">varsayım</span>.</span></span></div>
+      <span class="alan-yardim"><i class="fa-solid fa-shield-halved"></i><span> Değişiklik e-posta onayından sonra bir sonraki dönemde geçerli olur.</span></span></div>
     <div class="modal-ayak"><button class="dugme hayalet" type="button" data-modal-kapat>Vazgeç</button><button class="dugme birincil" type="button" data-modal-onay="Hesap değişikliği onaya gönderildi">Değiştir</button></div>
+  </div>
+</div>
+<div class="kit-kapi ap-modal" id="mdSatis" hidden>
+  <div class="kit-kapi-kutu" role="dialog" aria-modal="true" aria-labelledby="mdSatisBas">
+    <div class="ap-modal-bas"><div><h2 id="mdSatisBas">Satış</h2><p id="mdSatisAlt"></p></div>
+      <button class="ikon-dugme" type="button" data-modal-kapat aria-label="Kapat"><i class="fa-solid fa-xmark"></i></button></div>
+    <dl class="ap-ozellik" id="mdSatisDl"></dl>
+    <div class="modal-ayak"><button class="dugme hayalet" type="button" data-modal-kapat>Kapat</button></div>
   </div>
 </div>
 <script src="../assets/js/fit-paket.js"></script>
@@ -160,29 +183,81 @@
 <script src="../../kanon/admin-kit.js"></script>
 <script src="../assets/js/fit-tarih-secici.js"></script>
 <script src="_ortak/panel.js"></script>
+<script src="_ortak/liste.js"></script>
 <script src="../admin/_ortak/panel-haber.js"></script>
 <script>
 (function () {
   var A = AP, e = A.esc, k = A.para.komisyon / 100;
   var d0 = A.donemler[0], net = function (b) { return b * (1 - k); };
   var bekleyen = A.donemler.filter(function (d) { return d.durum === 'acik'; }).reduce(function (t, d) { return t + net(d.brut); }, 0);
-  var kpi = [['fa-chart-column', 'Bu dönem brüt', A.para_(d0.brut), d0.ad + ' · ' + d0.satis + ' satış'], ['fa-percent', 'Komisyon (varsayım)', '−' + A.para_(d0.brut * k), '%' + A.para.komisyon + ' · herkes için aynı'],
+  var kpi = [['fa-chart-column', 'Bu dönem brüt', A.para_(d0.brut), d0.ad + ' · ' + d0.satis + ' satış'], ['fa-percent', 'Komisyon', '−' + A.para_(d0.brut * k), '%' + A.para.komisyon + ' · herkes için aynı'],
     ['fa-wallet', 'Sana ödenecek', A.para_(net(d0.brut)), 'Dönem açık'], ['fa-calendar-check', 'Sonraki ödeme', '31 Aralık', 'Bekleyen ' + A.para_(bekleyen)]];
   document.getElementById('kzKpi').innerHTML = kpi.map(function (x) {
     return '<div class="kart kpi"><span class="ikon"><i class="fa-solid ' + x[0] + '" aria-hidden="true"></i></span><div class="govde"><span class="etiket">' + x[1] + '</span><span class="sayi">' + e(x[2]) + '</span><span class="kpi-degisim">' + e(x[3]) + '</span></div></div>';
   }).join('');
   var D = { acik: ['Bekleyen', 'bekleme', 'fa-hourglass-half'], odendi: ['Ödenen', 'olumlu', 'fa-circle-check'], birikti: ['Alt sınır altında birikti', 'pasif', 'fa-piggy-bank'] };
-  document.getElementById('kzDefter').innerHTML = A.donemler.map(function (d) {
-    var x = D[d.durum];
-    return '<tr><td><b>' + d.ad + '</b><small class="ap-alt">' + d.satis + ' satış · ' + e(d.odeme) + '</small></td><td class="num">' + A.para_(d.brut) + '<small class="ap-alt">komisyon −' + A.para_(d.brut * k) + '</small></td>' +
-      '<td class="num"><b>' + A.para_(net(d.brut)) + '</b></td><td><span class="rozet ikonlu ' + x[1] + '"><i class="fa-solid ' + x[2] + '"></i> ' + x[0] + '</span></td></tr>';
-  }).join('');
+  var AY = ['Ocak', 'Şubat', 'Mart', 'Nisan', 'Mayıs', 'Haziran', 'Temmuz', 'Ağustos', 'Eylül', 'Ekim', 'Kasım', 'Aralık'];
+  function donemi(s) { var p = s.tarih.split('-'); return AY[+p[1] - 1] + ' ' + p[0]; }
+  function kisi(s) { return A.danisanlar.filter(function (d) { return d.kisa === s.danisan; })[0]; }
+  function yil(d) { return d.ad.split(' ')[1]; }
+  var yillar = []; A.donemler.forEach(function (d) { if (yillar.indexOf(yil(d)) < 0) yillar.push(yil(d)); });
+  A.liste({
+    kok: '#p-def', ad: 'dönem', veri: function () { return A.donemler; },
+    cip: { ad: 'Duruma göre', anahtar: function (d) { return d.durum; }, secenek: [['', 'Tümü'], ['acik', 'Bekleyen'], ['odendi', 'Ödenen'], ['birikti', 'Birikti']] },
+    secimler: [{ ad: 'yil', etiket: 'Yıl', anahtar: yil, secenek: yillar.map(function (y) { return [y, y]; }) }],
+    ara: function (d) { return d.ad + ' ' + d.odeme; }, ipucu: 'Dönem ara', aramaAd: 'Dönemlerde ara',
+    satir: function (d) {
+      var x = D[d.durum];
+      return '<tr><td><b>' + d.ad + '</b><small class="ap-alt">' + d.satis + ' satış · ' + e(d.odeme) + '</small></td><td class="num">' + A.para_(d.brut) + '<small class="ap-alt">komisyon −' + A.para_(d.brut * k) + '</small></td>' +
+        '<td class="num"><b>' + A.para_(net(d.brut)) + '</b></td><td><span class="rozet ikonlu ' + x[1] + '"><i class="fa-solid ' + x[2] + '"></i> ' + x[0] + '</span></td>' +
+        A.satirEylem({ gor: { 'data-kz-donem': d.ad, etiket: d.ad + ' satışlarını görüntüle' },
+          diger: [{ ikon: 'fa-file-csv', metin: 'Dönem dökümünü indir (CSV)', 'data-kz-csv': d.ad }] }) + '</tr>';
+    }
+  });
   document.getElementById('kzSatSay').textContent = A.satislar.length;
-  document.getElementById('kzSatis').innerHTML = A.satislar.map(function (s) {
-    var tutar = s.tutar === null ? '<span class="rozet ikonlu bekleme"><i class="fa-solid fa-clock"></i> Ücret onay bekliyor</span>' : A.para_(s.tutar) + '<small class="ap-alt">payın ' + A.para_(s.tutar * (1 - k)) + '</small>';
-    return '<tr><td data-sira="' + s.tarih + '">' + A.tarihKisa(s.tarih) + '</td><td>' + e(s.danisan) + '<small class="ap-alt">' + e(s.hizmet) + (s.not ? ' · ' + e(s.not) : '') + '</small></td><td class="num">' + tutar + '</td>' +
-      '<td>' + (s.durum === 'iade' ? '<span class="rozet ikonlu durdu"><i class="fa-solid fa-rotate-left"></i> İade</span>' : '<span class="rozet ikonlu olumlu"><i class="fa-solid fa-circle-check"></i> Tahsil edildi</span>') + '</td></tr>';
-  }).join('');
+  var hizmetAd = []; A.satislar.forEach(function (s) { if (hizmetAd.indexOf(s.hizmet) < 0) hizmetAd.push(s.hizmet); });
+  var SAT = A.liste({
+    kok: '#p-sat', ad: 'satış', veri: function () { return A.satislar; },
+    cip: { ad: 'Duruma göre', anahtar: function (s) { return s.durum; }, secenek: [['', 'Tümü'], ['tahsil', 'Tahsil edildi'], ['iade', 'İade']] },
+    secimler: [{ ad: 'donem', etiket: 'Dönem', anahtar: donemi, secenek: A.donemler.map(function (d) { return [d.ad, d.ad]; }) },
+               { ad: 'hizmet', etiket: 'Hizmet', anahtar: function (s) { return s.hizmet; }, secenek: hizmetAd.map(function (h) { return [h, h]; }) }],
+    ara: function (s) { return s.danisan + ' ' + s.hizmet + ' ' + (s.not || ''); }, ipucu: 'Danışan ya da hizmet ara', aramaAd: 'Satışlarda ara',
+    sira: { 0: function (s) { return s.tarih; }, 1: function (s) { return s.danisan; }, 2: function (s) { return s.tutar == null ? -1 : s.tutar; } },
+    satir: function (s) {
+      var tutar = s.tutar === null ? '<span class="rozet ikonlu bekleme"><i class="fa-solid fa-clock"></i> Ücret onay bekliyor</span>' : A.para_(s.tutar) + '<small class="ap-alt">payın ' + A.para_(s.tutar * (1 - k)) + '</small>';
+      var d = kisi(s), dg = [];
+      if (d) dg.push({ ikon: 'fa-user', metin: 'Danışan detayı', href: 'danisan-detay.html?d=' + d.id }, { ikon: 'fa-comment', metin: 'Mesaj gönder', href: 'mesajlar.html?d=' + d.id });
+      dg.push({ ikon: 'fa-box-open', metin: 'Hizmet paketleri', href: 'hizmetler.html' });
+      return '<tr><td>' + A.tarihKisa(s.tarih) + '</td><td>' + e(s.danisan) + '<small class="ap-alt">' + e(s.hizmet) + (s.not ? ' · ' + e(s.not) : '') + '</small></td><td class="num">' + tutar + '</td>' +
+        '<td>' + (s.durum === 'iade' ? '<span class="rozet ikonlu durdu"><i class="fa-solid fa-rotate-left"></i> İade</span>' : '<span class="rozet ikonlu olumlu"><i class="fa-solid fa-circle-check"></i> Tahsil edildi</span>') + '</td>' +
+        A.satirEylem({ gor: { 'data-kz-satis': A.satislar.indexOf(s), etiket: 'Satışı görüntüle' }, diger: dg }) + '</tr>';
+    }
+  });
+  function csv(ad) {
+    var l = A.satislar.filter(function (s) { return donemi(s) === ad; });
+    var sat = [['Tarih', 'Danışan', 'Hizmet', 'Tutar', 'Payın', 'Durum']].concat(l.map(function (s) {
+      return [s.tarih, s.danisan, s.hizmet, s.tutar == null ? 'onay bekliyor' : s.tutar, s.tutar == null ? '' : (s.tutar * (1 - k)).toFixed(2), s.durum === 'iade' ? 'İade' : 'Tahsil edildi'];
+    }));
+    var b = new Blob(['\ufeff' + sat.map(function (r) { return r.map(function (h) { return '"' + String(h).replace(/"/g, '""') + '"'; }).join(';'); }).join('\r\n')], { type: 'text/csv;charset=utf-8' });
+    var a = document.createElement('a'); a.href = URL.createObjectURL(b); a.download = 'hakedis-' + ad.toLocaleLowerCase('tr-TR').replace(/\s+/g, '-') + '.csv';
+    document.body.appendChild(a); a.click(); setTimeout(function () { URL.revokeObjectURL(a.href); a.remove(); }, 2000);
+    AP_TOAST(ad + ' dökümü indirildi (' + l.length + ' satış)');
+  }
+  document.querySelector('.kart.panel [role="tablist"]').closest('.kart').addEventListener('click', function (ev) {
+    var g = ev.target.closest('[data-kz-donem]');
+    if (g) { AP_SEKME_SEC(document.getElementById('t-sat')); SAT.secimYap('donem', g.getAttribute('data-kz-donem')); return; }
+    var c = ev.target.closest('[data-kz-csv]'); if (c) { csv(c.getAttribute('data-kz-csv')); return; }
+    var v = ev.target.closest('[data-kz-satis]');
+    if (v) {
+      var s = A.satislar[+v.getAttribute('data-kz-satis')];
+      document.getElementById('mdSatisAlt').textContent = A.tarihMetni(s.tarih) + ' · ' + donemi(s) + ' dönemi';
+      document.getElementById('mdSatisDl').innerHTML = '<dt>Danışan</dt><dd>' + e(s.danisan) + '</dd><dt>Hizmet</dt><dd>' + e(s.hizmet) + '</dd>' +
+        '<dt>Tutar</dt><dd>' + (s.tutar == null ? 'Ücret onay bekliyor' : A.para_(s.tutar)) + '</dd>' +
+        (s.tutar == null ? '' : '<dt>Komisyon</dt><dd>−' + A.para_(s.tutar * k) + ' (%' + A.para.komisyon + ')</dd><dt>Payın</dt><dd><b>' + A.para_(s.tutar * (1 - k)) + '</b></dd>') +
+        '<dt>Durum</dt><dd>' + (s.durum === 'iade' ? 'İade' : 'Tahsil edildi') + '</dd>' + (s.not ? '<dt>Not</dt><dd>' + e(s.not) + '</dd>' : '');
+      AP_MODAL_AC('mdSatis', v);
+    }
+  });
   document.getElementById('ibMevcut').textContent = A.para.iban;
   document.getElementById('ibAd').textContent = A.para.hesapAdi;
 })();

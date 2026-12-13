@@ -72,10 +72,6 @@ window.FIT_FATURA_FORM = (function () {
     '      <button class="fb-close" id="ftClose" type="button" aria-label="Kapat"><i class="fa-solid fa-xmark" aria-hidden="true"></i></button>',
     '    </div>',
     '    <div class="fb-body">',
-    '      <div class="hr-note" role="note">',
-    '        <i class="fa-solid fa-circle-info" aria-hidden="true"></i>',
-    '        <p><b>Bu ekran maket: bilgiler tarayıcında saklanır, fatura kesilmez.</b> Girdiğin bilgiler bu tarayıcıda kalır ve sayfayı yenileyince geri gelir; hiçbir sunucuya gönderilmez.</p>',
-    '      </div>',
     '',
     '      <form id="ftForm" autocomplete="on" novalidate>',
     '',
@@ -278,7 +274,7 @@ window.FIT_FATURA_FORM = (function () {
       ilce.placeholder = acik ? 'İlçe adı' : 'Önce il seç';
       if (!acik) { ilce.value = ''; ilce.classList.remove('is-err'); $('ftIlceHata').classList.remove('show'); }
       if (ilceHelp) ilceHelp.innerHTML = acik
-        ? '<i class="fa-solid fa-circle-info" aria-hidden="true"></i> ' + il.value + ' ilçesini yaz. İlçe listesi backend geldiğinde açılır kutuya döner.'
+        ? '<i class="fa-solid fa-circle-info" aria-hidden="true"></i> ' + il.value + ' ilçesini yaz.'
         : '<i class="fa-solid fa-circle-info" aria-hidden="true"></i> İl seçilince açılır.';
     }
     il.addEventListener('change', ilceKapisi);
@@ -373,8 +369,8 @@ window.FIT_FATURA_FORM = (function () {
 
       var ok = kaydet();
       sonuc('ftSonuc',
-        ok ? 'Fatura bilgilerin bu tarayıcıya kaydedildi. ' : 'Bilgiler kaydedilemedi. ',
-        ok ? 'Sayfayı yenilediğinde geri gelir. Hiçbir sunucuya gönderilmedi ve bu ekranda fatura kesilmez — kayıtlı bilgi yalnız faturanın nasıl görüneceğini gösterir.'
+        ok ? 'Fatura bilgilerin kaydedildi. ' : 'Bilgiler kaydedilemedi. ',
+        ok ? 'Sonraki faturaların bu bilgilerle düzenlenir.'
            : 'Tarayıcının depolama izni kapalı görünüyor; gizli sekmede ya da site verileri engelliyken bu ekran bilgi saklayamaz.');
       if (ok && typeof opt.kaydedildi === 'function') opt.kaydedildi(oku());
     });

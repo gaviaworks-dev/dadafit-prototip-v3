@@ -38,23 +38,22 @@
   </div>
   <button type="button" class="panel-katla" aria-pressed="false" aria-label="Menüyü daralt"><i class="fa-solid fa-chevron-left" aria-hidden="true"></i></button>
   <div class="panel-menu-govde">
-    <div class="panel-menu-bolum">01 Genel</div>
     <a class="panel-menu-link" href="genel-bakis.html"><i class="fa-solid fa-gauge-high"></i>Genel Bakış</a>
-    <div class="panel-menu-bolum">02 Danışanlarım</div>
+    <div class="panel-menu-bolum">Danışanlarım</div>
     <a class="panel-menu-link" href="danisanlar.html"><i class="fa-solid fa-users"></i>Danışanlar</a>
     <a class="panel-menu-link" href="programlar.html"><i class="fa-solid fa-clipboard-list"></i>Programlar</a>
     <a class="panel-menu-link" href="randevular.html"><i class="fa-solid fa-calendar-days"></i>Randevular<span class="sayac" data-sayac="randevu" hidden></span></a>
     <a class="panel-menu-link" href="mesajlar.html"><i class="fa-solid fa-comments"></i>Mesajlar<span class="sayac" data-sayac="mesaj" hidden></span></a>
-    <div class="panel-menu-bolum">03 İşim</div>
+    <div class="panel-menu-bolum">İşim</div>
     <a class="panel-menu-link aktif" aria-current="page" href="hizmetler.html"><i class="fa-solid fa-box-open"></i>Hizmetlerim</a>
     <a class="panel-menu-link" href="kazanclar.html"><i class="fa-solid fa-wallet"></i>Kazançlar ve Ödemeler</a>
     <a class="panel-menu-link" href="degerlendirmeler.html"><i class="fa-solid fa-star"></i>Değerlendirmeler</a>
-    <div class="panel-menu-bolum">04 Hesabım</div>
+    <div class="panel-menu-bolum">Hesabım</div>
     <a class="panel-menu-link" href="profilim.html"><i class="fa-solid fa-id-card"></i>Profilim</a>
     <a class="panel-menu-link" href="ayarlar.html"><i class="fa-solid fa-sliders"></i>Ayarlar</a>
   </div>
   <div class="panel-menu-alt">
-    <a class="panel-menu-link" href="../antrenor-detay-v1.html" target="_blank" rel="noopener"><i class="fa-solid fa-arrow-up-right-from-square"></i>Profilimi sitede gör</a>
+    <a class="panel-menu-link" href="../fit-giris.html"><i class="fa-solid fa-right-from-bracket" aria-hidden="true"></i>Çıkış</a>
   </div>
 </nav>
 
@@ -87,7 +86,6 @@
 
 <main class="panel-govde">
   <div class="panel-sayfa">
-    <nav class="ap-kirinti" aria-label="Konum"><a href="genel-bakis.html"><i class="fa-solid fa-house" aria-hidden="true"></i><span>Antrenör Paneli</span></a><i class="fa-solid fa-chevron-right ayrac" aria-hidden="true"></i><span aria-current="page" data-kirinti-son>Hizmetlerim</span></nav>
     <div class="panel-bas">
       <div>
         <h1>Hizmetlerim</h1>
@@ -99,39 +97,27 @@
       </div>
     </div>
 
-    <div class="kart panel">
-      <div class="kart-bas">
-        <nav class="sekmeler" role="tablist" aria-label="Paket durumu" data-suzgec id="hzSekme">
-          <button class="sekme aktif" type="button" role="tab" aria-selected="true" aria-controls="hzPano" data-deger="" tabindex="0"><i class="fa-solid fa-layer-group"></i> Tümü <span class="sekme-sayi" data-say=""></span></button>
-          <button class="sekme" type="button" role="tab" aria-selected="false" aria-controls="hzPano" data-deger="yayinda" tabindex="-1"><i class="fa-solid fa-circle-check"></i> Yayında <span class="sekme-sayi" data-say="yayinda"></span></button>
-          <button class="sekme" type="button" role="tab" aria-selected="false" aria-controls="hzPano" data-deger="onay-bekliyor" tabindex="-1"><i class="fa-solid fa-hourglass-half"></i> Onay bekliyor <span class="sekme-sayi" data-say="onay-bekliyor"></span></button>
-          <button class="sekme" type="button" role="tab" aria-selected="false" aria-controls="hzPano" data-deger="taslak" tabindex="-1"><i class="fa-solid fa-pen-ruler"></i> Taslak <span class="sekme-sayi" data-say="taslak"></span></button>
-        </nav>
-      </div>
-      <div id="hzPano" role="tabpanel">
-        <div class="suzgec-cubuk">
-          <div class="panel-arama"><i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i><input type="search" id="hzAra" class="panel-arama-girdi" placeholder="Paket ara" aria-label="Paketlerde ara"></div>
-          <div class="sag"><span class="suzgec-sayac"><b id="hzSay">0</b> paket</span></div>
+    <div class="kart panel" id="hzListe">
+      <div data-liste-arac></div>
+      <div class="kart-govde bosluksuz">
+        <div class="tablo-kap gomulu">
+          <table class="tablo panel" aria-label="Hizmet paketleri">
+            <thead><tr><th class="sirali" aria-sort="ascending"><button type="button">Paket</button></th><th class="dh-gizle-t">Kapsam</th><th class="num sirali dh-gizle-m"><button type="button">Fiyat ve payın</button></th><th>Durum</th><th class="eylem"><span class="yalniz-okuyucu">İşlem</span></th></tr></thead>
+            <tbody data-liste-govde></tbody>
+          </table>
         </div>
-        <div class="kart-govde bosluksuz">
-          <div class="tablo-kap gomulu">
-            <table class="tablo panel" aria-label="Hizmet paketleri">
-              <thead><tr><th class="sirali" aria-sort="ascending"><button type="button">Paket</button></th><th>Kapsam</th><th class="num">Fiyat ve payın</th><th>Durum</th><th class="eylem">İşlem</th></tr></thead>
-              <tbody id="hzGovde"></tbody>
-            </table>
-          </div>
-          <div class="bos-durum kart-ici" id="hzBos" hidden>
-            <span class="bos-ikon"><i class="fa-solid fa-box-open" aria-hidden="true"></i></span>
-            <h3>Bu durumda paket yok</h3><p>Yeni bir paket oluşturup onaya gönderebilirsin.</p>
-            <a class="dugme birincil" href="hizmet-form.html">Yeni paket</a>
-          </div>
+        <div class="bos-durum kart-ici" data-liste-bos hidden>
+          <span class="bos-ikon"><i class="fa-solid fa-box-open" aria-hidden="true"></i></span>
+          <h3>Bu süzgeçle paket yok</h3><p>Süzgeci değiştir ya da yeni bir paket oluşturup onaya gönder.</p>
+          <div class="eylem-satiri"><button class="dugme hayalet" type="button" data-liste-temizle>Süzgeçleri temizle</button><a class="dugme birincil" href="hizmet-form.html">Yeni paket</a></div>
         </div>
       </div>
+      <div data-liste-sayfa></div>
     </div>
 
     <div class="ap-iki-sutun">
       <div class="bilgi-notu"><i class="fa-solid fa-percent" aria-hidden="true"></i>
-        <p><b>Payın nasıl hesaplanıyor:</b> komisyon oranı tüm antrenörler için aynıdır ve yönetim panelinden okunur. Burada admin örneğindeki <b>%10</b> kullanıldı <span class="ap-varsayim">varsayım</span>. "Ücret onay bekliyor" yazan paketlerde tutar henüz onaylanmadı (antrenor-panelim-v1 ile aynı durum).</p></div>
+        <p><b>Payın nasıl hesaplanıyor:</b> komisyon oranı tüm antrenörler için aynıdır: <b>%10</b>. "Ücret onay bekliyor" yazan paketlerin tutarı DadaFit ekibinin onayını bekliyor.</p></div>
       <div class="bilgi-notu"><i class="fa-solid fa-shield-halved" aria-hidden="true"></i>
         <p><b>Yayından kaldırmak:</b> paket profilden kalkar ama o paketi almış danışanların hakkı düşmez; kalan seansları Danışanlar ekranında durmaya devam eder.</p></div>
     </div>
@@ -145,37 +131,52 @@
 <script src="../../kanon/admin-kit.js"></script>
 <script src="../assets/js/fit-tarih-secici.js"></script>
 <script src="_ortak/panel.js"></script>
+<script src="_ortak/liste.js"></script>
 <script src="../admin/_ortak/panel-haber.js"></script>
 <script>
 (function () {
-  var A = AP, e = A.esc, dur = '', q = '';
+  var A = AP, e = A.esc;
   var D = { yayinda: ['Yayında', 'olumlu', 'fa-circle-check'], 'onay-bekliyor': ['Onay bekliyor', 'bekleme', 'fa-hourglass-half'], taslak: ['Taslak', 'pasif', 'fa-pen-ruler'], kapali: ['Yayından kaldırıldı', 'pasif', 'fa-eye-slash'] };
-  function say() { document.querySelectorAll('[data-say]').forEach(function (s) { var k = s.getAttribute('data-say'); s.textContent = A.hizmetler.filter(function (h) { return !k || h.durum === k; }).length; }); }
-  function ciz() {
-    say();
-    var l = A.hizmetler.filter(function (h) { return (!dur || h.durum === dur) && (!q || h.ad.toLocaleLowerCase('tr-TR').indexOf(q.toLocaleLowerCase('tr-TR')) > -1); });
-    document.getElementById('hzSay').textContent = l.length; document.getElementById('hzBos').hidden = l.length > 0;
-    document.getElementById('hzGovde').innerHTML = l.map(function (h) {
+  function tekil(f) { var r = []; A.hizmetler.forEach(function (h) { var v = f(h); if (r.indexOf(v) < 0) r.push(v); }); return r.map(function (v) { return [v, v]; }); }
+  var L = A.liste({
+    kok: '#hzListe', ad: 'paket', veri: function () { return A.hizmetler; },
+    cip: { ad: 'Duruma göre', anahtar: function (h) { return h.durum; },
+      secenek: [['', 'Tümü'], ['yayinda', 'Yayında'], ['onay-bekliyor', 'Onay bekliyor'], ['taslak', 'Taslak'], ['kapali', 'Yayından kaldırıldı']] },
+    secimler: [{ ad: 'tip', etiket: 'Tür', anahtar: function (h) { return h.tip; }, secenek: tekil(function (h) { return h.tip; }) },
+               { ad: 'yer', etiket: 'Yer', anahtar: function (h) { return h.yer; }, secenek: tekil(function (h) { return h.yer; }) }],
+    ara: function (h) { return h.ad + ' ' + h.tip + ' ' + h.kapsam + ' ' + h.id; },
+    ipucu: 'Paket adı, tür ya da kapsam ara', aramaAd: 'Paketlerde ara',
+    sira: { 0: function (h) { return h.ad; }, 2: function (h) { return h.fiyat == null ? 999999 : h.fiyat; } },
+    satir: function (h) {
       var fiyat = h.fiyat === null ? '<span class="rozet ikonlu bekleme"><i class="fa-solid fa-clock"></i> Ücret onay bekliyor</span>'
         : (h.fiyat === 0 ? 'Ücretsiz<small class="ap-alt">komisyon yok</small>' : A.para_(h.fiyat) + '<small class="ap-alt">komisyon −' + A.para_(h.fiyat * A.para.komisyon / 100) + ' · sana ' + A.para_(h.fiyat * (1 - A.para.komisyon / 100)) + '</small>');
-      var d = D[h.durum];
-      return '<tr><td data-sira="' + e(h.ad) + '"><b>' + e(h.ad) + '</b><small class="ap-alt">' + e(h.tip) + ' · ' + h.id + '</small></td>' +
+      var d = D[h.durum], sil = null, kilit = null;
+      if (h.durum === 'yayinda') sil = { 'data-hz-kaldir': h.id, etiket: 'Yayından kaldır' };
+      else if (h.durum === 'taslak') sil = { 'data-hz-sil': h.id, etiket: 'Taslağı sil' };
+      else if (h.durum === 'onay-bekliyor') kilit = 'paket DadaFit ekibinin onayında';
+      else kilit = 'yayından kaldırılan paketin kaydı satış geçmişi için saklanır';
+      return '<tr><td><b>' + e(h.ad) + '</b><small class="ap-alt">' + e(h.tip) + ' · ' + h.id + '</small></td>' +
         '<td>' + e(h.kapsam) + '<small class="ap-alt">' + e(h.yer) + ' · son 30 gün ' + h.satis30 + ' satış' + (h.kullanan ? ' · ' + h.kullanan + ' danışan kullanıyor' : '') + '</small></td>' +
         '<td class="num">' + fiyat + '</td><td><span class="rozet ikonlu ' + d[1] + '"><i class="fa-solid ' + d[2] + '"></i> ' + d[0] + '</span></td>' +
-        '<td class="eylem"><div class="satir-eylem"><a class="ikon-dugme" href="hizmet-form.html?paket=' + h.id + '" aria-label="' + e(h.ad) + ' paketini düzenle" title="Düzenle"><i class="fa-solid fa-pen"></i></a>' +
-        (h.durum === 'yayinda' ? '<button class="ikon-dugme" type="button" data-kaldir="' + h.id + '" aria-label="' + e(h.ad) + ' paketini yayından kaldır" title="Yayından kaldır"><i class="fa-solid fa-eye-slash"></i></button>' : '') +
-        '</div></td></tr>';
-    }).join('');
-  }
-  document.getElementById('hzSekme').addEventListener('ap-sekme', function (ev) { dur = ev.detail.deger; ciz(); });
-  document.getElementById('hzAra').addEventListener('input', function () { q = this.value.trim(); ciz(); });
-  document.getElementById('hzGovde').addEventListener('click', function (ev) {
-    var b = ev.target.closest('[data-kaldir]'); if (!b) return; var h = A.bul(A.hizmetler, b.getAttribute('data-kaldir'));
-    AP_ONAY(h.ad + ' yayından kaldırılsın mı?', 'Paket profilinden kalkar; satın almış danışanların kalan seans hakları korunur.', 'Yayından kaldır', function (ok) {
-      if (ok) { h.durum = 'kapali'; ciz(); AP_TOAST('Paket yayından kaldırıldı (maket)'); }
+        A.satirEylem({
+          gor: { href: '../antrenor-detay-v1.html#seanslar', target: '_blank', rel: 'noopener', etiket: 'Profilde görüntüle' },
+          duzenle: { href: 'hizmet-form.html?paket=' + h.id, etiket: h.ad + ' paketini düzenle' },
+          sil: sil, kilit: kilit,
+          diger: [{ ikon: 'fa-receipt', metin: 'Satışları', href: 'kazanclar.html#satislar' },
+                  { ikon: 'fa-users', metin: 'Kullanan danışanlar', href: 'danisanlar.html' }]
+        }) + '</tr>';
+    }
+  });
+  document.getElementById('hzListe').addEventListener('click', function (ev) {
+    var b = ev.target.closest('[data-hz-kaldir],[data-hz-sil]'); if (!b) return;
+    var kaldir = b.hasAttribute('data-hz-kaldir'), h = A.bul(A.hizmetler, b.getAttribute(kaldir ? 'data-hz-kaldir' : 'data-hz-sil'));
+    if (kaldir) AP_ONAY(h.ad + ' yayından kaldırılsın mı?', 'Paket profilinden kalkar; satın almış danışanların kalan seans hakları korunur.', 'Yayından kaldır', function (ok) {
+      if (ok) { h.durum = 'kapali'; L.ciz(false); AP_TOAST('Paket yayından kaldırıldı'); }
+    });
+    else AP_ONAY(h.ad + ' taslağı silinsin mi?', 'Taslak hiç yayına girmedi; satışı ya da danışanı yok.', 'Taslağı sil', function (ok) {
+      if (ok) { A.hizmetler.splice(A.hizmetler.indexOf(h), 1); L.ciz(false); AP_TOAST('Taslak silindi'); }
     });
   });
-  ciz();
 })();
 </script>
 </body></html>

@@ -61,7 +61,7 @@
   border-radius:var(--yuvarlak-md);transition:var(--sure) var(--yumusama)}
 .btn-pro i{font-size:var(--yazi-13)}
 .btn-pro:hover{border-color:var(--altin-metin);transform:translateY(-1px)}
-.btn-pro:focus-visible,.seri-puan:focus-visible,.fit-ara-kapat:focus-visible{outline:var(--odak-kalinlik) solid var(--odak-renk);outline-offset:var(--odak-ofset)}
+.btn-pro:focus-visible,.seri-puan:focus-visible{outline:var(--odak-kalinlik) solid var(--odak-renk);outline-offset:var(--odak-ofset)}
 body.is-pro .btn-pro,body.is-pro .drawer-pro{display:none}
 .drawer-pro{width:100%;margin-bottom:var(--bosluk-10)}
 
@@ -103,46 +103,10 @@ body.is-auth .seri-puan{display:inline-flex}
 .head-seri{position:relative}
 .da-seri{height:auto;padding:var(--bosluk-6) var(--bosluk-10) var(--bosluk-6) var(--bosluk-6);margin:var(--bosluk-6) 0 var(--bosluk-4)}
 
-/* ── A5 · Arama paneli — beş grup ────────────────────────────────────*/
-.fit-ara{position:fixed;inset:0;z-index:96}
-.fit-ara[hidden]{display:none}
-.fit-ara-perde{position:absolute;inset:0;background:rgba(33,30,22,.46)}
-.fit-ara-panel{position:relative;background:var(--kagit);box-shadow:var(--golge-lg);
-  padding:var(--bosluk-22) 0 var(--bosluk-28);max-height:100dvh;overflow-y:auto;
-  border-radius:0 0 var(--yuvarlak-xl) var(--yuvarlak-xl)}
-.fit-ara-form{display:flex;align-items:center;gap:var(--bosluk-12);height:56px;padding:0 var(--bosluk-8) 0 var(--bosluk-18);
-  border:var(--cizgi-1) solid var(--cizgi);border-radius:var(--yuvarlak-md);background:var(--zemin);
-  transition:border-color var(--sure) var(--yumusama),box-shadow var(--sure) var(--yumusama)}
-.fit-ara-form:focus-within{border-color:var(--aksan);box-shadow:var(--golge-halka);background:var(--kagit)}
-.fit-ara-form>i{color:var(--metin-ikincil);font-size:var(--yazi-16);flex:none}
-.fit-ara-form input{flex:1;min-width:0;height:100%;border:0;outline:0;background:transparent;
-  font-family:inherit;font-size:var(--yazi-16);font-weight:var(--agirlik-govde);color:var(--murekkep)}
-.fit-ara-form input::placeholder{color:var(--metin-ikincil)}
-.fit-ara-form input::-webkit-search-cancel-button{display:none}
-.fit-ara-kapat{width:44px;height:44px;flex:none;display:grid;place-items:center;border:0;background:transparent;
-  border-radius:var(--yuvarlak-sm);color:var(--murekkep-yumusak);font-size:var(--yazi-16);cursor:pointer}
-.fit-ara-kapat:hover{background:var(--aksan-yikama);color:var(--aksan-koyu)}
-.fit-ara-govde{margin-top:var(--bosluk-20)}
-.ara-ipucu{font-size:var(--yazi-13);font-weight:var(--agirlik-govde);color:var(--metin-ikincil);margin:0 0 var(--bosluk-12)}
-.ara-gruplar{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:var(--bosluk-20)}
-.ara-grup{min-width:0}
-.ara-grup h3{display:flex;align-items:center;gap:var(--bosluk-8);margin:0 0 var(--bosluk-8);padding-bottom:var(--bosluk-10);
-  border-bottom:var(--cizgi-1) solid var(--cizgi);font-size:var(--yazi-12);font-weight:var(--agirlik-kalin);
-  letter-spacing:var(--aralik-versal);text-transform:uppercase;color:var(--murekkep-yumusak)}
-.ara-grup h3 i{color:var(--aksan);font-size:var(--yazi-13)}
-.ara-grup h3 .say{margin-left:auto;font-size:var(--yazi-11);font-weight:var(--agirlik-kalin);letter-spacing:0;
-  color:var(--aksan-koyu);background:var(--aksan-yikama);padding:var(--bosluk-2) var(--bosluk-8);border-radius:var(--yuvarlak-hap)}
-.ara-sonuc{display:block;min-height:44px;padding:var(--bosluk-8) var(--bosluk-10);margin:0 calc(var(--bosluk-10) * -1);
-  border-radius:var(--yuvarlak-sm);transition:var(--sure-cabuk) var(--yumusama)}
-.ara-sonuc b{display:block;font-size:var(--yazi-14);font-weight:var(--agirlik-kalin);color:var(--murekkep);line-height:var(--satir-sik-2)}
-.ara-sonuc small{display:block;margin-top:var(--bosluk-2);font-size:var(--yazi-12);font-weight:var(--agirlik-govde);color:var(--metin-ikincil)}
-.ara-sonuc:hover,.ara-sonuc:focus-visible{background:var(--aksan-yikama);outline:0}
-.ara-sonuc:hover b,.ara-sonuc:focus-visible b{color:var(--aksan-koyu)}
-.ara-yok{font-size:var(--yazi-13);font-weight:var(--agirlik-govde);color:var(--metin-ikincil);padding:var(--bosluk-8) 0;margin:0}
-.ara-tumu{display:inline-flex;align-items:center;gap:var(--bosluk-7);min-height:44px;margin-top:var(--bosluk-4);
-  font-size:var(--yazi-13);font-weight:var(--agirlik-kalin);color:var(--aksan-koyu)}
-.ara-tumu i{font-size:var(--yazi-11)}
-.fit-ara-govde .lib-empty{padding:var(--bosluk-24) var(--bosluk-16) var(--bosluk-8)}
+/* ── A5 · Arama paneli — KALDIRILDI (2026-12-11, kullanıcı kararı) ───
+   Header'daki ikon artık arama sayfasına gider (fit-ara-v1.html · stili
+   assets/css/fit-sayfa-arama.css). Panelin kuralları (fit-ara / ara-grup
+   aileleri) silindi; başka bileşen kullanmıyordu. */
 
 /* ── A6 · Header sıkışması ───────────────────────────────────────────
    ÖLÇÜLDÜ (Aşama 3 · 365 gün / 99.999 puan gibi en geniş değerlerle):
@@ -164,16 +128,9 @@ body.is-auth .seri-puan{display:inline-flex}
 @media (max-width:1180px) and (min-width:1025px){
   .head-seri .sp-puan{display:none}
 }
-@media (max-width:1024px){
-  .ara-gruplar{grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--bosluk-24) var(--bosluk-28)}
-}
 @media (max-width:640px){
   /* Mobilde "Pro'ya Geç" ve seri/puan header'da DEĞİL, çekmecede (brif). */
   .head-actions .btn-pro,.head-actions .head-seri{display:none !important}
-  .fit-ara-panel{min-height:100dvh;border-radius:0;padding:var(--bosluk-12) 0 var(--bosluk-32)}
-  .fit-ara-form{height:52px;padding-left:var(--bosluk-14)}
-  .fit-ara-form input{font-size:var(--yazi-16)}   /* <16px iOS'ta yakınlaştırır */
-  .ara-gruplar{grid-template-columns:minmax(0,1fr);gap:var(--bosluk-22)}
 }
 
 
@@ -1069,10 +1026,21 @@ html body .at-ust nav:is([aria-label="Sayfa yolu"],[aria-label="breadcrumb"]):no
 /* Salon detay kırıntı şeridi header'ın hemen altından başlar. Sayfa 112/62 sabit yazıyordu; 641–1024'te header hâlâ
    113 olduğu için şerit header'ın ALTINDA kalıyordu (yazı y 78). Ofset header yüksekliği token'ına bağlandı. */
 html body .sd-crumb-bar{margin-top:var(--fit-header-h,113px) !important}
+/* Ayrı kırıntı şeridi kendi zeminini taşır: kırıntının alt boşluğu (margin-bottom 20) şeridin içinde kalsın.
+   Kalmazsa margin şeridin dışına taşar (collapse), main/body zemini (#f9f9f9) kırıntıyla içerik arasında
+   20px (≤640 8px) gri bant olarak görünür (salon-detay · 2026-12-11). Kırıntı y'si ve boşluk değişmez. */
+html body .sd-crumb-bar{display:flow-root}
 /* .pf-top header'ın 1px üstünden başlıyor (112 ↔ header 113): satır yine 128/74'e otursun. */
 html body .pf-top nav:is([aria-label="Sayfa yolu"],[aria-label="breadcrumb"]):not(#_k){padding-top:calc(var(--kirinti-ust) + 1px) !important}
-/* .ke-hero 6px üst dolgu taşıyor (fit-kesif.css): içindeki kırıntı banner ofsetine geri çekilir. */
-html body .ke-hero .ke-head > nav:is([aria-label="Sayfa yolu"],[aria-label="breadcrumb"]):not(#_k):first-child{margin-top:-6px !important}
+/* .ke-hero üst dolgusu --ke-hero-pt (fit-hero.css · Gourmet 10 / ≤640 2): içindeki kırıntı banner ofsetine geri çekilir. */
+html body .ke-hero .ke-head > nav:is([aria-label="Sayfa yolu"],[aria-label="breadcrumb"]):not(#_k):first-child{margin-top:calc(-1 * var(--ke-hero-pt,6px)) !important}
+/* Kırıntı → üst etiket (eyebrow) arası Gourmet: 24 · ≤640 16 (lead kararı 2026-12-11; hero agent'ı uyguladı).
+   Kırıntının y'si değişmez; yalnız altındaki boşluk. Eyebrow kırıntının hemen altındaysa alt boşluk --kirinti-eb;
+   kırıntı .ke-hero'nun DIŞINDAysa (salonlar · antrenor-bul · salon-bul) hero'nun üst dolgusu düşülür. */
+:root{--kirinti-eb:24px}
+@media (max-width:640px){ :root{--kirinti-eb:16px} }
+html body nav:is([aria-label="Sayfa yolu"],[aria-label="breadcrumb"]):not(#_k):has(+ :is(.eyebrow,.ust-etiket,.fpx-kicker)){margin-bottom:var(--kirinti-eb) !important}
+html body nav:is([aria-label="Sayfa yolu"],[aria-label="breadcrumb"]):not(#_k):has(+ .ke-hero){margin-bottom:calc(var(--kirinti-eb) - var(--ke-hero-pt,6px)) !important}
 /* Kırıntının altındaki ilk öğe kendi üst boşluğunu eklemez: alt boşluk her sayfada kırıntının 20px'idir. */
 html body nav:is([aria-label="Sayfa yolu"],[aria-label="breadcrumb"]):not(#_k) + *{margin-top:0 !important}
 /* Kırıntının hemen altındaki satır içi üst etiket (.eyebrow inline-flex) satır kutusu payı (~6px) eklemesin. */
@@ -1087,10 +1055,12 @@ html body nav:is([aria-label="Sayfa yolu"],[aria-label="breadcrumb"]):not(#_k) +
   overscroll-behavior-x:contain;scrollbar-width:none;scroll-padding-inline:0}
 .etiket-serit::-webkit-scrollbar{display:none}
 /* Kırpma yok: overflow-x:auto, overflow-y'yi de kırpar. Çipin kenarlığı, gölgesi ve odak halkası (≤5px) görünsün diye
-   şeridin içinde 6px'lik pay var; aynı miktar negatif marjla geri alınır, satırın yeri ve aralığı değişmez. Kabın kendi
-   marjı korunur: fit-ortak.js etiketSeritKur() sınıf yokken ölçtüğü marjı --es-mt/-mr/-mb/-ml olarak yazar.
+   şeridin içinde 6px'lik pay var; aynı miktar negatif marjla geri alınır, satırın yeri ve aralığı değişmez.
+   Payı ve onu geri alan negatif marjı fit-ortak.js etiketSeritKur() satır içi yazar: her kenarda yalnız eksik kadar
+   (6px − kabın kendi dolgusu; dolgusu yetenin kenarlığı/zemini yerinden oynamaz). Blok akışta komşu marjla çökme negatif
+   marjı yutarsa düzeltilmiş değer yazılır; auto üst marj korunur (o durumda üst taraf position:relative ile telafi edilir).
    Çiplerin dikey marjı sıfırlanır (sarmalı düzenden kalan -2px/+2px marjlar çipi payın dışına itiyordu). */
-.etiket-serit{padding:6px !important;margin:calc(var(--es-mt,0px) - 6px) calc(var(--es-mr,0px) - 6px) calc(var(--es-mb,0px) - 6px) calc(var(--es-ml,0px) - 6px) !important;scroll-padding-inline:6px}
+.etiket-serit[data-es]:not(#_q){height:auto !important;max-height:none !important;scroll-padding-inline:6px}
 .etiket-serit>*{flex:0 0 auto !important;scroll-snap-align:start;white-space:nowrap !important;max-width:none !important;margin-top:0 !important;margin-bottom:0 !important}
 @media (hover:hover) and (pointer:fine){
   .etiket-serit{scrollbar-width:thin;scrollbar-color:var(--cizgi-vurgu-koyu,#c9c9c9) transparent}
@@ -1102,6 +1072,45 @@ html body nav:is([aria-label="Sayfa yolu"],[aria-label="breadcrumb"]):not(#_k) +
 .etiket-serit.tasiyor-sag{-webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 28px),transparent);mask-image:linear-gradient(90deg,#000 calc(100% - 28px),transparent)}
 .etiket-serit.tasiyor-sol{-webkit-mask-image:linear-gradient(90deg,transparent,#000 28px);mask-image:linear-gradient(90deg,transparent,#000 28px)}
 .etiket-serit.tasiyor-sol.tasiyor-sag{-webkit-mask-image:linear-gradient(90deg,transparent,#000 28px,#000 calc(100% - 28px),transparent);mask-image:linear-gradient(90deg,transparent,#000 28px,#000 calc(100% - 28px),transparent)}
+/* 8 · BÖLÜM İÇ BOŞLUĞU · KAYNAK KURALI (2026-12-11 · kesin kural; ui-kit §6)
+   Hiçbir kutu/kart/uyarı ya da metin bölüm sınırına yaklaşmaz: bölüm üstü/altı --sec-pad (74 · ≤640 44), hero'dan
+   sonraki ilk panelin üstü --ilk-panel-pt (38 · ≤640 24; Gastro liste paneli). Sayfa CSS'leri bu bantlarda
+   --sec-pad-sm (32 · 22) ya da 0 veriyordu; 2 MB'lık gömülü dosyalara dokunmadan burada ezilir (fit-ortak.css en son
+   yüklenir). Yalnız eşiğin ALTINDA kalan bantlar listelenir; zaten büyük olanlar (ör. challenge 66) küçültülmez.
+   fit-ortak.js bolumBosluk() güvenlik ağıdır: JS kapalıyken de kural bu blokla tutar. */
+:root{--ilk-panel-pt:38px}
+@media (max-width:640px){:root{--ilk-panel-pt:24px}}
+/* 8a · hero'dan sonraki ilk panel (hero'ya binen .fit-seam / .dikis dahil, panelin içinde) */
+html body :is(section.lib-body,section.ed-body,section.ft-body,section.fp-body,section.bildirim-govde,section.sz-body,section.sz-controls,section.ik-body,section.lg-sec):is(.fit-seam,.dikis):not(#_z):not(#_y),
+html body .fit-seam.is-onbanner > :is(section.lst-sec,section.evd-sec):first-child:not(#_z):not(#_y){padding-top:var(--ilk-panel-pt) !important}
+@media (min-width:641px){
+  html body section.mb-sec.fit-seam:not(#_z):not(#_y),
+  html body .lib-top + .pf-tabbar.ap-rail:not(#_z):not(#_y){padding-top:var(--ilk-panel-pt) !important}
+}
+@media (max-width:640px){
+  html body section.con-sec:is(.fit-seam,.dikis):not(#_z):not(#_y){padding-top:var(--ilk-panel-pt) !important}
+  /* fit-antrenor-ol #surec: 1440'taki 74 ile tutarlı, ≤640'ta da tam bölüm dolgusu (lead kararı: 28 → 44) */
+  html body section#surec.proc-sec:not(#_z):not(#_y){padding-top:var(--sec-pad,44px) !important}
+}
+/* program-detay: ilk kart #pgWrap ile --sec-pad-sm'e çekiliyordu (−42 · −22) → ilk panel ölçüsü */
+html body #pgWrap:not(#_z){margin-top:calc(var(--ilk-panel-pt) - var(--sec-pad,74px)) !important}
+/* challenge-v1: hero → (şeffaf yüzen paneller) → beyaz sekme rayı; ray hero sonrası ilk bandın başı, sekmeler bant kenarına yapışıyordu */
+html body .chl-body > .pf-tabbar:not(#_z):not(#_y){padding-top:var(--ilk-panel-pt) !important;margin-bottom:0 !important}
+/* (alt marj 0: ray beyaz, #takip beyaz; aradaki 22 px saydam boşluk gövdenin #f9f9f9'unu gösterip iki beyaz yüzeyi gri çizgiyle bölüyordu) */
+/* 8b · profil/hesap ailesi: modül gövdesinin altı (gömülü kural --bolum-nefes-sik = 32 · 22 veriyordu) */
+html body .modul-govde > :last-child:not(.fit-pane):not(#_z):not(#_y),
+html body .modul-govde > .fit-pane:not([hidden]) > :last-child:not(.fp-body):not(#_z):not(#_y){padding-bottom:var(--sec-pad,74px) !important}
+/* son öğe kendi zeminli panelse (mesajlarim .fp-body) dolgu panelin DIŞINA, kaba verilir */
+html body .modul-govde > .fit-pane:not([hidden]):has(> .fp-body:last-child):not(#_z):not(#_y){padding-bottom:var(--sec-pad,74px) !important}
+/* fit-egzersizlerim: sekme panelindeki iki blok <section class="egz-blok"> bantlarına alındı (zebra); bant dolgusu
+   üst boşluğu verdiği için bloğun ilk bölümünün kendi üst marjı (44) sıfırlanır */
+html body section.egz-blok > .kap > :first-child:not(#_z){margin-top:0 !important}
+/* 8c · tek tek bantlar (32 · 22 ya da 0 dolgulu normal bölümler) */
+html body :is(section.note-band,section.faq-sec,section.ol-sec):not(#_z):not(#_y){padding-top:var(--sec-pad,74px) !important}
+html body :is(section.note-band,section.proc-sec,section.pro-intro,section.badge-band):not(#_z):not(#_y){padding-bottom:var(--sec-pad,74px) !important}
+/* 8d · fit-* (gömülü kabuk) ailesinde 641–1024 kenar boşluğu 32 → 24: v1 ailesi (.wrap ≤1024 24) ve Gastro ile aynı.
+   Gömülü dosyalar `.kap{padding-inline:var(--kap-yan)}` kullanır; token burada ezilir, ≤640'taki --kap-yan-dar (16) korunur. */
+@media (min-width:641px) and (max-width:1024px){ :root:not(#_k){--kap-yan:24px} }
 /* ==== F · GASTRO HİZASI SON ==== */
 
 /* ==== YÜZEN DÜĞME HİZASI (2026-12-11 · Dada Diyet düzeni) ====
@@ -1167,4 +1176,23 @@ html body nav:is([aria-label="Sayfa yolu"],[aria-label="breadcrumb"]):not(#_k) +
 .tb-lang .tb-lang-menu button.active::after{margin-left:var(--bosluk-10,10px)}
 .tb-lang .tb-lang-menu .tb-lang-note{max-width:172px;box-sizing:border-box}
 .tb-lang-note[hidden]{display:none}
+/* Avatar menüsü kaydırma çubuğu — Diyet ölçüleri (dadadiet.com kabuk.css: 6px, renk --line, iz şeffaf, hap köşe).
+   Fark: çubuk menünün içinde kalır. İz üstten/alttan köşe yarıçapı kadar içeride biter (margin-block), başparmak
+   sağ kenardan 2px içeride durur (şeffaf kenarlık + padding-box). Böylece 16px köşenin dışına taşmaz.
+   Chromium/Safari ::-webkit-scrollbar'ı kullanır. scrollbar-width/color yalnız ::-webkit-scrollbar'ı tanımayan
+   tarayıcıya (Firefox) verilir; Chromium'da standart özellik tanımlı olsaydı webkit kuralları yok sayılırdı.
+   İki ailede de geçerli: fit-shell.css ve gömülü kopyadaki 6px kuralını bu dosya (sonra yüklenir) ezer. */
+.acct-menu::-webkit-scrollbar{width:10px;height:10px}
+.acct-menu::-webkit-scrollbar-track{background:transparent;margin-block:var(--yuvarlak-lg,16px)}
+.acct-menu::-webkit-scrollbar-thumb{background:var(--line,#ECECEC);background-clip:padding-box;border:2px solid transparent;border-radius:999px}
+.acct-menu::-webkit-scrollbar-thumb:hover{background-color:var(--cizgi-vurgu,#d6d6d6)}
+.acct-menu::-webkit-scrollbar-corner{background:transparent}
+@supports not selector(::-webkit-scrollbar){
+  .acct-menu{scrollbar-width:thin;scrollbar-color:var(--line,#ECECEC) transparent}
+}
+/* Başlık zemini: saydam (banner üstü, .at-top/.tepede) ↔ beyaz geçişi ANINDA olur. Yazı ve logo rengi zaten anında
+   değişiyordu; zeminin 0.3s geçişi ~300 ms boyunca koyu menü yazısını yarı saydam zemin üstünde hero başlığıyla
+   üst üste bindiriyordu (sayfalar agent'ı ölçtü: 121 ms'de .55, 241 ms'de .93). İstenen davranış ikili: tam saydam
+   ya da tam beyaz, ara ton yok. Kenar çizgisi ve gölge geçişi kalır. İki ailede de geçerli. */
+.header,.kabuk-basi{transition-property:border-color,box-shadow}
 /* ==== KABUK · SON ==== */

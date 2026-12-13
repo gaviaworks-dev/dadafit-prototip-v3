@@ -9,7 +9,7 @@
   function demoSuz(l) { return (l || []).filter(function (x) { return DEMO_ACIK || !x.demo; }); }
   if (window.FIT_ETKINLIK) window.FIT_ETKINLIK = demoSuz(window.FIT_ETKINLIK); if (window.FIT_ROTA) window.FIT_ROTA = demoSuz(window.FIT_ROTA);
   var ETK = C.tip === 'etkinlik', VERI = (ETK ? window.FIT_ETKINLIK : window.FIT_ROTA) || [];
-  var SAYFA_BOYU = C.sayfaBoyu || 30, AD = ETK ? 'etkinlik' : 'rota';
+  var SAYFA_BOYU = C.sayfaBoyu || 12 /* kart ızgarası 12/sayfa — kullanıcı kararı 2026-12-11 (önce 30) */, AD = ETK ? 'etkinlik' : 'rota';
   var LISTE = ETK ? 'etkinlikler-v1.html' : 'rotalar-v1.html', DETAY = ETK ? 'etkinlik-detay-v1.html' : 'rota-detay-v1.html';
   function $(s, k) { return (k || d).querySelector(s); }
   function $$(s, k) { return Array.prototype.slice.call((k || d).querySelectorAll(s)); }
@@ -82,7 +82,7 @@
   /* ---------- kayıt alanları ---------- */
   function ulkeAna(x) { return x.ulkeAna || x.ulke; }
   function sehirler(x) { return [x.sehir]; }
-  function ucretMetni(e) { var u = e.ucret || {}; return u.tip === 'ucretsiz' ? 'Ücretsiz' : u.tip === 'tutar' ? '₺' + binlik(u.tl) : u.tip === 'metin' ? u.metin : 'Ücret doğrulanmadı'; }
+  function ucretMetni(e) { var u = e.ucret || {}; return u.tip === 'ucretsiz' ? 'Ücretsiz' : u.tip === 'tutar' ? '₺' + binlik(u.tl) : u.tip === 'metin' ? u.metin : 'Ücret için düzenleyiciye bak'; }
   function ucretUzun(e) { var u = e.ucret || {}; return u.metin || ucretMetni(e); }
   function kmMetni(r) { return r.km >= 100 ? binlik(r.km) + ' km' : sayi(r.km) + ' km'; }
   function zeminAd(r) { return r.zeminMetin || (r.zemin ? ETIKET['zemin:' + r.zemin] : null); }
@@ -160,13 +160,23 @@
       return '<article class="disc-card ev-card' + (g ? ' is-past' : '') + '" data-slug="' + x.slug + '"><a class="disc-card-link" href="' + href + '"><div class="disc-fig"><div class="bg ev-fig-ico ks-fig-foto" style="' + kucukGorsel(x) + '">' + ik(gorsel(x)) + '</div><div class="disc-badges"><span class="disc-badge">' + ik('tag') + ' ' + esc(tur) + '</span></div><div class="m-types"><span class="mt disc-price-pill">' + esc(ucretMetni(x)) + '</span></div></div>' +
         '<span class="disc-cat">' + esc((KAT[x.kategori] || [])[1] || '') + '</span><h3>' + esc(x.ad) + '</h3><p>' + esc(x.ozet) + '</p>' +
         '<div class="disc-meta ev-meta"><span class="disc-when ev-when">' + ik('calendar', 'regular') + ' <span class="dw-txt">' + esc(tarihMetni(x)) + '</span></span><span class="ev-meta-sep" aria-hidden="true">·</span><span class="disc-where">' + ik('location-dot') + ' <span class="dw-txt">' + esc(x.sehir + ', ' + x.ulke) + '</span></span></div>' +
-        '<span class="ks-durum">' + ik(x.demo ? 'flask' : g ? 'flag-checkered' : x.bas ? 'circle-check' : 'hourglass-half') + ' ' + esc(x.durumNot) + '</span></a>' + kalp +
+        '<span class="ks-durum">' + ik(g ? 'flag-checkered' : x.bas ? 'circle-check' : 'hourglass-half') + ' ' + esc(x.durumNot) + '</span></a>' + kalp +
         '<div class="disc-card-foot"><a class="btn btn-sm btn-ghost" href="' + href + '">Detayı incele</a>' + (x.kayitUrl && !g ? '<a class="btn btn-sm btn-primary" href="' + esc(x.kayitUrl) + '" target="_blank" rel="noopener">' + ik('ticket') + ' Bilet / Rezervasyon</a>' : '') + '</div></article>';
     }
-    var u = uzak(x);
-    return '<article class="rt-kart rt-card" data-slug="' + x.slug + '"><a class="rt-kart-link" href="' + href + '"><span class="rt-kart-akt">' + ik(gorsel(x)) + ' ' + esc(bransAd(x)) + (x.demo ? ' <em class="rt-demo">Demo</em>' : '') + '</span><h3>' + esc(x.ad) + '</h3><span class="rt-kart-yer">' + ik('location-dot') + ' <span class="rt-yer-ad">' + esc(x.sehir + ', ' + x.ulke) + '</span>' + (u != null ? ' <span class="rt-kart-uzak">' + uzakMetni(u) + '</span>' : '') + '</span><p>' + esc(x.ozet) + '</p>' +
-      '<span class="rt-olcu"><span><small>Mesafe</small><b>' + kmMetni(x) + '</b></span><span><small>İrtifa +</small><b' + (x.irtifa == null ? ' class="yok">doğrulanmadı' : '>' + binlik(x.irtifa) + ' m') + '</b></span><span><small>Zorluk</small><b class="rt-zor rt-zor-' + x.zorluk + '">' + esc(ZKISA[x.zorluk]) + '</b></span></span></a>' + kalp +
-      '<div class="disc-card-foot"><a class="btn btn-sm btn-ghost" href="' + href + '">Parkuru incele ' + ik('arrow-right') + '</a></div></article>';
+    /* rota kartı (2026-12-11) — antrenör kartı (.coach-card) anatomisi; stil: fit-sayfa-rotalar.css (.rk-*)
+       görsel (branş stok görseli; yoksa/yüklenmezse branş ikonu) · üstte branş rozeti + zorluk durumu · görsel altında ad + konum
+       · etiket satırı (uzaklık, zemin, rota tipi — yalnız veride olan) · bilgi satırı (mesafe, irtifa) · tam genişlik düğme */
+    var u = uzak(x), fg = kucukGorsel(x), etk = [];
+        if (u != null) etk.push('<span class="rk-uzak">' + ik('location-crosshairs') + ' ' + uzakMetni(u) + '</span>');
+    if (zeminAd(x)) etk.push('<span>' + esc(zeminAd(x)) + '</span>');
+    if (tipAd(x)) etk.push('<span>' + esc(tipAd(x)) + '</span>');
+    return '<article class="rk-kart" data-slug="' + x.slug + '"><a class="rk-link" href="' + href + '">' +
+      '<div class="rk-medya"><span class="rk-yedek" aria-hidden="true">' + ik(gorsel(x)) + '</span>' + (fg ? '<span class="rk-foto" style="' + fg + '" aria-hidden="true"></span>' : '') +
+      '<div class="rk-rozetler etiket-serit"><span class="rk-brans">' + ik(gorsel(x)) + ' ' + esc(bransAd(x)) + '</span><span class="rk-durum rk-zor-' + x.zorluk + '"><span class="dot" aria-hidden="true"></span> ' + esc(ZKISA[x.zorluk] || x.zorluk) + '</span></div>' +
+      '<div class="rk-id"><h3>' + esc(x.ad) + '</h3><span>' + ik('location-dot') + ' ' + esc(x.sehir + ', ' + x.ulke) + '</span></div></div>' +
+      '<div class="rk-govde"><div class="rk-etiket etiket-serit">' + etk.join('') + '</div>' +
+      '<div class="rk-bilgi"><span class="m">' + ik('route') + ' <b>' + kmMetni(x) + '</b></span><span class="m">' + ik('arrow-trend-up') + (x.irtifa == null ? ' İrtifa bilgisi yakında' : ' <b>+' + binlik(x.irtifa) + ' m</b> irtifa') + '</span></div></div></a>' + kalp +
+      '<div class="disc-card-foot rk-ayak"><a class="btn btn-primary rk-cta" href="' + href + '">Parkuru incele ' + ik('arrow-right') + '</a></div></article>';
   }
   d.addEventListener('click', function (e) {
     var b = e.target.closest('[data-kaydet]'); if (!b) return; e.preventDefault(); if (!uye()) return;
@@ -296,16 +306,19 @@
     }
 
     /* --- görünümler --- */
+    /* sayfalama — biçim kabuk motoru FIT_PAGI ile aynı (2026-12-11, sayfalama tutarlılığı):
+       «  ‹  1 … N  ›  »  + not; ray TEK SAYFADA DA görünür (kullanıcı kuralı). Durum/adres/tıklama aynı (S.sayfa, data-sayfa). */
     function sayfalama(n, top) {
       var p = $('#pagi'); if (S.gorunum !== 'liste' || !n) { p.hidden = true; p.innerHTML = ''; return; } p.hidden = false;
-      var h = '', s = S.sayfa, no = [];
+      var h = '', s = S.sayfa, no = [], bas = (s - 1) * SAYFA_BOYU;
+      function ok(hedef, kapali, ad, ikon) { return '<button class="pg arrow" type="button" data-sayfa="' + hedef + '"' + (kapali ? ' disabled' : '') + ' aria-label="' + ad + '">' + ik(ikon) + '</button>'; }
       for (var i = 1; i <= top; i++) if (i === 1 || i === top || Math.abs(i - s) <= 1) no.push(i);
-      if (top > 1) {
-        h += '<button class="pg arrow" type="button" data-sayfa="' + (s - 1) + '"' + (s === 1 ? ' disabled' : '') + ' aria-label="Önceki sayfa">' + ik('chevron-left') + '</button>';
-        no.forEach(function (i, k) { if (k && i - no[k - 1] > 1) h += '<span class="pg-gap" aria-hidden="true">…</span>'; h += '<button class="pg' + (i === s ? ' active' : '') + '" type="button" data-sayfa="' + i + '"' + (i === s ? ' aria-current="page"' : '') + ' aria-label="Sayfa ' + i + '">' + i + '</button>'; });
-        h += '<button class="pg arrow" type="button" data-sayfa="' + (s + 1) + '"' + (s === top ? ' disabled' : '') + ' aria-label="Sonraki sayfa">' + ik('chevron-right') + '</button>';
+      {
+        h += ok(1, s === 1, 'İlk sayfa', 'angles-left') + ok(s - 1, s === 1, 'Önceki sayfa', 'chevron-left');
+        no.forEach(function (i, k) { if (k && i - no[k - 1] > 1) h += '<span class="pg-dots" aria-hidden="true">…</span>'; h += '<button class="pg' + (i === s ? ' active' : '') + '" type="button" data-sayfa="' + i + '"' + (i === s ? ' aria-current="page"' : '') + ' aria-label="' + i + '. sayfa">' + i + '</button>'; });
+        h += ok(s + 1, s === top, 'Sonraki sayfa', 'chevron-right') + ok(top, s === top, 'Son sayfa', 'angles-right');
       }
-      p.innerHTML = h + '<span class="pagi-note">' + n + ' ' + AD + ' · sayfa ' + s + ' / ' + top + '</span>';
+      p.innerHTML = h + '<span class="pagi-note" aria-live="polite">' + n + ' ' + AD + ' · ' + (bas + 1) + '–' + Math.min(bas + SAYFA_BOYU, n) + ' gösteriliyor · sayfa ' + s + ' / ' + top + '</span>';
     }
     function haritaCiz(l) {
       var kap = $('#ksHarita'); if (!window.L) { kap.innerHTML = '<p class="muted" style="padding:24px">Harita yüklenemedi.</p>'; return; }
@@ -430,7 +443,7 @@
     if (!x) { $('#ksBaslik').textContent = ETK ? 'Etkinlik bulunamadı' : 'Rota bulunamadı'; $('#ksKirinti').textContent = 'Bulunamadı'; kok.innerHTML = '<section class="evd-sec"><div class="wrap"><div class="lib-empty show"><div class="ico">' + ik('circle-question') + '</div><h3>Bu bağlantıda bir ' + AD + ' yok</h3><p>Bağlantı eski ya da hatalı olabilir.</p><a class="btn btn-primary" href="' + LISTE + '">' + (ETK ? 'Tüm Takvim' : 'Tüm Rotalar') + '</a></div></div></section>'; return; }
     d.title = x.ad + ' · Dada Fit'; $('#ksBaslik').textContent = x.ad;
     var ust0 = $('.ks-detay-top'), gu = gorselUrl(x); if (ust0 && gu) { ust0.style.setProperty('--ks-gorsel', gu); ust0.classList.add('gorselli'); }
-    var kaynak = x.demo ? '<p class="evd-kaynak">' + ik('flask') + ' Demo içerik: ekran ve akış testi için eklenmiştir; gerçek ' + (ETK ? 'etkinlik' : 'rota') + ' değildir.</p>' : '<p class="evd-kaynak">' + ik('circle-info') + ' Bilgi kaynağı: ' + x.kaynak.map(esc).join(' · ') + ' — 11.12.2026 taraması. Güncel bilgi için ' + (ETK ? 'organizatörün' : 'yerel yönetimin') + ' resmî duyurusunu kontrol et.</p>';
+    var kaynak = x.demo ? '' : '<p class="evd-kaynak">' + ik('circle-info') + ' Bilgi kaynağı: ' + x.kaynak.map(esc).join(' · ') + ' — 11.12.2026 taraması. Güncel bilgi için ' + (ETK ? 'organizatörün' : 'yerel yönetimin') + ' resmî duyurusunu kontrol et.</p>';
     var p = function (a) { return (a || []).map(function (t) { return '<p>' + esc(t) + '</p>'; }).join(''); };
 
     if (ETK) {
@@ -454,7 +467,7 @@
         '<div class="evd-program"><h3>' + ik('calendar-check', 'regular') + ' Program &amp; Katılım</h3><p>' + (g ? 'Bu etkinlik tamamlandı. Yeni edisyon duyurulduğunda takvimde yer alır.' : 'Detaylı program, saat ve katılım koşulları organizatör tarafından duyurulduğunda burada yer alacak. Güncel bilgi için organizatörün resmî duyurularını takip edebilirsin.') + '</p><div class="evd-status">' + ik(g ? 'flag-checkered' : x.bas ? 'circle-check' : 'hourglass-half') + ' ' + esc(x.durumNot) + '</div></div>' +
         '<div class="evd-program"><h3>' + ik('user-group') + ' Kimler Katılabilir?</h3><div class="evd-tag-row">' + x.profil.map(function (pr) { return '<span class="chip">' + esc(ETIKET['profil:' + pr]) + '</span>'; }).join('') + '</div></div></div>' +
         '<aside class="evd-side"><div class="evd-card"><h4>Bir bakışta</h4>' + satir('tag', 'Tür', esc(tur)) + satir('calendar', 'Tarih', esc(tarihMetni(x)), 'regular') + satir('location-dot', 'Yer', esc(x.sehir + ', ' + x.ulke)) + satir('building-user', 'Organizatör', x.organizator ? esc(x.organizator) : 'Doğrulanmadı') + satir('ruler-horizontal', 'Mesafe', x.mesafe ? esc(x.mesafe) : '') + satir('coins', 'Ücret', esc(ucretUzun(x))) + satir('users', 'Kontenjan', x.kontenjan ? esc(x.kontenjan) : '') +
-        (x.kayitUrl && !g ? '<a class="btn btn-primary" href="' + esc(x.kayitUrl) + '" target="_blank" rel="noopener">' + ik('ticket') + ' Bilet / Rezervasyon</a>' : '<span class="ks-durum" style="margin-top:14px">' + ik('circle-info') + ' ' + (g ? 'Kayıt kapandı' : 'Kayıt bağlantısı doğrulanmadı') + '</span>') + '</div></aside></div></div></section>' +
+        (x.kayitUrl && !g ? '<a class="btn btn-primary" href="' + esc(x.kayitUrl) + '" target="_blank" rel="noopener">' + ik('ticket') + ' Bilet / Rezervasyon</a>' : '<span class="ks-durum" style="margin-top:14px">' + ik('circle-info') + ' ' + (g ? 'Kayıt kapandı' : 'Kayıt için düzenleyicinin duyurusunu takip et') + '</span>') + '</div></aside></div></div></section>' +
         '<section class="evd-bridge-sec"><div class="wrap"><div class="evd-bridge"><div><h3>Etkinliğe en iyi formunla hazırlan</h3><p>' + (rota ? 'Bu etkinliğin parkurunu incele; hazırlık için Dada Fit programlarına ve egzersizlerine göz at.' : sehirRota.length ? esc(x.sehir) + ' çevresindeki rotalarda antrenman yap; hazırlık için Dada Fit programlarına göz at.' : 'Hazırlık için Dada Fit programlarına ve rotalarına göz at.') + '</p></div><div class="evd-bridge-acts"><a class="btn btn-light" href="' + (rota ? 'rota-detay-v1.html?slug=' + rota.slug : sehirRota.length ? 'rotalar-v1.html?sehir=' + slug(x.sehir) : 'rotalar-v1.html') + '">' + ik('route') + ' ' + (rota ? 'Parkuru İncele' : sehirRota.length ? esc(x.sehir) + ' Rotaları' : 'Rotaları Keşfet') + '</a><a class="btn btn-glass" href="program-liste-v1.html">' + ik('clipboard-list') + ' Programlar</a></div></div></div></section>' +
         (diger.length ? '<section class="evd-others"><div class="wrap"><div class="sec-head"><div><h2>Takvimdeki diğer etkinlikler</h2></div><div class="sec-tools"><a class="see-all" href="' + LISTE + '">Tüm Takvim ' + ik('arrow-right') + '</a></div></div><div class="disc-grid">' + diger.map(kart).join('') + '</div></div></section>' : '');
       var kb = $('#ksKatil'); if (kb) kb.addEventListener('click', function () { if (!uye()) return; var v = ikili('dm_fit_katil', x.slug); kb.setAttribute('aria-pressed', v); kb.querySelector('span').textContent = v ? 'Katılıyorum' : 'Katılacağım'; bildir(v ? 'Katılım listene eklendi' : 'Katılım kaldırıldı'); });
@@ -471,7 +484,7 @@
       $('#ksKirinti').innerHTML = '<a href="' + LISTE + '?kategori=' + x.grup + '">' + esc(grup[1] || br) + '</a> ' + ik('chevron-right') + ' <b>' + esc(x.ad) + '</b>';
       $('#ksRozet').innerHTML = '<span class="disc-badge">' + ik(gorsel(x)) + ' ' + esc(br) + '</span><span class="disc-badge zorluk">' + esc(zr) + '</span>';
       $('#ksMeta').innerHTML = '<span class="evd-chip">' + ik('location-dot') + ' ' + esc(x.sehir + ', ' + x.ulke) + '</span><span class="evd-chip">' + ik('route') + ' ' + kmMetni(x) + '</span>';
-      var sah = $('#ksSahne'); if (sah) { sah.innerHTML = '<div class="rt-sahne-olcu"><span><small>Mesafe</small><b id="ksOlcuKm">0</b></span><span><small>İrtifa +</small><b id="ksOlcuIr"' + (x.irtifa == null ? ' class="yok">doğrulanmadı' : '>0') + '</b></span><span><small>Zorluk</small><b class="rt-zor rt-zor-' + x.zorluk + '">' + esc(ZKISA[x.zorluk]) + '</b></span></div>' + cizgi(x.slug, x.tip === 'dongu', 1100, 190) + '<p class="rt-sahne-not">' + ik('circle-info') + ' Çizgi şematiktir; gerçek güzergâhı göstermez.</p>';
+      var sah = $('#ksSahne'); if (sah) { sah.innerHTML = '<div class="rt-sahne-olcu"><span><small>Mesafe</small><b id="ksOlcuKm">0</b></span><span><small>İrtifa +</small><b id="ksOlcuIr"' + (x.irtifa == null ? ' class="yok">—' : '>0') + '</b></span><span><small>Zorluk</small><b class="rt-zor rt-zor-' + x.zorluk + '">' + esc(ZKISA[x.zorluk]) + '</b></span></div>' + cizgi(x.slug, x.tip === 'dongu', 1100, 190) + '<p class="rt-sahne-not">' + ik('circle-info') + ' Çizgi şematiktir; gerçek güzergâhı göstermez.</p>';
         sayAnim($('#ksOlcuKm'), x.km, function (v) { return v === x.km ? kmMetni(x) : x.km >= 100 ? binlik(v) + ' km' : sayi(Math.round(v * 10) / 10) + ' km'; }); if (x.irtifa != null) sayAnim($('#ksOlcuIr'), x.irtifa, function (v) { return binlik(v) + ' m'; }); }
       var gate2 = function (b) { return ' data-lg-gate data-lg-title="' + b + ' için giriş yap" data-lg-desc="Bu işlem üyelik gerektirir."'; };
       var osm = 'https://www.openstreetmap.org/?mlat=' + x.bas[0] + '&mlon=' + x.bas[1] + '#map=13/' + x.bas[0] + '/' + x.bas[1];
@@ -479,13 +492,13 @@
       var yakin = VERI.filter(function (v) { return v !== x; }).map(function (v) { var dx = v.bas[0] - x.bas[0], dy = (v.bas[1] - x.bas[1]) * Math.cos(x.bas[0] * Math.PI / 180); return [Math.sqrt(dx * dx + dy * dy), v]; }).sort(function (a, b) { return a[0] - b[0]; }).slice(0, 3).map(function (v) { return v[1]; });
       var gpx = x.gpx ? '<a class="btn btn-ghost" href="' + esc(x.gpxUrl) + '" download>' + ik('file-arrow-down') + ' GPX İndir</a>' : '';
       kok.innerHTML = '<section class="evd-sec" id="evdBody"><div class="wrap">' +
-        '<div class="evd-acts" role="toolbar" aria-label="Rota aksiyonları"><button class="btn btn-primary' + (ks2 ? ' saved' : '') + '" type="button" data-kaydet="' + x.slug + '" aria-pressed="' + ks2 + '"' + gate2('Rotayı kaydetmek') + '>' + ik('bookmark', 'regular') + ' <span data-m>' + (ks2 ? 'Kaydedildi' : 'Rotayı Kaydet') + '</span></button><button class="btn btn-ghost" type="button" id="ksTamam" aria-pressed="' + tam + '"' + gate2('Tamamladım demek') + '>' + ik('flag-checkered') + ' <span>' + (tam ? 'Tamamlandı' : 'Tamamladım') + '</span></button>' + gpx + '<button class="btn btn-ghost" type="button" id="ksPaylas">' + ik('share-nodes') + ' Paylaş</button>' + (x.gpx ? '' : '<span class="ks-durum">' + ik('circle-info') + ' GPX dosyası henüz eklenmedi</span>') + '</div>' +
+        '<div class="evd-acts" role="toolbar" aria-label="Rota aksiyonları"><button class="btn btn-primary' + (ks2 ? ' saved' : '') + '" type="button" data-kaydet="' + x.slug + '" aria-pressed="' + ks2 + '"' + gate2('Rotayı kaydetmek') + '>' + ik('bookmark', 'regular') + ' <span data-m>' + (ks2 ? 'Kaydedildi' : 'Rotayı Kaydet') + '</span></button><button class="btn btn-ghost" type="button" id="ksTamam" aria-pressed="' + tam + '"' + gate2('Tamamladım demek') + '>' + ik('flag-checkered') + ' <span>' + (tam ? 'Tamamlandı' : 'Tamamladım') + '</span></button>' + gpx + '<button class="btn btn-ghost" type="button" id="ksPaylas">' + ik('share-nodes') + ' Paylaş</button>' + (x.gpx ? '' : '<span class="ks-durum">' + ik('circle-info') + ' GPX dosyası yakında</span>') + '</div>' +
         '<div class="evd-layout"><div class="evd-main">' +
         '<div class="evd-about"><span class="eyebrow">' + ik('map-location-dot') + ' Harita &amp; İrtifa Profili</span><div class="rt-harita" id="ksRotaMap" role="img" aria-label="' + esc(x.ad) + ' başlangıç' + (x.bit ? ' ve bitiş noktaları' : ' noktası') + '"></div>' +
         '<span class="ks-durum" style="margin-top:10px">' + ik('circle-info') + ' Haritada ' + (x.bit ? 'başlangıç ve bitiş noktaları yaklaşık olarak' : 'başlangıç noktası yaklaşık olarak') + ' gösterilir · Rota çizimi GPX verisi eklenince gelecek</span>' +
-        '<div class="rt-irtifa"><h4>' + ik('chart-area') + ' İrtifa</h4>' + (x.irtifa == null ? '<span class="ks-durum">' + ik('hourglass-half') + ' İrtifa verisi doğrulanmadı · Profil grafiği henüz eklenmedi</span>' : '<div class="rt-irtifa-cubuk"><b>+' + binlik(x.irtifa) + ' m</b><span>toplam irtifa kazanımı · ' + kmMetni(x) + (x.irtifa && x.km && x.tip === 'tek-yon' ? ' · ortalama %' + sayi(Math.round(x.irtifa / x.km) / 10) + ' eğim' : '') + '</span></div><span class="ks-durum" style="margin-top:12px">' + ik('circle-info') + ' Nokta nokta profil grafiği GPX verisi eklenince gelecek</span>') + '</div></div>' +
+        '<div class="rt-irtifa"><h4>' + ik('chart-area') + ' İrtifa</h4>' + (x.irtifa == null ? '<span class="ks-durum">' + ik('hourglass-half') + ' İrtifa profili yakında eklenecek</span>' : '<div class="rt-irtifa-cubuk"><b>+' + binlik(x.irtifa) + ' m</b><span>toplam irtifa kazanımı · ' + kmMetni(x) + (x.irtifa && x.km && x.tip === 'tek-yon' ? ' · ortalama %' + sayi(Math.round(x.irtifa / x.km) / 10) + ' eğim' : '') + '</span></div><span class="ks-durum" style="margin-top:12px">' + ik('circle-info') + ' Nokta nokta profil grafiği GPX verisi eklenince gelecek</span>') + '</div></div>' +
         '<div class="evd-about"><h2>Parkur Hakkında</h2><p><strong>' + esc(x.ozet) + '</strong></p>' + p(x.hakkinda) + (zeminAd(x) ? '<p><b>Zemin:</b> ' + esc(zeminAd(x)) + '</p>' : '') + (x.guvenlik ? '<div class="evd-allergen-note">' + ik('triangle-exclamation') + '<span><b>Güvenlik ve ekipman:</b> ' + esc(x.guvenlik) + '</span></div>' : '') + kaynak + '</div>' +
-        '<div class="evd-program"><h3>' + ik('sun', 'regular') + ' En İyi Zaman &amp; Koşullar</h3>' + (x.zaman ? '<p>' + esc(x.zaman) + '</p>' : '<p>Bu rota için mevsim ve saat önerisi henüz doğrulanmadı.</p><div class="evd-status">' + ik('hourglass-half') + ' Koşul bilgisi henüz eklenmedi</div>') + '</div></div>' +
+        '<div class="evd-program"><h3>' + ik('sun', 'regular') + ' En İyi Zaman &amp; Koşullar</h3>' + (x.zaman ? '<p>' + esc(x.zaman) + '</p>' : '<p>Bu rota için mevsim ve saat önerisi yakında eklenecek.</p><div class="evd-status">' + ik('hourglass-half') + ' Koşul bilgisi hazırlanıyor</div>') + '</div></div>' +
         '<aside class="evd-side"><div class="evd-card"><h4>Bir bakışta</h4>' + satir(gorsel(x), 'Branş', esc(br)) + satir('route', 'Mesafe', kmMetni(x)) + satir('arrow-trend-up', 'İrtifa Kazanımı', x.irtifa == null ? yokT : '+' + binlik(x.irtifa) + ' m') + satir('clock', 'Tahmini Süre', x.sure ? esc(x.sure) : yokT, 'regular') + satir('gauge-high', 'Zorluk', esc(zr)) + satir('arrows-rotate', 'Rota Tipi', tipAd(x) ? esc(tipAd(x)) : yokT) + satir('layer-group', 'Zemin', zeminAd(x) ? esc(zeminAd(x)) : yokT) + satir('location-dot', 'Konum', esc(x.sehir + ', ' + x.ulke)) +
         '<a class="btn btn-primary" href="' + osm + '" target="_blank" rel="noopener">' + ik('map-location-dot') + ' Haritada Aç</a>' + gpx + '</div></aside></div></div></section>' +
         '<section class="evd-bridge-sec"><div class="wrap"><div class="evd-bridge"><div><h3>' + (etk ? 'Bu parkurda koşulan etkinlik' : esc(x.sehir) + ' çevresindeki etkinlikler') + '</h3><p>' + (etk ? esc(etk.ad) + ' · ' + esc(tarihMetni(etk)) : sehirEtk.length ? 'Takvimde bu şehir için ' + sehirEtk.length + ' yaklaşan etkinlik var.' : 'Takvimde bu şehir için yaklaşan etkinlik yok; tüm takvime göz at.') + '</p></div><div class="evd-bridge-acts"><a class="btn btn-light" href="' + (etk ? 'etkinlik-detay-v1.html?slug=' + etk.slug : sehirEtk.length ? 'etkinlikler-v1.html?sehir=' + slug(x.sehir) : 'etkinlikler-v1.html') + '">' + ik('calendar-days') + ' ' + (etk ? 'Etkinliği İncele' : sehirEtk.length ? 'Şehirdeki Etkinlikler' : 'Etkinlik Takvimi') + '</a><a class="btn btn-glass" href="program-liste-v1.html">' + ik('clipboard-list') + ' Programlar</a></div></div></div></section>' +

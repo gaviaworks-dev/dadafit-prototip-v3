@@ -385,7 +385,7 @@
           '<div class="msj-balon ' + kim + '">' +
             '<p>' + esc(m.metin) + '</p>' + ek +
             '<span class="msj-kunye">' +
-              (m.demo ? '<span class="fp-badge off">Örnek</span>' : '') +
+              
               esc(saatMetni(m.tarih)) +
             '</span>' +
           '</div>';
@@ -411,7 +411,7 @@
               '<i class="fa-solid fa-paper-plane" aria-hidden="true"></i></button>' +
           '</form>' +
           '<p class="msj-uyari" id="' + idOnek + 'Uyari" hidden></p>' +
-          '<p class="msj-ipucu">Dosya eki maket: adı ve boyutu kaydedilir, dosyanın kendisi yüklenmez.</p>' +
+          '<p class="msj-ipucu">Dosya eki en fazla 20 MB olabilir.</p>' +
         '</div>';
     },
 
@@ -460,7 +460,7 @@
         if (f.size > EK_SINIR) {
           /* Sınır künyeye değil dürüstlüğe ait: 20 MB'lık bir dosyanın
              "eklendi" görünmesi, hiçbir yere gitmediği için yanıltıcı olur. */
-          uyar('Bu dosya 20 MB üstünde. Maket ekranda yalnız dosya künyesi tutuluyor; bu boyutta bir eki künye olarak göstermek yanıltıcı olur.');
+          uyar('Bu dosya 20 MB üstünde. En fazla 20 MB boyutunda dosya ekleyebilirsin.');
           dosya.value = ''; bekleyen = null; ekBas(); return;
         }
         uyar('');
@@ -564,11 +564,6 @@
           '<i class="fa-solid fa-xmark" aria-hidden="true"></i></button>' +
       '</div>' +
       '<div class="msj-kisiler" id="msjKisiler" role="group" aria-label="Antrenörlerin" hidden></div>' +
-      '<div class="hr-note">' +
-        '<i class="fa-solid fa-flask" aria-hidden="true"></i>' +
-        '<p><b>Bu ekran maket: mesajın kaydedilir ama antrenöre iletilmez.</b> ' +
-        'Yazdığın tarayıcında durur; karşı taraftan yanıt gelmez, örnek yazışma açılış içeriğidir.</p>' +
-      '</div>' +
       '<div class="msj-akis" id="msjAkis" tabindex="0" aria-live="polite" aria-label="Mesaj akışı"></div>' +
       API.yazHtml('msjP');
     b.appendChild(panel);
@@ -681,7 +676,7 @@
           '<div class="fp-card fpx-bos">' +
             '<span class="pe-ico"><i class="fa-solid fa-comment-dots" aria-hidden="true"></i></span>' +
             '<h4>' + esc(kayit ? kayit.antrenor : 'Antrenörün') + ' ile ilk mesaj sende</h4>' +
-            '<p>Randevundan önce sormak istediğini buraya yaz. Maket ekranda mesajın kaydedilir, karşı tarafa iletilmez.</p>' +
+            '<p>Randevundan önce sormak istediğini buraya yaz.</p>' +
           '</div>';
       } else {
         akisEl.innerHTML = API.akisHtml(m);

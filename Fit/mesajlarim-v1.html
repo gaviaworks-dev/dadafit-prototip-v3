@@ -2,6 +2,7 @@
 <html lang="tr">
 <head>
 <meta charset="utf-8" />
+<script src="assets/js/fit-tohum-surum.js"></script>
 <meta name="robots" content="noindex, nofollow" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <title>Mesajlarım — DadaFit</title>
@@ -55,19 +56,6 @@
 <div class="fit-pane" data-pane="mesajlarim">
 <section class="fp-body">
   <div class="wrap">
-
-    <!-- ===== DÜRÜSTLÜK ŞERİDİ — sayfanın TAMAMI için TEK kalem ==========
-         Kit §11: maket ekran başında tek dürüst şerit taşır, düğme başına
-         rozet serpilmez. Kalem kabuğun `.hr-note`u — yeni sınıf üretilmedi.
-         İkinci bir "prototipte iletilmez" cümlesi sayfaya dağıtılmadı;
-         ifade tek yerde yaşıyor (panelde de aynı cümle duruyor). -->
-    <div class="hr-note msj-kol" style="margin-top:0">
-      <i class="fa-solid fa-flask" aria-hidden="true"></i>
-      <p><b>Bu ekran maket: mesajın kaydedilir ama antrenöre iletilmez.</b>
-      Yazdıkların yalnız bu tarayıcıda durur, karşı taraftan yanıt gelmez ve
-      örnek yazışma açılış içeriğidir. Dosya ekinde dosyanın adı ve boyutu
-      gerçekten kaydedilir; dosyanın kendisi hiçbir yere yüklenmez.</p>
-    </div>
 
     <!-- ===== ARAMA — tüm sohbetlerde metin ve dosya adı ===== -->
     <div class="msj-kol" style="margin-top:24px">
@@ -235,7 +223,7 @@
       : '<div class="fp-card fpx-bos">' +
           '<span class="pe-ico"><i class="fa-solid fa-comment-dots" aria-hidden="true"></i></span>' +
           '<h4>' + esc(a.antrenor) + ' ile ilk mesaj sende</h4>' +
-          '<p>Randevundan önce sormak istediğini buraya yaz. Maket ekranda mesajın kaydedilir, karşı tarafa iletilmez.</p>' +
+          '<p>Randevundan önce sormak istediğini buraya yaz.</p>' +
         '</div>';
     el.scrollTop = el.scrollHeight;
   }

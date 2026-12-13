@@ -2,12 +2,13 @@
 <html lang="tr">
 <head>
 <meta charset="utf-8">
+<script src="assets/js/fit-tohum-surum.js"></script>
 <meta name="robots" content="noindex, nofollow">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="icon" type="image/svg+xml" href="../kanon/varlik/dadafit-isaret.svg">
 <link rel="icon" type="image/png" sizes="32x32" href="../kanon/varlik/dadafit-isaret-32.png">
 <link rel="apple-touch-icon" sizes="180x180" href="../kanon/varlik/dadafit-isaret-180.png">
-<title>Programlarım — DadaFit</title>
+<title>Hareket Profilim — DadaFit</title>
 <style>
 /* ════════════════════════════════════════════════════════════════════
    1 · İKON YÜZÜ — FontAwesome 6.5.2, FIT'in KENDİ sürümü.
@@ -6946,7 +6947,7 @@ html[lang="tr"] p, html[lang="tr"] li, html[lang="tr"] dd, html[lang="tr"] block
 
 /* son satır sola yaslı kalsın (varsayılan davranış; bazı sayfalarda
  text-align-last miras alınıyordu, açıkça sıfırlanır) */
-p, li, dd, blockquote, .lead, .lib-sub{ text-align-last:start; }
+p, li, dd, blockquote, .lead, .lib-sub{ text-align-last:auto; } /* 2026-12-11: start→auto (ortalı metnin son satırı ortada; fit-type.css ile aynı) */
 
 /* ---------------------------------------------------------------------
  3 · İSTİSNALAR — yaslanmayacak alanlar
@@ -18927,7 +18928,7 @@ body{ background:var(--zemin); font-family:var(--yuz); }
         <div class="nav-item"><a href="salonlar-v1.html">Spor Salonları</a></div>
       </nav>
       <div class="head-actions">
-        <a class="icon-btn ikon-dugme head-ara" id="fitAraAc" href="fit-arama.html" role="button" aria-label="Ara" aria-haspopup="dialog" aria-expanded="false" aria-controls="fitAra"><i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i></a>
+        <a class="icon-btn ikon-dugme head-ara" href="fit-ara-v1.html" aria-label="Ara"><i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i></a>
         <a class="btn-pro" href="pro-v1.html"><i class="fa-solid fa-crown" aria-hidden="true"></i><span>Pro'ya Geç</span></a>
         <a class="seri-puan head-seri" href="fit-rozetlerim.html" data-seri-puan aria-label="Serin ve puanın"></a>
         <a class="icon-btn ikon-dugme head-bell" href="fit-bildirimler.html" aria-label="Bildirimler"><i class="fa-solid fa-bell"></i><span class="hb-badge">3</span></a>
@@ -18940,7 +18941,7 @@ body{ background:var(--zemin); font-family:var(--yuz); }
           <div class="acct-menu">
             <a class="acct-id acct-id-link" href="hesabim-ozet-v1.html" aria-label="Hesabım — özet">
               <span class="acct-ava ava-notr" aria-hidden="true"><i class="fa-solid fa-user"></i></span>
-              <span class="acct-id-txt"><b>Örnek Kullanıcı</b><small>Hesabım · özet</small></span>
+              <span class="acct-id-txt"><b>Elif Şahin</b><small>Hesabım · özet</small></span>
             </a>
             <div class="acct-div"></div>
             
@@ -19030,7 +19031,7 @@ body{ background:var(--zemin); font-family:var(--yuz); }
     <div class="drawer-acct">
       <span class="da-ava ava-notr" aria-hidden="true"><i class="fa-solid fa-user"></i></span>
       <div class="da-info">
-        <b>Örnek Kullanıcı</b>
+        <b>Elif Şahin</b>
         <a class="seri-puan da-seri" href="fit-rozetlerim.html" data-seri-puan aria-label="Serin ve puanın"></a>
         <div class="da-links">
           <a href="fit-bildirimler.html">Bildirimler</a>
@@ -19054,19 +19055,6 @@ body{ background:var(--zemin); font-family:var(--yuz); }
     </div>
       </div>
 </aside>
-<div class="fit-ara" id="fitAra" role="dialog" aria-modal="true" aria-label="Site içi arama" hidden>
-  <div class="fit-ara-perde" data-ara-kapat></div>
-  <div class="fit-ara-panel">
-    <div class="wrap">
-      <form class="fit-ara-form" action="fit-arama.html" method="get" role="search">
-        <i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i>
-        <input type="search" name="q" id="fitAraGirdi" placeholder="Egzersiz, program, challenge, antrenör ya da salon ara" autocomplete="off" aria-label="Site içinde ara" />
-        <button type="button" class="fit-ara-kapat" data-ara-kapat aria-label="Aramayı kapat"><i class="fa-solid fa-xmark" aria-hidden="true"></i></button>
-      </form>
-      <div class="fit-ara-govde" id="fitAraGovde" aria-live="polite"></div>
-    </div>
-  </div>
-</div>
 <nav class="bottom-nav alt-cubuk" aria-label="Mobil alt navigasyon">
   <a href="dadafit-hub-v1.html" class="bn-item ac-kalem"><i class="fa-solid fa-house" aria-hidden="true"></i><span>Ana Sayfa</span></a>
   <a href="egzersiz-kutuphane-v1.html" class="bn-item ac-kalem"><i class="fa-solid fa-person-running" aria-hidden="true"></i><span>Hareketler</span></a>
@@ -19097,10 +19085,6 @@ body{ background:var(--zemin); font-family:var(--yuz); }
              dürüst maket bileşeni (.hr-note — destek-v1 ve talep detayında
              canlı); yeni bileşen üretilmedi ve "Yakında" yazılmadı.
              Formun İÇİNDE duruyor ki gönderim ekranında tekrar etmesin. -->
-        <div class="hr-note">
-          <i class="fa-solid fa-flask" aria-hidden="true"></i>
-          <p><b>Bu ekran maket: görüş gönderilmez.</b> Form bir arka uca bağlı değil — alanları doldurabilirsin ama yazdıkların iletilmez ve kaydedilmez.</p>
-        </div>
         <!-- M17: konu tipine göre alan seti değişir (Onedio referansı, mevcut dil korunarak) -->
         <div class="fb-topics" role="group" aria-label="Konu seç">
           <button class="fb-topic active" type="button" data-topic="oneri"><i class="fa-solid fa-lightbulb"></i> Önerim var</button>
@@ -19212,9 +19196,9 @@ body{ background:var(--zemin); font-family:var(--yuz); }
            (fa-flask — destek şeridiyle aynı), yeşil "başarı" dairesi
            yerine kit §9 boş-durum dairesi. "Yakında" yazılmadı. -->
       <div class="fb-success" id="fbSuccess" hidden="">
-        <span class="ok"><i class="fa-solid fa-flask" aria-hidden="true"></i></span>
-        <h4>Görüşün gönderilmedi — burası maket</h4>
-        <p>Yazdıkların hiçbir yere iletilmedi ve kaydedilmedi. Bu ekran, canlı sürümde gönderimden sonra göreceğin adımın yerini tutuyor.</p>
+        <span class="ok"><i class="fa-solid fa-circle-check" aria-hidden="true"></i></span>
+        <h4>Görüşün bize ulaştı</h4>
+        <p>Teşekkürler. Ekibimiz görüşünü inceleyip gerekirse e-posta ile dönüş yapacak.</p>
         <button class="btn btn-ghost fb-again" type="button" id="fbAgain">Forma dön</button>
       </div>
     </div>
@@ -21189,7 +21173,7 @@ body{ background:var(--zemin); font-family:var(--yuz); }
 
 
 
-<a id="msjFab" class="msj-fab is-bos" href="antrenorler-v1.html"><i class="fa-solid fa-user-tie" aria-hidden="true"></i><span>Henüz antrenörün yok — antrenörlere göz at</span></a><div class="msj-ortu" id="msjOrtu"></div><aside class="msj-panel" id="msjPanel" role="dialog" aria-modal="true" aria-label="Antrenör sohbeti"><div class="msj-bas"><span class="msj-mono buyuk" id="msjBasAva" aria-hidden="true" hidden=""></span><div class="msj-bas-id"><h2 id="msjBasAd">Antrenör sohbeti</h2><p class="msj-bas-alt" id="msjBasAlt">Randevu aldığın antrenör yok.</p></div><a class="msj-tumu" href="fit-antrenorum.html#ant-mesaj" id="msjTumu" aria-label="Tüm mesajları aç" title="Tümünü gör"><i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i></a><button class="msj-kapat" type="button" id="msjKapat" aria-label="Sohbeti kapat"><i class="fa-solid fa-xmark" aria-hidden="true"></i></button></div><div class="msj-kisiler" id="msjKisiler" role="group" aria-label="Antrenörlerin" hidden=""></div><div class="hr-note"><i class="fa-solid fa-flask" aria-hidden="true"></i><p><b>Bu ekran maket: mesajın kaydedilir ama antrenöre iletilmez.</b> Yazdığın tarayıcında durur; karşı taraftan yanıt gelmez, örnek yazışma açılış içeriğidir.</p></div><div class="msj-akis" id="msjAkis" tabindex="0" aria-live="polite" aria-label="Mesaj akışı"></div><div class="msj-yaz"><div class="msj-secilen" id="msjPEk" hidden=""><i class="fa-solid fa-paperclip" aria-hidden="true"></i><b></b><small></small><button type="button" data-ek-sil="" aria-label="Eki kaldır"><i class="fa-solid fa-xmark"></i></button></div><form novalidate=""><input type="file" id="msjPDosya" tabindex="-1" aria-hidden="true"><button class="msj-btn ek" type="button" data-ek-ac="" aria-label="Dosya ekle" title="Dosya ekle"><i class="fa-solid fa-paperclip" aria-hidden="true"></i></button><label class="sr-only" for="msjPMetin">Mesajın</label><textarea id="msjPMetin" rows="1" placeholder="Mesajını yaz…"></textarea><button class="msj-btn gonder" type="submit" aria-label="Mesajı kaydet" title="Mesajı kaydet"><i class="fa-solid fa-paper-plane" aria-hidden="true"></i></button></form><p class="msj-uyari" id="msjPUyari" hidden=""></p><p class="msj-ipucu">Dosya eki maket: adı ve boyutu kaydedilir, dosyanın kendisi yüklenmez.</p></div></aside></body></html>
+<a id="msjFab" class="msj-fab is-bos" href="antrenorler-v1.html"><i class="fa-solid fa-user-tie" aria-hidden="true"></i><span>Henüz antrenörün yok — antrenörlere göz at</span></a><div class="msj-ortu" id="msjOrtu"></div><aside class="msj-panel" id="msjPanel" role="dialog" aria-modal="true" aria-label="Antrenör sohbeti"><div class="msj-bas"><span class="msj-mono buyuk" id="msjBasAva" aria-hidden="true" hidden=""></span><div class="msj-bas-id"><h2 id="msjBasAd">Antrenör sohbeti</h2><p class="msj-bas-alt" id="msjBasAlt">Randevu aldığın antrenör yok.</p></div><a class="msj-tumu" href="fit-antrenorum.html#ant-mesaj" id="msjTumu" aria-label="Tüm mesajları aç" title="Tümünü gör"><i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i></a><button class="msj-kapat" type="button" id="msjKapat" aria-label="Sohbeti kapat"><i class="fa-solid fa-xmark" aria-hidden="true"></i></button></div><div class="msj-kisiler" id="msjKisiler" role="group" aria-label="Antrenörlerin" hidden=""></div><div class="msj-akis" id="msjAkis" tabindex="0" aria-live="polite" aria-label="Mesaj akışı"></div><div class="msj-yaz"><div class="msj-secilen" id="msjPEk" hidden=""><i class="fa-solid fa-paperclip" aria-hidden="true"></i><b></b><small></small><button type="button" data-ek-sil="" aria-label="Eki kaldır"><i class="fa-solid fa-xmark"></i></button></div><form novalidate=""><input type="file" id="msjPDosya" tabindex="-1" aria-hidden="true"><button class="msj-btn ek" type="button" data-ek-ac="" aria-label="Dosya ekle" title="Dosya ekle"><i class="fa-solid fa-paperclip" aria-hidden="true"></i></button><label class="sr-only" for="msjPMetin">Mesajın</label><textarea id="msjPMetin" rows="1" placeholder="Mesajını yaz…"></textarea><button class="msj-btn gonder" type="submit" aria-label="Mesajı kaydet" title="Mesajı kaydet"><i class="fa-solid fa-paper-plane" aria-hidden="true"></i></button></form><p class="msj-uyari" id="msjPUyari" hidden=""></p><p class="msj-ipucu">Dosya eki en fazla 20 MB olabilir.</p></div></aside></body></html>
 <!-- KABUK_DURUM: acik -->
 
 <!-- TOHUM: kaynagin-kendi-verisi -->
@@ -21260,7 +21244,7 @@ body{ background:var(--zemin); font-family:var(--yuz); }
            görünsün (ok · wait · ok · wait). */
       { antrenor: 'Selin Aksoy', slug: 'selin-aksoy', hizmet: 'Online Koçluk',
         fiyat: 1200, tarih: '2026-09-10', saat: '18:00', durum: 'onaylandi' },
-      { antrenor: 'Elif Şahin', slug: 'elif-sahin', hizmet: 'Mobilite & Pilates · Esneklik',
+      { antrenor: 'Melis Karaca', slug: 'melis-karaca', hizmet: 'Mobilite & Pilates · Esneklik',
         fiyat: 900, tarih: '2026-09-12', saat: '10:30', durum: 'onay-bekliyor' },
       { antrenor: 'Burak Demir', slug: 'burak-demir', hizmet: 'Güç & Kondisyon · Dayanıklılık',
         fiyat: 1500, tarih: '2026-08-28', saat: '19:00', durum: 'tamamlandi' },
@@ -21302,7 +21286,7 @@ body{ background:var(--zemin); font-family:var(--yuz); }
         msj('t-s9', 'antrenor', '2026-09-03T06:05:00.000Z', 'Güzel. Bu tempoyu iki hafta koru, sonra tekrar bakarız.')
       ] },
       /* 🔴 OKUNMAMIŞ OLAN BU — son mesaj antrenörden ve `okundu`dan yeni. */
-      'elif-sahin': { slug: 'elif-sahin', antrenor: 'Elif Şahin',
+      'melis-karaca': { slug: 'melis-karaca', antrenor: 'Melis Karaca',
         okundu: '2026-09-02T12:00:00.000Z', mesajlar: [
         msj('t-e1', 'uye',      '2026-09-02T09:10:00.000Z', 'Mobilite seansı için randevu isteği gönderdim, uygun musunuz?'),
         msj('t-e2', 'antrenor', '2026-09-03T07:45:00.000Z', 'Perşembe 10:30 bende uygun. Onaylamadan önce bir sorum var: masa başı çalışıyorsun değil mi?')
@@ -21602,9 +21586,9 @@ body{ background:var(--zemin); font-family:var(--yuz); }
     tepe(); addEventListener('scroll',tepe,{passive:true});
   } else if(hd){ hd.classList.remove('at-top','tepede'); }
 
-  /* başa dön — eşik kaynağın kendi değeri: 600px */
+  /* başa dön — eşik Gastro'nunki: 620px · footer dahil hep görünür (2026-12-11) */
   var tt=d.getElementById('toTop');
-  if(tt){ function bak(){ tt.classList.toggle('show',scrollY>600); tt.classList.toggle('gorunur',scrollY>600); }
+  if(tt){ function bak(){ tt.classList.toggle('show',scrollY>620); tt.classList.toggle('gorunur',scrollY>620); }
     bak(); addEventListener('scroll',bak,{passive:true});
     tt.addEventListener('click',function(){ scrollTo({top:0,behavior:'smooth'}); }); }
 
@@ -22951,7 +22935,7 @@ window.FIT_SHELL = window.FIT_SHELL || {};
           '<div class="msj-balon ' + kim + '">' +
             '<p>' + esc(m.metin) + '</p>' + ek +
             '<span class="msj-kunye">' +
-              (m.demo ? '<span class="fp-badge off">Örnek</span>' : '') +
+              
               esc(saatMetni(m.tarih)) +
             '</span>' +
           '</div>';
@@ -22977,7 +22961,7 @@ window.FIT_SHELL = window.FIT_SHELL || {};
               '<i class="fa-solid fa-paper-plane" aria-hidden="true"></i></button>' +
           '</form>' +
           '<p class="msj-uyari" id="' + idOnek + 'Uyari" hidden></p>' +
-          '<p class="msj-ipucu">Dosya eki maket: adı ve boyutu kaydedilir, dosyanın kendisi yüklenmez.</p>' +
+          '<p class="msj-ipucu">Dosya eki en fazla 20 MB olabilir.</p>' +
         '</div>';
     },
 
@@ -23026,7 +23010,7 @@ window.FIT_SHELL = window.FIT_SHELL || {};
         if (f.size > EK_SINIR) {
           /* Sınır künyeye değil dürüstlüğe ait: 20 MB'lık bir dosyanın
              "eklendi" görünmesi, hiçbir yere gitmediği için yanıltıcı olur. */
-          uyar('Bu dosya 20 MB üstünde. Maket ekranda yalnız dosya künyesi tutuluyor; bu boyutta bir eki künye olarak göstermek yanıltıcı olur.');
+          uyar('Bu dosya 20 MB üstünde. En fazla 20 MB boyutunda dosya ekleyebilirsin.');
           dosya.value = ''; bekleyen = null; ekBas(); return;
         }
         uyar('');
@@ -23144,7 +23128,7 @@ window.FIT_SHELL = window.FIT_SHELL || {};
         : '<div class="fp-card fpx-bos">' +
             '<span class="pe-ico"><i class="fa-solid fa-comment-dots" aria-hidden="true"></i></span>' +
             '<h4>' + esc(kayit ? kayit.antrenor : 'Antrenörün') + ' ile ilk mesaj sende</h4>' +
-            '<p>Randevundan önce sormak istediğini buraya yaz. Maket ekranda mesajın kaydedilir, karşı tarafa iletilmez.</p>' +
+            '<p>Randevundan önce sormak istediğini buraya yaz.</p>' +
           '</div>';
       akisEl.scrollTop = akisEl.scrollHeight;
     }
@@ -23270,7 +23254,7 @@ window.FIT_SHELL = window.FIT_SHELL || {};
         : '<div class="fp-card fpx-bos">' +
             '<span class="pe-ico"><i class="fa-solid fa-comment-dots" aria-hidden="true"></i></span>' +
             '<h4>' + esc(a.antrenor) + ' ile ilk mesaj sende</h4>' +
-            '<p>Randevundan önce sormak istediğini buraya yaz. Maket ekranda mesajın kaydedilir, karşı tarafa iletilmez.</p>' +
+            '<p>Randevundan önce sormak istediğini buraya yaz.</p>' +
           '</div>';
       el.scrollTop = el.scrollHeight;
     }

@@ -230,7 +230,7 @@
       }
       L.push(katla('SUMMARY:'+kacir((p.ad||'Antrenman')+' — Gün '+x.no)));
       L.push(katla('DESCRIPTION:'+kacir('DadaFit programı · '+x.no+'/'+(p.toplam||s.length)+
-             ' · Bu bir prototip kaydıdır, kişiye özel antrenman reçetesi değildir.')));
+             ' · Kişiye özel antrenman reçetesi değildir.')));
       if(saat){
         L.push('BEGIN:VALARM','TRIGGER:-PT30M','ACTION:DISPLAY',
                katla('DESCRIPTION:'+kacir((p.ad||'Antrenman')+' 30 dakika sonra')),'END:VALARM');

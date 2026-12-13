@@ -38,23 +38,22 @@
   </div>
   <button type="button" class="panel-katla" aria-pressed="false" aria-label="Menüyü daralt"><i class="fa-solid fa-chevron-left" aria-hidden="true"></i></button>
   <div class="panel-menu-govde">
-    <div class="panel-menu-bolum">01 Genel</div>
     <a class="panel-menu-link" href="genel-bakis.html"><i class="fa-solid fa-gauge-high"></i>Genel Bakış</a>
-    <div class="panel-menu-bolum">02 Danışanlarım</div>
+    <div class="panel-menu-bolum">Danışanlarım</div>
     <a class="panel-menu-link" href="danisanlar.html"><i class="fa-solid fa-users"></i>Danışanlar</a>
     <a class="panel-menu-link" href="programlar.html"><i class="fa-solid fa-clipboard-list"></i>Programlar</a>
     <a class="panel-menu-link aktif" aria-current="page" href="randevular.html"><i class="fa-solid fa-calendar-days"></i>Randevular<span class="sayac" data-sayac="randevu" hidden></span></a>
     <a class="panel-menu-link" href="mesajlar.html"><i class="fa-solid fa-comments"></i>Mesajlar<span class="sayac" data-sayac="mesaj" hidden></span></a>
-    <div class="panel-menu-bolum">03 İşim</div>
+    <div class="panel-menu-bolum">İşim</div>
     <a class="panel-menu-link" href="hizmetler.html"><i class="fa-solid fa-box-open"></i>Hizmetlerim</a>
     <a class="panel-menu-link" href="kazanclar.html"><i class="fa-solid fa-wallet"></i>Kazançlar ve Ödemeler</a>
     <a class="panel-menu-link" href="degerlendirmeler.html"><i class="fa-solid fa-star"></i>Değerlendirmeler</a>
-    <div class="panel-menu-bolum">04 Hesabım</div>
+    <div class="panel-menu-bolum">Hesabım</div>
     <a class="panel-menu-link" href="profilim.html"><i class="fa-solid fa-id-card"></i>Profilim</a>
     <a class="panel-menu-link" href="ayarlar.html"><i class="fa-solid fa-sliders"></i>Ayarlar</a>
   </div>
   <div class="panel-menu-alt">
-    <a class="panel-menu-link" href="../antrenor-detay-v1.html" target="_blank" rel="noopener"><i class="fa-solid fa-arrow-up-right-from-square"></i>Profilimi sitede gör</a>
+    <a class="panel-menu-link" href="../fit-giris.html"><i class="fa-solid fa-right-from-bracket" aria-hidden="true"></i>Çıkış</a>
   </div>
 </nav>
 
@@ -87,7 +86,6 @@
 
 <main class="panel-govde">
   <div class="panel-sayfa">
-    <nav class="ap-kirinti" aria-label="Konum"><a href="genel-bakis.html"><i class="fa-solid fa-house" aria-hidden="true"></i><span>Antrenör Paneli</span></a><i class="fa-solid fa-chevron-right ayrac" aria-hidden="true"></i><span aria-current="page" data-kirinti-son>Randevular</span></nav>
     <div class="panel-bas">
       <div>
         <h1>Randevular</h1>
@@ -99,7 +97,7 @@
       </div>
     </div>
 
-    <div class="kart panel">
+    <div class="kart panel" id="rvKart">
       <div class="kart-bas">
         <nav class="sekmeler" role="tablist" aria-label="Görünüm">
           <button class="sekme aktif" type="button" role="tab" id="t-takvim" aria-controls="p-takvim" aria-selected="true" tabindex="0" data-hash="takvim"><i class="fa-solid fa-calendar-week"></i> Hafta</button>
@@ -111,23 +109,23 @@
           <button class="ikon-dugme" type="button" id="rvSonra" aria-label="Sonraki hafta"><i class="fa-solid fa-chevron-right"></i></button>
         </div>
       </div>
-      <div class="suzgec-cubuk">
-        <div class="ap-serit" role="group" aria-label="Durum süzgeci" id="rvDurum"></div>
-        <div class="sag"><span class="suzgec-sayac"><b id="rvSay">0</b> randevu</span></div>
-      </div>
+      <div data-liste-arac></div>
       <div id="p-takvim" role="tabpanel" aria-labelledby="t-takvim"><div class="ap-takvim" id="rvTakvim"></div></div>
       <div id="p-liste" role="tabpanel" aria-labelledby="t-liste" hidden>
-        <div class="tablo-kap gomulu">
-          <table class="tablo panel" aria-label="Randevu listesi">
-            <thead><tr><th class="sirali" aria-sort="ascending"><button type="button">Tarih</button></th><th>Kişi</th><th>Hizmet ve yer</th><th>Durum</th><th class="eylem">İşlem</th></tr></thead>
-            <tbody id="rvListe"></tbody>
-          </table>
+        <div class="kart-govde bosluksuz">
+          <div class="tablo-kap gomulu">
+            <table class="tablo panel" aria-label="Randevu listesi">
+              <thead><tr><th class="sirali" aria-sort="ascending"><button type="button">Tarih</button></th><th class="sirali"><button type="button">Kişi</button></th><th class="dh-gizle-m">Hizmet ve yer</th><th>Durum</th><th class="eylem"><span class="yalniz-okuyucu">İşlem</span></th></tr></thead>
+              <tbody data-liste-govde></tbody>
+            </table>
+          </div>
+          <div class="bos-durum kart-ici" data-liste-bos hidden>
+            <span class="bos-ikon"><i class="fa-solid fa-calendar-xmark" aria-hidden="true"></i></span>
+            <h3>Bu süzgeçle randevu yok</h3><p>Danışanların profilinden randevu aldığında burada onay bekleyen olarak görünür.</p>
+            <button class="dugme hayalet" type="button" data-liste-temizle>Süzgeçleri temizle</button>
+          </div>
         </div>
-        <div class="bos-durum kart-ici" id="rvBos" hidden>
-          <span class="bos-ikon"><i class="fa-solid fa-calendar-xmark" aria-hidden="true"></i></span>
-          <h3>Bu süzgeçte randevu yok</h3><p>Danışanların profilinden randevu aldığında burada onay bekleyen olarak görünür.</p>
-          <button class="dugme hayalet" type="button" id="rvBosTemizle">Süzgeci temizle</button>
-        </div>
+        <div data-liste-sayfa></div>
       </div>
     </div>
 
@@ -142,7 +140,7 @@
         </ul></div>
       </div>
       <div class="kart panel">
-        <div class="kart-bas"><div><h2 class="kart-baslik"><i class="fa-solid fa-database" aria-hidden="true"></i> Üye tarafındaki randevu kaydı</h2><p>Bu tarayıcıdaki üye deposundan (<code>dm_fit.randevular</code>) salt okunur.</p></div></div>
+        <div class="kart-bas"><div><h2 class="kart-baslik"><i class="fa-solid fa-database" aria-hidden="true"></i> Üye tarafındaki randevu kaydı</h2><p>Danışanların uygulamadan kendi aldığı randevular.</p></div></div>
         <div class="kart-govde bosluksuz"><div class="ayar-liste" id="rvUye"></div></div>
       </div>
     </div>
@@ -189,46 +187,64 @@
 <script src="../../kanon/admin-kit.js"></script>
 <script src="../assets/js/fit-tarih-secici.js"></script>
 <script src="_ortak/panel.js"></script>
+<script src="_ortak/liste.js"></script>
 <script src="../admin/_ortak/panel-haber.js"></script>
 <script>
 (function () {
-  var A = AP, e = A.esc, q = new URLSearchParams(location.search);
-  var dur = q.get('durum') || '', bas = A.tarihObj('2026-12-07');
+  var A = AP, e = A.esc, ilk = location.hash.slice(1);
+  var bas = A.tarihObj('2026-12-07');
   var GUNK = ['Pzt', 'Sal', 'Çar', 'Per', 'Cum', 'Cmt', 'Paz'];
+  var AYLAR = ['Ocak','Şubat','Mart','Nisan','Mayıs','Haziran','Temmuz','Ağustos','Eylül','Ekim','Kasım','Aralık'];
   function iso(d) { return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0'); }
-  var durlar = [['', 'Tümü']].concat(Object.keys(A.RANDEVU.etiket).map(function (k) { return [k, A.RANDEVU.etiket[k]]; }));
-  var sd = document.getElementById('rvDurum');
-  sd.innerHTML = durlar.map(function (x) { return '<button class="cip suzgec' + (x[0] === dur ? ' aktif' : '') + '" type="button" aria-pressed="' + (x[0] === dur) + '" data-d="' + x[0] + '">' + x[1] + '</button>'; }).join('');
-  sd.addEventListener('click', function (ev) { var c = ev.target.closest('.cip'); if (!c) return; dur = c.getAttribute('data-d');
-    sd.querySelectorAll('.cip').forEach(function (x) { x.classList.toggle('aktif', x === c); x.setAttribute('aria-pressed', String(x === c)); }); ciz(); });
-  function liste() { return A.randevular.filter(function (r) { return !dur || r.durum === dur; }); }
-  function ciz() {
+  function hizmet(r) { return r.hizmet.split(' ·')[0]; }
+  function yer(r) { return r.yer.split(' ·')[0]; }
+  function tekil(f) { var o = []; A.randevular.forEach(function (r) { var v = f(r); if (o.indexOf(v) < 0) o.push(v); }); return o.map(function (v) { return [v, v]; }); }
+  var DUZ = { 'onay-bekliyor': 1, onaylandi: 1, ertelendi: 1 };
+  /* DH liste kartı 3-4 çip taşır; ayrıntılı durum satırdaki rozette kalır. */
+  var GRUP = { 'onay-bekliyor': 1, yaklasan: 1, gecmis: 1 };
+  function grup(r) { return r.durum === 'onay-bekliyor' ? 'onay-bekliyor' : (r.durum === 'onaylandi' || r.durum === 'ertelendi') ? 'yaklasan' : 'gecmis'; }
+  function takvim(l) {
     var son = new Date(bas); son.setDate(son.getDate() + 6);
-    document.getElementById('rvHafta').textContent = bas.getDate() + ' – ' + son.getDate() + ' ' + ['Ocak','Şubat','Mart','Nisan','Mayıs','Haziran','Temmuz','Ağustos','Eylül','Ekim','Kasım','Aralık'][son.getMonth()] + ' ' + son.getFullYear();
-    var l = liste();
+    document.getElementById('rvHafta').textContent = bas.getDate() + ' – ' + son.getDate() + ' ' + AYLAR[son.getMonth()] + ' ' + son.getFullYear();
     var h = '';
     for (var i = 0; i < 7; i++) {
       var g = new Date(bas); g.setDate(g.getDate() + i); var t = iso(g);
       var o = l.filter(function (r) { return r.tarih === t; }).sort(function (a, b) { return a.saat.localeCompare(b.saat); });
       h += '<div class="gun' + (t === A.BUGUN ? ' bugun' : '') + '"><div class="gun-bas"><b>' + GUNK[i] + ' ' + g.getDate() + '</b><small>' + (t === A.BUGUN ? 'Bugün' : o.length + ' randevu') + '</small></div><div class="gun-govde">' +
         (o.length ? o.map(function (r) { var k = A.randevuKisi(r);
-          return '<button class="olay ' + (A.RANDEVU.rozet[r.durum] || '') + '" type="button" data-r="' + r.id + '"><b>' + r.saat + ' · ' + e(k.kisa) + '</b><small>' + e(A.RANDEVU.etiket[r.durum]) + ' · ' + e(r.yer.split(' ·')[0]) + '</small></button>'; }).join('')
+          return '<button class="olay ' + (A.RANDEVU.rozet[r.durum] || '') + '" type="button" data-r="' + r.id + '"><b>' + r.saat + ' · ' + e(k.kisa) + '</b><small>' + e(A.RANDEVU.etiket[r.durum]) + ' · ' + e(yer(r)) + '</small></button>'; }).join('')
           : '<span class="musait">' + (i < 5 ? '09:00–20:00 müsait' : 'Kapalı') + '</span>') + '</div></div>';
     }
     document.getElementById('rvTakvim').innerHTML = h;
-    var sirali = l.slice().sort(function (a, b) { return (a.tarih + a.saat).localeCompare(b.tarih + b.saat); });
-    document.getElementById('rvSay').textContent = l.length;
-    document.getElementById('rvBos').hidden = l.length > 0;
-    document.getElementById('rvListe').innerHTML = sirali.map(function (r) { var k = A.randevuKisi(r);
-      return '<tr><td data-sira="' + r.tarih + r.saat + '"><b>' + A.tarihKisa(r.tarih) + '</b><small class="ap-alt">' + r.saat + ' · ' + r.sure + ' dk</small></td>' +
+  }
+  var L = A.liste({
+    kok: '#rvKart', ad: 'randevu', veri: function () { return A.randevular; },
+    cip: { ad: 'Duruma göre', anahtar: grup, varsayilan: GRUP[ilk] ? ilk : '',
+      secenek: [['', 'Tümü'], ['onay-bekliyor', 'Onay bekliyor'], ['yaklasan', 'Yaklaşan'], ['gecmis', 'Geçmiş']] },
+    secimler: [{ ad: 'hizmet', etiket: 'Hizmet', anahtar: hizmet, secenek: tekil(hizmet) },
+               { ad: 'yer', etiket: 'Yer', anahtar: yer, secenek: tekil(yer) }],
+    ara: function (r) { var k = A.randevuKisi(r); return k.ad + ' ' + k.kisa + ' ' + r.hizmet + ' ' + r.yer + ' ' + (r.not || ''); },
+    ipucu: 'Kişi ya da hizmet ara', aramaAd: 'Randevularda ara',
+    sira: { 0: function (r) { return r.tarih + r.saat; }, 1: function (r) { return A.randevuKisi(r).kisa; } },
+    satir: function (r) { var k = A.randevuKisi(r);
+      return '<tr><td><b>' + A.tarihKisa(r.tarih) + '</b><small class="ap-alt">' + r.saat + ' · ' + r.sure + ' dk</small></td>' +
         '<td>' + (k.danisan ? '<a href="danisan-detay.html?d=' + k.id + '#randevular">' + e(k.kisa) + '</a>' : e(k.kisa) + '<small class="ap-alt">yeni talep</small>') + '</td>' +
         '<td>' + e(r.hizmet) + '<small class="ap-alt">' + e(r.yer) + (r.not ? ' · ' + e(r.not) : '') + '</small></td><td>' + A.randevuRozet(r.durum) + '</td>' +
-        '<td class="eylem"><button class="dugme hayalet kucuk" type="button" data-r="' + r.id + '">Yönet</button></td></tr>'; }).join('');
-  }
+        A.satirEylem({
+          gor: { 'data-r': r.id, etiket: 'Randevuyu görüntüle' },
+          duzenle: DUZ[r.durum] ? { 'data-r': r.id, 'data-rv-eylem': 'ertele', etiket: 'Saati değiştir' } : { pasif: 'geçmiş randevu' },
+          sil: r.durum === 'onay-bekliyor' ? { 'data-r': r.id, 'data-rv-eylem': 'red', etiket: 'Talebi reddet' }
+             : (r.durum === 'onaylandi' || r.durum === 'ertelendi') ? { 'data-r': r.id, 'data-rv-eylem': 'iptal', etiket: 'Randevuyu iptal et' } : null,
+          kilit: 'geçmiş randevu kaydı silinmez',
+          diger: k.danisan ? [{ ikon: 'fa-comment', metin: 'Mesaj gönder', href: 'mesajlar.html?d=' + k.id }, { ikon: 'fa-user', metin: 'Danışan detayı', href: 'danisan-detay.html?d=' + k.id }]
+                           : [{ ikon: 'fa-user-plus', metin: 'Talebi aç', 'data-r': r.id }]
+        }) + '</tr>'; },
+    sonra: function (l) { takvim(l); }
+  });
+  function ciz() { L.ciz(false); }
   document.getElementById('rvOnce').addEventListener('click', function () { bas.setDate(bas.getDate() - 7); ciz(); });
   document.getElementById('rvSonra').addEventListener('click', function () { bas.setDate(bas.getDate() + 7); ciz(); });
-  document.getElementById('rvBosTemizle').addEventListener('click', function () { sd.querySelector('.cip').click(); });
-  if (dur) AP_SEKME_SEC(document.getElementById('t-liste'));
+  if (GRUP[ilk]) AP_SEKME_SEC(document.getElementById('t-liste'));
 
   var secili = null;
   var EYLEM = {
@@ -238,7 +254,11 @@
   };
   document.addEventListener('click', function (ev) {
     var b = ev.target.closest('[data-r]'); if (!b) return;
-    secili = A.bul(A.randevular, b.getAttribute('data-r')); var k = A.randevuKisi(secili);
+    secili = A.bul(A.randevular, b.getAttribute('data-r'));
+    var ist = b.getAttribute('data-rv-eylem');
+    /* satırdaki çöp: detay penceresi açılmadan doğrudan onay sorulur */
+    if (ist === 'iptal' || ist === 'red') { durumSor(ist); return; }
+    var k = A.randevuKisi(secili);
     document.getElementById('mdDetayBas').textContent = k.ad;
     document.getElementById('mdDetayAlt').textContent = A.tarihMetni(secili.tarih, true) + ' · ' + secili.saat;
     document.getElementById('mdDetayDl').innerHTML = '<dt>Hizmet</dt><dd>' + e(secili.hizmet) + '</dd><dt>Süre</dt><dd>' + secili.sure + ' dk</dd><dt>Yer</dt><dd>' + e(secili.yer) + '</dd><dt>Durum</dt><dd>' + A.randevuRozet(secili.durum) + '</dd>' +
@@ -248,20 +268,26 @@
     document.getElementById('mdDetayEylem').innerHTML = (k.danisan ? '<a class="dugme hayalet" href="mesajlar.html?d=' + k.id + '">Mesaj</a>' : '') +
       (ey.length ? ey.map(function (x) { return '<button class="dugme ' + x[2] + '" type="button" data-durum="' + x[0] + '">' + x[1] + '</button>'; }).join('') : '<button class="dugme hayalet" type="button" data-modal-kapat>Kapat</button>');
     AP_MODAL_AC('mdDetay', b);
+    if (ist) { var hd = document.querySelector('#mdDetayEylem [data-durum="' + ist + '"]'); if (hd) hd.click(); }
   });
   document.getElementById('mdDetayEylem').addEventListener('click', function (ev) {
     var b = ev.target.closest('[data-durum]'); if (!b || !secili) return;
     var y = b.getAttribute('data-durum');
     if (y === 'ertele' && document.getElementById('mdErteleAlan').hidden) { document.getElementById('mdErteleAlan').hidden = false; b.textContent = 'Ertelemeyi kaydet'; b.classList.add('birincil'); return; }
-    function uygula() {
+    if (y === 'iptal' || y === 'red') { AP_MODAL_KAPAT(); durumSor(y); return; }
+    durumUygula(y);
+  });
+  /* kitin onay örtüsü (--kat-ortu 97) açık pencerenin (--kat-modal 98) altında kalır:
+     onaydan önce pencere kapanır */
+  function durumSor(y) {
+    AP_ONAY(y === 'red' ? 'Talep reddedilsin mi?' : 'Randevu iptal edilsin mi?', 'Danışana bildirim gider. Son 24 saatte danışan iptali seansı kullanılmış sayar; senin iptalin pakete geri sayılır.', y === 'red' ? 'Reddet' : 'İptal et', function (ok) { if (ok) durumUygula(y); });
+  }
+  function durumUygula(y) {
       if (y === 'ertele') { secili.tarih = document.getElementById('mdErteleTarih').value; secili.saat = document.getElementById('mdErteleSaat').value; secili.durum = 'ertelendi'; secili.not = 'Antrenör erteledi — pakete geri sayılır'; }
       else if (y === 'red') { secili.durum = 'iptal'; secili.not = 'Antrenör uygun değil'; }
       else secili.durum = y;
-      AP_MODAL_KAPAT(); ciz(); AP_SAYAC_TAZELE(); AP_TOAST('Randevu: ' + A.RANDEVU.etiket[secili.durum] + ' (maket)');
-    }
-    if (y === 'iptal' || y === 'red') AP_ONAY(y === 'red' ? 'Talep reddedilsin mi?' : 'Randevu iptal edilsin mi?', 'Danışana bildirim gider. Son 24 saatte danışan iptali seansı kullanılmış sayar; senin iptalin pakete geri sayılır.', y === 'red' ? 'Reddet' : 'İptal et', function (ok) { if (ok) uygula(); });
-    else uygula();
-  });
+      AP_MODAL_KAPAT(); ciz(); AP_SAYAC_TAZELE(); AP_TOAST('Randevu: ' + A.RANDEVU.etiket[secili.durum]);
+  }
   var uye = A.uyeRandevulari();
   document.getElementById('rvUye').innerHTML = uye.length ? uye.map(function (r) {
     return '<div class="ayar-satir"><span class="kisi-avatar" aria-hidden="true">EŞ</span><span class="as-metin"><b>Elif Şahin · ' + e(r.hizmet) + '</b><span class="satir-kunye">' + A.tarihMetni(r.tarih) + ' ' + e(r.saat) + (r.fiyat ? ' · ' + A.para_(r.fiyat) : '') + '</span></span><span class="as-eylem">' + A.randevuRozet(r.durum) + '</span></div>';

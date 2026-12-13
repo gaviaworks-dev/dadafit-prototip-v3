@@ -2,6 +2,7 @@
 <html lang="tr">
 <head>
 <meta charset="utf-8" />
+<script src="assets/js/fit-tohum-surum.js"></script>
   <meta name="robots" content="noindex, nofollow" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <title>Antrenman Oluşturucu — DadaFit · Birkaç seçimle gün gün antrenman planı</title>
@@ -66,6 +67,10 @@
 .wg-body{padding:24px 26px 6px}
 .wg-step{display:none}
 .wg-step.on{display:block;animation:fadeUp .3s var(--ease)}
+/* 2026-12-11 · otomatik ilerleme: hareket azaltma açıksa geçiş kısa ve
+   yalnız opaklık (kayma yok); 280 ms'lik seçim gecikmesi JS'te aynen kalır. */
+@keyframes wgSoluk{from{opacity:0}to{opacity:1}}
+@media (prefers-reduced-motion:reduce){ .wg-step.on{animation:wgSoluk .08s linear} }
 /* R9 · EKSİK ZORUNLU SORU İŞARETİ (Beyar).
    Önce yalnız adım altında tek bir genel uyarı vardı ("zorunlu soruları
    yanıtla") ve HANGİ sorunun eksik olduğu belli olmuyordu — adımda birden
@@ -105,8 +110,22 @@
 .wg-opt small{display:block;font-size:12.5px;font-weight:500;color:var(--muted);line-height:1.5;margin-top:3px}
 .wg-opt .meta{display:inline-flex;align-items:center;gap:6px;margin-top:8px;font-size:11.5px;font-weight:800;letter-spacing:.01em;color:var(--fit-deep);background:var(--fit-tint);border:1px solid var(--fit-line);border-radius:var(--radius-pill);padding:3px 10px}
 .wg-opt[aria-pressed="true"] .meta{background:#fff;border-color:var(--fit)}
-.wg-opt:hover{border-color:var(--fit);background:var(--fit-tint)}
+/* 2026-12-11 · HOVER ≠ SEÇİLİ (team-lead kararı b).
+   Eskiden hover ile seçili AYNI görünüyordu (mavi kenar + mavi zemin) ve
+   otomatik ilerlemede imlecin altına gelen kart "seçili" sanılıyordu.
+   · Seçili: dolu mavi kenarlık (2px etkisi) + açık mavi zemin + sağ üstte
+     dolu onay işareti (renk tek başına taşımasın).
+   · Hover: YALNIZ fare/kalem cihazında (hover:hover) ve yalnız kenarlık tonu.
+   · .az-once: yeni adım açılınca sihirbaz kabına konur, ilk pointermove'da
+     kalkar — imleç kımıldamadan altına gelen karta hover uygulanmaz. */
+.wg-opt{position:relative}
+@media (hover:hover){
+  .wg-card:not(.az-once) .wg-opt:not([aria-pressed="true"]):hover{border-color:var(--fit-line,#b9dcef);background:#fff}
+  .wg-card:not(.az-once) .wg-opt:not([aria-pressed="true"]):hover .ico{background:var(--fit-tint)}
+}
 .wg-opt[aria-pressed="true"]{border-color:var(--fit);background:var(--fit-tint);box-shadow:inset 0 0 0 1px var(--fit)}
+.wg-opt[aria-pressed="true"]::after{content:"\f00c";font-family:"Font Awesome 6 Free";font-weight:900;position:absolute;top:10px;right:10px;width:22px;height:22px;border-radius:50%;display:grid;place-items:center;font-size:11px;line-height:1;color:#fff;background:var(--fit-deep,var(--fit));pointer-events:none}
+.wg-opt.cip[aria-pressed="true"]::after{display:none}   /* hap seçenekte işaret: içi dolan ikon dairesi */
 .wg-opt[aria-pressed="true"] .ico{background:var(--fit);color:#fff}
 .wg-opt:focus-visible{outline:3px solid var(--fit);outline-offset:2px}
 /* ================= R8/23 · DIKKAT DURUMU KIRMIZI VURGU =================
@@ -120,7 +139,8 @@
  IKINCI ISARET (renk tek basina degil): (a) gorunur "Dikkat" rozeti + ucgen
  ikon, (b) 1.5px yerine 2px kenarlik + sol 4px seritten ayri ic golge,
  (c) ikon kutusu dolu kirmiziya donuyor. Renk gormeyen de ayirt eder. */
-.wg-opt[data-risk="1"]:hover{border-color:#A32B10;background:#FFF5F2}
+@media (hover:hover){ .wg-card:not(.az-once) .wg-opt[data-risk="1"]:not([aria-pressed="true"]):hover{border-color:#E7B4A6;background:#fff} }
+.wg-opt[data-risk="1"][aria-pressed="true"]::after{background:#A32B10}
 .wg-opt[data-risk="1"][aria-pressed="true"]{
   border-color:#A32B10;background:#FFF5F2;
   box-shadow:inset 0 0 0 1px #A32B10, inset 4px 0 0 #A32B10}
@@ -160,19 +180,17 @@
 .wg-govde svg{width:100%;height:100%;display:block}
 .wg-govde .an-govde{opacity:.86;transition:opacity .18s var(--ease)}
 .wg-govde .an-bolge{fill:transparent;pointer-events:none;transition:fill .18s var(--ease)}
-.wg-opt.govde:hover .wg-govde .an-govde,
 .wg-opt.govde[aria-pressed="true"] .wg-govde .an-govde{opacity:1}
-.wg-opt.govde:hover .wg-govde .an-bolge{fill:color-mix(in srgb,var(--fit) 18%,transparent)}
+@media (hover:hover){ .wg-card:not(.az-once) .wg-opt.govde:not([aria-pressed="true"]):hover .wg-govde .an-govde{opacity:1} }
 .wg-opt.govde[aria-pressed="true"] .wg-govde .an-bolge{fill:color-mix(in srgb,var(--fit) 34%,transparent)}
 @supports not (color: color-mix(in srgb, red 50%, transparent)){
-  .wg-opt.govde:hover .wg-govde .an-bolge{fill:rgba(0,150,227,.18)}
   .wg-opt.govde[aria-pressed="true"] .wg-govde .an-bolge{fill:rgba(0,150,227,.34)}
 }
 .wg-govde-yok{background:var(--fit-tint);border-radius:var(--radius-md)}
 /* 2026-12-11 · PNG yedeği (SVG satır içine alınamadığında) — aynı oran,
    aynı seçili/üstünde dili (opaklık + seçilide yeşil hale). */
 .wg-govde-img{width:100%;height:100%;object-fit:contain;display:block;opacity:.86;transition:opacity .18s var(--ease),filter .18s var(--ease)}
-.wg-opt.govde:hover .wg-govde-img{opacity:1}
+@media (hover:hover){ .wg-card:not(.az-once) .wg-opt.govde:not([aria-pressed="true"]):hover .wg-govde-img{opacity:1} }
 .wg-opt.govde[aria-pressed="true"] .wg-govde-img{opacity:1;filter:drop-shadow(0 0 10px color-mix(in srgb,var(--fit) 45%,transparent))}
 
 /* ---- ALT BAR ---- */
@@ -342,6 +360,7 @@
      kanon/alt-cubuk.css + kanon/alt-cubuk.html -->
 <link rel="stylesheet" href="../kanon/alt-cubuk.css">
 <link rel="stylesheet" href="../kanon/hero.css">
+<link rel="stylesheet" href="assets/css/fit-sayfa-antrenman-olusturucu.css" />
 </head>
 <body data-brand="fit" data-fit-page="antrenman-olusturucu-v1">
 
@@ -427,14 +446,14 @@
 <section class="sec sec-fit brif-eki" style="background:var(--bg-cream)" data-durum-kap>
   <div class="wrap">
     <div class="sec-head"><div>
-        <span class="eyebrow"><i class="fa-solid fa-wand-magic-sparkles" aria-hidden="true"></i> Sonuç ekranı</span>
-        <h2>Planını programlarına ekle</h2><p class="lead">Sonuç ekranının ana düğmesi tektir; başlangıç günü ve hatırlatma saati sorulur.</p>
+        <span class="eyebrow"><i class="fa-solid fa-wand-magic-sparkles" aria-hidden="true"></i> Son adım</span>
+        <h2>Planını programlarına ekle</h2><p class="lead">Başlangıç gününü ve hatırlatma saatini seç; planın programlarına eklensin.</p>
       </div></div>
-    <div class="durum-serit" role="group" aria-label="Tasarım durumu"><span><i class="fa-solid fa-layer-group" aria-hidden="true"></i> Durum</span><div class="fit-tabs" role="tablist"><button class="fit-tab" type="button" role="tab" data-durum="sonuc" aria-selected="true">Sonuç</button><button class="fit-tab" type="button" role="tab" data-durum="saglik" aria-selected="false">Sağlık uyarısı (riskli yanıt)</button><button class="fit-tab" type="button" role="tab" data-durum="girissiz" aria-selected="false">Girişsiz (kaydetmek için kayıt)</button></div></div>
-<div data-d="sonuc" class="iki-kolon"><div class="yigin">
-  <div class="kutu " ><div class="kutu-bas"><h3>Planın hazır</h3><span class="fp-badge wait"><i class="fa-solid fa-crown" aria-hidden="true"></i> Pro Max: planın geçmişine göre güncellenir</span></div><p>Yedi soru: vücut modeli, hedef, seviye, ekipman (çoklu seçim), odak bölge (isteğe bağlı), haftalık gün sayısı, sağlık durumu.</p><ol class="adimlar" aria-label="7 sorunun 7'si tamam"><li class="tamam"></li><li class="tamam"></li><li class="tamam"></li><li class="tamam"></li><li class="tamam"></li><li class="tamam"></li><li class="tamam"></li></ol><ul class="satirlar"><li class="satir "><span class="no">1</span><div><b>Gün 1 · Üst Vücut A</b><span>İtiş ağırlıklı · 5 hareket · 30 dk</span></div></li><li class="satir "><span class="no">2</span><div><b>Gün 2 · Alt Vücut A</b><span>Bacak ağırlıklı · 5 hareket · 30 dk</span></div></li><li class="satir "><span class="no">3</span><div><b>Gün 3 · Tüm Vücut</b><span>Core ağırlıklı · 6 hareket · 35 dk</span></div></li></ul></div>
+    <div class="durum-serit" role="group" aria-label="Tasarım durumu"><span><i class="fa-solid fa-layer-group" aria-hidden="true"></i> Durum</span><div class="fit-tabs" role="tablist"><button class="fit-tab" type="button" role="tab" data-durum="sonuc" aria-selected="true">Sonuç</button><button class="fit-tab" type="button" role="tab" data-durum="saglik" aria-selected="false">Sağlık uyarısı</button><button class="fit-tab" type="button" role="tab" data-durum="girissiz" aria-selected="false">Giriş yapmadan</button></div></div>
+<div data-d="sonuc" class="iki-kolon esit ao-sonuc"><div class="yigin">
+  <div class="kutu " ><div class="kutu-bas"><h3>Planın hazır</h3><span class="fp-badge wait"><i class="fa-solid fa-crown" aria-hidden="true"></i> Pro Max: planın geçmişine göre güncellenir</span></div><p class="ao-ozet" id="aoOzet">Kas kazanma · Orta seviye · Dambıl · Haftada 3 gün</p><ol class="adimlar" aria-label="7 sorunun 7'si tamam"><li class="tamam"></li><li class="tamam"></li><li class="tamam"></li><li class="tamam"></li><li class="tamam"></li><li class="tamam"></li><li class="tamam"></li></ol><ul class="satirlar"><li class="satir "><span class="no">1</span><div><b>Gün 1 · Üst Vücut A</b><span>İtiş ağırlıklı · 5 hareket · 30 dk</span></div></li><li class="satir "><span class="no">2</span><div><b>Gün 2 · Alt Vücut A</b><span>Bacak ağırlıklı · 5 hareket · 30 dk</span></div></li><li class="satir "><span class="no">3</span><div><b>Gün 3 · Tüm Vücut</b><span>Core ağırlıklı · 6 hareket · 35 dk</span></div></li></ul></div>
 </div><div class="yigin">
-  <div class="kutu " ><div class="kutu-bas"><h3>Başlamadan önce</h3></div><div class="fk-field"><label class="fk-label" for="aoGun">Başlangıç günü</label><input class="fk-input" id="aoGun" type="date" data-fts placeholder="" value="" /></div><div class="fk-field"><label class="fk-label" for="aoSaat">Hatırlatma saati</label><input class="fk-input" id="aoSaat" type="time" data-fts placeholder="" value="19:00" /></div><div class="sira ust"><a class="btn btn-fit" href="fit-programlarim.html" ><i class="fa-solid fa-play" aria-hidden="true"></i> Programlarıma Ekle ve Başla</a></div><div class="sira ust"><button class="btn btn-ghost" type="button" ><i class="fa-solid fa-link" aria-hidden="true"></i> Plan Linkini Paylaş</button></div></div>
+  <div class="kutu " ><div class="kutu-bas"><h3>Başlamadan önce</h3></div><div class="fk-field"><label class="fk-label" for="aoGun">Başlangıç günü</label><input class="fk-input" id="aoGun" type="date" data-fts placeholder="" value="" /></div><div class="fk-field"><label class="fk-label" for="aoSaat">Hatırlatma saati</label><input class="fk-input" id="aoSaat" type="time" data-fts placeholder="" value="19:00" /></div><div class="sira ust ao-eylem"><a class="btn btn-fit" href="fit-programlarim.html" ><i class="fa-solid fa-play" aria-hidden="true"></i> Programlarıma Ekle ve Başla</a><button class="btn btn-ghost" type="button" ><i class="fa-solid fa-link" aria-hidden="true"></i> Plan Linkini Paylaş</button></div></div>
 </div></div>
 <div data-d="saglik"><div class="kutu " ><div class="kutu-bas"><h3>Önce sağlığın</h3></div><p>Verdiğin yanıta göre başlamadan önce bir hekime danışmanı öneririz. Planı yine de görebilirsin; yoğunluk en düşük seviyeden başlar.</p><div class="sira ust"><a class="btn btn-ghost" href="saglik-bilgilendirme-v1.html" ><i class="fa-solid fa-shield-heart" aria-hidden="true"></i> Sağlık Bilgilendirmeyi Oku</a><button class="btn btn-fit" type="button" ><i class="fa-solid fa-arrow-right" aria-hidden="true"></i> Düşük Yoğunlukla Devam Et</button></div></div></div>
 <div data-d="girissiz"><div class="kutu " ><div class="lib-empty show"><div class="ico"><i class="fa-solid fa-user-plus" aria-hidden="true"></i></div><h3>Planını kaydetmek için kayıt ol</h3><p>Planın hazır. Kayıt olunca Programlarım'a eklenir ve kaldığın yerden devam edersin.</p><a class="btn btn-fit" href="fit-giris.html?tab=kayit&return=antrenman-olusturucu-v1.html" ><i class="fa-solid fa-user-plus" aria-hidden="true"></i> Kayıt Ol ve Planı Kaydet</a></div></div></div>
@@ -818,7 +837,7 @@ var KURALLAR = {
     var taban = havuzSuz([]).length;
     return Object.keys(KURALLAR.ekipman).map(function(v){
       var m = kume[v]
-        ? 'havuz ' + havuzSuz(kume[v]).length + ' hareket'
+        ? havuzSuz(kume[v]).length + ' hareket'
         : '+' + (havuzSuz([v]).length - taban) + ' hareket';
       return {v:v, t:KURALLAR.ekipman[v], d:META.ekipman[v].d, m:m, i:META.ekipman[v].i};
     });
@@ -853,20 +872,20 @@ var KURALLAR = {
   /* ---- ADIMLAR — 5 adım, 7 soru (sayaç soruyu sayar: soruSayac) ---- */
   var ADIMLAR = [
     {ad:'Vücut modeli', lead:'Gövde modeli yalnız görseli belirler; planın hareketleri seçimlerinden çıkar.', s:[
-      {k:'cinsiyet', q:'Hangi vücut modeliyle çalışalım?', h:'Bir tane seç. Gövde çizimleri DadaFit’in kendi anatomi haritasından geliyor.', kol:2, o:opsCinsiyet()}
+      {k:'cinsiyet', q:'Hangi vücut modeliyle çalışalım?', h:'Bir tane seç.', kol:2, o:opsCinsiyet()}
     ]},
     {ad:'Hedefin', lead:'Hedef, planın hacmini ve yoğunluğunu belirliyor — set, tekrar ve dinlenmeyi doğrudan değiştirir.', s:[
       {k:'hedef', q:'Bu planla neyi hedefliyorsun?', h:'Bir tane seç — set ve tekrar aralığını en çok bu belirler.', kol:1, o:opsHedef()}
     ]},
     {ad:'Seviyen', lead:'Seviye hem set sayısını hem gün başına hareket sayısını, hem de hareket karmaşıklığını ayarlıyor.', s:[
-      {k:'seviye', q:'Kendini nerede görüyorsun?', h:'Doğru cevap yok; rahat ettiğin yeri seç. Aşağıdaki ölçütler DadaFit’in kendi eşikleridir.', kol:1, o:opsSeviye()}
+      {k:'seviye', q:'Kendini nerede görüyorsun?', h:'Doğru cevap yok; sana en yakın tanımı seç.', kol:1, o:opsSeviye()}
     ]},
-    {ad:'Ekipman ve odak', lead:'Neyin var ve neye ağırlık vermek istiyorsun. Ekipman havuzu süzer; odak yalnız sıralamayı değiştirir.', s:[
-      {k:'ekipman', q:'Neye erişimin var?', h:'Birden fazla seçebilirsin. Ekipmansız da tam bir plan çıkar — ekipman istemeyen ' +
+    {ad:'Ekipman ve odak', lead:'Neyin var ve neye ağırlık vermek istiyorsun? Ekipman hangi hareketlerin plana girebileceğini belirler; odak yalnızca öne çıkanı değiştirir.', s:[
+      {k:'ekipman', q:'Neye erişimin var?', h:'Birden fazla seçebilirsin. Ekipmanın olmasa da tam bir plan çıkar: ' +
         KURALLAR.havuz.filter(function(h){ return !h.gerek.length; }).length +
-        ' hareket her seçimde havuzda kalır, üçü çekiş kalıbında.', kol:3, kolM:1, cok:true,
+        ' hareket hiç ekipman istemez.', kol:3, kolM:1, cok:true,
         tek:KURALLAR.ekipmanSuzme.tekKip, o:opsEkipman()},
-      {k:'odak', q:'Öne çıkarmak istediğin bir bölge var mı?', h:'İsteğe bağlı. Seçmezsen plan dengeli dağıtılır; seçersen o bölge sıralamada öne geçer, başkası havuzdan düşmez.', kol:4, cip:true, cok:true, ops:true, o:opsOdak()}
+      {k:'odak', q:'Öne çıkarmak istediğin bir bölge var mı?', h:'İsteğe bağlı. Seçmezsen plan dengeli dağılır; seçersen o bölge öne çıkar, diğer bölgeler plandan çıkmaz.', kol:4, cip:true, cok:true, ops:true, o:opsOdak()}
     ]},
     {ad:'Haftan', lead:'Gün sayısı bölünmeyi belirliyor. Son soru güvenlik içindir; yanıtına göre plan yerine uzman yönlendirmesi çıkabilir.', s:[
       {k:'gun', q:'Haftada kaç gün ayırabilirsin?', h:'3 gün tüm vücut · 4 gün üst/alt · 5–6 gün itiş/çekiş/bacak.', kol:4, o:opsGun()},
@@ -1106,26 +1125,26 @@ var KURALLAR = {
   function gerekce(plan, gun){
     var out = [];
     var kalipAd = gun.g.kalip.map(function(k){ return KURALLAR.kaliplar[k]; }).join(' + ');
-    out.push('<i>' + esc(kalipAd) + '</i> kalıbı bu günün omurgası');
+    out.push('Bugünün ana hareket türleri: <i>' + esc(kalipAd) + '</i>');
 
     /* vurgu yalnız günün birden çok kalıbı varsa bilgi taşır; tek kalıplı
        günde vurgu kalıbın kendisidir, tekrar yazmanın anlamı yok */
     if(gun.g.kalip.length > 1){
-      out.push('vurgu: <i>' + esc(gun.g.vurgu.map(function(k){ return KURALLAR.kaliplar[k]; }).join(' · ')) + '</i>');
+      out.push('Öne çıkan: <i>' + esc(gun.g.vurgu.map(function(k){ return KURALLAR.kaliplar[k]; }).join(' · ')) + '</i>');
     }
 
     var gruplar = [];
     gun.sec.forEach(function(r){
       if(gruplar.indexOf(r.h.birincil) < 0) gruplar.push(r.h.birincil);
     });
-    out.push('çalışan gruplar: <i>' + esc(gruplar.map(function(g){ return KURALLAR.gruplar[g]; }).join(' · ')) + '</i>');
+    out.push('Çalışan kas grupları: <i>' + esc(gruplar.map(function(g){ return KURALLAR.gruplar[g]; }).join(' · ')) + '</i>');
 
     /* hedefin en ağır bastığı kalıp bu günün kalıbı mı — kalipAgirlik'ten */
     var ag = plan.hd.kalipAgirlik, enYuksek = null, enDeger = -1;
     Object.keys(ag).forEach(function(k){ if(ag[k] > enDeger){ enDeger = ag[k]; enYuksek = k; } });
     if(gun.g.kalip.indexOf(enYuksek) > -1){
-      out.push('<i>' + esc(plan.hd.ad) + '</i> hedefi <i>' + esc(KURALLAR.kaliplar[enYuksek]) +
-               '</i> kalıbına ağırlık verdiriyor (+' + enDeger + ')');
+      out.push('<i>' + esc(plan.hd.ad) + '</i> hedefin için <i>' + esc(KURALLAR.kaliplar[enYuksek]) +
+               '</i> hareketleri öne alındı');
     }
 
     var r0 = recete(gun.sec[0].h, plan.sv, plan.hd);
@@ -1134,30 +1153,29 @@ var KURALLAR = {
 
     var icinde = gun.sec.filter(function(r){ return gun.g.kalip.indexOf(r.h.kalip) > -1; }).length;
     if(icinde === 0){
-      out.push('⚠ elindeki havuzda <i>' + esc(kalipAd) + '</i> kalıbında hiç hareket yok — ' +
-               'gün tamamen tamamlayıcı hareketlerle kuruldu');
+      out.push('⚠ Seçtiğin ekipmanla <i>' + esc(kalipAd) + '</i> türünde hareket yok; ' +
+               'gün benzer hareketlerle kuruldu');
     } else if(icinde * 2 < gun.sec.length){
-      out.push('havuz bu kalıpta sınırlı olduğu için gün tamamlayıcı hareketlerle dolduruldu (' +
-               icinde + '/' + gun.sec.length + ' hareket günün kalıbında)');
+      out.push('Seçtiğin ekipmanla bu türde az hareket var; gün benzer hareketlerle tamamlandı (' +
+               gun.sec.length + ' hareketin ' + icinde + ' tanesi bugünün türünden)');
     }
     if(gun.N < plan.sv.hareket){
-      out.push('gün ' + gun.N + ' harekete ölçeklendi: seviye ' + plan.sv.hareket +
-               ' isterdi, havuzda bu kalıpta ' + gun.kalipta + ' hareket var');
+      out.push('Seviyen için günde ' + plan.sv.hareket + ' hareket öngörülür; seçtiğin ekipmanla bu türde ' +
+               'az hareket olduğu için bugün ' + gun.N + ' hareket var');
     }
 
     /* TEKRAR YASAĞI — tuttuysa sessiz, esnediyse GÜNÜN KENDİ satırında
        sebebiyle birlikte yazılıyor (H3-KURALLAR.md §8). */
     if(gun.tekrar.length){
-      out.push('⚠ tekrar yasağı bu günde esnedi: <i>' +
+      out.push('⚠ <i>' +
                esc(gun.tekrar.map(function(h){ return h.ad; }).join(' · ')) +
-               '</i> haftada ikinci kez geçiyor — ' + plan.havuz.length +
-               ' hareketlik havuzda bu günün kalıbında (' +
+               '</i> bu hafta ikinci kez geçiyor: seçtiğin ekipmanla bugünün türünde (' +
                esc(gun.g.kalip.map(function(k){ return KURALLAR.kaliplar[k]; }).join(' + ')) +
-               ') kullanılmamış hareket kalmadı');
+               ') yeni hareket kalmadı');
     }
 
-    out.push('<i>' + esc(plan.ek.map(function(e){ return KURALLAR.ekipman[e]; }).join(' · ')) + '</i> havuzuyla kuruldu (' +
-             plan.havuz.length + ' hareket)');
+    out.push('Seçtiğin ekipmanla (<i>' + esc(plan.ek.map(function(e){ return KURALLAR.ekipman[e]; }).join(' · ')) + '</i>) yapılabilen ' +
+             plan.havuz.length + ' hareketten seçildi');
     return out;
   }
 
@@ -1323,21 +1341,20 @@ var KURALLAR = {
         });
       });
       uyari += '<div class="wg-uyari"><i class="fa-solid fa-circle-info" aria-hidden="true"></i>' +
-        '<p>Seçtiğin ekipmanla kurulan ' + plan.havuz.length + ' hareketlik havuzda <b>' +
+        '<p>Seçtiğin ekipmanla <b>' +
         esc(plan.bosKalip.map(function(k){ return KURALLAR.kaliplar[k]; }).join(' · ')) +
-        '</b> kalıbında hiç hareket yok; o günler tamamlayıcı hareketlerle kuruldu.' +
-        (acan.length ? ' Şunlardan birini eklersen bu kalıp açılır: <b>' +
+        '</b> türünde hareket yapılamıyor; o günler benzer hareketlerle kuruldu.' +
+        (acan.length ? ' Şunlardan birini eklersen bu hareketler de plana girer: <b>' +
           esc(acan.map(function(g){ return KURALLAR.ekipman[g]; }).join(' · ')) + '</b>.' : '') +
         '</p></div>';
     }
     /* TEKRAR YASAĞI ESNEDİYSE — kullanıcı sebebini burada da görüyor */
     if(plan.dusus){
       uyari += '<div class="wg-uyari"><i class="fa-solid fa-repeat" aria-hidden="true"></i>' +
-        '<p>Aynı hareket <b>haftada yalnız bir gün</b> geçer. Bu planda ' +
-        plan.havuz.length + ' hareketlik havuz bazı günlerin kalıbında tükendiği için kural <b>' +
-        plan.dusus + ' yerde esnedi</b>; o hareketler haftada ikinci kez geçiyor ve ' +
+        '<p>Normalde aynı hareket <b>haftada yalnız bir gün</b> geçer. Seçtiğin ekipmanla bazı günlerde ' +
+        'yeni hareket kalmadığı için <b>' + plan.dusus + ' hareket</b> haftada ikinci kez geçiyor; ' +
         'hangileri olduğu ilgili günün <i>“Neden bu gün böyle”</i> kutusunda yazılı. ' +
-        'Daha fazla ekipman seçmek havuzu büyütür ve tekrarı azaltır.</p></div>';
+        'Daha fazla ekipman seçersen tekrar azalır.</p></div>';
     }
     return '<div class="wg-ozet">' +
       '<span><i class="fa-solid fa-calendar-week"></i> ' + plan.gunler.length + ' gün · ' + esc(plan.bolunme.ad) + '</span>' +
@@ -1345,7 +1362,7 @@ var KURALLAR = {
       '<span><i class="fa-solid fa-signal"></i> ' + esc(plan.sv.ad) + '</span>' +
       '<span><i class="fa-solid fa-list-check"></i> Gün başına ' +
         (enAz === enCok ? enAz : enAz + '–' + enCok) + ' hareket · toplam ' + toplam + '</span>' +
-      '<span><i class="fa-solid fa-dumbbell"></i> ' + plan.havuz.length + ' hareketlik havuz</span>' +
+      '<span><i class="fa-solid fa-dumbbell"></i> ' + plan.havuz.length + ' hareket arasından</span>' +
       '</div>' + uyari;
   }
   /* alternatif slug → görünen ad (havuzdan okunur, ikinci liste yok) */
@@ -1397,32 +1414,28 @@ var KURALLAR = {
   }
   function nasilHtml(risk){
     var kural = risk
-      ? ['<b>Durum yanıtın</b> → kişiye özel antrenman planı üretilmez; uzmana ve sağlık bilgilendirmesine yönlendirilir.',
-         '<b>Hedefin</b> → yalnız <i>okunacak</i> rehber içeriği seçilir, uygulama önerilmez.']
-      : ['<b>Ekipmanın</b> → havuzu süzen tek eksen. Ekipman istemeyen ' +
+      ? ['<b>Sağlık yanıtın</b> → sana özel antrenman planı hazırlamadık; önce bir uzmana danışmanı ve sağlık bilgilendirmesini okumanı öneriyoruz.',
+         '<b>Hedefin</b> → sana yalnızca <i>okuyabileceğin</i> rehber içerikleri gösteriyoruz; uygulama önermiyoruz.']
+      : ['<b>Ekipmanın</b> → hangi hareketlerin plana girebileceğini belirler. ' +
            KURALLAR.havuz.filter(function(h){ return !h.gerek.length; }).length +
-           ' hareket her seçimde havuzda kalır; bu yüzden hiçbir bileşim boş plan veremez.',
-         '<b>Gün sayın</b> → bölünmeyi belirler: 3 tüm vücut · 4 üst/alt · 5–6 itiş/çekiş/bacak.',
-         '<b>Hedefin</b> → tekrar aralığını, set ekini, dinlenme çarpanını ve hangi kalıba ağırlık verileceğini belirler.',
-         '<b>Seviyen</b> → set sayısını, dinlenmeyi ve gün başına hareket sayısını belirler; seviyenin üstündeki hareketler <i>elenmez</i>, sıralamada geriye düşer.',
-         '<b>Odağın</b> → yalnız puan ekler. Seçmediğin bölge havuzdan çıkmaz.',
-         '<b>Gün içi denge</b> → aynı gün içinde aynı kas grubundan en fazla ' + KURALLAR.puan.gunIciGrupTavan +
-           ' hareket; çok kalıplı günde (tüm vücut, üst/alt) tek bir kalıp günü kaplayamaz. ' +
-           'Bu iki tavan da <i>eleyici değil</i>: günün kalıbında başka hareket kalmadıysa gevşerler.',
-         '<b>Tekrar yasağı</b> → aynı hareket <i>haftada yalnız bir gün</i> geçer (havuz ' +
-           KURALLAR.havuz.length + ' kalem). Yasak, o günün kalıbında kullanılmamış hareket kaldığı ' +
-           'sürece mutlaktır; tükenirse plan boş kalmasın diye kural esner ve <i>esnediği yer ' +
-           'gün gerekçesinde yazılır</i>.'];
+           ' hareket hiç ekipman istemez; bu yüzden plan hiçbir seçimde boş kalmaz.',
+         '<b>Gün sayın</b> → haftanın nasıl bölüneceğini belirler: 3 gün tüm vücut · 4 gün üst/alt · 5–6 gün itiş/çekiş/bacak.',
+         '<b>Hedefin</b> → tekrar aralığını, set ve dinlenme süresini, hangi hareket türünün öne çıkacağını belirler.',
+         '<b>Seviyen</b> → set sayısını, dinlenmeyi ve günlük hareket sayısını belirler; zor hareketler plandan çıkmaz, sıranın sonuna geçer.',
+         '<b>Odağın</b> → seçtiğin bölgeyi öne çıkarır; diğer bölgeler plandan çıkmaz.',
+         '<b>Gün içi denge</b> → aynı gün aynı kas grubundan en fazla ' + KURALLAR.puan.gunIciGrupTavan +
+           ' hareket olur; tüm vücut ve üst/alt günlerinde tek bir hareket türü günü kaplamaz. ' +
+           'Seçtiğin ekipmanla başka hareket kalmadıysa bu sınır esneyebilir.',
+         '<b>Tekrarsız hafta</b> → aynı hareket <i>haftada yalnız bir gün</i> geçer. ' +
+           'Seçtiğin ekipmanla yeni hareket kalmadıysa bir hareket ikinci kez gelebilir; o zaman ilgili günde yazar.'];
     return '<div class="wg-how"><h3>Bu plan nasıl kuruldu?</h3><ul>' +
            kural.map(function(k){ return '<li>' + k + '</li>'; }).join('') +
-           '</ul><p class="wg-how-note">Motor <b>deterministiktir</b>: aynı seçim her zaman aynı planı verir — ' +
-           'bu yüzden plan bağlantısı paylaşılabilir. Kural tablosunun tamamı ' +
-           '<b>tasks/H3-KURALLAR.md</b> dosyasındadır; kod o tablodan okur. ' +
+           '</ul><p class="wg-how-note">Aynı seçimler her zaman aynı planı verir; bu yüzden plan bağlantısını paylaşabilirsin. ' +
            'Hiçbir öneri teşhis ya da reçete değildir.</p></div>';
   }
   function baglantiHtml(){
     return '<div class="wg-link"><h3>Planın bağlantısı</h3>' +
-      '<p>Bağlantı planı değil <b>seçimlerini</b> taşır; açan kişide motor aynı planı yeniden kurar.</p>' +
+      '<p>Bağlantı <b>seçimlerini</b> taşır; açan kişi aynı planı görür.</p>' +
       '<div class="wg-link-row">' +
       '<input type="text" id="wgUrl" readonly value="' + esc(planUrl()) + '" aria-label="Plan bağlantısı" />' +
       '<button class="btn btn-ghost" type="button" id="wgCopy"><i class="fa-solid fa-copy"></i> Bağlantıyı kopyala</button>' +
@@ -1517,13 +1530,13 @@ var KURALLAR = {
     var acik = girisVar();
     var kapi = acik ? '' :
       ' data-lg-gate data-lg-title="Planı kaydetmek için giriş yap"' +
-      ' data-lg-desc="Kaydedilen plan hesabına bağlanır; Planım\'da gün gün durur ve her hareketi işaretlersin. Girmesen de plan kaybolmaz — sayfadaki plan bağlantısı seçimlerini taşır."';
+      ' data-lg-desc="Kaydedilen plan hesabına bağlanır; Planım\'da gün gün durur ve her hareketi işaretlersin. Giriş yapmasan da plan kaybolmaz; bu sayfanın bağlantısı seçimlerini saklar."';
     return '<div class="wg-kaydet" id="wgKaydetKutu">' +
       '<span class="kico"><i class="fa-solid fa-' + (acik ? 'bookmark' : 'lock') + '" aria-hidden="true"></i></span>' +
       '<span class="kt"><b>Planı kaydet</b>' +
       '<p>' + (acik
         ? 'Planım sayfana düşer; her hareketi <b>tamamlandı · yarım · atlandı</b> diye işaretlersin.'
-        : 'Kaydetmek için giriş gerekiyor. Girmesen de plan kaybolmaz: aşağıdaki <b>bağlantı</b> seçimlerini taşır.') +
+        : 'Kaydetmek için giriş yapman gerekiyor. Giriş yapmasan da plan kaybolmaz; bu sayfanın <b>bağlantısı</b> seçimlerini saklar.') +
       '</p></span>' +
       '<span class="ke"><button class="btn btn-fit" type="button" id="wgKaydet"' + kapi + '>' +
       '<i class="fa-solid fa-bookmark"></i> Planı Kaydet</button></span></div>';
@@ -1564,6 +1577,27 @@ var KURALLAR = {
       '<small>Genel bilgi — uygulama değil, okuma</small></span>' +
       '<i class="fa-solid fa-arrow-right go" aria-hidden="true"></i></a>' +
       '</div>';
+  }
+  /* "Planın hazır" kartı (alttaki bölüm) — kullanıcının KENDİ seçimlerinin
+     kısa özeti ve gün listesi. Sihirbaz bitince plandan doldurulur; o ana
+     kadar varsayılan bir özet durur. */
+  function sonucOzetYaz(){
+    var plan = sonPlan; if(!plan) return;
+    var oz = document.getElementById('aoOzet');
+    if(oz){
+      var ek = secili('ekipman').map(function(e){ return KURALLAR.ekipman[e]; }).join(' + ');
+      oz.textContent = [plan.hd.ad, plan.sv.ad + (/[ıa]$/.test(plan.sv.ad) ? ' seviye' : /ç$/.test(plan.sv.ad) ? ' seviyesi' : ' seviye'), ek, 'Haftada ' + plan.gunler.length + ' gün']
+        .filter(Boolean).join(' · ');
+    }
+    var kart = oz && oz.closest('.kutu');
+    var ul = kart && kart.querySelector('ul.satirlar');
+    if(ul){
+      ul.innerHTML = plan.gunler.map(function(gun, i){
+        var tur = (gun.g.vurgu && gun.g.vurgu.length ? gun.g.vurgu : gun.g.kalip)[0];
+        return '<li class="satir "><span class="no">' + (i + 1) + '</span><div><b>Gün ' + (i + 1) + ' · ' + esc(gun.g.ad) +
+               '</b><span>' + esc(KURALLAR.kaliplar[tur]) + ' ağırlıklı · ' + gun.sec.length + ' hareket</span></div></li>';
+      }).join('');
+    }
   }
   function sonucHtml(){
     if(riskli()) return riskHtml() + secimlerinHtml() + nasilHtml(true) + altAksiyonHtml();
@@ -1620,8 +1654,25 @@ var KURALLAR = {
     });
   }
 
+  /* .az-once — adım değişince sihirbaz kartına konur; imleç gerçekten
+     kımıldayınca (ilk pointermove) kalkar. Böylece yeni adımda imlecin
+     altına "kendiliğinden" gelen karta hover vurgusu uygulanmaz. */
+  var kartE = document.querySelector('.wg-card'), azBekliyor = false;
+  function azOnce(){
+    if(!kartE) return;
+    kartE.classList.add('az-once');
+    if(azBekliyor) return;            /* tek dinleyici yeter */
+    azBekliyor = true;
+    window.addEventListener('pointermove', function kaldir(){
+      kartE.classList.remove('az-once');
+      azBekliyor = false;
+      window.removeEventListener('pointermove', kaldir);
+    });
+  }
+
   function goster(kaydir){
     sonucta = adim === ADIMLAR.length;
+    azOnce();
 
     body.querySelectorAll('.wg-step').forEach(function(st){
       st.classList.toggle('on', +st.getAttribute('data-ix') === adim);
@@ -1640,7 +1691,7 @@ var KURALLAR = {
         : 'Aşağıdaki plan verdiğin ' + sayiAd(tumSorular().length) + ' yanıttan hesaplandı. Her hareket kütüphanedeki kartına gider.';
       footE.style.display = 'none';
       warnE.classList.remove('on');
-      if(!riskli()) urlYaz();
+      if(!riskli()){ urlYaz(); sonucOzetYaz(); }
     } else {
       var g = ADIMLAR[adim];
       titleE.textContent = g.ad;
@@ -1662,11 +1713,24 @@ var KURALLAR = {
       nextE.innerHTML = adim === ADIMLAR.length - 1
         ? 'Planı oluştur <i class="fa-solid fa-wand-magic-sparkles"></i>'
         : 'İleri <i class="fa-solid fa-arrow-right"></i>';
-      nextE.disabled = false;
+      /* 2026-12-11 · Gastro "Bugün ne pişirsem" gibi: adım tamamlanana dek
+         İleri PASİF (fit-ortak.css .btn[disabled] → opaklık .45). */
+      nextE.disabled = !adimTam(adim);
       warnE.classList.remove('on');
       body.querySelectorAll('.wg-q.eksik').forEach(function(el){ el.classList.remove('eksik'); });  /* R9 */
     }
-    if(kaydir) window.scrollTo({top:document.querySelector('.wg-wrap').offsetTop - 130, behavior:'smooth'});
+    if(kaydir){
+      var azHareket = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+      /* KUSUR DÜZELTMESİ (2026-12-11): `offsetTop` bölüme göreliydi (74 / 44 px),
+         sayfa her adımda EN TEPEYE (hero'ya) kaçıyordu — otomatik ilerlemede
+         her seçimden sonra sihirbaz gözden çıkıyordu. Gerçek konum alınıyor;
+         adım rayı sabit başlığın 16 px altına gelir. */
+      var wrapEl = document.querySelector('.wg-wrap');
+      var basH = parseInt(getComputedStyle(document.documentElement).getPropertyValue('--fit-header-h'), 10) || 113;
+      var hedefY = wrapEl.getBoundingClientRect().top + window.pageYOffset - basH - 16;
+      /* yalnız sihirbazın başı ekranın üstünde kaldıysa yukarı çek */
+      if(wrapEl.getBoundingClientRect().top < basH) window.scrollTo({top:Math.max(0, hedefY), behavior: azHareket ? 'auto' : 'smooth'});
+    }
   }
 
   /* ---- seçenek tıklaması — "yok" seçenekleri çoklu listede diğerlerini temizler ---- */
@@ -1698,7 +1762,62 @@ var KURALLAR = {
     warnE.classList.remove('on');
   });
 
-  backE.addEventListener('click', function(){ if(adim > 0){ adim--; goster(true); } });
+  /* =================================================================
+     OTOMATİK İLERLEME (revize, 2026-12-11)
+     Referans: dadagastro.com/bugun-ne-pisirsem — tek seçimli adımda seçim
+     yapılınca seçili hâl görünür, ~230 ms sonra sonraki adım açılır;
+     "Devam" görünür kalır, seçim yokken pasiftir. Bizde gecikme 280 ms.
+     · OTOMATİK adım = tek sorulu VE o soru tek seçimli (cok değil) VE son
+       adım değil → Vücut modeli, Hedefin, Seviyen.
+     · Çok seçimli (Ekipman ve odak) ve son adım (Haftan: gün + durum) kendi
+       kendine ilerlemez (istisna: ekipmanın tek kip seçeneği, aşağıda); İleri / "Planı oluştur" en az zorunlu seçimler
+       yapılınca aktifleşir. Son adımda plan YALNIZ düğmeyle oluşturulur.
+     · Bekleme sırasında yeni tık zamanlayıcıyı SIFIRLAR → tek ilerleme,
+       son seçilen değer geçerli. Geri / Baştan başla bekleyeni iptal eder.
+     · Klavye: Enter/Space düğmede click üretir → aynı yol. Ok tuşları
+       yalnız odak taşır, seçim yapmaz → ilerletmez.
+     · Seçenek tıklamasını işleyen dinleyici YUKARIDA kayıtlı; bu dinleyici
+       ondan SONRA çalışır, yani `cevap` güncellenmiş olur.
+     ================================================================= */
+  var GECIKME = 280, bekleyen = null;
+  function otomatikMi(ix){
+    var g = ADIMLAR[ix];
+    return !!g && ix < ADIMLAR.length - 1 && g.s.length === 1 && !g.s[0].cok;
+  }
+  function bekleyeniIptal(){ if(bekleyen){ clearTimeout(bekleyen); bekleyen = null; } }
+  body.addEventListener('click', function(e){
+    var o = e.target.closest('.wg-opt');
+    if(!o || sonucta) return;
+    nextE.disabled = !adimTam(adim);
+    if(!adimTam(adim)) return;
+    /* EK (2026-12-11): çok seçimli sorunun TEK KİP seçeneği ("Ekipmanım yok",
+       "Spor salonu" — `tek` listesi, ötekileri zaten temizliyor) seçilince
+       de otomatik ilerle. Yalnız seçim tam olarak [o değer] ise (ikinci
+       tıklama onu kaldırıyorsa ilerleme yok) ve son adım değilse. */
+    var tekKip = false;
+    if(!otomatikMi(adim) && adim < ADIMLAR.length - 1){
+      var kq = soru(o.getAttribute('data-k')), vq = o.getAttribute('data-v');
+      var sec = secili(o.getAttribute('data-k'));
+      tekKip = !!(kq && kq.cok && (kq.tek || ['yok']).indexOf(vq) > -1 &&
+                  sec.length === 1 && sec[0] === vq);
+    }
+    if(!otomatikMi(adim) && !tekKip){ bekleyeniIptal(); return; }
+    var hangi = adim;
+    bekleyeniIptal();
+    bekleyen = setTimeout(function(){
+      bekleyen = null;
+      if(adim !== hangi || !adimTam(hangi)) return;
+      adim++;
+      goster(true);
+      /* odak gizlenen adımda kalmasın: yeni adımın seçili (yoksa ilk) seçeneği */
+      var st = body.querySelector('.wg-step.on');
+      var hedef = st && (st.querySelector('.wg-opt[aria-pressed="true"]:not([hidden])') ||
+                         st.querySelector('.wg-opt:not([hidden])'));
+      if(hedef) hedef.focus({preventScroll:true});
+    }, GECIKME);
+  });
+
+  backE.addEventListener('click', function(){ bekleyeniIptal(); if(adim > 0){ adim--; goster(true); } });
   nextE.addEventListener('click', function(){
     if(adim < ADIMLAR.length && !adimTam(adim)){
       /* R9 · hangi soru eksik — genel uyarı yetmiyordu */
@@ -1731,6 +1850,7 @@ var KURALLAR = {
   /* ---- "Baştan başla" — yanıtlar silinir, adım 1'e dönülür ---- */
   body.addEventListener('click', function(e){
     if(!e.target.closest('#wgRestart')) return;
+    bekleyeniIptal();
     cevap = {}; adim = 0;
     isaretle();
     if(window.history && history.replaceState){

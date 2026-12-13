@@ -2,6 +2,7 @@
 <html lang="tr">
 <head>
 <meta charset="utf-8" />
+<script src="assets/js/fit-tohum-surum.js"></script>
   <meta name="robots" content="noindex, nofollow" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <!-- BENZERSİZ title (belge §19) -->
@@ -292,7 +293,7 @@
          Süre, ekipman, "kimler için" ve tek satırlık amaç metinleri
          fit-testi-detay-v1.html'deki TESTS kaydından alınmıştır; iki sayfa
          çelişmesin diye orada değişirse burası da değişmeli. -->
-    <div class="lib-grid cols-3" id="ftGrid">
+    <div class="lib-grid cols-3" id="ftGrid" data-sayfala="12" data-sayfala-birim="test">
 
       <div class="hub-card ft-card"
          data-odak="genel" data-sure="orta" data-ekipman="mat destek" data-dk="10" data-order="1"
@@ -704,5 +705,7 @@
   render();
 })();
 </script>
+<!-- sayfalama: liste/kart gösteren her sayfada (kullanıcı kuralı 2026-12-11) -->
+<script src="assets/js/fit-sayfalama-bagla.js"></script>
 </body>
 </html>

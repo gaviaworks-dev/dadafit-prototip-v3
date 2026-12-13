@@ -28,11 +28,7 @@ body[data-kesif^="etkinlik"] .ev-card .disc-card-foot .btn{min-height:41px;paddi
 body[data-kesif^="etkinlik"] .ev-card .ks-durum{align-self:flex-start}
 
 @media (max-width:640px){
-  /* arama: "Ara" girdinin yanında (referans @390 tek satır) */
-  body[data-kesif="etkinlik-liste"] .ks-ara .search-row{display:flex;flex-direction:row;flex-wrap:nowrap}
-  body[data-kesif="etkinlik-liste"] .ks-ara .search-input{flex:1 1 auto;min-width:0}
-  body[data-kesif="etkinlik-liste"] .ks-ara .search-row .btn{flex:none;width:auto;min-height:47px;padding:0 18px}
-  body[data-kesif="etkinlik-liste"] .ks-ara .search-row .btn i{display:none}
+  /* hero arama satırı (tek satır, "Ara" ikonsuz) artık ortak fit-hero.css'te (hero ajanı) — buradan kaldırıldı */
 
   /* yatay kart (referans #evGrid @390) */
   body[data-kesif="etkinlik-liste"] #ksGrid{gap:13px}

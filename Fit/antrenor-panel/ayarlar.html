@@ -38,23 +38,22 @@
   </div>
   <button type="button" class="panel-katla" aria-pressed="false" aria-label="Menüyü daralt"><i class="fa-solid fa-chevron-left" aria-hidden="true"></i></button>
   <div class="panel-menu-govde">
-    <div class="panel-menu-bolum">01 Genel</div>
     <a class="panel-menu-link" href="genel-bakis.html"><i class="fa-solid fa-gauge-high"></i>Genel Bakış</a>
-    <div class="panel-menu-bolum">02 Danışanlarım</div>
+    <div class="panel-menu-bolum">Danışanlarım</div>
     <a class="panel-menu-link" href="danisanlar.html"><i class="fa-solid fa-users"></i>Danışanlar</a>
     <a class="panel-menu-link" href="programlar.html"><i class="fa-solid fa-clipboard-list"></i>Programlar</a>
     <a class="panel-menu-link" href="randevular.html"><i class="fa-solid fa-calendar-days"></i>Randevular<span class="sayac" data-sayac="randevu" hidden></span></a>
     <a class="panel-menu-link" href="mesajlar.html"><i class="fa-solid fa-comments"></i>Mesajlar<span class="sayac" data-sayac="mesaj" hidden></span></a>
-    <div class="panel-menu-bolum">03 İşim</div>
+    <div class="panel-menu-bolum">İşim</div>
     <a class="panel-menu-link" href="hizmetler.html"><i class="fa-solid fa-box-open"></i>Hizmetlerim</a>
     <a class="panel-menu-link" href="kazanclar.html"><i class="fa-solid fa-wallet"></i>Kazançlar ve Ödemeler</a>
     <a class="panel-menu-link" href="degerlendirmeler.html"><i class="fa-solid fa-star"></i>Değerlendirmeler</a>
-    <div class="panel-menu-bolum">04 Hesabım</div>
+    <div class="panel-menu-bolum">Hesabım</div>
     <a class="panel-menu-link" href="profilim.html"><i class="fa-solid fa-id-card"></i>Profilim</a>
     <a class="panel-menu-link aktif" aria-current="page" href="ayarlar.html"><i class="fa-solid fa-sliders"></i>Ayarlar</a>
   </div>
   <div class="panel-menu-alt">
-    <a class="panel-menu-link" href="../antrenor-detay-v1.html" target="_blank" rel="noopener"><i class="fa-solid fa-arrow-up-right-from-square"></i>Profilimi sitede gör</a>
+    <a class="panel-menu-link" href="../fit-giris.html"><i class="fa-solid fa-right-from-bracket" aria-hidden="true"></i>Çıkış</a>
   </div>
 </nav>
 
@@ -87,7 +86,6 @@
 
 <main class="panel-govde">
   <div class="panel-sayfa">
-    <nav class="ap-kirinti" aria-label="Konum"><a href="genel-bakis.html"><i class="fa-solid fa-house" aria-hidden="true"></i><span>Antrenör Paneli</span></a><i class="fa-solid fa-chevron-right ayrac" aria-hidden="true"></i><span aria-current="page" data-kirinti-son>Ayarlar</span></nav>
     <div class="panel-bas">
       <div><h1>Ayarlar</h1><p>Müsaitlik, randevu kuralları, bildirimler ve hesap. Profil metinleri Profilim'de.</p></div>
     </div>
@@ -119,13 +117,13 @@
 
       <div id="p-ran" role="tabpanel" aria-labelledby="t-ran" hidden>
         <div class="ayar-liste" style="padding:var(--bosluk-8) var(--bosluk-24) var(--bosluk-16)">
-          <div class="ayar-satir"><span class="as-ikon"><i class="fa-solid fa-wand-magic-sparkles"></i></span><span class="as-metin"><b>Mevcut danışanların randevularını otomatik onayla <span class="ap-varsayim">varsayım</span></b><span class="satir-kunye">Yeni kişilerden gelen talepler her zaman senin onayını bekler (prototipteki "Onay bekliyor" durumu).</span></span>
+          <div class="ayar-satir"><span class="as-ikon"><i class="fa-solid fa-wand-magic-sparkles"></i></span><span class="as-metin"><b>Mevcut danışanların randevularını otomatik onayla</b><span class="satir-kunye">Yeni kişilerden gelen talepler her zaman senin onayını bekler.</span></span>
             <span class="as-eylem"><label class="anahtar"><input type="checkbox" aria-label="Otomatik onay"><span class="anahtar-ray"></span></label></span></div>
           <div class="ayar-satir"><span class="as-ikon"><i class="fa-solid fa-hourglass-start"></i></span><span class="as-metin"><b>En erken randevu</b><span class="satir-kunye">Şu andan itibaren en az bu kadar sonrası seçilebilir.</span></span>
             <span class="as-eylem"><select class="alan-secim" aria-label="En erken randevu" style="width:auto"><option>2 saat</option><option selected>12 saat</option><option>24 saat</option></select></span></div>
           <div class="ayar-satir"><span class="as-ikon"><i class="fa-solid fa-arrows-left-right"></i></span><span class="as-metin"><b>Seanslar arası ara</b><span class="satir-kunye">Arka arkaya iki seans arasında boş bırakılan süre.</span></span>
             <span class="as-eylem"><select class="alan-secim" aria-label="Seanslar arası ara" style="width:auto"><option>0 dk</option><option selected>15 dk</option><option>30 dk</option></select></span></div>
-          <div class="ayar-satir"><span class="as-ikon"><i class="fa-solid fa-scale-balanced"></i></span><span class="as-metin"><b>Erteleme ve iptal kuralı</b><span class="satir-kunye">24 saat öncesine kadar erteleme seansı korur; sonrası kullanılmış sayılır. Kural platform genelidir; antrenör değiştiremez <span class="ap-varsayim">varsayım · açık soru</span></span></span>
+          <div class="ayar-satir"><span class="as-ikon"><i class="fa-solid fa-scale-balanced"></i></span><span class="as-metin"><b>Erteleme ve iptal kuralı</b><span class="satir-kunye">24 saat öncesine kadar erteleme seansı korur; sonrası kullanılmış sayılır. Kural platform genelidir</span></span>
             <span class="as-eylem"><a class="dugme hayalet kucuk" href="randevular.html">Kuralları gör</a></span></div>
         </div>
       </div>
@@ -146,7 +144,7 @@
         </div>
         <div class="kart-govde" style="border-top:var(--cizgi-1) solid var(--cizgi)">
           <h3 class="form-bolum-bas" style="color:var(--hata, #b42318)"><i class="fa-solid fa-triangle-exclamation" aria-hidden="true"></i> Tehlikeli bölge</h3>
-          <div class="ayar-satir"><span class="as-metin"><b>Antrenörlüğü bırak</b><span class="satir-kunye">Profilin yayından kalkar. Aktif paketi olan danışanlar varken kapatılamaz; kalan seanslar için ne olacağı belirsiz <span class="ap-varsayim">açık soru</span>.</span></span>
+          <div class="ayar-satir"><span class="as-metin"><b>Antrenörlüğü bırak</b><span class="satir-kunye">Profilin yayından kalkar. Aktif paketi olan danışanlar varken kapatılamaz.</span></span>
             <span class="as-eylem"><button class="dugme hayalet tehlike kucuk" type="button" id="ayBirak">Başvur</button></span></div>
         </div>
       </div>
@@ -171,6 +169,7 @@
 <script src="../../kanon/admin-kit.js"></script>
 <script src="../assets/js/fit-tarih-secici.js"></script>
 <script src="_ortak/panel.js"></script>
+<script src="_ortak/liste.js"></script>
 <script src="../admin/_ortak/panel-haber.js"></script>
 <script>
 (function () {
@@ -184,7 +183,7 @@
       '<td>' + saatSec(x[2] || '09:00', x[0] + ' başlangıç', !x[1]) + '</td><td>' + saatSec(x[3] || '20:00', x[0] + ' bitiş', !x[1]) + '</td></tr>';
   }).join('');
   document.getElementById('ayMus').addEventListener('change', function (ev) { var c = ev.target.closest('[data-gun]'); if (!c) return;
-    c.closest('tr').querySelectorAll('input[type=time]').forEach(function (t) { t.disabled = !c.checked; }); AP_TOAST('Müsaitlik güncellendi (maket)'); });
+    c.closest('tr').querySelectorAll('input[type=time]').forEach(function (t) { t.disabled = !c.checked; }); AP_TOAST('Müsaitlik güncellendi'); });
   var b = [['Yeni randevu talebi', 1, 1], ['Yeni mesaj', 0, 1], ['Randevu iptal / erteleme', 1, 1], ['Yeni değerlendirme', 1, 1], ['Paketi biten danışan', 1, 0], ['Ödeme yapıldı', 1, 1, 1]];
   document.getElementById('ayBil').innerHTML = b.map(function (x) {
     function a(v, ad) { return '<label class="anahtar"><input type="checkbox"' + (v ? ' checked' : '') + (x[3] ? ' disabled' : '') + ' aria-label="' + e(x[0]) + ' ' + ad + '"><span class="anahtar-ray"></span></label>'; }
@@ -194,9 +193,9 @@
   document.getElementById('ayHazir').textContent = A.hazirYanitlar.length + ' kayıtlı yanıt';
   document.getElementById('ayBirak').addEventListener('click', function () {
     var aktif = A.danisanlar.filter(function (d) { return d.durum === 'aktif'; }).length;
-    AP_ONAY('Antrenörlüğü bırakmak istiyor musun?', aktif + ' aktif danışanın var. Başvurun DadaFit ekibine gider; danışanların paketleri bitene kadar profilin "yeni danışan almıyor" olarak kalır.', 'Başvuruyu gönder', function (ok) { if (ok) AP_TOAST('Başvuru alındı (maket)'); });
+    AP_ONAY('Antrenörlüğü bırakmak istiyor musun?', aktif + ' aktif danışanın var. Başvurun DadaFit ekibine gider; danışanların paketleri bitene kadar profilin "yeni danışan almıyor" olarak kalır.', 'Başvuruyu gönder', function (ok) { if (ok) AP_TOAST('Başvuru alındı'); });
   });
-  document.querySelectorAll('#p-ran select, #p-ran input, #p-mus .ayar-satir input').forEach(function (x) { x.addEventListener('change', function () { AP_TOAST('Ayar kaydedildi (maket)'); }); });
+  document.querySelectorAll('#p-ran select, #p-ran input, #p-mus .ayar-satir input').forEach(function (x) { x.addEventListener('change', function () { AP_TOAST('Ayar kaydedildi'); }); });
 })();
 </script>
 </body></html>

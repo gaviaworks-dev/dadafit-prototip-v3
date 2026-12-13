@@ -1,0 +1,99 @@
+/* =====================================================================
+   fit-programlarim · "Üç tür plan, tek liste" kartları — kart eylemleri
+   2026-12-11 · sayfalar
+
+   Eskiden "Duraklat" / "Bırak" kart ızgarasının ALTINDA, hangi programa
+   ait olduğu belli olmadan duruyordu. Artık her kartın kendi eylemi var:
+   · Ana eylem kart ayağında kalır ("Devam Et" · duraklatılınca "Sürdür").
+   · İkincil eylemler (Duraklat · Sürdür · Bırak · Geri al) kartın sağ üst
+     köşesindeki ••• menüsünde.
+     – Düğme: kabuğun kaydet düğmesiyle (.kyt-btn) aynı ölçü — 44 px dokunma
+       hedefi, 40 px beyaz daire, aynı gölge.
+     – Menü kutusu: kabuğun dil menüsüyle (.tb-lang-menu) aynı — beyaz,
+       1 px çizgi, md köşe, büyük gölge, 6 px iç boşluk, kalem 9/11 · 13 px.
+   · Bırak onay ister; onay kartın üstüne açılır (yerleşim kaymaz).
+   `<a class="hub-card">` içine düğme konamaz (iç içe etkileşimli öğe),
+   bu yüzden kart `.pk-kart` ile sarıldı; menü ve onay kartın kardeşi.
+   ===================================================================== */
+.pk-kart{position:relative;display:flex;flex-direction:column;min-width:0}
+.pk-kart>.hub-card{flex:1 1 auto}
+/* Kartın hover kalkışı (.hub-card:hover → translateY(-6px)) ••• düğmesine de
+   uygulanır; yoksa imleç kartın üstündeyken düğme 6 px aşağıda kalıyordu
+   (ölçüldü: üst boşluk 8 → 14). İmleç düğmenin üstündeyken de kart kalkık kalır. */
+.pk-kart:hover>.hub-card{transform:translateY(-6px);border-color:#dcdcdc;box-shadow:var(--sh-lg)}
+.pk-kart:hover>.hub-card .hub-body h4{color:var(--fit-deep)}
+.pk-menu{transition:transform .3s var(--ease)}
+.pk-kart:hover>.pk-menu{transform:translateY(-6px)}
+
+/* ••• düğmesi — .kyt-btn ölçüsü */
+.pk-menu{position:absolute;top:8px;right:8px;z-index:5}
+.pk-menu-btn{
+  position:relative;width:44px;height:44px;padding:0;border:0;background:transparent;
+  display:grid;place-items:center;cursor:pointer;-webkit-tap-highlight-color:transparent;
+}
+.pk-menu-btn::before{
+  content:"";position:absolute;width:40px;height:40px;border-radius:50%;
+  background:rgba(255,255,255,.9);border:1px solid rgba(20,18,12,.10);
+  -webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);
+  box-shadow:0 2px 8px rgba(20,18,12,.14);
+  transition:background .2s var(--ease),transform .2s var(--ease),border-color .2s var(--ease);
+}
+.pk-menu-btn i{position:relative;font-size:15px;color:var(--slate-2);transition:color .2s var(--ease)}
+.pk-menu-btn:hover::before,.pk-menu-btn[aria-expanded="true"]::before{transform:scale(1.06)}
+.pk-menu-btn:hover i,.pk-menu-btn[aria-expanded="true"] i{color:var(--fit-deep)}
+.pk-menu-btn:focus-visible{outline:3px solid var(--fit);outline-offset:2px;border-radius:50%}
+
+/* menü kutusu — .tb-lang-menu ölçüsü */
+.pk-menu-liste{
+  position:absolute;top:calc(100% + 4px);right:2px;min-width:176px;max-width:calc(100vw - 24px);
+  background:#fff;border:1px solid var(--line);border-radius:var(--radius-md);
+  box-shadow:var(--sh-lg);padding:6px;z-index:6;
+}
+.pk-menu-liste[hidden]{display:none}
+.pk-menu-liste:not([hidden]){animation:fadeUp .18s var(--ease)}
+.pk-menu-liste button{
+  display:flex;align-items:center;gap:9px;width:100%;text-align:left;font-family:inherit;
+  background:none;border:0;cursor:pointer;color:var(--ink);font-size:13px;font-weight:600;
+  padding:9px 11px;border-radius:var(--radius-sm);transition:.18s var(--ease);
+}
+.pk-menu-liste button[hidden]{display:none}
+.pk-menu-liste button i{width:14px;text-align:center;color:var(--slate-2)}
+.pk-menu-liste button:hover,.pk-menu-liste button:focus-visible{background:var(--fit-wash);color:var(--fit-deep);outline:none}
+.pk-menu-liste button:hover i,.pk-menu-liste button:focus-visible i{color:var(--fit-deep)}
+.pk-menu-liste button[data-pk-eylem="birak"]:hover,
+.pk-menu-liste button[data-pk-eylem="birak"]:focus-visible{background:#fdf0ec;color:#a32b10}
+.pk-menu-liste button[data-pk-eylem="birak"]:hover i,
+.pk-menu-liste button[data-pk-eylem="birak"]:focus-visible i{color:#a32b10}
+
+/* durum rozeti — ortak `.hub-body .fp-badge` kalıbı (başlığın üstünde) */
+.pk-durum[hidden]{display:none}
+
+/* duraklatıldı / bırakıldı */
+.pk-kart.is-duraklatildi .olcer,
+.pk-kart.is-birakildi .olcer{filter:grayscale(1);opacity:.55}
+.pk-kart.is-birakildi .hub-media{filter:grayscale(.85)}
+.pk-kart.is-birakildi .hub-body h4,
+.pk-kart.is-birakildi .hub-body>p{color:var(--slate-2)}
+
+/* Bırak onayı — kartın üstüne açılır, yerleşimi oynatmaz */
+.pk-onay{
+  position:absolute;inset:0;z-index:7;display:flex;flex-direction:column;justify-content:center;
+  gap:6px;padding:24px;border-radius:var(--radius-lg);
+  background:rgba(255,255,255,.97);border:1px solid var(--line);box-shadow:var(--sh-lg);
+  animation:fadeUp .18s var(--ease);
+}
+.pk-onay[hidden]{display:none}
+.pk-onay b{font-size:16px;font-weight:800;color:var(--ink);line-height:1.35}
+.pk-onay p{margin:0;font-size:13.5px;color:var(--slate-2);line-height:1.55}
+.pk-onay-btn{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:14px}
+.pk-onay-btn .btn{width:100%;min-width:0;justify-content:center;white-space:nowrap}
+
+/* Fotoğrafsız kart (oluşturucu · antrenör planı): ikon, üstteki tür etiketi
+   ile alttaki etiket şeridi arasındaki boşluğun TAM ortasında.
+   Ölçüm (168 px kutu): etiket altı 42, şerit üstü 121 → boşluk ortası 81,5;
+   ikon merkezi kutu ortasında 84 idi → 3 px yukarı. */
+.pk-kart .hub-media.notr>i{transform:translateY(-3px)}
+
+@media (prefers-reduced-motion:reduce){
+  .pk-menu-liste:not([hidden]),.pk-onay{animation:none}
+}

@@ -2,6 +2,7 @@
 <html lang="tr">
 <head>
 <meta charset="utf-8" />
+<script src="assets/js/fit-tohum-surum.js"></script>
   <meta name="robots" content="noindex, nofollow" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <title>DadaFit — Ana Sayfa · Beslenme ve Hareket Köprüsü</title>
@@ -893,7 +894,6 @@ body:not(.is-auth) .hb-bugun-kap,body:not(.is-auth) .hb-bugun{display:none}
   <aside class="df-ledger hb-bugun" aria-label="Bugünün özeti">
     <div class="dl-head">
       <h3>Bugün</h3>
-      <span class="yalniz-ornek"><span class="ornek-veri"><i class="fa-solid fa-flask" aria-hidden="true"></i> Örnek veri</span></span>
     </div><!-- R2:r2 --><div class="r2" id="r2" data-durum-kap ><div class="durum-serit" role="group" aria-label="Tasarım durumu"><span><i class="fa-solid fa-layer-group" aria-hidden="true"></i> R2 · Hazır olma</span><div class="fit-tabs" role="tablist"><button class="fit-tab" type="button" role="tab" data-durum="r2-kapali" aria-selected="true">Kapalı (görünmez)</button><button class="fit-tab" type="button" role="tab" data-durum="r2-riza" aria-selected="false">İlk kullanım rızası</button><button class="fit-tab" type="button" role="tab" data-durum="r2-checkin" aria-selected="false">Check-in bekliyor</button><button class="fit-tab" type="button" role="tab" data-durum="r2-hafif" aria-selected="false">Hafif gün</button><button class="fit-tab" type="button" role="tab" data-durum="r2-normal" aria-selected="false">Normal gün</button><button class="fit-tab" type="button" role="tab" data-durum="r2-guclu" aria-selected="false">Güçlü gün</button><button class="fit-tab" type="button" role="tab" data-durum="r2-saat" aria-selected="false">Saat verisinden</button></div></div><div class="kutu duz" data-d="r2-riza"><h4>Hazır olma göstergesi</h4><p>Her sabah iki kısa soruya verdiğin yanıtı, saatin bağlıysa uyku ve nabız verini kullanarak bugünün yükünü üç seviyeyle öneririz. Bu bilgi kimseyle paylaşılmaz; paylaşım kartında, profilinde ve challenge akışında görünmez. İstediğin an <a href="fit-planim-veri-izin-v1.html#r2">İzinler ve Veri</a> sayfasından kapatabilirsin.</p>
       <label class="onay-satir" for="r2RizaHub"><input type="checkbox" id="r2RizaHub"> <span>Açık rıza veriyorum</span></label><div class="sira ust"><button class="btn btn-fit" type="button" data-onay-kosul="#r2RizaHub" data-durum-git="r2-checkin"><i class="fa-solid fa-play" aria-hidden="true"></i> Başla</button></div></div>
     <div class="hazir-serit" data-d="r2-checkin"><span class="hs-ikon"><i class="fa-solid fa-sun" aria-hidden="true"></i></span><div class="hs-govde"><b>Bugün nasılsın?</b><span>İki kısa soruyla bugünkü yükünü birlikte ayarlayalım.</span></div><button class="btn btn-ghost" type="button" data-ac="#checkinHub"><i class="fa-solid fa-pen" aria-hidden="true"></i> Bugün Nasılsın?</button></div>
@@ -912,7 +912,7 @@ body:not(.is-auth) .hb-bugun-kap,body:not(.is-auth) .hb-bugun{display:none}
       <div><b>Bugünkü antrenmanın</b><span>Yeni Başlayan 4 Hafta · Seans 5/12 · yaklaşık 20 dk</span></div>
       <a class="btn btn-fit" href="antrenman-ekrani-v1.html"><i class="fa-solid fa-play" aria-hidden="true"></i> Başla</a>
     </div>
-    <!-- R2:r10 --><div class="r2" id="r10" data-durum-kap ><div class="durum-serit" role="group" aria-label="Tasarım durumu"><span><i class="fa-solid fa-layer-group" aria-hidden="true"></i> R10 · Hedef</span><div class="fit-tabs" role="tablist"><button class="fit-tab" type="button" role="tab" data-durum="r10-hedefyok" aria-selected="true">Hedef yok (kart gizli)</button><button class="fit-tab" type="button" role="tab" data-durum="r10-hedef" aria-selected="false">Hedef seçili</button></div></div><div class="kutu " data-d="r10-hedef"><div class="kutu-bas"><h3>Hedefin</h3><span class="ornek-veri"><i class="fa-solid fa-flask" aria-hidden="true"></i> Örnek veri</span></div><ul class="satirlar"><li class="satir "><i class="fa-solid fa-flag-checkered" aria-hidden="true"></i><div><b>Örnek 10K Koşusu</b><span>İstanbul · 10K · kayıt düzenleyenin sitesinde</span></div><span class="son"><a class="btn btn-ghost" href="challenge-merkezi-v1.html?sekme=sehir&durum=r10-hedef#takvim" >Takvimi Aç</a></span></li></ul><div class="sira ust"><span class="fp-badge ok"><i class="fa-solid fa-hourglass-half" aria-hidden="true"></i> 9 hafta 2 gün kaldı</span></div><div class="kart-ilerleme"><div class="ki-ust"><span>8 haftada 10K · Hafta 2/8</span><b>%25</b></div><div class="olcer " role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="25" aria-label="Hazırlık programı ilerlemesi" style="--o:25"><i></i></div></div></div></div><!-- /R2:r10 --><!-- R2:r4 --><div class="r2" id="r4" data-durum-kap ><div class="durum-serit" role="group" aria-label="Tasarım durumu"><span><i class="fa-solid fa-layer-group" aria-hidden="true"></i> R4 · Günlük not</span><div class="fit-tabs" role="tablist"><button class="fit-tab" type="button" role="tab" data-durum="r4-notkapali" aria-selected="true">Döngü takibi kapalı (not yok)</button><button class="fit-tab" type="button" role="tab" data-durum="r4-not" aria-selected="false">Açık (günlük not görünür)</button></div></div><div class="not-satir" data-d="r4-not"><i class="fa-solid fa-leaf" aria-hidden="true"></i><span>Bu evrede enerjin düşük olabilir; bugün hafif tutmak iyi gelebilir.</span><button class="metin-dugme" type="button" data-gizle=".not-satir">Gizle</button></div></div><!-- /R2:r4 --><div class="seri-sayac koyu" data-seri-sayac></div>
+    <!-- R2:r10 --><div class="r2" id="r10" data-durum-kap ><div class="durum-serit" role="group" aria-label="Tasarım durumu"><span><i class="fa-solid fa-layer-group" aria-hidden="true"></i> R10 · Hedef</span><div class="fit-tabs" role="tablist"><button class="fit-tab" type="button" role="tab" data-durum="r10-hedefyok" aria-selected="true">Hedef yok (kart gizli)</button><button class="fit-tab" type="button" role="tab" data-durum="r10-hedef" aria-selected="false">Hedef seçili</button></div></div><div class="kutu " data-d="r10-hedef"><div class="kutu-bas"><h3>Hedefin</h3></div><ul class="satirlar"><li class="satir "><i class="fa-solid fa-flag-checkered" aria-hidden="true"></i><div><b>10K Koşusu</b><span>İstanbul · 10K · kayıt düzenleyenin sitesinde</span></div><span class="son"><a class="btn btn-ghost" href="challenge-merkezi-v1.html?sekme=sehir&durum=r10-hedef#takvim" >Takvimi Aç</a></span></li></ul><div class="sira ust"><span class="fp-badge ok"><i class="fa-solid fa-hourglass-half" aria-hidden="true"></i> 9 hafta 2 gün kaldı</span></div><div class="kart-ilerleme"><div class="ki-ust"><span>8 haftada 10K · Hafta 2/8</span><b>%25</b></div><div class="olcer " role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="25" aria-label="Hazırlık programı ilerlemesi" style="--o:25"><i></i></div></div></div></div><!-- /R2:r10 --><!-- R2:r4 --><div class="r2" id="r4" data-durum-kap ><div class="durum-serit" role="group" aria-label="Tasarım durumu"><span><i class="fa-solid fa-layer-group" aria-hidden="true"></i> R4 · Günlük not</span><div class="fit-tabs" role="tablist"><button class="fit-tab" type="button" role="tab" data-durum="r4-notkapali" aria-selected="true">Döngü takibi kapalı (not yok)</button><button class="fit-tab" type="button" role="tab" data-durum="r4-not" aria-selected="false">Açık (günlük not görünür)</button></div></div><div class="not-satir" data-d="r4-not"><i class="fa-solid fa-leaf" aria-hidden="true"></i><span>Bu evrede enerjin düşük olabilir; bugün hafif tutmak iyi gelebilir.</span><button class="metin-dugme" type="button" data-gizle=".not-satir">Gizle</button></div></div><!-- /R2:r4 --><div class="seri-sayac koyu" data-seri-sayac></div>
     <div class="hb-satir yalniz-bos">
       <span class="hb-ikon"><i class="fa-solid fa-trophy" aria-hidden="true"></i></span>
       <div><b>Challenge görevin</b><span>Aktif bir challenge'ın yok. Bu ayın Dada challenge'ına katılabilirsin.</span></div>
@@ -946,7 +946,7 @@ body:not(.is-auth) .hb-bugun-kap,body:not(.is-auth) .hb-bugun{display:none}
         <div class="df-daygrid"><span class="df-day">1</span><span class="df-day">2</span><span class="df-day">3</span><span class="df-day">4</span><span class="df-day">5</span><span class="df-day">6</span><span class="df-day">7</span><span class="df-day">8</span><span class="df-day">9</span><span class="df-day">10</span><span class="df-day">11</span><span class="df-day">12</span><span class="df-day">13</span><span class="df-day">14</span><span class="df-day">15</span><span class="df-day">16</span><span class="df-day">17</span><span class="df-day">18</span><span class="df-day">19</span><span class="df-day">20</span><span class="df-day">21</span><span class="df-day">22</span><span class="df-day">23</span><span class="df-day">24</span><span class="df-day">25</span><span class="df-day">26</span><span class="df-day">27</span><span class="df-day">28</span><span class="df-day">29</span><span class="df-day">30</span></div>
       </div>
       <div class="df-days yalniz-ornek">
-        <div class="dd-top"><span>İlerlemen <span class="ornek-veri"><i class="fa-solid fa-flask" aria-hidden="true"></i> Örnek veri</span></span><b>7 / 30 gün</b></div>
+        <div class="dd-top"><span>İlerlemen</span><b>7 / 30 gün</b></div>
         <div class="df-daygrid"><span class="df-day done">1</span><span class="df-day done">2</span><span class="df-day done">3</span><span class="df-day done">4</span><span class="df-day done">5</span><span class="df-day done">6</span><span class="df-day today">7</span><span class="df-day">8</span><span class="df-day">9</span><span class="df-day">10</span><span class="df-day">11</span><span class="df-day">12</span><span class="df-day">13</span><span class="df-day">14</span><span class="df-day">15</span><span class="df-day">16</span><span class="df-day">17</span><span class="df-day">18</span><span class="df-day">19</span><span class="df-day">20</span><span class="df-day">21</span><span class="df-day">22</span><span class="df-day">23</span><span class="df-day">24</span><span class="df-day">25</span><span class="df-day">26</span><span class="df-day">27</span><span class="df-day">28</span><span class="df-day">29</span><span class="df-day">30</span></div>
       </div>
     </div>
@@ -978,7 +978,7 @@ body:not(.is-auth) .hb-bugun-kap,body:not(.is-auth) .hb-bugun{display:none}
         <li class="ben"><span class="sira">4</span><b>İstanbul <small>şehrin</small></b><div class="olcer" style="--o:70"><i></i></div><span class="deger">kişi başı 31 dk</span></li>
         <li><span class="sira">5</span><b>Antalya</b><div class="olcer" style="--o:61"><i></i></div><span class="deger">kişi başı 27 dk</span></li>
       </ol>
-      <p class="hb-dipnot"><span class="ornek-veri"><i class="fa-solid fa-flask" aria-hidden="true"></i> Örnek veri</span> Haftalık ortalama; şehir adları ve değerler örnektir.</p>
+      <p class="hb-dipnot">Haftalık ortalama.</p>
     </div>
   </div>
 </section>
@@ -1050,7 +1050,13 @@ body:not(.is-auth) .hb-bugun-kap,body:not(.is-auth) .hb-bugun{display:none}
         </a>
     </div>
 
-    <div class="sec-head hb-ikinci-bas" id="programlar">
+  </div>
+</section>
+
+<!-- Programlar ayrı bölüm: zebra sırası Egzersizler'den ayrılsın (2026-12-11) -->
+<section class="sec sec-fit" id="programlar-bolum" style="background:var(--bg-white)">
+  <div class="wrap">
+    <div class="sec-head" id="programlar">
       <div>
         <span class="eyebrow"><i class="fa-solid fa-layer-group"></i> Programlar</span>
         <h2>Hedefine göre, adım adım plan</h2>
@@ -1157,7 +1163,7 @@ body:not(.is-auth) .hb-bugun-kap,body:not(.is-auth) .hb-bugun{display:none}
           <div class="coach-media notr">
             <i class="fa-solid fa-user" aria-hidden="true"></i>
             <div class="coach-badges"><span class="coach-verify"><i class="fa-solid fa-shield-halved"></i> DadaFit Onaylı</span><span class="coach-status"><span class="dot"></span> Danışan alıyor</span></div>
-            <div class="coach-id"><b>Örnek Antrenör</b><span>Güç &amp; Kondisyon</span></div>
+            <div class="coach-id"><b>Selin Aksoy</b><span>Güç &amp; Kondisyon</span></div>
           </div>
           <div class="coach-body">
             <div class="coach-tags"><span>Evde antrenman</span><span>Yeni başlayan</span></div>
@@ -1169,7 +1175,7 @@ body:not(.is-auth) .hb-bugun-kap,body:not(.is-auth) .hb-bugun{display:none}
           <div class="coach-media notr">
             <i class="fa-solid fa-user" aria-hidden="true"></i>
             <div class="coach-badges"><span class="coach-verify"><i class="fa-solid fa-shield-halved"></i> DadaFit Onaylı</span><span class="coach-status"><span class="dot"></span> Danışan alıyor</span></div>
-            <div class="coach-id"><b>Örnek Antrenör</b><span>Mobilite &amp; Pilates</span></div>
+            <div class="coach-id"><b>Derya Yıldız</b><span>Mobilite &amp; Pilates</span></div>
           </div>
           <div class="coach-body">
             <div class="coach-tags"><span>Postür</span><span>Esneklik</span></div>
@@ -1181,7 +1187,7 @@ body:not(.is-auth) .hb-bugun-kap,body:not(.is-auth) .hb-bugun{display:none}
           <div class="coach-media notr">
             <i class="fa-solid fa-user" aria-hidden="true"></i>
             <div class="coach-badges"><span class="coach-verify"><i class="fa-solid fa-shield-halved"></i> DadaFit Onaylı</span><span class="coach-status"><span class="dot"></span> Danışan alıyor</span></div>
-            <div class="coach-id"><b>Örnek Antrenör</b><span>Dayanıklılık</span></div>
+            <div class="coach-id"><b>Zeynep Arı</b><span>Dayanıklılık</span></div>
           </div>
           <div class="coach-body">
             <div class="coach-tags"><span>Koşu</span><span>Düşük tempo</span></div>
@@ -1193,7 +1199,7 @@ body:not(.is-auth) .hb-bugun-kap,body:not(.is-auth) .hb-bugun{display:none}
           <div class="coach-media notr">
             <i class="fa-solid fa-user" aria-hidden="true"></i>
             <div class="coach-badges"><span class="coach-verify"><i class="fa-solid fa-shield-halved"></i> DadaFit Onaylı</span><span class="coach-status busy"><span class="dot"></span> Liste dolu</span></div>
-            <div class="coach-id"><b>Örnek Antrenör</b><span>Kuvvet temeli</span></div>
+            <div class="coach-id"><b>Burak Demir</b><span>Kuvvet temeli</span></div>
           </div>
           <div class="coach-body">
             <div class="coach-tags"><span>Form odaklı</span><span>Stüdyo</span></div>
@@ -1202,7 +1208,6 @@ body:not(.is-auth) .hb-bugun-kap,body:not(.is-auth) .hb-bugun{display:none}
           </div>
         </a>
       </div>
-      <p class="hb-dipnot"><span class="ornek-veri"><i class="fa-solid fa-flask" aria-hidden="true"></i> Örnek veri</span> Kartlar yer tutucudur; gerçek antrenör değildir.</p>
       <div class="df-coach-join">
         <div>
           <b>Antrenör müsün?</b>
@@ -1247,7 +1252,7 @@ body:not(.is-auth) .hb-bugun-kap,body:not(.is-auth) .hb-bugun{display:none}
         <a class="hub-card salon-kart" href="salon-detay-v1.html">
           <div class="hub-media notr"><i class="fa-solid fa-building" aria-hidden="true"></i><span class="salon-partner"><i class="fa-solid fa-handshake" aria-hidden="true"></i> Partner</span></div>
           <div class="hub-body">
-            <h4>Örnek Spor Merkezi</h4>
+            <h4>Kadıköy Spor Merkezi</h4>
             <ul class="salon-brans"><li>Fitness</li><li>Pilates</li><li>Yoga</li></ul>
             <ul class="salon-bilgi"><li><i class="fa-solid fa-location-dot" aria-hidden="true"></i> Kadıköy · 1,2 km</li><li><i class="fa-solid fa-turkish-lira-sign" aria-hidden="true"></i> ₺₺</li><li class="acik">Şimdi açık</li><li><i class="fa-solid fa-venus" aria-hidden="true"></i> Kadınlara özel saat</li></ul>
           </div>
@@ -1255,7 +1260,7 @@ body:not(.is-auth) .hb-bugun-kap,body:not(.is-auth) .hb-bugun{display:none}
         <a class="hub-card salon-kart" href="salon-detay-v1.html">
           <div class="hub-media notr"><i class="fa-solid fa-building" aria-hidden="true"></i></div>
           <div class="hub-body">
-            <h4>Örnek Pilates Stüdyosu</h4>
+            <h4>Moda Pilates Stüdyosu</h4>
             <ul class="salon-brans"><li>Pilates</li></ul>
             <ul class="salon-bilgi"><li><i class="fa-solid fa-location-dot" aria-hidden="true"></i> Moda · 1,8 km</li><li><i class="fa-solid fa-turkish-lira-sign" aria-hidden="true"></i> ₺₺₺</li><li class="acik">Şimdi açık</li></ul>
           </div>
@@ -1263,7 +1268,7 @@ body:not(.is-auth) .hb-bugun-kap,body:not(.is-auth) .hb-bugun{display:none}
         <a class="hub-card salon-kart" href="salon-detay-v1.html">
           <div class="hub-media notr"><i class="fa-solid fa-building" aria-hidden="true"></i></div>
           <div class="hub-body">
-            <h4>Örnek Yüzme Havuzu</h4>
+            <h4>Fikirtepe Yüzme Havuzu</h4>
             <ul class="salon-brans"><li>Yüzme</li></ul>
             <ul class="salon-bilgi"><li><i class="fa-solid fa-location-dot" aria-hidden="true"></i> Fikirtepe · 2,4 km</li></ul>
           </div>
@@ -1271,13 +1276,12 @@ body:not(.is-auth) .hb-bugun-kap,body:not(.is-auth) .hb-bugun{display:none}
         <a class="hub-card salon-kart" href="salon-detay-v1.html">
           <div class="hub-media notr"><i class="fa-solid fa-building" aria-hidden="true"></i><span class="salon-partner"><i class="fa-solid fa-handshake" aria-hidden="true"></i> Partner</span></div>
           <div class="hub-body">
-            <h4>Örnek Dövüş Sporları</h4>
+            <h4>Hasanpaşa Dövüş Sporları</h4>
             <ul class="salon-brans"><li>Dövüş sporları</li><li>Crossfit</li></ul>
             <ul class="salon-bilgi"><li><i class="fa-solid fa-location-dot" aria-hidden="true"></i> Hasanpaşa · 3,1 km</li><li><i class="fa-solid fa-turkish-lira-sign" aria-hidden="true"></i> ₺₺</li></ul>
           </div>
         </a>
       </div>
-      <p class="hb-dipnot"><span class="ornek-veri"><i class="fa-solid fa-flask" aria-hidden="true"></i> Örnek veri</span> Kartlar yer tutucudur; gerçek işletme değildir.</p>
     </div>
   </div>
 </section>

@@ -38,23 +38,22 @@
   </div>
   <button type="button" class="panel-katla" aria-pressed="false" aria-label="Menüyü daralt"><i class="fa-solid fa-chevron-left" aria-hidden="true"></i></button>
   <div class="panel-menu-govde">
-    <div class="panel-menu-bolum">01 Genel</div>
     <a class="panel-menu-link" href="genel-bakis.html"><i class="fa-solid fa-gauge-high"></i>Genel Bakış</a>
-    <div class="panel-menu-bolum">02 Danışanlarım</div>
+    <div class="panel-menu-bolum">Danışanlarım</div>
     <a class="panel-menu-link aktif" aria-current="page" href="danisanlar.html"><i class="fa-solid fa-users"></i>Danışanlar</a>
     <a class="panel-menu-link" href="programlar.html"><i class="fa-solid fa-clipboard-list"></i>Programlar</a>
     <a class="panel-menu-link" href="randevular.html"><i class="fa-solid fa-calendar-days"></i>Randevular<span class="sayac" data-sayac="randevu" hidden></span></a>
     <a class="panel-menu-link" href="mesajlar.html"><i class="fa-solid fa-comments"></i>Mesajlar<span class="sayac" data-sayac="mesaj" hidden></span></a>
-    <div class="panel-menu-bolum">03 İşim</div>
+    <div class="panel-menu-bolum">İşim</div>
     <a class="panel-menu-link" href="hizmetler.html"><i class="fa-solid fa-box-open"></i>Hizmetlerim</a>
     <a class="panel-menu-link" href="kazanclar.html"><i class="fa-solid fa-wallet"></i>Kazançlar ve Ödemeler</a>
     <a class="panel-menu-link" href="degerlendirmeler.html"><i class="fa-solid fa-star"></i>Değerlendirmeler</a>
-    <div class="panel-menu-bolum">04 Hesabım</div>
+    <div class="panel-menu-bolum">Hesabım</div>
     <a class="panel-menu-link" href="profilim.html"><i class="fa-solid fa-id-card"></i>Profilim</a>
     <a class="panel-menu-link" href="ayarlar.html"><i class="fa-solid fa-sliders"></i>Ayarlar</a>
   </div>
   <div class="panel-menu-alt">
-    <a class="panel-menu-link" href="../antrenor-detay-v1.html" target="_blank" rel="noopener"><i class="fa-solid fa-arrow-up-right-from-square"></i>Profilimi sitede gör</a>
+    <a class="panel-menu-link" href="../fit-giris.html"><i class="fa-solid fa-right-from-bracket" aria-hidden="true"></i>Çıkış</a>
   </div>
 </nav>
 
@@ -87,7 +86,6 @@
 
 <main class="panel-govde">
   <div class="panel-sayfa">
-    <nav class="ap-kirinti" aria-label="Konum"><a href="genel-bakis.html"><i class="fa-solid fa-house" aria-hidden="true"></i><span>Antrenör Paneli</span></a><i class="fa-solid fa-chevron-right ayrac" aria-hidden="true"></i><span aria-current="page" data-kirinti-son>Danışanlar</span></nav>
     <div class="panel-bas">
       <div>
         <h1>Danışanlar</h1>
@@ -99,55 +97,29 @@
       </div>
     </div>
 
-    <div class="kart panel">
-      <div class="kart-bas">
-        <nav class="sekmeler" role="tablist" aria-label="Danışan grupları" data-suzgec id="dnSekme">
-          <button class="sekme aktif" type="button" role="tab" aria-selected="true" aria-controls="dnPano" data-deger="aktif" tabindex="0"><i class="fa-solid fa-user-check"></i> Aktif <span class="sekme-sayi" data-say="aktif"></span></button>
-          <button class="sekme" type="button" role="tab" aria-selected="false" aria-controls="dnPano" data-deger="biten" tabindex="-1"><i class="fa-solid fa-box-archive"></i> Biten çalışmalar <span class="sekme-sayi" data-say="biten"></span></button>
-          <button class="sekme" type="button" role="tab" aria-selected="false" aria-controls="dnPano" data-deger="tumu" tabindex="-1"><i class="fa-solid fa-users"></i> Tümü <span class="sekme-sayi" data-say="tumu"></span></button>
-        </nav>
-      </div>
-      <div id="dnPano" role="tabpanel">
-        <div class="suzgec-cubuk">
-          <div class="panel-arama"><i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i><input type="search" id="dnAra" class="panel-arama-girdi" placeholder="Danışan, paket ya da hedef ara" aria-label="Danışanlarda ara"></div>
-          <div class="ap-serit" role="group" aria-label="Kademe süzgeci" id="dnKademe">
-            <button class="cip suzgec aktif" type="button" aria-pressed="true" data-k="">Tüm kademeler</button>
-            <button class="cip suzgec" type="button" aria-pressed="false" data-k="ucretsiz">Ücretsiz</button>
-            <button class="cip suzgec" type="button" aria-pressed="false" data-k="pro">Pro</button>
-            <button class="cip suzgec" type="button" aria-pressed="false" data-k="promax">Pro Max</button>
-          </div>
-          <div class="sag"><span class="suzgec-sayac"><b id="dnSay">0</b> danışan</span><button class="suzgec-temizle" type="button" id="dnTemizle" hidden>Temizle</button></div>
+    <div class="kart panel" id="dnListe">
+      <div data-liste-arac></div>
+      <div class="kart-govde bosluksuz">
+        <div class="tablo-kap gomulu">
+          <table class="tablo panel" aria-label="Danışan listesi">
+            <thead><tr>
+              <th class="sirali" aria-sort="ascending"><button type="button">Danışan</button></th>
+              <th class="dh-gizle-t">Kademe</th><th class="sirali dh-gizle-m"><button type="button">Paket ve program</button></th><th>Durum</th><th class="eylem"><span class="yalniz-okuyucu">İşlem</span></th>
+            </tr></thead>
+            <tbody data-liste-govde></tbody>
+          </table>
         </div>
-        <div class="kart-govde bosluksuz">
-          <div class="tablo-kap gomulu">
-            <table class="tablo panel" aria-label="Danışan listesi">
-              <thead><tr>
-                <th class="sirali" aria-sort="ascending"><button type="button">Danışan</button></th>
-                <th>Kademe</th><th class="sirali"><button type="button">Paket ve program</button></th><th>Durum</th><th class="eylem">İşlem</th>
-              </tr></thead>
-              <tbody id="dnGovde"></tbody>
-            </table>
-          </div>
-          <div class="bos-durum kart-ici" id="dnBos" hidden>
-            <span class="bos-ikon"><i class="fa-solid fa-filter-circle-xmark" aria-hidden="true"></i></span>
-            <h3>Bu süzgeçle danışan yok</h3>
-            <p>Aramayı ya da kademe süzgecini değiştir.</p>
-            <button class="dugme hayalet" type="button" id="dnBosTemizle">Süzgeci temizle</button>
-          </div>
+        <div class="bos-durum kart-ici" data-liste-bos hidden>
+          <span class="bos-ikon"><i class="fa-solid fa-filter-circle-xmark" aria-hidden="true"></i></span>
+          <h3>Bu süzgeçle danışan yok</h3>
+          <p>Aramayı, durumu ya da kademe süzgecini değiştir.</p>
+          <button class="dugme hayalet" type="button" data-liste-temizle>Süzgeçleri temizle</button>
         </div>
-        <nav class="sayfalama kart-ayagi" aria-label="Sayfalama" id="dnSayfa">
-          <div class="sayfalama-bilgi" id="dnSayfaBilgi" aria-live="polite"></div>
-          <div class="dugmeler" id="dnSayfaDug"></div>
-          <label class="sayfalama-boyut"><span>Sayfa başına</span>
-            <select class="alan-secim" id="dnBoyut" aria-label="Sayfa başına danışan"><option>4</option><option selected>5</option><option>10</option></select></label>
-        </nav>
       </div>
+      <div data-liste-sayfa></div>
     </div>
 
-    <div class="bilgi-notu">
-      <i class="fa-solid fa-user-shield" aria-hidden="true"></i>
-      <p><b>Ad gizliliği:</b> listede ad kısaltılmış görünür; tam ad yalnız danışan detayında ve o danışanla olan yazışmada açılır (antrenor-panelim-v1 kuralı). Sağlık ve hareket verisini yalnız danışan paylaştıysa görürsün; paylaşımı danışan <a class="ap-bag" href="../fit-planim-veri-izin-v1.html">Veri ve İzinlerim</a> ekranından geri alabilir.</p>
-    </div>
+    <p class="ap-not" style="margin:var(--bosluk-12, 12px) 0 0">Listede adlar kısaltılmış görünür; sağlık verisini yalnız danışan paylaştıysa görürsün.</p>
   </div>
 </main>
 <div class="kit-kapi ap-modal" id="mdDavet" hidden>
@@ -174,17 +146,13 @@
 <script src="../../kanon/admin-kit.js"></script>
 <script src="../assets/js/fit-tarih-secici.js"></script>
 <script src="_ortak/panel.js"></script>
+<script src="_ortak/liste.js"></script>
 <script src="../admin/_ortak/panel-haber.js"></script>
 <script>
 (function () {
   var A = AP, e = A.esc;
-  var grup = 'aktif', kad = '', q = '';
   var atama = {}; A.atamalar.forEach(function (a) { if (a.durum !== 'tamamlandi') atama[a.danisan] = a; });
   function grupla(d) { return d.durum === 'aktif' ? 'aktif' : 'biten'; }
-  document.querySelectorAll('[data-say]').forEach(function (s) {
-    var g = s.getAttribute('data-say');
-    s.textContent = A.danisanlar.filter(function (d) { return g === 'tumu' || grupla(d) === g; }).length;
-  });
   function durumRozet(d) {
     var r = [];
     if (d.durum === 'tamamlandi') r.push('<span class="rozet ikonlu olumlu"><i class="fa-solid fa-flag-checkered"></i> Tamamlandı</span>');
@@ -195,57 +163,36 @@
     if (AP_MESAJ.okunmamis(d.id)) r.push('<span class="rozet ikonlu bekleme"><i class="fa-solid fa-envelope"></i> ' + AP_MESAJ.okunmamis(d.id) + ' mesaj</span>');
     return '<div class="ap-serit">' + r.join('') + '</div>';
   }
-  var sayfa = 1, boyut = 5;
-  function ciz(sifirla) {
-    if (sifirla !== false) sayfa = 1;
-    var tr = function (s) { return String(s).toLocaleLowerCase('tr-TR'); };
-    var l = A.danisanlar.filter(function (d) {
-      return (grup === 'tumu' || grupla(d) === grup) && (!kad || A.kademe(d) === kad) &&
-        (!q || tr(d.ad + ' ' + d.paket + ' ' + d.hedef).indexOf(tr(q)) > -1);
-    });
-    document.getElementById('dnSay').textContent = l.length;
-    var top = l.length, sSay = Math.max(1, Math.ceil(top / boyut)); if (sayfa > sSay) sayfa = sSay;
-    var bas = (sayfa - 1) * boyut; l = l.slice(bas, bas + boyut);
-    document.getElementById('dnSayfa').hidden = top === 0;
-    document.getElementById('dnSayfaBilgi').innerHTML = top ? '<b>' + (bas + 1) + '–' + (bas + l.length) + '</b> / ' + top + ' danışan' : '';
-    var h = '<button class="sayfa-dugme" type="button" data-sayfa="' + (sayfa - 1) + '"' + (sayfa === 1 ? ' disabled' : '') + ' aria-label="Önceki sayfa"><i class="fa-solid fa-chevron-left" aria-hidden="true"></i></button>';
-    for (var i = 1; i <= sSay; i++) h += '<button class="sayfa-dugme' + (i === sayfa ? ' aktif" aria-current="page' : '') + '" type="button" data-sayfa="' + i + '" aria-label="Sayfa ' + i + '">' + i + '</button>';
-    h += '<button class="sayfa-dugme" type="button" data-sayfa="' + (sayfa + 1) + '"' + (sayfa === sSay ? ' disabled' : '') + ' aria-label="Sonraki sayfa"><i class="fa-solid fa-chevron-right" aria-hidden="true"></i></button>';
-    document.getElementById('dnSayfaDug').innerHTML = h;
-    document.getElementById('dnBos').hidden = l.length > 0;
-    document.getElementById('dnTemizle').hidden = !(kad || q);
-    document.getElementById('dnGovde').innerHTML = l.map(function (d) {
-      var p = A.bul(A.programlar, (atama[d.id] || {}).program);
+  var KAD = { ucretsiz: 'Ücretsiz', pro: 'Pro', promax: 'Pro Max' };
+  var paketler = []; A.danisanlar.forEach(function (d) { if (paketler.indexOf(d.paket) < 0) paketler.push(d.paket); });
+  A.liste({
+    kok: '#dnListe', ad: 'danışan', veri: function () { return A.danisanlar; },
+    cip: { ad: 'Duruma göre', anahtar: grupla, varsayilan: 'aktif', secenek: [['', 'Tümü'], ['aktif', 'Aktif'], ['biten', 'Biten çalışmalar']] },
+    secimler: [
+      { ad: 'kademe', etiket: 'Kademe', anahtar: function (d) { return A.kademe(d); }, secenek: Object.keys(KAD).map(function (k) { return [k, KAD[k]]; }) },
+      { ad: 'paket', etiket: 'Paket', anahtar: function (d) { return d.paket; }, secenek: paketler.map(function (p) { return [p, p]; }) }
+    ],
+    ara: function (d) { return d.ad + ' ' + d.kisa + ' ' + d.paket + ' ' + d.hedef; },
+    ipucu: 'Danışan, paket ya da hedef ara', aramaAd: 'Danışanlarda ara',
+    sira: { 0: function (d) { return d.kisa; }, 2: function (d) { return d.paket; } },
+    satir: function (d) {
+      var at = atama[d.id], p = A.bul(A.programlar, (at || {}).program);
       var kul = d.seans.toplam - d.seans.kalan, oran = Math.round(kul / d.seans.toplam * 100);
       return '<tr data-id="' + d.id + '">' +
-        '<td data-sira="' + e(d.kisa) + '"><a class="ap-kisi" href="danisan-detay.html?d=' + d.id + '" style="color:inherit;font-weight:inherit"><span class="kisi-avatar" aria-hidden="true">' + A.monogram(d.ad) + '</span><span><b>' + e(d.kisa) + '</b><small>' + e(d.durum === 'aktif' ? 'Son etkileşim ' + d.sonEtkilesim : 'Bitti: ' + (d.bitisMetni || '')) + ' · uyum %' + d.uyum + '</small></span></a></td>' +
+        '<td><a class="ap-kisi" href="danisan-detay.html?d=' + d.id + '" style="color:inherit;font-weight:inherit"><span class="kisi-avatar" aria-hidden="true">' + A.monogram(d.ad) + '</span><span><b>' + e(d.kisa) + '</b><small>' + e(d.durum === 'aktif' ? 'Son etkileşim ' + d.sonEtkilesim : 'Bitti: ' + (d.bitisMetni || '')) + ' · uyum %' + d.uyum + '</small></span></a></td>' +
         '<td>' + A.kademeRozet(A.kademe(d), d.kademe === 'uye-deposu') + '</td>' +
-        '<td data-sira="' + e(d.paket) + '"><div class="ap-seans"><b>' + e(d.paket) + '</b><span class="ap-cubuk' + (d.seans.kalan <= 1 && d.durum === 'aktif' ? ' uyari' : '') + '"><span style="width:' + oran + '%"></span></span><small>' + d.seans.kalan + ' / ' + d.seans.toplam + ' seans kaldı · ' + (p ? e(p.ad) + ' (' + atama[d.id].hafta + '/' + p.hafta + ')' : 'program yok') + '</small></div></td>' +
+        '<td><div class="ap-seans"><b>' + e(d.paket) + '</b><span class="ap-cubuk' + (d.seans.kalan <= 1 && d.durum === 'aktif' ? ' uyari' : '') + '"><span style="width:' + oran + '%"></span></span><small>' + d.seans.kalan + ' / ' + d.seans.toplam + ' seans kaldı · ' + (p ? e(p.ad) + ' (' + at.hafta + '/' + p.hafta + ')' : 'program yok') + '</small></div></td>' +
         '<td>' + durumRozet(d) + '</td>' +
-        '<td class="eylem"><div class="satir-eylem">' +
-          '<a class="ikon-dugme" href="mesajlar.html?d=' + d.id + '" aria-label="' + e(d.kisa) + ' ile mesajlaş" title="Mesaj"><i class="fa-solid fa-comment"></i></a>' +
-          '<a class="ikon-dugme" href="program-ata.html?d=' + d.id + '" aria-label="' + e(d.kisa) + ' için program ata" title="Program ata"><i class="fa-solid fa-clipboard-list"></i></a>' +
-          '<a class="ikon-dugme" href="danisan-detay.html?d=' + d.id + '" aria-label="' + e(d.kisa) + ' detayı" title="Detay"><i class="fa-solid fa-chevron-right"></i></a>' +
-        '</div></td></tr>';
-    }).join('');
-  }
-  document.getElementById('dnSayfaDug').addEventListener('click', function (ev) {
-    var b = ev.target.closest('[data-sayfa]'); if (!b || b.disabled) return; sayfa = +b.getAttribute('data-sayfa'); ciz(false);
-    var y = document.querySelector('#dnSayfaDug [aria-current]'); if (y) y.focus();
+        A.satirEylem({
+          gor: { href: 'danisan-detay.html?d=' + d.id, etiket: d.kisa + ' detayını görüntüle' },
+          duzenle: { href: at ? 'program-ata.html?atama=' + at.id : 'program-ata.html?d=' + d.id, etiket: at ? 'Programını düzenle' : 'Program ata' },
+          kilit: d.durum === 'aktif' ? 'aktif paketi olan danışan listeden kaldırılamaz' : 'çalışma geçmişi saklanır; biten danışan "Biten çalışmalar"da durur',
+          diger: [{ ikon: 'fa-comment', metin: 'Mesaj gönder', href: 'mesajlar.html?d=' + d.id },
+                  { ikon: 'fa-calendar-days', metin: 'Randevuları', href: 'danisan-detay.html?d=' + d.id + '#randevular' },
+                  { ikon: 'fa-note-sticky', metin: 'Notlar', href: 'danisan-detay.html?d=' + d.id + '#notlar' }]
+        }) + '</tr>';
+    }
   });
-  document.getElementById('dnBoyut').addEventListener('change', function () { boyut = +this.value; ciz(); });
-  document.getElementById('dnSekme').addEventListener('ap-sekme', function (ev) { grup = ev.detail.deger; ciz(); });
-  document.getElementById('dnKademe').addEventListener('click', function (ev) {
-    var c = ev.target.closest('.cip'); if (!c) return;
-    kad = c.getAttribute('data-k');
-    this.querySelectorAll('.cip').forEach(function (x) { var b = x === c; x.classList.toggle('aktif', b); x.setAttribute('aria-pressed', String(b)); });
-    ciz();
-  });
-  document.getElementById('dnAra').addEventListener('input', function () { q = this.value.trim(); ciz(); });
-  function temizle() { q = ''; document.getElementById('dnAra').value = ''; document.querySelector('#dnKademe .cip').click(); }
-  document.getElementById('dnTemizle').addEventListener('click', temizle);
-  document.getElementById('dnBosTemizle').addEventListener('click', temizle);
-  ciz();
 })();
 </script>
 </body></html>

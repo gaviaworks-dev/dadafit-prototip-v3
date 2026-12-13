@@ -38,23 +38,22 @@
   </div>
   <button type="button" class="panel-katla" aria-pressed="false" aria-label="Menüyü daralt"><i class="fa-solid fa-chevron-left" aria-hidden="true"></i></button>
   <div class="panel-menu-govde">
-    <div class="panel-menu-bolum">01 Genel</div>
     <a class="panel-menu-link" href="genel-bakis.html"><i class="fa-solid fa-gauge-high"></i>Genel Bakış</a>
-    <div class="panel-menu-bolum">02 Danışanlarım</div>
+    <div class="panel-menu-bolum">Danışanlarım</div>
     <a class="panel-menu-link" href="danisanlar.html"><i class="fa-solid fa-users"></i>Danışanlar</a>
     <a class="panel-menu-link" href="programlar.html"><i class="fa-solid fa-clipboard-list"></i>Programlar</a>
     <a class="panel-menu-link" href="randevular.html"><i class="fa-solid fa-calendar-days"></i>Randevular<span class="sayac" data-sayac="randevu" hidden></span></a>
     <a class="panel-menu-link" href="mesajlar.html"><i class="fa-solid fa-comments"></i>Mesajlar<span class="sayac" data-sayac="mesaj" hidden></span></a>
-    <div class="panel-menu-bolum">03 İşim</div>
+    <div class="panel-menu-bolum">İşim</div>
     <a class="panel-menu-link" href="hizmetler.html"><i class="fa-solid fa-box-open"></i>Hizmetlerim</a>
     <a class="panel-menu-link" href="kazanclar.html"><i class="fa-solid fa-wallet"></i>Kazançlar ve Ödemeler</a>
     <a class="panel-menu-link" href="degerlendirmeler.html"><i class="fa-solid fa-star"></i>Değerlendirmeler</a>
-    <div class="panel-menu-bolum">04 Hesabım</div>
+    <div class="panel-menu-bolum">Hesabım</div>
     <a class="panel-menu-link aktif" aria-current="page" href="profilim.html"><i class="fa-solid fa-id-card"></i>Profilim</a>
     <a class="panel-menu-link" href="ayarlar.html"><i class="fa-solid fa-sliders"></i>Ayarlar</a>
   </div>
   <div class="panel-menu-alt">
-    <a class="panel-menu-link" href="../antrenor-detay-v1.html" target="_blank" rel="noopener"><i class="fa-solid fa-arrow-up-right-from-square"></i>Profilimi sitede gör</a>
+    <a class="panel-menu-link" href="../fit-giris.html"><i class="fa-solid fa-right-from-bracket" aria-hidden="true"></i>Çıkış</a>
   </div>
 </nav>
 
@@ -87,11 +86,10 @@
 
 <main class="panel-govde">
   <div class="panel-sayfa">
-    <nav class="ap-kirinti" aria-label="Konum"><a href="genel-bakis.html"><i class="fa-solid fa-house" aria-hidden="true"></i><span>Antrenör Paneli</span></a><i class="fa-solid fa-chevron-right ayrac" aria-hidden="true"></i><span aria-current="page" data-kirinti-son>Profilim</span></nav>
     <div class="panel-bas">
       <div>
         <h1>Profilim</h1>
-        <p>Danışanların gördüğü herkese açık profil (antrenor-detay-v1). Alanlar oradaki bölümlerle birebir aynı sırada. Unvan, belge ve fotoğraf değişikliği DadaFit ekibinin onayından sonra yayına girer.</p>
+        <p>Danışanların gördüğü herkese açık profilin. Unvan, belge ve fotoğraf değişikliği DadaFit ekibinin onayından sonra yayına girer.</p>
       </div>
       <div class="eylem-satiri">
         <a class="dugme hayalet" href="../antrenor-detay-v1.html" target="_blank" rel="noopener"><i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i> Sitede gör</a>
@@ -110,7 +108,7 @@
 
           <div id="p-kim" role="tabpanel" aria-labelledby="t-kim">
             <div class="form-bolum">
-              <h3 class="form-bolum-bas"><i class="fa-solid fa-id-badge" aria-hidden="true"></i> Kimlik <span class="ap-varsayim">değişiklik onaylı</span></h3>
+              <h3 class="form-bolum-bas"><i class="fa-solid fa-id-badge" aria-hidden="true"></i> Kimlik <span class="rozet pasif">Değişiklik onaylı</span></h3>
               <div class="alan" style="display:flex;gap:16px;align-items:center"><span class="kisi-avatar" style="width:64px;height:64px;font-size:20px" aria-hidden="true">SA</span>
                 <div><button class="dugme hayalet kucuk" type="button" data-modal="mdFoto">Fotoğrafı değiştir</button><p class="ap-not" style="margin:4px 0 0">Yüzün net görünen, logosuz bir fotoğraf. Onaydan sonra yayında.</p></div></div>
               <div class="alan-izgara c2">
@@ -223,6 +221,7 @@
 <script src="../../kanon/admin-kit.js"></script>
 <script src="../assets/js/fit-tarih-secici.js"></script>
 <script src="_ortak/panel.js"></script>
+<script src="_ortak/liste.js"></script>
 <script src="../admin/_ortak/panel-haber.js"></script>
 <script>
 (function () {
@@ -258,7 +257,7 @@
     var bos = [f('prUnvan'), f('prKisa')].filter(function (g) { var b = !g.value.trim(); g.closest('.alan').classList.toggle('hatali', b); return b; });
     if (bos.length) { var p = bos[0].closest('[role=tabpanel]'); AP_SEKME_SEC(document.querySelector('[aria-controls="' + p.id + '"]')); bos[0].focus(); AP_TOAST('Zorunlu alanları doldur.', 'hata'); return; }
     var onayli = f('prUnvan').value !== a.unvan;
-    AP_TOAST(onayli ? 'Kaydedildi; unvan değişikliği onaya gönderildi (maket)' : 'Profil kaydedildi (maket)'); });
+    AP_TOAST(onayli ? 'Kaydedildi; unvan değişikliği onaya gönderildi' : 'Profil kaydedildi'); });
   f('prBelge').innerHTML = a.belgeler.map(function (b) {
     return '<div class="ayar-satir"><span class="as-ikon"><i class="fa-solid fa-graduation-cap"></i></span><span class="as-metin"><b>' + e(b.ad) + '</b><span class="satir-kunye">' + e(b.kurum) + (b.yil ? ' · ' + b.yil : '') + '</span></span>' +
       '<span class="as-eylem"><span class="rozet ikonlu olumlu"><i class="fa-solid fa-circle-check"></i> Doğrulandı</span></span></div>';

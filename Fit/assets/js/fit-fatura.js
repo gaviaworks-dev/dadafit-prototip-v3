@@ -36,7 +36,7 @@ window.FIT_FATURA = (function () {
      ekran böylece birbirine bağlanır: yazdığın bilgi belgede görünür. */
   var ALICI_VARSAYILAN = {
     ad: 'Elif Şahin', kimlikEtiket: 'T.C. Kimlik No', kimlik: '—',
-    adres: 'Adres bilgisi girilmedi', eposta: 'elif@ornek.com'
+    adres: 'Adres bilgisi girilmedi', eposta: 'elif.sahin@eposta.com'
   };
 
   /* kalem: [açıklama, alt açıklama, adet, birim fiyat (kuruş, KDV dâhil)] */

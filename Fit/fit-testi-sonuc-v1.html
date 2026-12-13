@@ -2,6 +2,7 @@
 <html lang="tr">
 <head>
 <meta charset="utf-8" />
+<script src="assets/js/fit-tohum-surum.js"></script>
   <meta name="robots" content="noindex, nofollow" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <!-- BENZERSİZ title (belge §19) -->
@@ -178,10 +179,6 @@
         <p id="tsLevelNote" style="font-size:13.5px;color:var(--muted);font-weight:500;line-height:1.6;margin-top:12px">Seviye adı üstteki kutuda yazılı — durumu yalnız renkten okumak zorunda değilsin.</p>
         <!-- §22: bu bant sabit örnek kayıttan geliyor, testte hesaplanmıyor.
              İbare olmazsa kullanıcı testte "Başlangıç" alıp burada "Orta" görebilir. -->
-        <p style="font-size:12.5px;color:var(--muted);font-weight:500;line-height:1.55;margin-top:8px">
-          <b>Prototip notu:</b> buradaki bant örnek bir kayıttan geliyor, az önce yaptığın
-          testten hesaplanmıyor. Gerçek üründe seviye, testte verdiğin yanıtlardan üretilir —
-          bu yüzden test ekranında gördüğün bant ile burada gördüğün bant farklı olabilir.</p>
       </div>
 
       <!-- ---- ÖLÇTÜKLERİN (testin kendi çıktıları) ---- -->
@@ -276,11 +273,11 @@
         <h2>Kendinle karşılaştır</h2><p class="lead">Riskli tarama yanıtı testi durdurur; not ya da puan verilmez.</p>
       </div></div>
     <div class="durum-serit" role="group" aria-label="Tasarım durumu"><span><i class="fa-solid fa-layer-group" aria-hidden="true"></i> Durum</span><div class="fit-tabs" role="tablist"><button class="fit-tab" type="button" role="tab" data-durum="ilk" aria-selected="true">İlk sonuç</button><button class="fit-tab" type="button" role="tab" data-durum="tekrar" aria-selected="false">Tekrar sonuç (önce/sonra)</button></div></div>
-<div class="iki-kolon"><div class="yigin">
-  <div class="kutu" data-d="ilk"><div class="kutu-bas"><h3>Bu senin başlangıç noktan</h3><span class="ornek-veri"><i class="fa-solid fa-flask" aria-hidden="true"></i> Örnek veri</span></div><div class="sayilar uc"><div class="sayi-karo"><b>45 sn</b><span>Plank</span></div><div class="sayi-karo"><b>12</b><span>Squat tekrarı</span></div><div class="sayi-karo"><b>Başlangıç</b><span>Önerilen seviye</span></div></div><p>Not ya da puan verilmez. Karşılaştırma yalnız kendi önceki sonucunla yapılır.</p></div>
-  <div class="kutu" data-d="tekrar"><div class="kutu-bas"><h3>Önce ve sonra</h3><span class="ornek-veri"><i class="fa-solid fa-flask" aria-hidden="true"></i> Örnek veri</span></div><div class="tablo-kap"><table class="tablo"><thead><tr><th scope="col">Ölçüm</th><th scope="col">Önce</th><th scope="col">Sonra</th></tr></thead><tbody><tr><th scope="row">Plank</th><td>45 sn</td><td><span class="var">70 sn</span></td></tr><tr><th scope="row">Squat tekrarı</th><td>12</td><td><span class="var">18</span></td></tr><tr><th scope="row">Önerilen seviye</th><td>Başlangıç</td><td><span class="var">Orta</span></td></tr></tbody></table></div></div>
+<div class="iki-kolon esit-boy"><div class="yigin">
+  <div class="kutu" data-d="ilk"><div class="kutu-bas"><h3>Bu senin başlangıç noktan</h3></div><div class="sayilar uc"><div class="sayi-karo"><b>45 sn</b><span>Plank</span></div><div class="sayi-karo"><b>12</b><span>Squat tekrarı</span></div><div class="sayi-karo"><b>Başlangıç</b><span>Önerilen seviye</span></div></div><p>Not ya da puan verilmez. Karşılaştırma yalnız kendi önceki sonucunla yapılır.</p></div>
+  <div class="kutu" data-d="tekrar"><div class="kutu-bas"><h3>Önce ve sonra</h3></div><div class="tablo-kap"><table class="tablo"><thead><tr><th scope="col">Ölçüm</th><th scope="col">Önce</th><th scope="col">Sonra</th></tr></thead><tbody><tr><th scope="row">Plank</th><td>45 sn</td><td><span class="var">70 sn</span></td></tr><tr><th scope="row">Squat tekrarı</th><td>12</td><td><span class="var">18</span></td></tr><tr><th scope="row">Önerilen seviye</th><td>Başlangıç</td><td><span class="var">Orta</span></td></tr></tbody></table></div></div>
   <div class="kutu " ><ul class="satirlar"><li class="satir "><i class="fa-solid fa-bell" aria-hidden="true"></i><div><b>Tekrar test hatırlatması</b><span>4–8 hafta sonra aynı testi tekrarla; hatırlatma kur.</span></div><span class="son"><button class="btn btn-ghost" type="button" >6 Hafta Sonra Hatırlat</button></span></li></ul></div>
-</div><div class="yigin"><div class="kutu " ><div class="kutu-bas"><h3>Sonuç kartı</h3></div><div style="max-width:240px;margin-inline:auto"><article class="paylasim kare" aria-label="Fit Test sonucu paylaşım kartı, örnek veri"><div class="pk-ust"><span class="pk-logo" role="img" aria-label="DadaFit" data-kelime-marka></span><span class="pk-tur">Fit Test sonucu</span></div><div class="pk-govde"><p class="pk-baslik">Plank testi</p><div class="pk-onsonra"><div class="pk-sayi"><b>45 sn</b><span>Önce</span></div><i class="fa-solid fa-arrow-right" aria-hidden="true"></i><div class="pk-sayi"><b>70 sn</b><span>Sonra</span></div></div></div><div class="pk-dip"><b>dadafit.com.tr</b><span>Örnek veri</span></div></article></div><div class="sira ust"><button class="btn btn-fit" type="button" ><i class="fa-solid fa-share-nodes" aria-hidden="true"></i> Sonuç Kartını Paylaş</button></div></div></div></div>
+</div><div class="yigin"><div class="kutu " ><div class="kutu-bas"><h3>Sonuç kartı</h3></div><div style="max-width:240px;margin-inline:auto"><article class="paylasim kare" aria-label="Fit Test sonucu paylaşım kartı"><div class="pk-ust"><span class="pk-logo" role="img" aria-label="DadaFit" data-kelime-marka></span><span class="pk-tur">Fit Test sonucu</span></div><div class="pk-govde"><p class="pk-baslik">Plank testi</p><div class="pk-onsonra"><div class="pk-sayi"><b>45 sn</b><span>Önce</span></div><i class="fa-solid fa-arrow-right" aria-hidden="true"></i><div class="pk-sayi"><b>70 sn</b><span>Sonra</span></div></div></div><div class="pk-dip"><b>dadafit.com.tr</b></div></article></div><div class="sira ust"><button class="btn btn-fit" type="button" ><i class="fa-solid fa-share-nodes" aria-hidden="true"></i> Sonuç Kartını Paylaş</button></div></div></div></div>
   </div>
 </section>
 <!-- BRİF EKİ · SON -->

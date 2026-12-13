@@ -38,23 +38,22 @@
   </div>
   <button type="button" class="panel-katla" aria-pressed="false" aria-label="Menüyü daralt"><i class="fa-solid fa-chevron-left" aria-hidden="true"></i></button>
   <div class="panel-menu-govde">
-    <div class="panel-menu-bolum">01 Genel</div>
     <a class="panel-menu-link aktif" aria-current="page" href="genel-bakis.html"><i class="fa-solid fa-gauge-high"></i>Genel Bakış</a>
-    <div class="panel-menu-bolum">02 Danışanlarım</div>
+    <div class="panel-menu-bolum">Danışanlarım</div>
     <a class="panel-menu-link" href="danisanlar.html"><i class="fa-solid fa-users"></i>Danışanlar</a>
     <a class="panel-menu-link" href="programlar.html"><i class="fa-solid fa-clipboard-list"></i>Programlar</a>
     <a class="panel-menu-link" href="randevular.html"><i class="fa-solid fa-calendar-days"></i>Randevular<span class="sayac" data-sayac="randevu" hidden></span></a>
     <a class="panel-menu-link" href="mesajlar.html"><i class="fa-solid fa-comments"></i>Mesajlar<span class="sayac" data-sayac="mesaj" hidden></span></a>
-    <div class="panel-menu-bolum">03 İşim</div>
+    <div class="panel-menu-bolum">İşim</div>
     <a class="panel-menu-link" href="hizmetler.html"><i class="fa-solid fa-box-open"></i>Hizmetlerim</a>
     <a class="panel-menu-link" href="kazanclar.html"><i class="fa-solid fa-wallet"></i>Kazançlar ve Ödemeler</a>
     <a class="panel-menu-link" href="degerlendirmeler.html"><i class="fa-solid fa-star"></i>Değerlendirmeler</a>
-    <div class="panel-menu-bolum">04 Hesabım</div>
+    <div class="panel-menu-bolum">Hesabım</div>
     <a class="panel-menu-link" href="profilim.html"><i class="fa-solid fa-id-card"></i>Profilim</a>
     <a class="panel-menu-link" href="ayarlar.html"><i class="fa-solid fa-sliders"></i>Ayarlar</a>
   </div>
   <div class="panel-menu-alt">
-    <a class="panel-menu-link" href="../antrenor-detay-v1.html" target="_blank" rel="noopener"><i class="fa-solid fa-arrow-up-right-from-square"></i>Profilimi sitede gör</a>
+    <a class="panel-menu-link" href="../fit-giris.html"><i class="fa-solid fa-right-from-bracket" aria-hidden="true"></i>Çıkış</a>
   </div>
 </nav>
 
@@ -87,7 +86,6 @@
 
 <main class="panel-govde">
   <div class="panel-sayfa">
-    <nav class="ap-kirinti" aria-label="Konum"><a href="genel-bakis.html"><i class="fa-solid fa-house" aria-hidden="true"></i><span>Antrenör Paneli</span></a><i class="fa-solid fa-chevron-right ayrac" aria-hidden="true"></i><span aria-current="page" data-kirinti-son>Genel Bakış</span></nav>
     <div class="panel-bas">
       <div>
         <h1>Genel Bakış</h1>
@@ -121,7 +119,7 @@
               <h2 class="kart-baslik"><i class="fa-solid fa-user-plus" aria-hidden="true"></i> Yeni danışan talepleri</h2>
               <p>Profilinden gelen ve senin onayını bekleyen randevu talepleri.</p>
             </div>
-            <a class="fp-act" href="randevular.html?durum=onay-bekliyor">Tümünü gör</a>
+            <a class="fp-act" href="randevular.html#onay-bekliyor">Tümünü gör</a>
           </div>
           <div class="kart-govde bosluksuz">
             <div class="ayar-liste" id="gbTalepler"></div>
@@ -158,7 +156,7 @@
           <div class="kart-bas">
             <div>
               <h2 class="kart-baslik"><i class="fa-solid fa-wallet" aria-hidden="true"></i> Kazanç özeti</h2>
-              <p>Aylık net hakediş <span class="ap-varsayim" title="Komisyon oranı yönetim panelinden okunacak; burada admin-hizmetler örneği %10 kullanıldı"><i class="fa-solid fa-flask" aria-hidden="true"></i> varsayım %10</span></p>
+              <p>Aylık net hakediş · komisyon %10</p>
             </div>
             <a class="fp-act" href="kazanclar.html">Ayrıntı</a>
           </div>
@@ -233,6 +231,7 @@
 <script src="../../kanon/admin-kit.js"></script>
 <script src="../assets/js/fit-tarih-secici.js"></script>
 <script src="_ortak/panel.js"></script>
+<script src="_ortak/liste.js"></script>
 <script src="../admin/_ortak/panel-haber.js"></script>
 <script>
 (function () {
@@ -247,18 +246,18 @@
     ['fa-calendar-check', 'Bugünkü seans', bugun.length, bugun.filter(function (r) { return r.durum === 'tamamlandi'; }).length + ' tamamlandı · ' + bugun.filter(function (r) { return r.durum === 'onaylandi'; }).length + ' sırada', ''],
     ['fa-users', 'Aktif danışan', aktif.length, A.danisanlar.filter(function (d) { return d.etiket.length; }).length + ' danışan dikkat istiyor', ''],
     ['fa-comments', 'Okunmamış mesaj', AP_MESAJ.toplamOkunmamis(), 'Ortalama yanıt süren ' + A.antrenor.yanit, ''],
-    ['fa-wallet', 'Bu ay net (' + don.ad.split(' ')[0] + ')', A.para_(net).replace(',00', ''), don.satis + ' satış · ödeme ay sonunda', 'varsayim']
+    ['fa-wallet', 'Bu ay net (' + don.ad.split(' ')[0] + ')', A.para_(net).replace(',00', ''), don.satis + ' satış · ödeme ay sonunda']
   ];
   document.getElementById('gbKpi').innerHTML = kpi.map(function (k) {
     return '<div class="kart kpi"><span class="ikon"><i class="fa-solid ' + k[0] + '" aria-hidden="true"></i></span><div class="govde">' +
       '<span class="etiket">' + e(k[1]) + '</span><span class="sayi">' + e(k[2]) + '</span>' +
-      '<span class="kpi-degisim"><i class="fa-solid fa-minus" aria-hidden="true"></i> ' + e(k[3]) + (k[4] ? ' <span class="ap-varsayim">varsayım</span>' : '') + '</span></div></div>';
+      '<span class="kpi-degisim"><i class="fa-solid fa-minus" aria-hidden="true"></i> ' + e(k[3]) + '</span></div></div>';
   }).join('');
 
   document.getElementById('gbBugun').innerHTML = bugun.map(function (r) {
     var k = A.randevuKisi(r), gecti = r.durum === 'tamamlandi';
     var eylem = gecti ? '<a class="dugme hayalet kucuk" href="danisan-detay.html?d=' + k.id + '#notlar">Not ekle</a>'
-      : (r.yer.indexOf('Online') === 0 ? '<button class="dugme birincil kucuk" type="button" data-eylem="calistir" data-ad="Görüşme bağlantısı (maket)"><i class="fa-solid fa-video" aria-hidden="true"></i> Görüşmeyi aç</button>'
+      : (r.yer.indexOf('Online') === 0 ? '<button class="dugme birincil kucuk" type="button" data-eylem="calistir" data-ad="Görüşme bağlantısı"><i class="fa-solid fa-video" aria-hidden="true"></i> Görüşmeyi aç</button>'
         : '<a class="dugme hayalet kucuk" href="randevular.html"><i class="fa-solid fa-location-dot" aria-hidden="true"></i> Detay</a>');
     return '<li class="' + (gecti ? 'gecti' : '') + '"><time datetime="' + r.tarih + 'T' + r.saat + '">' + r.saat + '</time>' +
       '<div class="ap-kisi"><span class="kisi-avatar" aria-hidden="true">' + A.monogram(k.ad) + '</span><span><b>' + e(k.ad) + '</b><small>' + e(r.hizmet) + ' · ' + r.sure + ' dk · ' + e(r.yer) + '</small></span></div>' +
@@ -302,8 +301,8 @@
   var dikkat = [
     ['fa-box-open', 'Ayşe D. — pakette 1 seans kaldı', 'Paket 14 Aralık\'ta bitiyor · yenileme hatırlat', 'mesajlar.html?d=ayse-dogan'],
     ['fa-user-clock', 'Burak T. — 3 haftadır etkileşim yok', 'Son seansa gelmedi (8 Aralık) · programı yok', 'danisan-detay.html?d=burak-tunc'],
-    ['fa-hourglass-half', bekleyen.length + ' randevu onay bekliyor', 'Tanışma ve paket talepleri', 'randevular.html?durum=onay-bekliyor'],
-    ['fa-star', A.degerlendirmeler.filter(function (d) { return !d.yanit; }).length + ' değerlendirme yanıt bekliyor', 'Yanıtın profilinde herkese görünür', 'degerlendirmeler.html?f=yanitsiz']
+    ['fa-hourglass-half', bekleyen.length + ' randevu onay bekliyor', 'Tanışma ve paket talepleri', 'randevular.html#onay-bekliyor'],
+    ['fa-star', A.degerlendirmeler.filter(function (d) { return !d.yanit; }).length + ' değerlendirme yanıt bekliyor', 'Yanıtın profilinde herkese görünür', 'degerlendirmeler.html#yanitsiz']
   ];
   document.getElementById('gbDikkat').innerHTML = dikkat.map(function (d) {
     return '<a class="ayar-satir" href="' + d[3] + '"><span class="as-ikon"><i class="fa-solid ' + d[0] + '" aria-hidden="true"></i></span>' +

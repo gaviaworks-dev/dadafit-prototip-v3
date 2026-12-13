@@ -2,6 +2,7 @@
 <html lang="tr">
 <head>
 <meta charset="utf-8" />
+<script src="assets/js/fit-tohum-surum.js"></script>
   <meta name="robots" content="noindex, nofollow" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <title>3D Secure doğrulaması — DadaFit</title>
@@ -78,20 +79,12 @@
          olurdu: doğrulamayı DadaFit yapıyormuş gibi göstermek ve
          girilen kodun bir yere gittiğini ima etmek. Sahte bekleme
          animasyonu ve sahte "doğrulandı" ekranı da bu yüzden yok. -->
-    <div class="hr-note">
-      <i class="fa-solid fa-flask" aria-hidden="true"></i>
-      <p><b>Bu ekran maket: gerçek bir 3D Secure doğrulaması başlamaz.</b>
-      Tasarım hazır, onu tetikleyecek katman henüz yok — bu depo statik bir prototiptir,
-      ödeme sağlayıcısı bağlı değildir ve bankaya giden bir istek yoktur.
-      Sayfa yalnız doğrudan adresinden açılır; <b>kod alanı bilerek konmadı</b>,
-      çünkü kodu soran da doğrulayan da bankadır, DadaFit değildir.</p>
-    </div>
 
     <div class="dr-lead" style="margin-top:34px">
       <div class="dr-ico is-uyari"><i class="fa-solid fa-building-columns" aria-hidden="true"></i></div>
       <div>
         <h2>Doğrulama nerede yapılır</h2>
-        <p>Ödeme sağlayıcısı bağlandığında bu adımda <b>bankanın kendi sayfasına</b> yönlendirilirsin. Doğrulamayı orada tamamlarsın: bankan sana SMS ile tek kullanımlık şifre gönderir ya da mobil bankacılık uygulamandan onay ister — hangisi olduğunu bankan belirler.</p>
+        <p>Bu adımda <b>bankanın kendi sayfasına</b> yönlendirilirsin. Doğrulamayı orada tamamlarsın: bankan sana SMS ile tek kullanımlık şifre gönderir ya da mobil bankacılık uygulamandan onay ister — hangisi olduğunu bankan belirler.</p>
         <p>Onaydan sonra ödeme sağlayıcısı seni DadaFit'e geri getirir ve akış kaldığı yerden sürer. Onaylamazsan ya da süre dolarsa tahsilat yapılmaz.</p>
       </div>
     </div>
@@ -112,10 +105,10 @@
 
     <div class="dr-blok">
       <h3>Doğrulama sonucuna göre nereye gidilir</h3>
-      <p>Backend geldiğinde akış bu iki uçtan birine bağlanacak; ikisi de bugün çizili ve gezilebilir.</p>
+      <p>Bankanın yanıtına göre şu iki ekrandan birine gelirsin.</p>
       <ul class="dr-cikis">
         <li><a href="pro-odeme-v1.html?plan=pro&amp;ok=1"><i class="fa-solid fa-flag-checkered" aria-hidden="true"></i>
-          <span><b>Doğrulama geçerse</b><small>Akışın sonu: ne yapıldı, ne yapılmadı listesi. Bugün önizleme anahtarıyla açılıyor.</small></span></a></li>
+          <span><b>Doğrulama geçerse</b><small>Ödemen alınır, üyeliğin başlar ve sipariş özetin açılır.</small></span></a></li>
         <li><a href="pro-odeme-v1.html?plan=pro&amp;durum=basarisiz"><i class="fa-solid fa-triangle-exclamation" aria-hidden="true"></i>
           <span><b>Doğrulama geçmezse</b><small>Tahsilat reddedildi ekranı: ne olduğu, ne yapman gerektiği ve nereye gideceğin.</small></span></a></li>
       </ul>

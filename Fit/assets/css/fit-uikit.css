@@ -1,24 +1,27 @@
 /* =====================================================================
    DADA UI KIT — Fit uygulaması                       (uikit agent · 2026-12-11)
    ---------------------------------------------------------------------
-   Ölçü kaynağı: ~/Desktop/dada-ui-kit.md (dadagastro.com esas,
-   dadagourmet.com ikincil; headless, salt okunur, 1440 ve 390).
+   Ölçü kaynağı: ~/Desktop/dada-ui-kit.md (headless, salt okunur, 1440/390).
+     · Keşfet işareti ........ dadagastro.com (esas)
+     · Mentor düğmesi ........ dadagourmet.com (esas — kullanıcı kararı)
+     · Sohbet FAB'ı .......... dadadiet.com
    Bu dosya fit-ortak.css'in başından @import ile yüklenir; @import edilen
    kurallar fit-ortak.css'in kendi kurallarından ÖNCE sayıldığı için
    seçiciler bilerek bir kademe güçlü yazıldı (ID ya da `html body`).
-   Kapsam: (1) hero "Keşfet" kaydırma işareti, (2) Mentor yüzen düğmesi
-   (kapalı hâl). Açık Mentor kartı (.dm-kart) bu dosyada YOK.
+   Açık Mentor kartı (.dm-kart) bu dosyada YOK.
    ===================================================================== */
 
 /* ---------------------------------------------------------------------
-   1 · HERO "KEŞFET" İŞARETİ — Gastro `section.hero-v .hero-scroll`
-   Gastro (≥641): bottom 46px (hero kutusunun altından) = 24px görünen
-   boşluk + 22px gövde panelinin bindirmesi · 11.5px / 500 · harf aralığı
-   .14em · BÜYÜK HARF · rgba(255,255,255,.7) · yazı–ok arası 8px ·
-   ok fa-chevron-down 11.5px · 1.8s yukarı-aşağı 6px · ortada (merkez 720).
-   ≤640 gizli. Fit'te bindirme `--hero-bindirme` (fit-stil-uyum.css);
-   değişirse görünen 24px korunur.
-   Renk/hover Fit'in (fit-shell.css: hover --fit-bright) — dokunulmadı.
+   1 · HERO "KEŞFET" İŞARETİ — ölçü Gastro `section.hero-v .hero-scroll`
+   Gastro (≥641): hero kutusunun altından 46px = görünen 24px + gövde
+   panelinin 22px bindirmesi · 11.5px / 500 · harf aralığı .14em · BÜYÜK
+   HARF · rgba(255,255,255,.7) · yazı–ok 8px · ok fa-chevron-down 11.5px ·
+   1.8s, 6px yukarı-aşağı. ≤640 gizli. Renk/hover Fit'in (fit-shell.css).
+   YATAY KONUM — ortada, Gastro birebir (kullanıcı kararı 2026-12-11; önceki
+   "metin sütununun sol kenarı" kararının yerine). Gastro: left:50% +
+   translateX(-50%), merkez = görüntü alanı = hero ortası (1440: 720,
+   1024: 512). Üye şeridi (.hb-serit, hizalama) ile dikey aralık ölçüldü,
+   çakışma yok; ≤640 gizli (Gastro gibi).
    --------------------------------------------------------------------- */
 html body .hero-scroll{
   bottom:calc(24px + var(--hero-bindirme, var(--seam-r, 22px)));
@@ -33,15 +36,20 @@ html body .hero-scroll{
 }
 html body .hero-scroll i{font-size:11.5px;line-height:1}
 
+html body .df-top>.hero-scroll{left:50%;right:auto;transform:translateX(-50%)}
+
 /* ---------------------------------------------------------------------
-   2 · MENTOR YÜZEN DÜĞMESİ (kapalı) — Gastro `#dadaMentor.mini`
+   2 · MENTOR YÜZEN DÜĞMESİ (kapalı) — ölçü Gourmet `#dadaMentor.mini`
    ≥641: 148×56 · sol 16 · alt 24 · köşe 16 · çizgi 1px rgba(255,255,255,.09)
-   zemin #211E16 · gölge 0 14px 38px rgba(16,14,9,.46) · iç dolgu 0 22 0 8
-   · ikon dairesi 40 (marka, 3px %26 halka) · ikon 17 · yazı 14.5/800,
-   harf aralığı -.01em · ikon–yazı 11.
-   ≤640: 56×56 kare, ikon üstte yazı altta · alt 90 (+safe-area) · daire 30
-   · ikon 14 · yazı 10/800, satır 1 · aralık 3.
-   641–1024: Fit'in mevcut alt payı (85px) korunur — bkz. ui-kit "Açık".
+     zemin #211E16 · gölge 0 14px 38px rgba(33,30,22,.46) · dolgu 0 22 0 8
+     · ikon dairesi 40 (marka, 3px %26 halka) · ikon 17 · yazı 14.5/800,
+     harf aralığı -.01em · ikon–yazı 11.
+   481–640: 56×56 · alt 88 · dikey (ikon üstte, yazı altta) · daire 30 ·
+     ikon 14 · yazı 10/800, satır 1 · aralık 3.
+   ≤480: 44×44 · köşe 12 · yalnız ikon (daire 30, ikon 14) · alt 88.
+   641–1024: Fit'in mevcut alt payı (85px) korunur (Gourmet 24) — Açık soru.
+   Çerez bandı sol alta binerse fit-ortak.js düğmeyi satır içi `bottom` ile
+   bandın 12px üstüne kaldırır; bu dosya o satır içi değeri ezmez.
    --------------------------------------------------------------------- */
 #mentorFab.mentor-fab{
   box-sizing:border-box;
@@ -51,7 +59,7 @@ html body .hero-scroll i{font-size:11.5px;line-height:1}
   border-radius:16px;
   border:1px solid rgba(255,255,255,.09);
   background:#211E16;
-  box-shadow:0 14px 38px rgba(16,14,9,.46);
+  box-shadow:0 14px 38px rgba(33,30,22,.46);
   font-size:14.5px;font-weight:800;letter-spacing:-.01em;line-height:1.55;
 }
 #mentorFab.mentor-fab>i{
@@ -60,20 +68,96 @@ html body .hero-scroll i{font-size:11.5px;line-height:1}
 }
 #mentorFab.mentor-fab>span{white-space:nowrap}
 
+/* ---------------------------------------------------------------------
+   3 · SOHBET FAB'I (sağ alt, #msjFab) — ölçü Diyet `#msjFab.yuzen-dugme`
+   Diyet: ≥641 54×54 · sağ 22 · alt 22 | ≤640 48×48 · sağ 16 · alt 90
+     · köşe 16 · çizgi 1px color-mix(#fff %28, zemin) · gölge
+     0 8px 20px rgba(33,30,22,.16) · ikon fa-comment-dots 18px, ortada.
+   Fit'te zemin Fit'in (--marka; çizgi aynı formülle Fit renginden).
+   ALT HİZA: Mentor ile alt kenarlar aynı y'de (fark 0) — bu yüzden alt
+   pay Diyet'in 22/90'ı değil, Mentor'un 24/88'i; 641–1024'te 85.
+   --------------------------------------------------------------------- */
+html body #msjFab.msj-fab,
+html body #msjFab.msj-fab.is-bos{
+  box-sizing:border-box;
+  right:22px;bottom:24px;
+  width:54px;height:54px;padding:0;
+  border-radius:16px;
+  border:1px solid color-mix(in srgb, #fff 28%, var(--marka));
+  box-shadow:0 8px 20px rgba(33,30,22,.16);
+}
+html body #msjFab.msj-fab:hover{border-color:color-mix(in srgb, #fff 28%, var(--aksan-koyu, var(--marka)))}
+html body #msjFab.msj-fab i{font-size:18px}
+
+/* ---------------------------------------------------------------------
+   4 · KIRILIMLAR — Mentor + sohbet FAB'ı + "yukarı" aynı tabanda
+   "Yukarı" düğmesi sohbet FAB'ının 12px üstünde (Diyet ≤640: 88+48+12=148).
+   --------------------------------------------------------------------- */
 @media (max-width:1024px){
   #mentorFab.mentor-fab{bottom:calc(85px + env(safe-area-inset-bottom,0px))}
+  html body #msjFab.msj-fab,html body #msjFab.msj-fab.is-bos{right:16px;bottom:calc(85px + env(safe-area-inset-bottom,0px))}
 }
+/* (çerez bandı açıkken: §5) */
 @media (max-width:640px){
   #mentorFab.mentor-fab{
-    bottom:calc(90px + env(safe-area-inset-bottom,0px));
+    bottom:calc(88px + env(safe-area-inset-bottom,0px));
     width:56px;height:56px;padding:0;gap:3px;
     flex-direction:column;justify-content:center;
   }
   #mentorFab.mentor-fab>i{width:30px;height:30px;font-size:14px}
   #mentorFab.mentor-fab>span{display:block;max-width:50px;overflow:hidden;text-overflow:ellipsis;
     font-size:10px;line-height:1;letter-spacing:0}
-  /* Sağ sütun Mentör ile aynı alt çizgide kalsın (Gastro'da sağdaki düğme de alt 90).
-     Aralık (12px) ve boyutlar değişmedi; yalnız taban 85 → 90. */
-  html body .msj-fab,html body .msj-fab.is-bos{bottom:calc(90px + env(safe-area-inset-bottom,0px))}
-  html body .to-top{bottom:calc(154px + env(safe-area-inset-bottom,0px) + var(--bc-lift,0px))}
+  html body #msjFab.msj-fab,html body #msjFab.msj-fab.is-bos{
+    width:48px;height:48px;right:16px;bottom:calc(88px + env(safe-area-inset-bottom,0px));
+  }
+  html body .to-top{bottom:calc(148px + env(safe-area-inset-bottom,0px) + var(--bc-lift,0px))}
+}
+@media (max-width:480px){
+  #mentorFab.mentor-fab{width:44px;height:44px;border-radius:12px;gap:0}
+  #mentorFab.mentor-fab>span{display:none}
+}
+
+/* ---------------------------------------------------------------------
+   5 · ÇEREZ BANDI AÇIKKEN — tek kural, her genişlikte (Diyet davranışı)
+   Bant açıkken sohbet FAB'ı gizlenir; bant kapanınca (`.show` gider) döner.
+   Diyet: `body.cerez-acik .yuzen-dugme{display:none}` (1440 ve 390 ölçüldü).
+   Üyede fit-mesaj.js aynı işi yalnız kesişmede `.msj-cerez` ile yapıyordu;
+   ziyaretçi FAB'ında (fit-ortak.js) hiç yoktu → bant FAB'ın üstüne biniyordu.
+   Mentor bandın üstünde kalır (fit-ortak.js satır içi `bottom`: bant +12px).
+   Bant kapalıyken Mentor–FAB alt kenar farkı 0 (§2–4).
+   --------------------------------------------------------------------- */
+html body:has(#cookieBanner.show) #msjFab.msj-fab{display:none}
+@media (max-width:1024px){
+  /* "yukarı" = bandın 12px üstü (fit-shell.js `--bc-lift`, taban 92) = Mentor'un kalktığı yer;
+     ≤640'ta 148 tabanı + lift bandın çok üstüne çıkarıyordu. */
+  html body:has(#cookieBanner.show) .to-top{bottom:calc(92px + var(--bc-lift,0px))}
+}
+
+/* ---------------------------------------------------------------------
+   6 · ALT BİLGİDE (footer) — Gastro birebir (kabuk/mentor.css + mentor.js)
+   Yüzen düğmeler footer'a gelince YUKARI KAYMAZ (eski imza kalkışı
+   fit-ortak.js'ten kaldırıldı). Mentör, sayfa dibine 260px kala
+   `.foot-hide` alır: aşağı kayar (translateY 150%) ve söner.
+     transform .45s cubic-bezier(.16,1,.3,1) · opacity .35s cubic-bezier(.22,.61,.36,1)
+     · visibility gizlenirken .35s gecikmeli (Gastro `transition-delay`).
+   Sağ sütun (sohbet FAB'ı · "yukarı") yerinde kalır; "yukarı" 620px
+   eşiğinden sonra footer dahil hep görünür (fit-shell.js + fit-* gömülü kabuk).
+   --------------------------------------------------------------------- */
+#mentorFab.mentor-fab{
+  transition:transform .45s cubic-bezier(.16,1,.3,1), opacity .35s cubic-bezier(.22,.61,.36,1), visibility 0s linear 0s, translate .2s ease;
+}
+#mentorFab.mentor-fab.foot-hide{
+  transform:translateY(150%);opacity:0;visibility:hidden;pointer-events:none;
+  transition-delay:0s,0s,.35s,0s;
+}
+@media (prefers-reduced-motion:reduce){
+  #mentorFab.mentor-fab,#mentorFab.mentor-fab.foot-hide{transition-duration:.001ms;transition-delay:0s}
+}
+/* Sohbet FAB'ı sayfa sonunda (sona ≤120px, fit-ortak.js `html.fit-sonda`) ≤1024'te çekilir —
+   Diyet birebir (`html.dg-sonda .yuzen-dugme`): 390'da "GaviaWorks" imzasını örtüyordu (ölçüldü). */
+@media (max-width:1024px){
+  html.fit-sonda body #msjFab.msj-fab:not([aria-expanded="true"]){
+    opacity:0;visibility:hidden;pointer-events:none;
+    transition:opacity .25s cubic-bezier(.22,.61,.36,1),visibility .25s;
+  }
 }

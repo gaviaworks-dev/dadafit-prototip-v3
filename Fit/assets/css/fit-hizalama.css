@@ -53,20 +53,50 @@
    3 · PROFİL BAŞLIĞI (.kimlik-bant) · fit-ilerlemem, fit-rozetlerim ve
    aynı başlığı taşıyan diğer fit-*.html sayfaları
    --------------------------------------------------------------------- */
-/* 3a · GASTRO ŞEF DÜZENİ (dadagastro.com/sefler/…, ölçüldü 2026-12-11):
-   kapak geniş; beyaz kimlik kartı kapağın İÇİNDE, iki yandan
-   28 px (≤1024: 16 px, ≤640: 4 px) içeride; kart kapağa 78/70/52 px biner.
-   Fit'in `.kimlik` değerleri bunlarla zaten aynı → kart olduğu gibi kalır.
-   Fark sayaç şeridindeydi: kapak genişliğindeydi, karttan iki yana
-   taşıyordu. Şerit kartla BİREBİR aynı kenarlara çekilir (Gastro 390'da
-   şeridi kapak genişliğinde bırakıyor; burada kural "kartla aynı" → 4 px). */
-.kimlik-bant .sayac-serit{margin-left:var(--bosluk-28);margin-right:var(--bosluk-28)}
-@media (max-width:1024px){
-  .kimlik-bant .sayac-serit{margin-left:var(--bosluk-16);margin-right:var(--bosluk-16)}
+/* ===== PROFİL BAŞLIĞI · ORTAK =========================================
+   Tek kaynak: kapak → kart → şerit geometrisi. Dört kitin hepsi buradan
+   okur; sayfa CSS'i bu dört değeri YAZMAZ (yazarsa şerit karttan kopar).
+     · .kimlik-bant  .kapak / .kimlik / .sayac-serit   (fit-*.html)
+     · .fp-profil    .fp-kapak / .fp-kimlik / .pf-stats (kabuk: mesajlarim-v1,
+                     destek-talebi-detay-v1, fit-planim-veri-izin-v1)
+     · profil-v1     .pf-banner / .pf-head / .pf-stats
+     · .at-ust       .cp-banner / .cp-head / .cp-exp    (antrenor-detay-v1)
+   Emsal: dadagastro.com/sefler/berkan.gunes (salt okunur, 2026-12-11):
+     1440 kapak H280 · kart 28 içeride, 78 biner · şerit kartın 14 altında
+     1024 kart 16 içeride, 70 biner · 390 kapak H170 · kart 4 içeride, 52
+     biner · şerit 12 altında.
+   Ekip kararı: şerit HER genişlikte kartla aynı kenarda (Gastro 390'da
+   şeridi kapak genişliğinde bırakıyor; burada --profil-kart-ic = 4). */
+:root{--profil-kapak-h:280px;--profil-kart-ic:28px;--profil-kart-bindirme:78px;--profil-serit-ust:14px}
+@media (max-width:1024px){:root{--profil-kart-ic:16px;--profil-kart-bindirme:70px}}
+@media (max-width:640px){:root{--profil-kapak-h:170px;--profil-kart-ic:4px;--profil-kart-bindirme:52px;--profil-serit-ust:12px}}
+html body :is(.kimlik-bant .kapak,.fp-profil .fp-kapak,[data-fit-page="profil"] .pf-banner,.at-ust .cp-banner){
+  height:var(--profil-kapak-h)}
+html body :is(.kimlik-bant .kimlik,.fp-profil .fp-kimlik,[data-fit-page="profil"] .pf-head,.at-ust .cp-head){
+  margin:calc(-1 * var(--profil-kart-bindirme)) var(--profil-kart-ic) 0}
+html body :is(.kimlik-bant .sayac-serit,.fp-profil .pf-stats,[data-fit-page="profil"] .pf-stats,.at-ust .cp-exp){
+  margin:var(--profil-serit-ust) var(--profil-kart-ic) 0}
+/* Sekme rayı: şerit (yoksa kart) altından sekme grubuna 24 px (≤640: 34),
+   Gastro .pf-tabbar padding-top. .kimlik-bant sayfalarında ray zaten
+   24/34'te; profil-v1'de bölüm dolgusu 98/78 yapıyordu (HTML'de 0'a indi). */
+:root{--profil-sekme-ust:24px}
+@media (max-width:640px){:root{--profil-sekme-ust:34px}}
+html body[data-fit-page="profil"] #defter>.wrap>.pf-tabbar:first-child{margin-top:var(--profil-sekme-ust);padding-top:0}
+/* Sekme grubu: Gastro'da içerik kadar geniş ve ortalı (1440: 376–1064),
+   ≤640'ta tam genişlik. profil-v1'in grubu kap genişliğine yayılıyordu. */
+@media (min-width:641px){
+  html body[data-fit-page="profil"] #defter .pf-tabbar>.pf-tabs{width:max-content;max-width:100%;margin-inline:auto}
+  /* kabuk profil kiti (.fp-profil) altındaki modül rayı: nav tam genişlikteydi
+     (zemin 132–1308), sekmeler ortasında. Hap içerik kadar kalır. */
+  html body:has(.fp-profil) .fp-tabbar>.wrap>.fit-tabs{width:fit-content;max-width:100%;margin-inline:auto}
 }
+/* profil-v1 ≤640 şerit 2 sütun: puan hücresi her durumda tam satırdı;
+   6 hücrede 3. satırın sağı boş kalıyordu. Gastro'da son hücre yalnız
+   tek sayıda kalırsa tam satır. */
 @media (max-width:640px){
-  .kimlik-bant .sayac-serit{margin-left:var(--bosluk-4);margin-right:var(--bosluk-4)}
+  html body[data-fit-page="profil"] .pf-stats>.pfs.score:nth-child(even){grid-column:auto;border-left:1px solid var(--line)}
 }
+/* ===== /PROFİL BAŞLIĞI · ORTAK ======================================== */
 
 /* 3b · Kimlik kartının dikey ekseni (masaüstü/tablet, yatay kart).
    Önce: avatar `margin-top:-70px` ile karttan yukarı taşıyordu; avatar
@@ -79,6 +109,26 @@
   .kimlik-bant .kimlik>.kimlik-avatar{margin-top:0}
 }
 
+/* 3b+ · AYNI DÜZEN, v1 AİLESİNİN İKİ KİTİ (2026-12-11, kullanıcı kararı):
+   · `.fp-profil` (fit-shell.js basıyor: mesajlarim-v1, destek-talebi-
+     detay-v1, fit-planim-veri-izin-v1) → .fp-kapak / .fp-kimlik / .fp-ava2 /
+     .cp-stats.pf-stats
+   · profil-v1 → .pf-banner / .pf-head / .pf-ava / .pf-stats
+   Önce (mesajlarim 1440): şerit 132–1308 (kapak genişliği), avatar kartın
+   43 px üstüne taşıyordu, avatar↔metin dikey farkı 68.7 px. */
+/* şerit kenarı, kapak yüksekliği: ORTAK bloğu (yukarıda). */
+@media (min-width:641px){
+  .fp-profil .fp-kimlik,[data-fit-page="profil"] .pf-head{align-items:center}
+  .fp-profil .fp-kimlik>.fp-ava2,[data-fit-page="profil"] .pf-head>.pf-ava{margin-top:0}
+}
+/* Ad ↔ rozet dikey merkezi. h1 flex ve ortalı ama Chrome yarı-satır
+   aralığını (line-height 1.12 → 1.73 px) aşağı yuvarlıyor; adın glif
+   kutusu satır ortasından 0.7 px (390: 0.4 px) yukarıda kalıyordu.
+   Tam sayı yarı-aralık (2 px) → ad ve rozet merkezleri çakışır. */
+.kimlik-govde h1,.fp-kimlik-id h1,[data-fit-page="profil"] .pf-id h1{line-height:calc(1em + 4px)}
+/* Uzunluk olarak miras kalmasın: rozetler kendi 1.12 satırına döner. */
+:is(.kimlik-govde,.fp-kimlik-id,[data-fit-page="profil"] .pf-id) h1>*{line-height:1.12}
+
 /* 3c · Form kartı çift dolgu. `.kart.form` kendi 26 px dolgusunu taşıyor,
    içindeki `.kart-bas/.kart-govde/.kart-alt` şeritleri de kendi dolgusunu
    taşıyor → içerik ve ayraç çizgisi diğer kartlardan 26 px içerideydi. */
@@ -88,14 +138,60 @@
    sayacının yan dolgusunu alıyordu → başlık ve nottan 22 px içeride. */
 .kart-govde>.kart-sayac{padding-left:0;padding-right:0}
 
-/* 3e · İki kolonlu blok (.iki-kolon): yan yana iki sütunun alt kenarı
-   eşit — kısa sütunun son kartı uzar. Yalnız profil başlıklı sayfalar. */
-main:has(.kimlik-bant .kimlik) .iki-kolon{align-items:stretch}
-main:has(.kimlik-bant .kimlik) .iki-kolon>.yigin{display:flex;flex-direction:column}
-main:has(.kimlik-bant .kimlik) .iki-kolon>.yigin>:last-child{flex:1 1 auto}
-/* Uzayan kartın içeriği üstte kalır (seri sayacı tek satır flex; dikey
-   ortalanınca kartın ortasında yüzüyordu). */
-main:has(.kimlik-bant .kimlik) .iki-kolon>.yigin>.seri-sayac:last-child{flex-wrap:wrap;align-content:flex-start}
+/* 3e · İKİ KOLON · EŞİT BOY (ORTAK, 2026-12-11 genelleştirildi)
+   Yan yana iki kolonun görünen kartları aynı üst ve alt kenarda biter:
+   her kolonun SON GÖRÜNÜR kartı uzar (gizli durum kartları sayılmaz).
+   Kapsam — sonuç/özet çiftleri:
+     · .iki-kolon.esit       (eşit kolonlu çiftler; antrenman-olusturucu
+                              sonuç ekranındaki sayfalar çözümüyle aynı dil)
+     · .iki-kolon.esit-boy   (oranı 1.7/1 kalan ama boyu eşitlenecek çift;
+                              fit-testi-sonuc-v1)
+     · profil başlıklı fit-* sayfalarındaki .iki-kolon (önceki kural)
+   Kapsam DIŞI: içerik + yan sütun düzenleri (program-detay, partner-ol,
+   isletme-ekle, kocluk-odeme, antrenman-ozeti, hesabim-ozet…). Orada kısa
+   yan sütunu ana içeriğe uzatmak 300–700 px boş kart üretir.
+   ≤1024'te .iki-kolon tek sütun (fit-ortak.css); kural yalnız ≥1025. */
+@media (min-width:1025px){
+  :is(.iki-kolon.esit,.iki-kolon.esit-boy,main:has(.kimlik-bant .kimlik) .iki-kolon){align-items:stretch}
+  :is(.iki-kolon.esit,.iki-kolon.esit-boy,main:has(.kimlik-bant .kimlik) .iki-kolon)>:is(.yigin,:has(>:is(.kutu,.kart))){
+    display:flex;flex-direction:column}
+  :is(.iki-kolon.esit,.iki-kolon.esit-boy,main:has(.kimlik-bant .kimlik) .iki-kolon)>:is(.yigin,:has(>:is(.kutu,.kart)))
+    >:nth-last-child(1 of :is(.kutu,.kart,.seri-sayac):not([hidden])){flex:1 1 auto}
+  /* Uzayan kartın içeriği üstte kalır (seri sayacı tek satır flex; dikey
+     ortalanınca kartın ortasında yüzüyordu). */
+  main:has(.kimlik-bant .kimlik) .iki-kolon>.yigin>.seri-sayac:last-child{flex-wrap:wrap;align-content:flex-start}
+}
+/* Kolonun ilk görünür kartı üstten pay almaz (gizli durum kartından sonra
+   gelen kart `+` kuralıyla 20 px aşağıda başlıyordu: bagli-uygulamalar). */
+:is(.iki-kolon.esit,.iki-kolon.esit-boy)>:has(>:is(.kutu,.kart))>:nth-child(1 of :not([hidden])){margin-top:0}
+
+/* 3e+ · Sayfa uyarlamaları — düğmeler aynı satırda, eşit genişlikte */
+@media (min-width:1025px){
+  /* fit-testi-sonuc: uzayan kart soldaki SONUÇ kartı (hatırlatma satırı
+     kartı uzarsa satır üstte kalıp altında boşluk açıyordu). İki düğme
+     kartların dibinde aynı satırda. */
+  [data-fit-page="fit-testi-sonuc-v1"] .iki-kolon.esit-boy>.yigin>.kutu{flex:none !important}
+  [data-fit-page="fit-testi-sonuc-v1"] .iki-kolon.esit-boy>.yigin>.kutu:first-child{flex:1 1 auto !important}
+  /* (genel kuralın :is() özgüllüğü yüksek; sayfa istisnası !important) */
+  [data-fit-page="fit-testi-sonuc-v1"] .iki-kolon.esit-boy>.yigin>.kutu:only-child{flex:1 1 auto !important}
+  /* Hatırlatma düğmesi satırın ortasında değil dibinde: alt kenarı sağdaki
+     "Sonuç Kartını Paylaş" ile aynı (ikisi de kart dibinin 20 px üstü). */
+  [data-fit-page="fit-testi-sonuc-v1"] .iki-kolon.esit-boy>.yigin>.kutu:last-child .satirlar>.satir:last-child{padding-bottom:0}
+  [data-fit-page="fit-testi-sonuc-v1"] .iki-kolon.esit-boy>.yigin>.kutu:last-child .satirlar>.satir:last-child>.son{align-self:flex-end}
+  /* antrenman-ekrani: sağdaki form kartı videonun boyuna uzar; düğme satırı
+     kartın dibine iner (iç öğelerin hepsi margin 0 → flex'te kayma yok). */
+  [data-fit-page="antrenman-ekrani-v1"] .iki-kolon.esit>.yigin>.kutu:last-child{display:flex;flex-direction:column}
+  [data-fit-page="antrenman-ekrani-v1"] .iki-kolon.esit>.yigin>.kutu:last-child>.sira.ust:last-child{margin-top:auto;padding-top:16px}
+  /* challenge-olustur "Yayın": üç düğme (WhatsApp ile Paylaş 211 · Linki
+     Kopyala 169 · Challenge'a Git 212) eşit kolonda (555 px) tek satıra
+     sığmıyordu → sol kolon 1.7fr (699 px), düğmeler 3 × 1fr (226 px). */
+  [data-fit-page="challenge-olustur-v1"] .kutu>.iki-kolon.esit:has(.qr){grid-template-columns:minmax(0,1.7fr) minmax(0,1fr)}
+}
+[data-fit-page="fit-testi-sonuc-v1"] .iki-kolon.esit-boy .btn{min-width:210px;justify-content:center}
+@media (min-width:641px){
+  [data-fit-page="challenge-olustur-v1"] .kutu>.iki-kolon.esit:has(.qr) .sira.ust{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}
+  [data-fit-page="challenge-olustur-v1"] .kutu>.iki-kolon.esit:has(.qr) .sira.ust>.btn{width:100%;min-width:0;justify-content:center}
+}
 
 
 /* ---------------------------------------------------------------------
@@ -107,19 +203,36 @@ main:has(.kimlik-bant .kimlik) .iki-kolon>.yigin>.seri-sayac:last-child{flex-wra
 
 
 /* ---------------------------------------------------------------------
-   5 · fit-hesabim · bölüm panelleri (`.hs-sec` > 860 px kart)
-   `.hs-sec` kap'sız tam genişlik bir bölüm; 860 px'lik panel ≤924 px'te
-   kenar boşluğunu kaybediyor ve ekran kenarına yapışıyordu (390: panel
-   0–390, kapak 16–374). Bölüme kap'ın yan boşluğu + kimlik kartının
-   iç payı (28/16/4) verilir → panel dar ekranda kimlik kartıyla aynı kenarda.
+   5 · fit-hesabim + fit-cozum-merkezi (destek-v1) · GENİŞ SÜTUN
+   Karar 2026-12-11: 860 px okuma kolonu kalkar; paneller diğer profil
+   sayfalarının içerik kenarına (1440: 132–1308, W1176) oturur.
+   Önce: 290–1150 (860, ortalı); hesabim ≤924'te panel ekran kenarına
+   yapışıyordu (390: 0–390).
    --------------------------------------------------------------------- */
-[data-fit-page="hesabim"] .fit-pane>.hs-sec{padding-inline:calc(var(--kap-yan) + var(--bosluk-28))}
-@media (max-width:1024px){
-  [data-fit-page="hesabim"] .fit-pane>.hs-sec{padding-inline:calc(var(--kap-yan) + var(--bosluk-16))}
+:is([data-fit-page="hesabim"],[data-fit-page="destek-v1"]){--okuma-kolonu:none}
+:is([data-fit-page="hesabim"],[data-fit-page="destek-v1"]) :is(
+  .modul-govde .pnl-card,.modul-govde .tk-panel,.modul-govde .tk-layout,.modul-govde .hs-col,
+  .modul-govde .pf-tabbar.hs-rail,.modul-govde .hr-note,.modul-govde .mk-serit,
+  .modul-govde .ds-body .wrap>*,.ds-list,.faq-none){max-width:none}
+/* hesabim: `.hs-sec` kap'sız tam genişlik bölüm → kap genişliği + yan boşluk */
+[data-fit-page="hesabim"] .fit-pane>.hs-sec{
+  max-width:var(--kap-genislik);margin-inline:auto;padding-inline:var(--kap-yan)}
+/* Geniş sütunda form okunurluğu (>640): tek başına duran `.alan`,
+   yanındaki `.alan-izgara.c2`nin bir sütunu kadar (gap 18) — alanlar iki
+   sütunlu ızgaranın sol sütununa oturur, satır 1130 px'e uzamaz.
+   Destek talebi formu (#tkForm) gerçek iki sütun: konu|başlık, metin|ek. */
+@media (min-width:641px){
+  :is([data-fit-page="hesabim"],[data-fit-page="destek-v1"]) :is(.kart-govde,.onay-kapisi,form.kart.form)>.alan{
+    max-width:calc((100% - 18px) / 2)}
+  [data-fit-page="destek-v1"] #tkForm{
+    display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:18px;align-items:start}
+  [data-fit-page="destek-v1"] #tkForm>.alan{max-width:none}
+  [data-fit-page="destek-v1"] #tkForm>:not(.alan){grid-column:1 / -1}
+  [data-fit-page="destek-v1"] #tkForm>.alan-gonder{margin-top:0}
 }
-@media (max-width:640px){
-  [data-fit-page="hesabim"] .fit-pane>.hs-sec{padding-inline:calc(var(--kap-yan) + var(--bosluk-4))}
-}
+/* destek: kimliğin 28/16/4 iç payını izleyen kap → içerik kenarı */
+[data-fit-page="destek-v1"] .hesap-kolonu,
+[data-fit-page="destek-v1"] .sekme-ray.hesap{margin-left:0;margin-right:0}
 
 
 /* ---------------------------------------------------------------------
@@ -141,6 +254,8 @@ main:has(.kimlik-bant .kimlik) .iki-kolon>.yigin>.seri-sayac:last-child{flex-wra
 
 /* ---------------------------------------------------------------------
    7 · HUB HERO · sol metin bloğu ↔ sağ "Bugün" paneli (oturum açık)
+   (2026-12-11: kısa süre denenen alt şerit kullanıcı kararıyla geri
+   alındı; panel ve iç kaydırma geri geldi.)
    Önce (1440): sol blok görünür üst (eyebrow) 387.1 · alt (güven satırı)
    740.5; Bugün paneli 113.0 – 1012.5 (H899.5) → üstte 274, altta 272 px
    taşıyordu. Panel içi kart aralıkları 28 / 14 / 34 / 14 / 14.
@@ -165,3 +280,35 @@ main:has(.kimlik-bant .kimlik) .iki-kolon>.yigin>.seri-sayac:last-child{flex-wra
 @media (max-width:1024px){
   body[data-fit-hero="1"][data-fit-page="dadafit-hub-v1"] .df-top .df-hero:has(>.hb-bugun){row-gap:14px !important}
 }
+/* Keşfet için yer (641–1024, üye): panel tek sütunda metnin altına iner ve
+   hero'yu uzatır; alt dolgu 46 px'ti, ortalanmış Keşfet işareti (uikit,
+   dokunma alanı hero dibinden 90 px yukarıda) panelin 37 px üstüne
+   biniyordu. Gastro: .hero-stats → Keşfet 75 px. Alt dolgu = 90 + 75 = 165
+   → panel altı ile Keşfet dokunma alanı arası 75, yazı arası 81.6.
+   ≤640'ta Keşfet gizli; ≥1025'te panel sağda, Keşfet'le yatayda çakışmıyor. */
+@media (min-width:641px) and (max-width:1024px){
+  body.is-auth[data-fit-hero="1"][data-fit-page="dadafit-hub-v1"] .df-top:has(.df-hero>.hb-bugun){padding-bottom:165px !important}
+}
+
+
+/* ---------------------------------------------------------------------
+   8 · FORM KARTI İÇİNDEKİ IZGARA · `.kart.form>.alan-izgara`
+   `.kart>.alan-izgara{padding:16px 24px}` dolgusuz panel kiti için yazılmış;
+   kendi 26 px dolgusu olan form kartında ızgara alanları başlıktan ve tek
+   alanlardan 24 px içeride kalıyordu (fit-antrenor-ol: 3 kart, destek
+   Öneri formu). Yatay dolgu sıfırlanır; dikey ritim aynı kalır.
+   --------------------------------------------------------------------- */
+.kart.form>.alan-izgara{padding-left:0;padding-right:0}
+
+
+
+/* ---------------------------------------------------------------------
+   9 · ORTALI PARAGRAFIN SON SATIRI · GEÇİCİ KÖPRÜ (2026-12-11)
+   Kaynak düzeltildi (fit-type.css ≈166 `text-align-last:auto`, stil).
+   Ancak 22 gömülü fit-*.html ve challenge-v1.html kendi <style>'larında
+   fit-type'ın eski kopyasını taşıyor (`…{text-align-last:start}`): ortalı
+   paragrafın son satırı yine sola düşüyor (fit-giris .giris-alt,
+   fit-antrenor-ol "Süreç açık ve hızlı…"). Gömülü kopyalar güncellenince
+   bu blok silinir. Değer kaynakla aynı; çakışma yok.
+   --------------------------------------------------------------------- */
+html :is(p,li,dd,blockquote,.lead,.lib-sub){text-align-last:auto}

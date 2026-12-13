@@ -31,11 +31,11 @@
 /* kırıntı: ölçü/renk ortak kuraldan (fit-ortak.css §6, duzen) — burada yazılmaz */
 
 /* kapak görseli */
-.at-ust .cp-banner{flex:none;height:280px;min-height:0;border-radius:var(--radius-xl);box-shadow:var(--sh-md);background-color:#211E16;background-size:cover;background-position:center 46%;position:relative;overflow:hidden}
+.at-ust .cp-banner{flex:none;min-height:0;border-radius:var(--radius-xl);box-shadow:var(--sh-md);background-color:#211E16;background-size:cover;background-position:center 46%;position:relative;overflow:hidden}
 .at-ust .cp-banner::after{background:linear-gradient(180deg,rgba(33,30,22,.14),rgba(20,18,12,.38))}
 
 /* profil kartı — kapağın alt kenarına biner */
-.at-ust .cp-head{position:relative;z-index:3;width:auto;display:flex;gap:26px;align-items:flex-start;margin:-78px 28px 0;padding:26px 30px 28px;background:var(--paper);border:1px solid var(--line);border-radius:var(--radius-lg);box-shadow:var(--sh-md)}
+.at-ust .cp-head{position:relative;z-index:3;width:auto;display:flex;gap:26px;align-items:flex-start;padding:26px 30px 28px;background:var(--paper);border:1px solid var(--line);border-radius:var(--radius-lg);box-shadow:var(--sh-md)}
 .at-ust .cp-ava{flex:none;width:128px;height:128px;margin-top:-70px;margin-bottom:0;border:4px solid #fff;box-shadow:var(--sh-md)}
 .at-ust .cp-id{flex:1;min-width:0}
 .at-ust .cp-id h1{display:flex;align-items:center;flex-wrap:wrap;gap:12px;font-size:30px;font-weight:700;line-height:1.15;letter-spacing:-.02em;color:var(--slate);margin:0;max-width:none}
@@ -49,7 +49,9 @@
 .at-ust .cp-mini{height:46px;align-self:stretch}
 
 /* istatistik satırı — kartla aynı kenar, gölgesiz */
-.at-ust .cp-exp{width:auto;margin:14px 28px 0}
+/* kapak yüksekliği, kart ve şerit kenarı/binmesi: fit-hizalama.css
+   "PROFİL BAŞLIĞI · ORTAK" (token) — burada YAZILMAZ (2026-12-11) */
+.at-ust .cp-exp{width:auto}
 .at-ust .cp-exp-lbl{display:none}
 .at-ust .cp-stats{box-shadow:none;flex-wrap:nowrap}
 .at-ust .cps{flex:1 1 0}
@@ -62,8 +64,7 @@
 .ab-side{top:132px}
 
 @media (max-width:1024px){
-  .at-ust .cp-head{flex-wrap:nowrap;margin:-70px 16px 0;padding:22px 22px 24px;gap:20px}
-  .at-ust .cp-exp{margin:14px 16px 0}
+  .at-ust .cp-head{flex-wrap:nowrap;padding:22px 22px 24px;gap:20px}
   .at-ust .cp-actions{width:auto;flex-direction:column;align-items:stretch}
   .at-ust .cp-actions .btn{flex:none;width:100%}
   .at-ust .cp-actions .cta-row{flex:none}
@@ -71,8 +72,8 @@
 }
 
 @media (max-width:640px){
-  .at-ust .cp-banner{height:170px;border-radius:var(--radius-lg)}
-  .at-ust .cp-head{flex-direction:column;align-items:center;text-align:center;gap:14px;margin:-52px 4px 0;padding:20px 18px 22px}
+  .at-ust .cp-banner{border-radius:var(--radius-lg)}
+  .at-ust .cp-head{flex-direction:column;align-items:center;text-align:center;gap:14px;padding:20px 18px 22px}
   .at-ust .cp-ava{width:104px;height:104px;margin-top:-66px;margin-bottom:0}
   .at-ust .cp-id{width:100%}
   .at-ust .cp-id h1{font-size:23px;justify-content:center;gap:9px}
@@ -80,7 +81,6 @@
   .at-ust .cp-actions{width:100%;flex-direction:column;align-items:stretch;margin-top:0}
   .at-ust .cp-actions .btn{width:100%}
   .at-ust .cp-actions .cta-row{width:100%}
-  .at-ust .cp-exp{margin:16px 0 0}
   .at-ust .cp-stats{display:grid;grid-template-columns:1fr 1fr}
   .at-ust .cps{padding:13px 14px}
   .at-ust .cps+.cps{border-left:0}
@@ -100,12 +100,17 @@
    · >640: avatar karttan TAŞMAZ (margin-top:0), kart align-items:center →
      avatar ile metin bloğunun dikey merkezleri eşit
    · istatistik satırı kartla birebir aynı kenarlarda, kartın 14 px (≤640: 12) altında
-   · kapak dar ekranda da 280 (Fit kanon kararı; Gastro 170) */
+   · kapak ≤640'ta 170 (ekip kararı = Gastro) */
 @media (min-width:641px){
   .at-ust .cp-head{align-items:center}
   .at-ust .cp-ava{margin-top:0}
+  /* düğmeler: Gastro .pf-actions — üst kenar metin bloğunun üst kenarıyla aynı */
+  .at-ust .cp-actions{align-self:flex-start}
 }
 @media (max-width:640px){
-  .at-ust .cp-banner{height:280px}
-  .at-ust .cp-exp{margin:12px 4px 0}
+  /* kapak ≤640 170: fit-hizalama.css PROFİL BAŞLIĞI · ORTAK (--profil-kapak-h) */
+  /* avatar kart üst kenarından 45 px taşar (Gastro 45) */
+  .at-ust .cp-ava{margin-top:-66px}
+  /* düğmeler metin bloğunun altında, 14 px aşağıda, tam genişlik */
+  .at-ust .cp-actions{margin-top:0}
 }

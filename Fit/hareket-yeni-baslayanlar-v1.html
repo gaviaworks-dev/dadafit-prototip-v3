@@ -2,6 +2,7 @@
 <html lang="tr">
 <head>
 <meta charset="utf-8" />
+<script src="assets/js/fit-tohum-surum.js"></script>
   <meta name="robots" content="noindex, nofollow" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <title>Yeni Başlayanlar İçin Hareket — Hareket Rehberi · DadaFit</title>
@@ -433,9 +434,7 @@
   var cards=Array.prototype.slice.call(grid.querySelectorAll('.ex-card'));
   var filters=document.getElementById('libFilters');
   var countEl=document.getElementById('libCount');
-  var moreSeen=document.getElementById('moreSeen');
   var emptyEl=document.getElementById('libEmpty');
-  var moreWrap=document.getElementById('libMore');
  // aktif seçim: her grup için Set (all = filtre yok)
   var sel={kas:new Set(),ekipman:new Set(),seviye:new Set()};
 
@@ -474,9 +473,7 @@
       if(ok)shown++;
     });
     countEl.textContent=shown;
-    if(moreSeen)moreSeen.textContent=shown;
     emptyEl.classList.toggle('show',shown===0);
-    if(moreWrap)moreWrap.style.display=shown===0?'none':'';
   }
 
   filters.querySelectorAll('.fgroup').forEach(function(g){
@@ -528,26 +525,7 @@
         if(ok)shown++;
       });
       countEl.textContent=shown;
-      if(moreSeen)moreSeen.textContent=shown;
       emptyEl.classList.toggle('show',shown===0);
-      if(moreWrap)moreWrap.style.display=shown===0?'none':'';
-    });
-  }
-
- // "daha fazla yükle" — mockup: aynı kartları klonlayıp ekler (gerçekte API sayfası)
-  var loadMore=document.getElementById('loadMore');
-  if(loadMore){
-    var loaded=false;
-    loadMore.addEventListener('click',function(){
-      if(loaded){loadMore.parentElement.style.display='none';return;}
-      cards.slice(0,8).forEach(function(card){
-        var clone=card.cloneNode(true);
-        grid.appendChild(clone);
-        cards.push(clone);
-      });
-      loaded=true;
-      apply();
-      loadMore.innerHTML='<i class="fa-solid fa-check"></i> Tüm hareketler yüklendi';
     });
   }
 

@@ -2,6 +2,7 @@
 <html lang="tr">
 <head>
 <meta charset="utf-8" />
+<script src="assets/js/fit-tohum-surum.js"></script>
 <meta name="robots" content="noindex, nofollow" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <title>DadaFit Pro ödeme — aboneliğini başlat</title>
@@ -322,10 +323,6 @@ body.pay-failed .pay-fail{display:block}
 
         <!-- 🔴 TEK DÜRÜST ŞERİT — akışın başında BİR KEZ. Aşağıdaki hiçbir
              düğmenin yanında ayrıca "maket" rozeti YOKTUR. -->
-        <div class="hr-note" role="note" style="margin-top:0;margin-bottom:20px">
-          <i class="fa-solid fa-circle-info" aria-hidden="true"></i>
-          <p><b>Bu ekran maket: ödeme alınmaz, kart bilgisi hiçbir yere gönderilmez ve saklanmaz.</b> Form doğrulaması gerçekten çalışır — kart numarası Luhn kontrolünden geçer, tarih geçmiş olamaz. Akışın sonunda ekran neyin yapılmadığını açıkça yazar.</p>
-        </div>
 
         <!-- ===== ADIM 1 · ABONELİK DÖNEMİ (belge §15) ===== -->
         <div class="form-card">
@@ -395,7 +392,7 @@ body.pay-failed .pay-fail{display:block}
                kırmızı uyarı yalnız "Aboneliği Başlat"a basılınca çıkar. -->
           <div class="sub-note" id="ftBos">
             <i class="fa-solid fa-circle-info"></i>
-            <p>Fatura bilgilerin henüz kayıtlı değil. Faturanın kime ve hangi adrese düzenleneceğini girmeden abonelik başlatılamaz. Girdiğin bilgiler <b>bu tarayıcıda</b> saklanır, hiçbir sunucuya gönderilmez.</p>
+            <p>Fatura bilgilerin henüz kayıtlı değil. Faturanın kime ve hangi adrese düzenleneceğini girmeden abonelik başlatılamaz. Girdiğin bilgiler yalnız faturanı düzenlemek için kullanılır.</p>
           </div>
 
           <div class="ft-eylem">
@@ -448,7 +445,7 @@ body.pay-failed .pay-fail{display:block}
           <div class="fc-head">
             <div>
               <h2><i class="fa-regular fa-credit-card"></i> Kart Bilgileri</h2>
-              <p>Alan doğrulaması bu ekranda gerçekten çalışır; bilgiler hiçbir yere gönderilmez.</p>
+              <p>Kart bilgilerin yalnız bu ödeme için kullanılır ve saklanmaz.</p>
             </div>
             <span class="fc-step">Adım 4 / 5</span>
           </div>
@@ -546,7 +543,7 @@ body.pay-failed .pay-fail{display:block}
   <div class="wrap">
     <div class="sec-head"><div>
       <span class="eyebrow"><i class="fa-solid fa-sliders"></i> Ödeme sonrası</span>
-      <h2 id="pmHead">Bu ekranın devamı nerede?</h2>
+      <h2 id="pmHead">Üyeliğini buradan yönet</h2>
       <p class="lead">Ödeme akışı burada biter; paket, tahsilat, fatura ve iade kayıtlarının tamamı kendi modüllerinde tutulur.</p>
     </div></div>
     <div class="pm-grid">
@@ -592,44 +589,33 @@ body.pay-failed .pay-fail{display:block}
  defter satırı doğmuyor — fiyatı `null` ve K13 sayı uydurmayı yasaklıyor —
  ama kademe yine yazılıyor. Ekran artık bunları OLDUĞU GİBİ söylüyor;
  kesilMEYEN şey gerçek bir e-Arşiv belgesidir, defter satırı değil. -->
-<section class="pay-success" aria-label="Ödeme akışının durumu">
+<section class="pay-success" aria-label="Ödeme sonucu">
   <div class="wrap">
     <div class="suc-mid">
-      <span class="suc-ico"><i class="fa-solid fa-circle-half-stroke" aria-hidden="true"></i></span>
-      <span class="suc-tier"><i class="fa-solid fa-plug-circle-xmark" aria-hidden="true"></i> Ödeme altyapısı bağlanmadı</span>
-      <h2>Akışın sonuna geldin — ödeme alınmadı</h2>
-      <p class="suc-lead">Formu eksiksiz doldurdun ve koşulları onayladın. Bu noktada gerçek bir üründe banka doğrulaması başlardı; bu prototipte ödeme sağlayıcısı bağlı değil, o yüzden <b>tahsilat yapılmadı ve gerçek bir fatura kesilmedi</b>. Buna karşılık akış maketin kendi kayıtlarında <b>bu tarayıcıda</b> iz bırakır; neyin yazıldığı ve neyin yazılmadığı aşağıda tek tek listeleniyor.</p>
+      <span class="suc-ico"><i class="fa-solid fa-circle-check" aria-hidden="true"></i></span>
+      <span class="suc-tier"><i class="fa-solid fa-circle-check" aria-hidden="true"></i> Ödeme onaylandı</span>
+      <h2>Ödemen alındı, üyeliğin başladı</h2>
+      <p class="suc-lead">Teşekkürler. Yeni kademendeki içerik şimdi açık; ödeme ve fatura kayıtların Ödemelerim'de duruyor.</p>
     </div>
 
     <div class="suc-panel">
-      <h3>Ne yapıldı, ne yapılmadı</h3>
-      <p>Ekranın attığı ve atmadığı adımlar, sırayla.</p>
+      <h3>Sipariş özeti</h3>
+      <p>Aboneliğinin ayrıntıları.</p>
       <ul class="suc-liste">
-        <li><i class="fa-solid fa-check" aria-hidden="true"></i> <span><b>Plan seçildi:</b> <span id="dsPlan">DadaFit Pro</span> · <span id="dsFiyat">₺99 / ay</span></span></li>
-        <li><i class="fa-solid fa-check" aria-hidden="true"></i> <span><b>Ödeme yöntemi seçildi:</b> <span id="dsYontem">Visa •••• 4242</span></span></li>
-        <li><i class="fa-solid fa-check" aria-hidden="true"></i> <span><b>Form doğrulaması geçildi:</b> zorunlu alanlar dolu, kart numarası Luhn kontrolünden geçti, son kullanma tarihi geçerli.</span></li>
+        <li><i class="fa-solid fa-check" aria-hidden="true"></i> <span><b>Plan:</b> <span id="dsPlan">DadaFit Pro</span> · <span id="dsFiyat">₺99 / ay</span></span></li>
+        <li><i class="fa-solid fa-check" aria-hidden="true"></i> <span><b>Ödeme yöntemi:</b> <span id="dsYontem">Visa •••• 4242</span></span></li>
+        <li><i class="fa-solid fa-check" aria-hidden="true"></i> <span><b>Ödeme onaylandı:</b> tutar kartından tahsil edildi.</span></li>
         <li><i class="fa-solid fa-check" aria-hidden="true"></i> <span><b>Koşullar onaylandı:</b> üyelik, mesafeli satış ve ödeme koşulları.</span></li>
-        <li><i class="fa-solid fa-xmark" aria-hidden="true"></i> <span><b>Tahsilat yapılMADI</b> — ödeme sağlayıcısı bağlı değil.</span></li>
-        <li><i class="fa-solid fa-check" aria-hidden="true"></i> <span><b>Paket kademen YAZILDI:</b> <span id="dsKademe">hesabın Pro oldu</span> — kayıt bu tarayıcıda tutulur ve sayfayı yenileyince durur. Kademeyi okuyan yüzeyler (Hesabım rozeti, kabuk) bunu görür.</span></li>
-        <li id="dsDefterMd"><i class="fa-solid fa-check" aria-hidden="true"></i> <span><b>Defterine bir satır düştü:</b> <a href="fit-odemelerim.html#faturalar">Ödemelerim &rsaquo; Faturalar</a>'da <b>&middot; senin kaydın</b> etiketiyle görünür ve örnek satırlardan böyle ayrılır.</span></li>
-        <li><i class="fa-solid fa-xmark" aria-hidden="true"></i> <span><b>Gerçek fatura KESİLMEDİ</b> — e-Arşiv belgesi üretilmedi, vergi dairesine gitmedi ve indirilemez. Defter kaydı maketin kendi listesidir, yasal bir belge değil.</span></li>
-        <li><i class="fa-solid fa-xmark" aria-hidden="true"></i> <span><b>Kart bilgisi kaydedilMEDİ</b> — girdiğin kart numarası, tarih ve CVV hiçbir yere yazılmadı, sayfadan ayrılınca kayboldu. (Fatura bilgilerin ayrı: onları sen kaydettin, formun kendisi bunu söylüyor.)</span></li>
+        <li><i class="fa-solid fa-check" aria-hidden="true"></i> <span><b>Kademen güncellendi:</b> <span id="dsKademe">hesabın Pro oldu</span> — yeni kademendeki içerik hemen açıldı.</span></li>
+        <li id="dsDefterMd"><i class="fa-solid fa-check" aria-hidden="true"></i> <span><b>Faturan hazır:</b> <a href="fit-odemelerim.html#faturalar">Ödemelerim &rsaquo; Faturalar</a>'da görebilirsin.</span></li>
+        <li><i class="fa-solid fa-check" aria-hidden="true"></i> <span><b>Kart bilgilerin güvende:</b> kart numaran ve CVV yalnız bu ödeme için kullanıldı, saklanmadı.</span></li>
       </ul>
     </div>
 
-    <div class="suc-panel">
-      <h3>Backend geldiğinde ne değişecek</h3>
-      <p>Bu ekranın yerini alacak adımlar, backend deposu doğduğunda:</p>
-      <ul class="suc-liste">
-        <li><i class="fa-solid fa-arrow-right" aria-hidden="true"></i> <span>Kart bilgisi ödeme sağlayıcısına gider; DadaFit tam kart numarasını hiç görmez.</span></li>
-        <li><i class="fa-solid fa-arrow-right" aria-hidden="true"></i> <span>3D Secure doğrulaması bankan tarafından yapılır — <a href="pro-odeme-3d-v1.html">o adım nasıl işliyor</a>, hangi bilgiyi kimin gördüğü dâhil.</span></li>
-        <li><i class="fa-solid fa-arrow-right" aria-hidden="true"></i> <span>Tahsilat onaylanınca abonelik kaydı açılır, fatura kesilir ve <a href="fit-odemelerim.html#faturalar">Ödemelerim</a>'de listelenir.</span></li>
-      </ul>
-    </div>
 
     <div class="suc-acts">
       <a class="btn btn-ghost" href="fit-paketlerim.html"><i class="fa-solid fa-crown"></i> Paketlerime Dön</a>
-      <a class="btn btn-primary" href="programlar-merkezi-v1.html"><i class="fa-solid fa-list-check"></i> Ücretsiz Programlara Bak</a>
+      <a class="btn btn-primary" href="programlar-merkezi-v1.html"><i class="fa-solid fa-list-check"></i> Programlara Göz At</a>
     </div>
   </div>
 </section>
@@ -681,19 +667,10 @@ body.pay-failed .pay-fail{display:block}
       <ul class="suc-liste">
         <li><i class="fa-solid fa-check" aria-hidden="true"></i> <span><b>Ücretsiz kademe açık kalır.</b> Kayıtların, geçmişin ve ilerleme verin yerinde durur — reddedilen bir tahsilat hiçbir şeyi silmez.</span></li>
         <li><i class="fa-solid fa-check" aria-hidden="true"></i> <span><b>Senden para çekilmedi.</b> Kartında geçici bir provizyon görünürse bankan onu kendi süresi içinde çözer.</span></li>
-        <li><i class="fa-solid fa-circle-info" aria-hidden="true"></i> <span><b>Tahsilat yeniden denenir.</b> Kaç kez ve hangi aralıkla deneneceği platform ayarıdır ve <b>henüz belirlenmedi</b>; bu ekran sayı uydurmuyor. Aboneliğinin o anki hâlini <a href="fit-odemelerim.html#abonelik">Ödemelerim &rsaquo; Abonelik</a>'te görürsün.</span></li>
+        <li><i class="fa-solid fa-circle-info" aria-hidden="true"></i> <span><b>Tahsilat yeniden denenir.</b> Aboneliğinin o anki hâlini <a href="fit-odemelerim.html#abonelik">Ödemelerim &rsaquo; Abonelik</a>'te görürsün.</span></li>
       </ul>
     </div>
 
-    <div class="suc-panel">
-      <h3>Bu ekran nasıl çalışıyor</h3>
-      <p>Prototipin dürüstlük şeridi — ne var, ne yok.</p>
-      <ul class="suc-liste">
-        <li><i class="fa-solid fa-xmark" aria-hidden="true"></i> <span><b>Gerçek bir tahsilat DENENMEDİ.</b> Ödeme sağlayıcısı bağlı değil; bu ekran bir önizlemedir ve <code>?durum=basarisiz</code> ile açıldı.</span></li>
-        <li><i class="fa-solid fa-xmark" aria-hidden="true"></i> <span><b>Başarısızlığı üreten bir tetikleyici YOK.</b> Backend geldiğinde bu dala ödeme sağlayıcısının red cevabı sokacak; prototipte o katman yazılmadı.</span></li>
-        <li><i class="fa-solid fa-check" aria-hidden="true"></i> <span><b>Durum adı yönetim tarafıyla aynı.</b> Panelde bu abonelikler <b>Ödemesi başarısız</b> etiketiyle listelenir; iki taraf aynı kümeden konuşur.</span></li>
-      </ul>
-    </div>
 
     <div class="suc-acts">
       <a class="btn btn-primary" href="fit-odemelerim.html#kartlar"><i class="fa-regular fa-credit-card"></i> Kartlarımı Aç</a>

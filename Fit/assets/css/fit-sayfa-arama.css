@@ -10,9 +10,9 @@
      koyu zemin ve header-üstü kipi kabuktan gelir.
    · Hero'ya binen beyaz panel kabuğun dikişidir (fit-shell.js →
      `.fit-seam.is-onbanner`, değer fit-stil-uyum.css → --hero-panel-r /
-     --hero-bindirme). Burada YENİDEN TANIMLANMAZ. Sonuç durumunda araya
-     yapışkan sekme rayı girer; kabuk o zaman bindirme vermez, panel
-     yalnız yuvarlak köşe alır — Gastro'nun sonuç durumu da böyle.
+     --hero-bindirme). Burada YENİDEN TANIMLANMAZ. Üç durumda da hero'dan
+     hemen sonra gelen bölüm paneldir (öneriler ya da sonuçlar); sekme
+     rayı panelin İÇİNDE durur, araya girip bindirmeyi bozmaz.
    · Sınıf öneki `arm-`: kabuğun açılır paneli `.fit-ara-*` / `.ara-*`
      kullanıyor, çakışmasın.
    ===================================================================== */
@@ -21,7 +21,14 @@
    Liste hero'su bloğu dikeyde ortalar; arama hero'su (Gastro .arama-hero)
    ÜSTTEN hizalı: kırıntı 128 → eyebrow 167 → H1 206 (1440).
    39 = kırıntı satırı 19 + ritim 20. */
-body[data-brand="fit"] .arm-top > .wrap{justify-content:flex-start;padding-top:39px}
+body[data-brand="fit"] .arm-top > .wrap{justify-content:flex-start;padding-top:39px;min-height:0}
+/* ALT NEFES — fit-stil-uyum.css §5d (Gourmet liste hero'su): son hero
+   öğesinden panelin üst kenarına GÖRÜNEN boşluk 68 / 58 / 52. Liste
+   ailesinin sabit yüksekliği (544) burada kalkar; yoksa sorgulu durumda
+   kısa içerik altında ~150px boş koyu alan kalıyordu. */
+body[data-brand="fit"] .lib-top.arm-top{height:auto;min-height:0;padding-bottom:calc(68px + var(--hero-bindirme,22px))}
+@media (max-width:1024px){ body[data-brand="fit"] .lib-top.arm-top{padding-bottom:calc(58px + var(--hero-bindirme,22px))} }
+@media (max-width:640px){ body[data-brand="fit"] .lib-top.arm-top{padding-bottom:calc(52px + var(--hero-bindirme,22px))} }
 .arm-top .lib-sub b{color:#fff;font-weight:700}
 .arm-top .lib-sub{max-width:600px}
 .arm-top h1 .vurgu{color:var(--fit-bright)}
@@ -83,7 +90,7 @@ body[data-brand="fit"] .arm-top > .wrap{justify-content:flex-start;padding-top:3
 
 /* son aramalar — Gourmet #fsRecentCol (oturumsuzken açıklama metni) */
 .arm-son-temizle{
-  border:0;background:transparent;padding:6px 0;font:inherit;font-size:13px;font-weight:700;
+  border:0;background:transparent;padding:0;font:inherit;font-size:13px;line-height:20px;font-weight:700;
   color:var(--fit-deep);cursor:pointer
 }
 .arm-son-temizle:hover{text-decoration:underline}
@@ -107,11 +114,12 @@ body[data-brand="fit"] .arm-top > .wrap{justify-content:flex-start;padding-top:3
 .arm-son-bos{margin:0;padding:12px 4px 0;font-size:14px;line-height:1.55;color:var(--muted)}
 .arm-son-bos[hidden]{display:none}
 
-/* ---- 3 · SEKME RAYI — Gastro #fsTabbar: yapışkan, 79 yüksek ---------- */
+/* ---- 3 · SEKME RAYI — Gastro #fsTabbar ölçüsü (79 yük., kap 54), ama
+   panelin İÇİNDE: panel üst dolgusundan sonra başlar, kaydırınca header'ın
+   altına yapışır (yapışınca altındaki kart görünmesin diye zemin .93 + blur). */
 .arm-ray{
-  position:sticky;top:var(--fit-header-h,113px);z-index:40;padding:12px 0;
-  background:rgba(255,255,255,.93);backdrop-filter:blur(10px) saturate(1.5);-webkit-backdrop-filter:blur(10px) saturate(1.5);
-  border-bottom:1px solid var(--line)
+  position:sticky;top:var(--fit-header-h,113px);z-index:40;padding:12px 0;margin:-12px 0 36px;
+  background:rgba(255,255,255,.93);backdrop-filter:blur(10px) saturate(1.5);-webkit-backdrop-filter:blur(10px) saturate(1.5)
 }
 .arm-ray[hidden]{display:none}
 .arm-sekmeler{
@@ -127,9 +135,13 @@ body[data-brand="fit"] .arm-top > .wrap{justify-content:flex-start;padding-top:3
 .arm-sekme:hover{color:var(--ink)}
 .arm-sekme .n{font-size:11px;font-weight:700;opacity:.85}
 .arm-sekme[aria-selected="true"]{background:var(--fit-deep);color:#fff}
+/* sonucu 0 olan tür — Gastro'da görünür ve tıklanır; burada pasif tonda */
+.arm-sekme.sifir:not([aria-selected="true"]){color:#a9a297}
+.arm-sekme.sifir:not([aria-selected="true"]):hover{color:var(--muted)}
+.arm-tur-bos{margin:0;font-size:13.5px;line-height:1.55;color:var(--muted)}
 
 /* ---- 4 · SONUÇ BANDI — Gastro section.sonuc-bant ---------------------- */
-.arm-sonuc{background:#fff;border-top:1px solid var(--line);padding:48px 0}
+.arm-sonuc{background:#fff;padding:48px 0}
 .arm-sonuc[hidden]{display:none}
 .arm-sonuc > .wrap{display:flex;flex-direction:column;gap:48px}
 .arm-not{margin:0;font-size:13.5px;line-height:1.55;color:var(--muted)}
@@ -157,7 +169,20 @@ body[data-brand="fit"] .arm-top > .wrap{justify-content:flex-start;padding-top:3
 .arm-kart:hover{border-color:var(--fit-line);transform:translateY(-2px)}
 .arm-kart:focus-visible{outline:var(--odak-kalinlik,2px) solid var(--odak-renk,var(--fit));outline-offset:2px}
 .arm-kapak{position:relative;height:158px;flex:none;background:var(--zemin-2,#f4f4f3) center/cover no-repeat}
-.arm-kapak.yuzey{display:grid;place-items:center;background:var(--fit-tint);color:var(--fit-deep);font-size:34px}
+.arm-kapak.yuzey{height:120px;display:grid;place-items:center;background:var(--fit-tint);color:var(--fit-deep);font-size:34px}
+/* görselsiz kayıt (sözlük · rehber · test · program · etkinlik · rota) →
+   Gourmet `.sonuc-yuzey`: 120 yüksek ikon yüzeyi, görselli karttan kısa */
+
+/* kişi kartı — Gastro "Şefler" `.sonuc-kart.kisi`: 276×193, p20 14 18,
+   ortada 96'lık yuvarlak avatar (3px beyaz çerçeve), ad 15.5/700, unvan 12.5 */
+.arm-kart.kisi{align-items:center;text-align:center;padding:20px 14px 18px}
+.arm-avatar{
+  width:96px;height:96px;flex:none;border-radius:50%;border:3px solid #fff;box-shadow:0 0 0 1px var(--line);
+  background:var(--fit-tint) center/cover no-repeat;color:var(--fit-deep);
+  display:grid;place-items:center;font-size:34px;font-weight:700
+}
+.arm-kart.kisi .arm-govde{padding:13px 0 0;align-items:center}
+.arm-kart.kisi h3{font-size:15.5px}
 .arm-rozet{
   position:absolute;top:11px;left:11px;display:inline-flex;align-items:center;gap:6px;padding:5px 11px;
   border-radius:var(--yuvarlak-hap,999px);background:rgba(255,255,255,.95);color:var(--fit-deep);
@@ -175,7 +200,6 @@ body[data-brand="fit"] .arm-top > .wrap{justify-content:flex-start;padding-top:3
 }
 .arm-git{margin-top:auto;padding-top:13px;display:inline-flex;align-items:center;gap:7px;font-size:12.5px;font-weight:700;color:var(--fit-deep)}
 .arm-git i{font-size:11px}
-.arm-daha{align-self:center}
 
 /* boş sonuç — Gastro #fsEmpty: 2px kesik çerçeve, ikon 64 */
 .arm-bos{
@@ -204,6 +228,8 @@ body[data-brand="fit"] .arm-top > .wrap{justify-content:flex-start;padding-top:3
   .arm-izgara.serit{display:flex;overflow-x:auto;scroll-snap-type:x proximity;gap:16px;margin:0 -16px;padding:0 16px 6px;scrollbar-width:none}
   .arm-izgara.serit::-webkit-scrollbar{display:none}
   .arm-izgara.serit > .arm-kart{flex:0 0 280px;scroll-snap-align:start}
+  .arm-izgara.serit > .arm-kart.kisi{flex-basis:160px}
+  .arm-ray{margin-bottom:26px}
   .arm-izgara:not(.serit){grid-template-columns:1fr;gap:16px}
   .arm-bos{padding:40px 20px}
 }

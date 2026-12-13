@@ -110,7 +110,7 @@ window.AP = (function () {
     { id: 'pk-baslangic', ad: 'Başlangıç Paketi', tip: 'Seans paketi', kapsam: '4 seans · 1 ay içinde', sure: '4 seans', seans: 4, gecerlilik: '1 ay', yer: 'Online', fiyat: null, durum: 'yayinda', satis30: 2, kullanan: 3, aciklama: 'Hareket taraması ve ilk dört haftalık plan.' },
     { id: 'pk-rutin', ad: 'Sürdürülebilir Rutin', tip: 'Seans paketi', kapsam: '12 seans · 3 ay içinde', sure: '12 seans', seans: 12, gecerlilik: '3 ay', yer: 'Online + yüz yüze', fiyat: null, durum: 'yayinda', satis30: 1, kullanan: 3, aciklama: 'Üç ay boyunca haftalık revizyonlu plan.' },
     { id: 'pk-tek', ad: 'Tek Seans', tip: 'Tek seans', kapsam: '1 seans · 50 dk', sure: '50 dk', seans: 1, gecerlilik: '—', yer: 'Online', fiyat: null, durum: 'taslak', satis30: 0, kullanan: 0, aciklama: 'Dizinde görünmüyor.' },
-    { id: 'pk-donusum', ad: '8 Haftalık Dönüşüm Paketi', tip: 'Program', kapsam: '8 hafta · antrenör + diyetisyen + Gastro menüsü', sure: '8 hafta', seans: 8, gecerlilik: '8 hafta', yer: 'Online', fiyat: null, durum: 'onay-bekliyor', satis30: 0, kullanan: 0, aciklama: 'antrenor-detay-v1 "Koçluk paketleri" bölümünden; fiyatı antrenör belirler.' }
+    { id: 'pk-donusum', ad: '8 Haftalık Dönüşüm Paketi', tip: 'Program', kapsam: '8 hafta · antrenör + diyetisyen + Gastro menüsü', sure: '8 hafta', seans: 8, gecerlilik: '8 hafta', yer: 'Online', fiyat: null, durum: 'onay-bekliyor', satis30: 0, kullanan: 0, aciklama: 'Antrenör, diyetisyen ve Gastro menüsüyle sekiz haftalık dönüşüm.' }
   ];
 
   /* seviye: Başlangıç/Orta/İleri · kademe: programın üye tarafındaki kilidi
@@ -294,7 +294,7 @@ window.AP = (function () {
   function kademeRozet(k, kaynakNotu) {
     var sinif = { ucretsiz: 'pasif', pro: 'olumlu', promax: 'dolu' }[k] || 'pasif';
     var ikon = { ucretsiz: 'fa-user', pro: 'fa-bolt', promax: 'fa-gem' }[k] || 'fa-user';
-    return '<span class="rozet ikonlu ap-kademe ' + sinif + '"' + (kaynakNotu ? ' title="Üye tarafındaki kademe kaydından (dm_user.paket) okunur"' : '') +
+    return '<span class="rozet ikonlu ap-kademe ' + sinif + '"' + '' +
       '><i class="fa-solid ' + ikon + '" aria-hidden="true"></i> ' + esc(kademeAd(k)) + '</span>';
   }
 

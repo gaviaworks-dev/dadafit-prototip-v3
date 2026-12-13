@@ -38,23 +38,22 @@
   </div>
   <button type="button" class="panel-katla" aria-pressed="false" aria-label="Menüyü daralt"><i class="fa-solid fa-chevron-left" aria-hidden="true"></i></button>
   <div class="panel-menu-govde">
-    <div class="panel-menu-bolum">01 Genel</div>
     <a class="panel-menu-link" href="genel-bakis.html"><i class="fa-solid fa-gauge-high"></i>Genel Bakış</a>
-    <div class="panel-menu-bolum">02 Danışanlarım</div>
+    <div class="panel-menu-bolum">Danışanlarım</div>
     <a class="panel-menu-link" href="danisanlar.html"><i class="fa-solid fa-users"></i>Danışanlar</a>
     <a class="panel-menu-link" href="programlar.html"><i class="fa-solid fa-clipboard-list"></i>Programlar</a>
     <a class="panel-menu-link" href="randevular.html"><i class="fa-solid fa-calendar-days"></i>Randevular<span class="sayac" data-sayac="randevu" hidden></span></a>
     <a class="panel-menu-link" href="mesajlar.html"><i class="fa-solid fa-comments"></i>Mesajlar<span class="sayac" data-sayac="mesaj" hidden></span></a>
-    <div class="panel-menu-bolum">03 İşim</div>
+    <div class="panel-menu-bolum">İşim</div>
     <a class="panel-menu-link" href="hizmetler.html"><i class="fa-solid fa-box-open"></i>Hizmetlerim</a>
     <a class="panel-menu-link" href="kazanclar.html"><i class="fa-solid fa-wallet"></i>Kazançlar ve Ödemeler</a>
     <a class="panel-menu-link aktif" aria-current="page" href="degerlendirmeler.html"><i class="fa-solid fa-star"></i>Değerlendirmeler</a>
-    <div class="panel-menu-bolum">04 Hesabım</div>
+    <div class="panel-menu-bolum">Hesabım</div>
     <a class="panel-menu-link" href="profilim.html"><i class="fa-solid fa-id-card"></i>Profilim</a>
     <a class="panel-menu-link" href="ayarlar.html"><i class="fa-solid fa-sliders"></i>Ayarlar</a>
   </div>
   <div class="panel-menu-alt">
-    <a class="panel-menu-link" href="../antrenor-detay-v1.html" target="_blank" rel="noopener"><i class="fa-solid fa-arrow-up-right-from-square"></i>Profilimi sitede gör</a>
+    <a class="panel-menu-link" href="../fit-giris.html"><i class="fa-solid fa-right-from-bracket" aria-hidden="true"></i>Çıkış</a>
   </div>
 </nav>
 
@@ -87,7 +86,6 @@
 
 <main class="panel-govde">
   <div class="panel-sayfa">
-    <nav class="ap-kirinti" aria-label="Konum"><a href="genel-bakis.html"><i class="fa-solid fa-house" aria-hidden="true"></i><span>Antrenör Paneli</span></a><i class="fa-solid fa-chevron-right ayrac" aria-hidden="true"></i><span aria-current="page" data-kirinti-son>Değerlendirmeler</span></nav>
     <div class="panel-bas">
       <div>
         <h1>Değerlendirmeler</h1>
@@ -98,35 +96,35 @@
       </div>
     </div>
 
-    <div class="form-duzen">
-      <div class="kart panel">
-        <div class="suzgec-cubuk">
-          <div class="ap-serit" role="group" aria-label="Değerlendirme süzgeci" id="dgSuz">
-            <button class="cip suzgec aktif" type="button" aria-pressed="true" data-f="">Tümü</button>
-            <button class="cip suzgec" type="button" aria-pressed="false" data-f="yanitsiz">Yanıt bekleyen</button>
-            <button class="cip suzgec" type="button" aria-pressed="false" data-f="5">5 yıldız</button>
-            <button class="cip suzgec" type="button" aria-pressed="false" data-f="4">4 yıldız ve altı</button>
+    <div class="kart-izgara c4" id="dgKpi"></div>
+
+      <div class="kart panel" id="dgListe">
+        <div data-liste-arac></div>
+        <div class="kart-govde bosluksuz">
+          <div class="tablo-kap gomulu">
+            <table class="tablo panel" aria-label="Değerlendirmeler">
+              <thead><tr><th class="sirali"><button type="button">Danışan</button></th><th class="dh-gizle-m">Değerlendirme</th><th class="sirali dh-gizle-m" aria-sort="descending"><button type="button">Tarih</button></th><th>Durum</th><th class="eylem"><span class="yalniz-okuyucu">İşlem</span></th></tr></thead>
+              <tbody data-liste-govde></tbody>
+            </table>
           </div>
-          <div class="sag"><span class="suzgec-sayac"><b id="dgSay">0</b> değerlendirme</span></div>
+          <div class="bos-durum kart-ici" data-liste-bos hidden>
+            <span class="bos-ikon"><i class="fa-solid fa-star" aria-hidden="true"></i></span>
+            <h3>Bu süzgeçle değerlendirme yok</h3><p>Aramayı, durumu ya da puan süzgecini değiştir.</p>
+            <button class="dugme hayalet" type="button" data-liste-temizle>Süzgeçleri temizle</button>
+          </div>
         </div>
-        <div class="kart-govde bosluksuz"><div class="ayar-liste" id="dgListe"></div>
-          <div class="bos-durum kart-ici" id="dgBos" hidden><span class="bos-ikon"><i class="fa-solid fa-star"></i></span><h3>Bu süzgeçte değerlendirme yok</h3><p>Yanıt bekleyen değerlendirme kalmadı.</p></div></div>
+        <div data-liste-sayfa></div>
       </div>
-      <aside class="form-yan">
-        <div class="kart panel">
-          <div class="kart-bas"><h2 class="kart-baslik">Özet</h2></div>
-          <div class="kart-govde">
-            <div style="display:flex;align-items:baseline;gap:8px"><b style="font-size:34px" id="dgOrt">4.9</b><span class="ap-yildiz" id="dgYildiz"></span></div>
-            <p class="ap-not" id="dgOzetMetin"></p>
-            <div class="ap-puan-dagilim" id="dgDagilim"></div>
-          </div>
-        </div>
-        <div class="kart panel">
-          <div class="kart-bas"><h2 class="kart-baslik">Danışan deneyimi</h2></div>
-          <div class="kart-govde"><dl class="ap-ozellik"><dt>Tavsiye oranı</dt><dd>%96</dd><dt>5 yıldız oranı</dt><dd>%88</dd><dt>Ortalama çalışma süresi</dt><dd><span class="ap-not">Veri henüz yok</span></dd></dl>
-            <p class="ap-not" style="margin-bottom:0">Profildeki "Danışan deneyimi" kutusuyla aynı değerler (antrenor-detay-v1).</p></div>
-        </div>
-      </aside>
+
+    <div class="ap-iki-sutun">
+      <div class="kart panel">
+        <div class="kart-bas"><div><h2 class="kart-baslik"><i class="fa-solid fa-chart-simple" aria-hidden="true"></i> Puan dağılımı</h2><p id="dgOzetMetin"></p></div></div>
+        <div class="kart-govde"><div class="ap-puan-dagilim" id="dgDagilim"></div></div>
+      </div>
+      <div class="kart panel">
+        <div class="kart-bas"><div><h2 class="kart-baslik"><i class="fa-solid fa-user-check" aria-hidden="true"></i> Danışan deneyimi</h2><p>Profilindeki "Danışan deneyimi" kutusunda görünen değerler.</p></div></div>
+        <div class="kart-govde"><dl class="ap-ozellik"><dt>Tavsiye oranı</dt><dd>%96</dd><dt>5 yıldız oranı</dt><dd>%88</dd><dt>Ortalama çalışma süresi</dt><dd><span class="ap-not">Veri henüz yok</span></dd></dl></div>
+      </div>
     </div>
   </div>
 </main>
@@ -148,6 +146,15 @@
     <div class="modal-ayak"><button class="dugme hayalet" type="button" data-modal-kapat>Vazgeç</button><button class="dugme birincil" type="button" data-modal-onay="Bildirim moderasyona gönderildi">Bildir</button></div>
   </div>
 </div>
+<div class="kit-kapi ap-modal" id="mdDgGor" hidden>
+  <div class="kit-kapi-kutu" role="dialog" aria-modal="true" aria-labelledby="mdDgGorBas">
+    <div class="ap-modal-bas"><div><h2 id="mdDgGorBas">Değerlendirme</h2><p id="mdDgGorAlt"></p></div>
+      <button class="ikon-dugme" type="button" data-modal-kapat aria-label="Kapat"><i class="fa-solid fa-xmark"></i></button></div>
+    <div class="bilgi-notu"><i class="fa-solid fa-quote-left"></i><p id="mdDgGorMetin"></p></div>
+    <div class="bilgi-notu" id="mdDgGorYanitKap"><i class="fa-solid fa-reply"></i><p><b>Yanıtın:</b> <span id="mdDgGorYanit"></span></p></div>
+    <div class="modal-ayak"><button class="dugme hayalet" type="button" data-modal-kapat>Kapat</button><button class="dugme birincil" type="button" id="mdDgGorYanitla">Yanıtla</button></div>
+  </div>
+</div>
 <script src="../assets/js/fit-paket.js"></script>
 <script src="../assets/js/fit-mesaj.js"></script>
 <script src="_ortak/veri.js"></script>
@@ -155,37 +162,66 @@
 <script src="../../kanon/admin-kit.js"></script>
 <script src="../assets/js/fit-tarih-secici.js"></script>
 <script src="_ortak/panel.js"></script>
+<script src="_ortak/liste.js"></script>
 <script src="../admin/_ortak/panel-haber.js"></script>
 <script>
 (function () {
-  var A = AP, e = A.esc, f = new URLSearchParams(location.search).get('f') || '', secili = null;
+  var A = AP, e = A.esc, f = location.hash.slice(1), secili = null;
   function yildiz(n) { var h = ''; for (var i = 1; i <= 5; i++) h += '<i class="fa-' + (i <= n ? 'solid' : 'regular') + ' fa-star" aria-hidden="true"></i>'; return '<span class="ap-yildiz" aria-label="' + n + ' yıldız">' + h + '</span>'; }
-  function ciz() {
-    var l = A.degerlendirmeler.filter(function (d) { return !f || (f === 'yanitsiz' ? !d.yanit : (f === '5' ? d.puan === 5 : d.puan <= 4)); }).sort(function (a, b) { return b.tarih.localeCompare(a.tarih); });
-    document.getElementById('dgSay').textContent = l.length; document.getElementById('dgBos').hidden = l.length > 0;
-    document.getElementById('dgListe').innerHTML = l.map(function (d) {
-      return '<div class="ayar-satir" style="align-items:flex-start"><span class="kisi-avatar" aria-hidden="true">' + A.monogram(d.kisi) + '</span><span class="as-metin">' +
-        '<b>' + e(d.kisi) + '</b><span class="satir-kunye">' + yildiz(d.puan) + ' · ' + A.tarihMetni(d.tarih) + ' · ' + e(d.paket) + '</span>' +
-        '<span style="display:block;margin-top:6px;font-size:14px">' + e(d.metin) + '</span>' +
-        (d.yanit ? '<span class="bilgi-notu" style="margin-top:10px"><i class="fa-solid fa-reply"></i><span><b>Yanıtın:</b> ' + e(d.yanit) + '</span></span>' : '') + '</span>' +
-        '<span class="as-eylem">' + (d.yanit ? '' : '<button class="dugme hayalet kucuk" type="button" data-modal="mdYanit" data-dg="' + d.id + '">Yanıtla</button>') +
-        '<button class="ikon-dugme" type="button" data-modal="mdBildir" data-dg="' + d.id + '" aria-label="Değerlendirmeyi bildir" title="Bildir"><i class="fa-solid fa-flag"></i></button></span></div>';
-    }).join('');
-  }
-  var s = document.getElementById('dgSuz');
-  s.querySelectorAll('.cip').forEach(function (c) { var b = c.getAttribute('data-f') === f; c.classList.toggle('aktif', b); c.setAttribute('aria-pressed', String(b)); });
-  s.addEventListener('click', function (ev) { var c = ev.target.closest('.cip'); if (!c) return; f = c.getAttribute('data-f');
-    s.querySelectorAll('.cip').forEach(function (x) { x.classList.toggle('aktif', x === c); x.setAttribute('aria-pressed', String(x === c)); }); ciz(); });
+  var L = A.liste({
+    kok: '#dgListe', ad: 'değerlendirme', veri: function () { return A.degerlendirmeler; },
+    cip: { ad: 'Yanıt durumuna göre', anahtar: function (d) { return d.yanit ? 'yanitli' : 'yanitsiz'; }, varsayilan: f === 'yanitsiz' ? 'yanitsiz' : '',
+      secenek: [['', 'Tümü'], ['yanitsiz', 'Yanıt bekleyen'], ['yanitli', 'Yanıtlandı']] },
+    secimler: [{ ad: 'puan', etiket: 'Puan', anahtar: function (d) { return d.puan >= 5 ? '5' : (d.puan === 4 ? '4' : '3'); },
+                 secenek: [['5', '5 yıldız'], ['4', '4 yıldız'], ['3', '3 yıldız ve altı']] },
+               { ad: 'paket', etiket: 'Paket', anahtar: function (d) { return d.paket; }, secenek: (function () { var o = []; A.degerlendirmeler.forEach(function (d) { if (o.indexOf(d.paket) < 0) o.push(d.paket); }); return o.map(function (p) { return [p, p]; }); })() }],
+    ara: function (d) { return d.kisi + ' ' + d.paket + ' ' + d.metin + ' ' + (d.yanit || ''); },
+    ipucu: 'Danışan ya da yorum ara', aramaAd: 'Değerlendirmelerde ara',
+    sira: { 2: function (d) { return d.tarih; }, 0: function (d) { return d.kisi; } },
+    satir: function (d) {
+      return '<tr><td><span class="ap-kisi"><span class="kisi-avatar" aria-hidden="true">' + A.monogram(d.kisi) + '</span><span><b>' + e(d.kisi) + '</b><small>' + e(d.paket) + '</small></span></span></td>' +
+        '<td class="ap-dg-hucre">' + yildiz(d.puan) + '<small class="ap-alt">' + e(d.metin) + '</small></td>' +
+        '<td>' + A.tarihKisa(d.tarih) + '</td>' +
+        '<td>' + (d.yanit ? '<span class="rozet ikonlu olumlu"><i class="fa-solid fa-reply"></i> Yanıtlandı</span>' : '<span class="rozet ikonlu bekleme"><i class="fa-solid fa-hourglass-half"></i> Yanıt bekliyor</span>') + '</td>' +
+        A.satirEylem({
+          gor: { 'data-dg-gor': d.id, etiket: d.kisi + ' değerlendirmesini görüntüle' },
+          duzenle: { 'data-modal': 'mdYanit', 'data-dg': d.id, etiket: d.yanit ? 'Yanıtı düzenle' : 'Yanıtla' },
+          kilit: 'değerlendirmeyi yalnız DadaFit moderasyonu kaldırabilir; uygunsuzsa bildir',
+          diger: [{ ikon: 'fa-flag', metin: 'Moderasyona bildir', 'data-modal': 'mdBildir', 'data-dg': d.id },
+                  { ikon: 'fa-arrow-up-right-from-square', metin: 'Profilde gör', href: '../antrenor-detay-v1.html', target: '_blank', rel: 'noopener' }]
+        }) + '</tr>';
+    }
+  });
+  function ciz() { L.ciz(false); }
+  document.getElementById('dgListe').addEventListener('click', function (ev) {
+    var g = ev.target.closest('[data-dg-gor]'); if (!g) return;
+    var d = A.bul(A.degerlendirmeler, g.getAttribute('data-dg-gor'));
+    document.getElementById('mdDgGorBas').textContent = d.kisi;
+    document.getElementById('mdDgGorAlt').textContent = d.puan + ' yıldız · ' + A.tarihMetni(d.tarih) + ' · ' + d.paket;
+    document.getElementById('mdDgGorMetin').textContent = d.metin;
+    document.getElementById('mdDgGorYanitKap').hidden = !d.yanit;
+    document.getElementById('mdDgGorYanit').textContent = d.yanit || '';
+    var y = document.getElementById('mdDgGorYanitla'); y.textContent = d.yanit ? 'Yanıtı düzenle' : 'Yanıtla'; y.setAttribute('data-dg', d.id);
+    AP_MODAL_AC('mdDgGor', g);
+  });
+  document.getElementById('mdDgGorYanitla').addEventListener('click', function () {
+    var id = this.getAttribute('data-dg'); AP_MODAL_KAPAT();
+    var k = document.querySelector('#dgListe [data-modal="mdYanit"][data-dg="' + id + '"]'); if (k) k.click();
+  });
   document.getElementById('mdYanit').addEventListener('ap-modal-acildi', function (ev) {
     secili = A.bul(A.degerlendirmeler, ev.detail.kaynak.getAttribute('data-dg'));
     document.getElementById('mdYanitAlt').textContent = secili.kisi + ' · ' + secili.puan + ' yıldız · ' + A.tarihMetni(secili.tarih);
-    document.getElementById('mdYanitMetin').textContent = secili.metin; document.getElementById('ynMetin').value = '';
+    document.getElementById('mdYanitMetin').textContent = secili.metin; document.getElementById('ynMetin').value = secili.yanit || '';
   });
   document.getElementById('mdYanit').addEventListener('ap-onaylandi', function () { if (secili) { secili.yanit = document.getElementById('ynMetin').value.trim(); ciz(); } });
-  var ort = A.antrenor.puan;
-  document.getElementById('dgOrt').textContent = String(ort).replace('.', ',');
-  document.getElementById('dgYildiz').innerHTML = yildiz(5);
-  document.getElementById('dgOzetMetin').textContent = A.antrenor.degerlendirmeSay + ' değerlendirme (profildeki sayı). Aşağıda son ' + A.degerlendirmeler.length + ' tanesi.';
+  var ort = A.antrenor.puan, bekleyen = A.degerlendirmeler.filter(function (d) { return !d.yanit; }).length;
+  document.getElementById('dgKpi').innerHTML = [
+    ['fa-star', 'Ortalama puan', String(ort).replace('.', ','), '5 üzerinden'],
+    ['fa-comments', 'Değerlendirme', String(A.antrenor.degerlendirmeSay), 'profildeki toplam'],
+    ['fa-thumbs-up', 'Tavsiye oranı', '%96', 'danışan anketinden'],
+    ['fa-reply', 'Yanıt bekleyen', String(bekleyen), bekleyen ? 'yanıtın profilde görünür' : 'hepsi yanıtlandı']
+  ].map(function (x) { return '<div class="kart kpi"><span class="ikon"><i class="fa-solid ' + x[0] + '" aria-hidden="true"></i></span><div class="govde"><span class="etiket">' + x[1] + '</span><span class="sayi">' + e(x[2]) + '</span><span class="kpi-degisim">' + e(x[3]) + '</span></div></div>'; }).join('');
+  document.getElementById('dgOzetMetin').textContent = A.antrenor.degerlendirmeSay + ' değerlendirme; listede son ' + A.degerlendirmeler.length + ' tanesi.';
   var dag = [[5, 88], [4, 9], [3, 2], [2, 1], [1, 0]];
   document.getElementById('dgDagilim').innerHTML = dag.map(function (x) { return '<div><span>' + x[0] + ' <i class="fa-solid fa-star ap-yildiz"></i></span><span class="ap-cubuk"><span style="width:' + x[1] + '%"></span></span><span>%' + x[1] + '</span></div>'; }).join('');
   ciz();

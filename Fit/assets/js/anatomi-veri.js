@@ -69,7 +69,7 @@
       komsu: ['trapez-ust', 'deltoid-on', 'romboid'],
       hareketler: ['dambil-kurek', 'plank'],
       ekipman: ['Dambıl', 'Mat', 'Ekipmansız'],
-      guvenlik: 'Boyun kasları yük kaldırmak için değil, başı taşımak için tasarlanmıştır. Kürek çekerken ya da plank\'ta çeneyi öne uzatıp boynu geriye kırma; kulak–omuz hizasını koru. Ağırlıkla doğrudan boyun çalıştırmak prototip kapsamı dışıdır.',
+      guvenlik: 'Boyun kasları yük kaldırmak için değil, başı taşımak için tasarlanmıştır. Kürek çekerken ya da plank\'ta çeneyi öne uzatıp boynu geriye kırma; kulak–omuz hizasını koru. Ağırlıkla doğrudan boyun çalıştırmak bu rehberin kapsamı dışındadır.',
       kaynak: 'PDF s. 5 · 31 · 46 · 65'
     },
 
