@@ -20515,7 +20515,7 @@ body{ background:var(--zemin); font-family:var(--yuz); }
  // henüz yok → hub'a ?role=antrenor ile gidilir, kabuk rol görünümünü kurar.
   var ROLE_DEST={
     kullanici:'dadafit-hub-v1.html',
-    antrenor:'dadafit-hub-v1.html?role=antrenor'
+    antrenor:'antrenor-panel/genel-bakis.html'
   };
   // R9/3 — kayıt rol segmentinde tek DÜĞME kaldı (Kullanıcı); Antrenör artık
   // antrenor-ol-v1.html'e giden bağlantı, bu yüzden rol bloğu açma/kapama ve
@@ -20641,9 +20641,20 @@ body{ background:var(--zemin); font-family:var(--yuz); }
     e.preventDefault();
     if(!validate(fGiris))return;
     document.getElementById('loginErr').classList.remove('acik');
-    var role=segGet(giAsSeg,'data-as','kullanici');
-    location.href=withAuth(role!=='kullanici'&&ROLE_DEST[role]?ROLE_DEST[role]:returnDest());
+    girisYap(segGet(giAsSeg,'data-as','kullanici'));
   });
+ // Rolün hedefine git. Antrenör paneli site kabuğunu yüklemez: oturum (dm_user)
+ // burada yazılır ki "Üye görünümüne geç" girişli açılsın; panel Çıkış'ı ana sayfaya ?auth=0 ile döner ve temizler.
+  function girisYap(role){
+    if(role==='antrenor'){
+      var u=null; try{u=JSON.parse(localStorage.getItem('dm_user')||'null');}catch(e){}
+      u=u||{verified:false,level:0}; u.auth=true; u.roles=u.roles||[];
+      ['antrenor','kullanici'].forEach(function(r){ if(u.roles.indexOf(r)<0)u.roles.unshift(r); });
+      try{localStorage.setItem('dm_user',JSON.stringify(u));}catch(e){}
+      location.href=ROLE_DEST.antrenor; return;
+    }
+    location.href=withAuth(returnDest());
+  }
 
  // SOSYAL GİRİŞ (mock) — giriş pane'i üye görünümüne, kayıt pane'i profil kurulumuna
   /* 🔴 BRİF · Tur 1 (2026-12-06) — bu blok yeniden yazıldı.
@@ -20656,7 +20667,10 @@ body{ background:var(--zemin); font-family:var(--yuz); }
      özniteliklerine bağlandı; aynı tarama betiğin tamamında yapıldı.
      BRİF KURALI: kayıttan sonra kullanıcı GELDİĞİ SAYFAYA döner
      (?return=); sağlık profiline zorla götürülmez. */
-  document.querySelectorAll('[data-pane="giris"] .sosyal-dugme, [data-pane="kayit"] .sosyal-dugme').forEach(function(b){
+  document.querySelectorAll('[data-pane="giris"] .sosyal-dugme').forEach(function(b){
+    b.addEventListener('click',function(){ girisYap(segGet(giAsSeg,'data-as','kullanici')); });
+  });
+  document.querySelectorAll('[data-pane="kayit"] .sosyal-dugme').forEach(function(b){
     b.addEventListener('click',function(){ location.href=withAuth(returnDest()); });
   });
  // KAYIT — başarı durumu; "devam" bağlantısı geldiği sayfaya götürür
