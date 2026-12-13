@@ -1196,3 +1196,10 @@ html body :is(section.note-band,section.proc-sec,section.pro-intro,section.badge
    ya da tam beyaz, ara ton yok. Kenar çizgisi ve gölge geçişi kalır. İki ailede de geçerli. */
 .header,.kabuk-basi{transition-property:border-color,box-shadow}
 /* ==== KABUK · SON ==== */
+
+/* GİRİŞ KAPISI (.lg-gate) · Gastro ölçüsü (dadagastro.com, 2026-12-13 headless ölçüm).
+   Gastro'da kapı ızgarası içeriğe göre ortalanır (justify-content:center) → panel 352px
+   (içerik 300 + dolgu 2×26; 390'da 350). Fit'te ızgara sütunu tam genişlikti, panel 382'ye
+   açılıyordu. Kapat düğmesi köşesi Gastro'da 12px (Fit'te 8 idi). Markup ve davranış aynı. */
+html body .lg-gate{justify-content:center}
+html body .lg-gate .lg-close{border-radius:12px}
